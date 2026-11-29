@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joe Wu - CV</title>
+<!-- Source of assets/Joe_Wu_CV.pdf. Print to A4 PDF (no headers/footers, background off). -->
+<style>
+  /* Measured from the original PDF: 10.5pt Calibri, 13.5pt lines, 45pt side margins. */
+  @page { size: A4; margin: 12.7mm 15.9mm 12mm 15.9mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 12.60pt; color: #000; }
+  a { color: inherit; text-decoration: underline; }
+  header { text-align: center; }
+  h1 { font-size: 10.73pt; line-height: 13.91pt; font-weight: 700; font-variant: small-caps; letter-spacing: .02em; margin: 0; }
+  h2 { font-size: 9.8pt; line-height: 12.60pt; font-weight: 400; font-variant: small-caps; margin: 7.09pt 0 2.61pt; padding-bottom: 1.40pt; border-bottom: .9pt solid #000; }
+  .entry { margin-bottom: 3.45pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .title { font-weight: 700; }
+  .sub { font-style: italic; }
+  ul { margin: .8pt 0 0; padding-left: 28pt; }
+  li { margin: 0; }
+  .skills p { margin: 0; }
+  .skills b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Joe (Junhan) Wu</h1>
+  <div class="contact"><a href="mailto:jw2585@cam.ac.uk">jw2585@cam.ac.uk</a> | <a href="https://github.com/Monoid13">github.com/Monoid13</a> | Cambridge, UK</div>
+</header>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="title">King's College, University of Cambridge</span><span>Oct 2026 – Present</span></div>
+  <div class="row"><span class="sub">Mathematics (Mathematical Tripos), Part IA</span><span class="sub">Cambridge, UK</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Queen Elizabeth's School</span><span>2019 – 2026</span></div>
+  <div class="sub">A-levels: A* Mathematics, A* Further Mathematics, A* Physics</div>
+  <div class="sub">STEP: Grade 1 in STEP 2 and STEP 3</div>
+</div>
+
+<h2>Trading Experience</h2>
+<div class="entry">
+  <div class="row"><span class="title">Optiver</span><span>Oct – Dec 2026</span></div>
+  <div class="sub">Cambridge vs Oxford Trading Academy</div>
+  <ul>
+    <li>Finished 7th of 62 teams in the Cambridge cohort of an 8-week programme trading options, ETFs and futures.</li>
+    <li>Priced options with the Black–Scholes model and built an algorithmic trading bot in Python (see Projects).</li>
+    <li>Trained a neural network on historical price trends; dropped it from the live bot as its latency was too high.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Wintermute</span><span>Nov 2026</span></div>
+  <div class="sub">Industry Workshop</div>
+  <ul>
+    <li>Ranked 1st of 30 participants in a Blotto tournament, a game-theory contest in allocating limited resources and sizing bets against opponents.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span class="title">Last Signal (CamHack 2026 hackathon)</span><span>Nov 2026</span></div>
+  <div class="sub">Godot, GDScript · <a href="https://github.com/tcinfinity/camhack2026">github.com/tcinfinity/camhack2026</a></div>
+  <ul>
+    <li>Co-built a game on the theme “Out of Sync”: steer a Mars rover from Earth while every command arrives late.</li>
+    <li>Built the graphics settings, settings menu, rover model, Martian terrain effects, voiced radio lines and music.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="title">Optibook Trading Bot</div>
+  <div class="sub">Python</div>
+  <ul>
+    <li>Ran three strategies on Optiver's Optibook exchange (queue-priority market making, taking stale quotes and timing orders ahead of predictable sweeps), earning about 6,900, 6,100 and 1,300 per hour live.</li>
+    <li>Inferred fair value from other participants' quotes, chose each stock's edge with a multi-armed bandit scored on 5‑second markouts, and capped futures and options exposure with Black–Scholes deltas.</li>
+    <li>Logged every fill with 5 s and 20 s markouts to measure each strategy, within exchange limits.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="title">OpenWeather API Client</div>
+  <div class="sub">Python</div>
+  <ul>
+    <li>Built a Python client for the OpenWeather API that tracks recent weather data.</li>
+  </ul>
+</div>
+
+<h2>Mathematics Olympiad Achievements</h2>
+<div class="entry">
+  <div class="row"><span class="title">British Mathematical Olympiad Round 1 (BMO1)</span><span>2024</span></div>
+  <div class="sub">UKMT</div>
+  <ul><li>Distinction in 2024 (scored 38/60, top 10.4%)</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">UKMT National Olympiad Awards</span><span>2022 – 2023</span></div>
+  <ul>
+    <li>Bronze Medal, Maclaurin Olympiad (2023)</li>
+    <li>Bronze Medal, Hamilton Olympiad (2022)</li>
+  </ul>
+</div>
+
+<h2>Work Experience</h2>
+<div class="entry">
+  <div class="row"><span class="title">Orfium</span><span>Aug 2024</span></div>
+  <div class="sub">Summer Work Experience, System Administration</div>
+  <ul><li>Helped replace server hardware and observed system administrators' daily security checks.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="title">Santander</span><span>Jul 2024</span></div>
+  <div class="sub">Summer Work Experience</div>
+  <ul><li>Observed the quantitative methodology and risk teams, learning how a bank is structured and measures risk.</li></ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Programming:</b> Python (NumPy, pandas, PyTorch), C++</p>
+  <p><b>Mathematics:</b> Probability, Combinatorics, Statistics, Markov Chains, Game Theory, Algorithms and Data Structures</p>
+  <p><b>Languages:</b> English (native), Mandarin (native), German (A2)</p>
+  <p><b>Music:</b> Violin (ABRSM Grade 8)</p>
+  <p><b>Interests:</b> Poker (Cambridge Poker Society), Table Tennis (King's College Table Tennis Society), Cycling, Running</p>
+</div>
+
+</body>
+</html>
