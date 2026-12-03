@@ -327,7 +327,7 @@ const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s
 function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
  if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
 const ATOM="(?:[A-Za-z]{1,4}(?:\\([^()]{1,24}\\))?|[α-ωΑ-Ω]|[ΣΠ∏∫∇]|[ℝℕℤℚℂ]|[0-9]+(?:/[0-9]+)?|∞|∅|\\([^()]{1,24}\\)|\\{[^{}]{1,24}\\})";
-const TERM=ATOM+"(?:[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ⁰-⁹⁺⁻⁽⁾ⁱⁿ]+|_[A-Za-z0-9{}]+)?";
+const TERM=ATOM+"(?:(?:[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ⁰-⁹⁺⁻⁽⁾ⁱⁿ]+)|[_^](?:[A-Za-z0-9]+|\\{[^{}]{1,24}\\}))*";
 const CHAIN=TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*";
 const REL="(?:=|≡|≤|≥|≠|∈|∉|⊂|⊆|⊃|⊇|→|⇒|⇔|↔|∼|≈|∝|∣|∤)";
 const INLINE_MATH=new RegExp("(^|[^\\p{L}\\p{N}])((?:"+CHAIN+"\\s*(?:"+REL+")\\s*"+CHAIN+"(?:\\s*"+REL+"\\s*"+CHAIN+")*|"+TERM+"\\s*[+−×·*/-]\\s*"+TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*))(?=$|[^\\p{L}\\p{N}])","gu");
@@ -340,10 +340,10 @@ function texify(s){
   .replace(/ℝ/g,"\\mathbb{R}").replace(/ℕ/g,"\\mathbb{N}").replace(/ℤ/g,"\\mathbb{Z}").replace(/ℚ/g,"\\mathbb{Q}").replace(/ℂ/g,"\\mathbb{C}").replace(/ℓ/g,"\\ell")
   .replace(/√\s*([A-Za-z0-9]+)/g,"\\sqrt{$1}").replace(/Σ/g,"\\sum").replace(/∏/g,"\\prod").replace(/∫/g,"\\int").replace(/∇/g,"\\nabla").replace(/∞/g,"\\infty").replace(/∅/g,"\\varnothing")
   .replace(/∈/g,"\\in").replace(/∉/g,"\\notin").replace(/⊆/g,"\\subseteq").replace(/⊂/g,"\\subset").replace(/⊇/g,"\\supseteq").replace(/⊃/g,"\\supset").replace(/∩/g,"\\cap").replace(/∪/g,"\\cup")
-  .replace(/≤/g,"\\le").replace(/≥/g,"\\ge").replace(/≠/g,"\\ne").replace(/≡/g,"\\equiv").replace(/≈/g,"\\approx").replace(/∼/g,"\\sim").replace(/∝/g,"\\propto").replace(/∣/g,"\\mid").replace(/∤/g,"\\nmid").replace(/→/g,"\\to").replace(/⇒/g,"\\Rightarrow").replace(/⇔/g,"\\Leftrightarrow").replace(/↔/g,"\\leftrightarrow").replace(/×/g,"\\times").replace(/·/g,"\\cdot").replace(/±/g,"\\pm").replace(/…/g,"\\ldots");
+  .replace(/≤/g,"\\le").replace(/≥/g,"\\ge").replace(/≠/g,"\\ne").replace(/≡/g,"\\equiv").replace(/≈/g,"\\approx").replace(/∼/g,"\\sim").replace(/∝/g,"\\propto").replace(/∣/g,"\\mid").replace(/∤/g,"\\nmid").replace(/→/g,"\\to").replace(/⇒/g,"\\Rightarrow").replace(/⇔/g,"\\Leftrightarrow").replace(/↔/g,"\\leftrightarrow").replace(/×/g,"\\times").replace(/·/g,"\\cdot").replace(/±/g,"\\pm").replace(/…/g,"\\ldots").replace(/\b(det|hcf|lcm|rank|dim|tr|ker|im|span|log|exp|sin|cos|tan|arg|sup|inf|lim|Re|Im)\b/g,m=>"\\operatorname{"+m+"}");
 }
 function renderFormula(target,s,display){try{window.katex.render(texify(s),target,{displayMode:display,throwOnError:true});return true}catch(_){target.textContent=s;return false}}
-function inlineMath(target,s){if(!mathReady){target.textContent=s;return}const re=new RegExp(INLINE_MATH.source,"gu");let last=0,m;while((m=re.exec(s))){const start=m.index+m[1].length;target.appendChild(document.createTextNode(s.slice(last,start)));const span=document.createElement("span");renderFormula(span,m[2],false);target.appendChild(span);last=start+m[2].length}target.appendChild(document.createTextNode(s.slice(last)))}
+function inlineMath(target,s){if(!mathReady){target.textContent=s;return}const words=s.match(/[A-Za-z]{5,}/g)||[];if(/[=≤≥<>⇒⇔≡∈∉→]/.test(s)&&!words.length&&!/\b(?:is|are|if|then|and|or|not|for|with|all|every|some)\b/i.test(s)){renderFormula(target,s,false);return}const re=new RegExp(INLINE_MATH.source,"gu");let last=0,m;while((m=re.exec(s))){const start=m.index+m[1].length;target.appendChild(document.createTextNode(s.slice(last,start)));const span=document.createElement("span");renderFormula(span,m[2],false);target.appendChild(span);last=start+m[2].length}target.appendChild(document.createTextNode(s.slice(last)))}
 function typesetMath(){if(window.katex&&!mathReady){mathReady=true;build()}}
 function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
  x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
