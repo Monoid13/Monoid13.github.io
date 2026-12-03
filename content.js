@@ -107,6 +107,12 @@ window.SITE = {
         "file": "notes/countability.html"
       },
       {
+        "course": "Numbers and Sets",
+        "title": "Mindmap with proofs",
+        "file": "notes/numbers-and-sets-mindmap.html",
+        "standalone": true
+      },
+      {
         "course": "Groups",
         "part": "definitions",
         "title": "Definitions",
@@ -128,6 +134,12 @@ window.SITE = {
         "course": "Vectors and Matrices",
         "title": "Laplace (cofactor) expansion of the determinant",
         "file": "notes/laplace-expansion.html"
+      },
+      {
+        "course": "Vectors and Matrices",
+        "title": "Mindmap with proofs",
+        "file": "notes/vectors-and-matrices-mindmap.html",
+        "standalone": true
       }
     ]
   },
