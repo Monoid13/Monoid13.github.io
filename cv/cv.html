@@ -2,123 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joe Wu - CV</title>
-<!-- Source of assets/Joe_Wu_CV.pdf. Print to A4 PDF (no headers/footers, background off). -->
 <style>
-  /* Measured from the original PDF: 10.5pt Calibri, 13.5pt lines, 45pt side margins. */
-  @page { size: A4; margin: 12.7mm 15.9mm 12mm 15.9mm; }
+  @page { size: A4; margin: 9.5mm 12.7mm 9.5mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 12.60pt; color: #000; }
-  a { color: inherit; text-decoration: underline; }
-  header { text-align: center; }
-  h1 { font-size: 10.73pt; line-height: 13.91pt; font-weight: 700; font-variant: small-caps; letter-spacing: .02em; margin: 0; }
-  h2 { font-size: 9.8pt; line-height: 12.60pt; font-weight: 400; font-variant: small-caps; margin: 7.09pt 0 2.61pt; padding-bottom: 1.40pt; border-bottom: .9pt solid #000; }
-  .entry { margin-bottom: 3.45pt; }
-  .row { display: flex; justify-content: space-between; gap: 12pt; }
-  .title { font-weight: 700; }
-  .sub { font-style: italic; }
-  ul { margin: .8pt 0 0; padding-left: 28pt; }
-  li { margin: 0; }
-  .skills p { margin: 0; }
-  .skills b { font-weight: 700; }
+  :root { --navy:#17365d; --blue:#1f4e79; --rule:#9db6cf; }
+  body { margin:0; color:#1b1b1b; font:10pt/1.1 Calibri, Carlito, Arial, sans-serif; }
+  header { text-align:center; border-bottom:2px solid var(--navy); padding:0 0 3pt; margin:0 0 3pt; }
+  h1 { color:var(--navy); font-size:30pt; line-height:1; letter-spacing:.2pt; margin:0 0 3pt; font-weight:700; }
+  .contact { font-size:9.5pt; color:var(--blue); }
+  .contact a, .link { color:var(--blue); text-decoration:none; }
+  h2 { color:var(--navy); font-size:10.5pt; line-height:1.02; letter-spacing:.55pt; text-transform:uppercase; border-bottom:.7pt solid var(--rule); padding:0 0 1.5pt; margin:3.5pt 0 1.5pt; font-weight:700; }
+  .entry { margin:0 0 1.8pt; break-inside:avoid; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:8pt; }
+  .title { font-weight:700; }
+  .date { white-space:nowrap; color:var(--blue); text-align:right; }
+  .sub { color:#333; font-style:italic; margin-top:.4pt; }
+  .school .subrow { display:flex; justify-content:space-between; gap:8pt; }
+  ul { margin:.5pt 0 0; padding-left:12pt; }
+  li { margin:0 0 .25pt; padding-left:0; }
+  .project-title { font-weight:700; }
+  .skills { display:grid; grid-template-columns:74pt 1fr; column-gap:5pt; row-gap:.5pt; margin-top:1pt; }
+  .skill-name { color:var(--navy); font-weight:700; }
+  .compact { margin-top:1.5pt; }
+  @media screen {
+    body { width:210mm; min-height:297mm; margin:12px auto; padding:9.5mm 12.7mm; box-shadow:0 1px 12px #888; background:white; }
+  }
 </style>
 </head>
 <body>
-
 <header>
   <h1>Joe (Junhan) Wu</h1>
-  <div class="contact"><a href="mailto:jw2585@cam.ac.uk">jw2585@cam.ac.uk</a> | <a href="https://github.com/Monoid13">github.com/Monoid13</a> | Cambridge, UK</div>
+  <div class="contact"><a href="mailto:jw2585@cam.ac.uk">jw2585@cam.ac.uk</a> &nbsp;|&nbsp; <a href="https://github.com/Monoid13">github.com/Monoid13</a> &nbsp;|&nbsp; Cambridge, UK</div>
 </header>
 
 <h2>Education</h2>
-<div class="entry">
-  <div class="row"><span class="title">King's College, University of Cambridge</span><span>Oct 2026 – Present</span></div>
-  <div class="row"><span class="sub">Mathematics (Mathematical Tripos), Part IA</span><span class="sub">Cambridge, UK</span></div>
+<div class="entry school">
+  <div class="row"><span class="title">King's College, University of Cambridge</span><span class="date">Oct 2026 – Present</span></div>
+  <div class="subrow sub"><span>BA Mathematics (Mathematical Tripos), Part IA</span><span>Cambridge, UK</span></div>
 </div>
-<div class="entry">
-  <div class="row"><span class="title">Queen Elizabeth's School</span><span>2019 – 2026</span></div>
-  <div class="sub">A-levels: A* Mathematics, A* Further Mathematics, A* Physics</div>
-  <div class="sub">STEP: Grade 1 in STEP 2 and STEP 3</div>
+<div class="entry school">
+  <div class="row"><span class="title">Queen Elizabeth's School</span><span class="date">2019 – 2026</span></div>
+  <ul>
+    <li>A-levels: A* Mathematics, A* Further Mathematics, A* Physics.</li>
+    <li>STEP 2: Grade 1 (2 marks off S); STEP 3: Grade 1.</li>
+  </ul>
 </div>
 
 <h2>Trading Experience</h2>
 <div class="entry">
-  <div class="row"><span class="title">Optiver</span><span>Oct – Dec 2026</span></div>
+  <div class="row"><span class="title">Optiver</span><span class="date">Oct – Dec 2026</span></div>
   <div class="sub">Cambridge vs Oxford Trading Academy</div>
   <ul>
-    <li>Finished 7th of 62 teams in the Cambridge cohort of an 8-week programme trading options, ETFs and futures.</li>
-    <li>Priced options with the Black–Scholes model and built an algorithmic trading bot in Python (see Projects).</li>
-    <li>Trained a neural network on historical price trends; dropped it from the live bot as its latency was too high.</li>
+    <li>Placed 7th of 62 teams in the Cambridge cohort of an 8-week quantitative trading programme spanning options, ETFs, and futures.</li>
+    <li>Implemented Black-Scholes option pricing and engineered an algorithmic trading bot in Python (see Projects).</li>
+    <li>Trained a neural network on historical price trends, then removed it from live execution due to prohibitive inference latency.</li>
   </ul>
 </div>
 <div class="entry">
-  <div class="row"><span class="title">Wintermute</span><span>Nov 2026</span></div>
+  <div class="row"><span class="title">Wintermute</span><span class="date">Nov 2026</span></div>
   <div class="sub">Industry Workshop</div>
-  <ul>
-    <li>Ranked 1st of 30 participants in a Blotto tournament, a game-theory contest in allocating limited resources and sizing bets against opponents.</li>
-  </ul>
+  <ul><li>Placed 1st of 30 participants in a Blotto game-theory tournament, outperforming opponents through strategic resource allocation and disciplined bet sizing.</li></ul>
+</div>
+<div class="entry">
+  <div class="title">Susquehanna</div>
+  <div class="sub">Brainteaser Battles</div>
+  <ul><li>Placed 5th in a space-themed puzzle competition requiring intuition, teamwork, and general knowledge.</li></ul>
 </div>
 
 <h2>Projects</h2>
 <div class="entry">
-  <div class="row"><span class="title">Last Signal (CamHack 2026 hackathon)</span><span>Nov 2026</span></div>
-  <div class="sub">Godot, Blender · <a href="https://github.com/tcinfinity/camhack2026">github.com/tcinfinity/camhack2026</a></div>
+  <div class="project-title">Optibook Trading Bot <span class="sub">— Python</span></div>
   <ul>
-    <li>Co-built a game on signal delay: steer a Mars rover from Earth, program its drill and fight a Blender-sculpted boss.</li>
-    <li>Built the game's graphics, sound effects and music, fixed bugs and playtested.</li>
+    <li>Engineered and deployed three live strategies on Optiver's Optibook exchange—queue-priority market making, taking stale quotes, and timing orders ahead of predictable sweeps—earning ~6,900, 6,100, and 1,300 per hour respectively.</li>
+    <li>Estimated fair value from competing market quotes, dynamically tuned per-stock edge using a multi-armed bandit scored on 5-second markouts, and capped futures and options exposure via Black-Scholes delta hedging.</li>
+    <li>Built fill-level logging with 5 s and 20 s markouts to evaluate strategy performance while adhering strictly to exchange rate limits.</li>
   </ul>
 </div>
 <div class="entry">
-  <div class="title">Optibook Trading Bot</div>
-  <div class="sub">Python</div>
-  <ul>
-    <li>Ran three strategies on Optiver's Optibook exchange (queue-priority market making, taking stale quotes and timing orders ahead of predictable sweeps), earning about 6,900, 6,100 and 1,300 per hour live.</li>
-    <li>Inferred fair value from other participants' quotes, chose each stock's edge with a multi-armed bandit scored on 5‑second markouts, and capped futures and options exposure with Black–Scholes deltas.</li>
-    <li>Logged every fill with 5 s and 20 s markouts to measure each strategy, within exchange limits.</li>
-  </ul>
+  <div class="row"><span class="project-title">Last Signal (CamHack 2026 Hackathon) <span class="sub">— Godot, Blender</span></span><span class="date">Nov 2026</span></div>
+  <div><a class="link" href="https://github.com/tcinfinity/camhack2026">github.com/tcinfinity/camhack2026</a></div>
+  <ul><li>Co-developed a signal-delay game where players pilot a Mars rover from Earth, program its drill, and battle a Blender-sculpted boss; produced graphics, sound effects, and music while driving debugging and playtesting.</li></ul>
 </div>
 <div class="entry">
-  <div class="title">OpenWeather API Client</div>
-  <div class="sub">Python</div>
-  <ul>
-    <li>Built a Python client for the OpenWeather API that tracks recent weather data.</li>
-  </ul>
+  <div class="project-title">OpenWeather API Client <span class="sub">— Python</span></div>
+  <ul><li>Developed a Python client integrating with the OpenWeather API to retrieve and track recent weather data.</li></ul>
 </div>
 
 <h2>Mathematics Olympiad Achievements</h2>
 <div class="entry">
-  <div class="row"><span class="title">British Mathematical Olympiad Round 1 (BMO1)</span><span>2024</span></div>
-  <div class="sub">UKMT</div>
-  <ul><li>Distinction in 2024 (scored 38/60, top 10.4%)</li></ul>
+  <div class="row"><span class="title">British Mathematical Olympiad Round 1 (BMO1)</span><span class="date">2024</span></div>
+  <div class="sub">UKMT — Distinction (scored 38/60, top 10.4%)</div>
 </div>
 <div class="entry">
-  <div class="row"><span class="title">UKMT National Olympiad Awards</span><span>2022 – 2023</span></div>
-  <ul>
-    <li>Bronze Medal, Maclaurin Olympiad (2023)</li>
-    <li>Bronze Medal, Hamilton Olympiad (2022)</li>
-  </ul>
+  <div class="row"><span class="title">UKMT National Olympiad Awards</span><span class="date">2022 – 2023</span></div>
+  <ul><li>Bronze Medal, Maclaurin Olympiad (2023) &nbsp;|&nbsp; Bronze Medal, Hamilton Olympiad (2022).</li></ul>
 </div>
 
 <h2>Work Experience</h2>
 <div class="entry">
-  <div class="row"><span class="title">Orfium</span><span>Aug 2024</span></div>
+  <div class="row"><span class="title">Orfium</span><span class="date">Aug 2024</span></div>
   <div class="sub">Summer Work Experience, System Administration</div>
-  <ul><li>Helped replace server hardware and observed system administrators' daily security checks.</li></ul>
+  <ul><li>Supported server hardware replacements and shadowed system administrators during daily security checks.</li></ul>
 </div>
 <div class="entry">
-  <div class="row"><span class="title">Santander</span><span>Jul 2024</span></div>
+  <div class="row"><span class="title">Santander</span><span class="date">Jul 2024</span></div>
   <div class="sub">Summer Work Experience</div>
-  <ul><li>Observed the quantitative methodology and risk teams, learning how a bank is structured and measures risk.</li></ul>
+  <ul><li>Shadowed quantitative methodology and risk teams to study institutional bank structure and quantitative risk measurement frameworks.</li></ul>
 </div>
 
-<h2>Skills</h2>
+<h2>Skills &amp; Interests</h2>
 <div class="skills">
-  <p><b>Programming:</b> Python (NumPy, pandas, PyTorch), C++</p>
-  <p><b>Mathematics:</b> Probability, Combinatorics, Statistics, Markov Chains, Game Theory, Algorithms and Data Structures</p>
-  <p><b>Languages:</b> English (native), Mandarin (native), German (A2)</p>
-  <p><b>Music:</b> Violin (ABRSM Grade 8)</p>
-  <p><b>Interests:</b> Poker (Cambridge Poker Society), Table Tennis (King's College Table Tennis Society), Cycling, Running</p>
+  <div class="skill-name">Programming</div><div>Python (NumPy, pandas, PyTorch), C++</div>
+  <div class="skill-name">Mathematics</div><div>Probability, Combinatorics, Statistics, Markov Chains, Game Theory, Algorithms and Data Structures</div>
+  <div class="skill-name">Languages</div><div>English (native), Mandarin (native), German (A2)</div>
+  <div class="skill-name">Music</div><div>Violin (ABRSM Grade 8)</div>
+  <div class="skill-name">Interests</div><div>Poker (Cambridge Poker Society), Cycling, Running</div>
 </div>
-
 </body>
 </html>
