@@ -95,6 +95,11 @@ window.SITE = {
         "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations, Analysis I, Probability, Vector Calculus, Dynamics and Relativity"
       },
       {
+        "name": "Mindmaps",
+        "key": "mindmaps",
+        "courses": "Numbers and Sets, Vectors and Matrices"
+      },
+      {
         "name": "Definitions",
         "key": "definitions",
         "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations, Analysis I, Probability, Vector Calculus, Dynamics and Relativity"
@@ -108,6 +113,7 @@ window.SITE = {
       },
       {
         "course": "Numbers and Sets",
+        "part": "mindmaps",
         "title": "Mindmap with proofs",
         "file": "notes/Numbers and Sets_ mindmap with proofs.html",
         "standalone": true
@@ -137,6 +143,7 @@ window.SITE = {
       },
       {
         "course": "Vectors and Matrices",
+        "part": "mindmaps",
         "title": "Mindmap with proofs",
         "file": "notes/Vectors and Matrices_ mindmap with proofs.html",
         "standalone": true
