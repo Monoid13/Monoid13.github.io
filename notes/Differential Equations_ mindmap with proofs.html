@@ -61,8 +61,8 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 .card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
 .card.on{border-width:4px}.card.nb{border-style:dashed}
 .card .body{display:none}.card.open .body{display:block}
-.card h5{display:flex;gap:6px;align-items:baseline;font-size:13px}
-.card h5:before{content:"\25B8";color:var(--col);flex:none}
+.card h5{display:block;position:relative;padding-left:18px;overflow-wrap:anywhere}
+.card h5:before{content:"\25B8";color:var(--col);position:absolute;left:0;top:0;line-height:1.4}
 .card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
 .card:not(.open){padding:7px 12px}
 .card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
