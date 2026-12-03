@@ -73,7 +73,12 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 .card .pf.dt{font-size:12.5px}
 .card .pf b{color:var(--col);font-weight:700}
 .card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
-</style></head>
+.card .pf .katex{font-size:1.08em}.card .pf .katex-display{margin:4px 0;overflow-x:auto;overflow-y:hidden}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
 <body>
 <header>
 <h1>Numbers and Sets: mindmap with proofs</h1>
@@ -387,10 +392,28 @@ const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma
 const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
 function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
  if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
+const ATOM="(?:[A-Za-z]{1,4}(?:\\([^()]{1,24}\\))?|[α-ωΑ-Ω]|[ΣΠ∏∫∇]|[ℝℕℤℚℂ]|[0-9]+(?:/[0-9]+)?|∞|∅|\\([^()]{1,24}\\)|\\{[^{}]{1,24}\\})";
+const TERM=ATOM+"(?:[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ⁰-⁹⁺⁻⁽⁾ⁱⁿ]+|_[A-Za-z0-9{}]+)?";
+const CHAIN=TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*";
+const REL="(?:=|≡|≤|≥|≠|∈|∉|⊂|⊆|⊃|⊇|→|⇒|⇔|↔|∼|≈|∝|∣|∤)";
+const INLINE_MATH=new RegExp("(^|[^\\p{L}\\p{N}])((?:"+CHAIN+"\\s*(?:"+REL+")\\s*"+CHAIN+"(?:\\s*"+REL+"\\s*"+CHAIN+")*|"+TERM+"\\s*[+−×·*/-]\\s*"+TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*))(?=$|[^\\p{L}\\p{N}])","gu");
+let mathReady=false;
+function texify(s){
+ const sub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"-","ₐ":"a","ₑ":"e","ₕ":"h","ₖ":"k","ₗ":"l","ₘ":"m","ₙ":"n","ₒ":"o","ₚ":"p","ₛ":"s","ₜ":"t","ᵢ":"i","ⱼ":"j","ᵣ":"r","ᵤ":"u","ᵥ":"v"};
+ const sup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"-","⁽":"(","⁾":")","ⁱ":"i","ⁿ":"n"};
+ return s.replace(/[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ]+/g,m=>"_{"+[...m].map(c=>sub[c]).join("")+"}")
+  .replace(/[⁰-⁹⁺⁻⁽⁾ⁱⁿ]+/g,m=>"^{"+[...m].map(c=>sup[c]).join("")+"}")
+  .replace(/ℝ/g,"\\mathbb{R}").replace(/ℕ/g,"\\mathbb{N}").replace(/ℤ/g,"\\mathbb{Z}").replace(/ℚ/g,"\\mathbb{Q}").replace(/ℂ/g,"\\mathbb{C}").replace(/ℓ/g,"\\ell")
+  .replace(/√\s*([A-Za-z0-9]+)/g,"\\sqrt{$1}").replace(/Σ/g,"\\sum").replace(/∏/g,"\\prod").replace(/∫/g,"\\int").replace(/∇/g,"\\nabla").replace(/∞/g,"\\infty").replace(/∅/g,"\\varnothing")
+  .replace(/∈/g,"\\in").replace(/∉/g,"\\notin").replace(/⊆/g,"\\subseteq").replace(/⊂/g,"\\subset").replace(/⊇/g,"\\supseteq").replace(/⊃/g,"\\supset").replace(/∩/g,"\\cap").replace(/∪/g,"\\cup")
+  .replace(/≤/g,"\\le").replace(/≥/g,"\\ge").replace(/≠/g,"\\ne").replace(/≡/g,"\\equiv").replace(/≈/g,"\\approx").replace(/∼/g,"\\sim").replace(/∝/g,"\\propto").replace(/∣/g,"\\mid").replace(/∤/g,"\\nmid").replace(/→/g,"\\to").replace(/⇒/g,"\\Rightarrow").replace(/⇔/g,"\\Leftrightarrow").replace(/↔/g,"\\leftrightarrow").replace(/×/g,"\\times").replace(/·/g,"\\cdot").replace(/±/g,"\\pm").replace(/…/g,"\\ldots");
+}
+function inlineMath(s){return mathReady?s.replace(INLINE_MATH,(m,before,expr)=>before+"\\("+texify(expr)+"\\)"):s}
+function typesetMath(){if(!window.renderMathInElement)return;if(!mathReady){mathReady=true;build();return}window.renderMathInElement(cv,{throwOnError:false,delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]})}
 function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
- x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p;
-  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(rest))}else r.textContent=p;
-  if(!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest))r.className="eq";d.appendChild(r)}));return d}
+ x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(eq&&mathReady?"$$"+texify(rest)+"$$":inlineMath(rest)))}else r.textContent=eq&&mathReady?"$$"+texify(p)+"$$":inlineMath(p);
+  if(eq)r.className="eq";d.appendChild(r)}));return d}
 const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
 const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
 const tools=document.createElement("div");tools.className="tools";
@@ -463,7 +486,9 @@ function build(){
  mz.remove();
  cv.scrollLeft=sl;cv.scrollTop=st;
  if(selId)sel(selId);
+ typesetMath();
 }
+window.addEventListener("load",typesetMath,{once:true});
 build();zoom(s);
 requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
 })();
