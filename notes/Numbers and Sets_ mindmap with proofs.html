@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numbers and Sets: mindmap with proofs</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1d21;--mute:#62656e;--line:#d8d9de;--c1:#2f7fd6;--c2:#7a62d9;--c3:#d6487f;--c4:#1f9d6e;--c5:#e0a030;--c6:#2aa6c0;--c7:#8fb339;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
+header{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.flow span.s{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#10131a}
+.flow i{color:var(--mute);font-style:normal}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:12px 24px 28px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.panel h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--col)}
+.grp{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--col)}
+.grp h3{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--col);background:color-mix(in srgb,var(--col) 14%,var(--panel));border-radius:8px;padding:5px 10px}
+.chip:hover{background:color-mix(in srgb,var(--col) 26%,var(--panel))}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.on{background:var(--col);color:#10131a;font-weight:600}
+.chip.linked{outline:2px dashed var(--ink);outline-offset:1px}
+.drawer{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 28px);overflow-y:auto}
+.drawer .tag{font-size:12px;color:var(--mute)}
+.drawer h2{font-size:18px;margin:2px 0 8px;line-height:1.25}
+.drawer .sum{margin:0 0 12px}
+.drawer h4{font-size:12.5px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.proof{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0;border-left:3px solid var(--col);padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.empty{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding-bottom:58vh}
+ .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+}
+@media (max-width:640px){.map{grid-template-columns:1fr}}
+.canvas{position:relative;overflow:auto;height:calc(100vh - 170px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
+.tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.canvas svg{display:block;margin-top:-46px}
+.canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
+.nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
+.lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
+.sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
+.te{fill:none;stroke-width:2;stroke-opacity:.7}
+@media (max-width:1000px){.canvas{height:52vh;min-height:300px}}
+.drawer{display:none!important}
+.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
+.card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
+.card h5{margin:0 0 4px;font-size:13.5px}
+.card .st{color:var(--mute);margin:0 0 6px;font-size:11.5px}
+.card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
+.card.on{border-width:4px}.card.nb{border-style:dashed}
+.card .body{display:none}.card.open .body{display:block}
+.card h5{display:flex;gap:6px;align-items:baseline;font-size:13px}
+.card h5:before{content:"\25B8";color:var(--col);flex:none}
+.card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
+.card:not(.open){padding:7px 12px}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card h6{margin:10px 0 4px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.card .dt{white-space:pre-wrap;font-size:12px;line-height:1.5}
+.card .pf p{margin:0 0 7px;line-height:1.65}
+.card .pf.pr{border-left:3px solid var(--col);padding-left:11px;font:13px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.card .pf.dt{font-size:12.5px}
+.card .pf b{color:var(--col);font-weight:700}
+.card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
+</style></head>
+<body>
+<header>
+<h1>Numbers and Sets: mindmap with proofs</h1>
+<p>Based on the Part 1A notes “Numbers and Sets”. Solid lines show the chapter structure and dashed curves link related results. Click any node to open its key facts and full proof inside it, and click again to close it. The nodes it connects to light up; scroll and zoom to move around.</p>
+<div class="flow" aria-label="Chapter order"><span class="s" style="background:var(--c1)">1 Proof</span><i>→</i><span class="s" style="background:var(--c2)">2 Sets</span><i>→</i><span class="s" style="background:var(--c3)">3 Counting</span><i>→</i><span class="s" style="background:var(--c4)">4 Number theory</span><i>→</i><span class="s" style="background:var(--c5)">5 Modular arithmetic</span><i>→</i><span class="s" style="background:var(--c6)">6 Real numbers</span><i>→</i><span class="s" style="background:var(--c7)">7 Countability</span></div>
+</header>
+<div class="layout"><div class="canvas" id="canvas"></div></div>
+<script>
+const CH=["Introduction and Proof","Sets, Functions and Relations","Natural Numbers and Counting","Elementary Number Theory","Modular Arithmetic","Real Numbers","Countability"];
+const D=[
+["proofs",1,"Proof techniques","What a proof is, and non-proofs","A statement is a sentence that is true or false; a proof is a gap-free sequence of true statements establishing a conclusion. Typical errors: proving the converse, or using an unjustified assumption.",
+`Prop 1.1: for every n ∈ N, n³ − n is a multiple of 3.
+Proof. n³ − n = n(n + 1)(n − 1) = (n − 1)n(n + 1), a product of three consecutive integers. One of them is a multiple of 3, so the product is. □
+Non-proof (Prop 1.2 attempted): ‘if n² is even then n is even’. Taking n = 2k and showing n² = 2(2k²) is even proves the converse; A ⇒ B is not B ⇒ A.
+Prop 1.3 (iff chain): x = 2 or x = 3 ⇔ x − 2 = 0 or x − 3 = 0 ⇔ (x − 2)(x − 3) = 0 ⇔ x² − 5x + 6 = 0. Every step reverses, so this proves both ‘these are solutions’ and ‘there are no others’.
+Non-proof (Prop 1.4, ‘every positive real is ≥ 1’): assuming a least positive real r exists is unjustified, so the case analysis proves nothing.`,["contra","logic"]],
+["contra",1,"Proof techniques","Contradiction and counterexample","Assume the statement is false and derive a contradiction. A single counterexample disproves a universal statement.",
+`Prop 1.2 (correct proof). Suppose n² is even but n is odd, so n = 2k + 1. Then n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1 is odd, a contradiction. So n is even. □
+Prop 1.5 is false: ‘if n² is a multiple of 9 then so is n’. Take n = 3: n² = 9 is a multiple of 9 but 3 is not.`,["proofs","logic"]],
+["logic",1,"Logic","Logic, De Morgan, quantifiers","A ⇒ B ≡ (¬A) ∨ B ≡ (¬B ⇒ ¬A) (the contrapositive). ¬(A ⇒ B) ≡ A ∧ ¬B. ¬(∀x A) ≡ ∃x ¬A and ¬(∃x B) ≡ ∀x ¬B.",
+`A ⇒ B is false only when A is true and B is false, which is exactly when (¬A) ∨ B is false. So A ⇒ B ≡ (¬A) ∨ B ≡ B ∨ (¬A) ≡ (¬B ⇒ ¬A).
+De Morgan: ¬(A ∧ B) ⇔ (¬A) ∨ (¬B) and ¬(A ∨ B) ⇔ (¬A) ∧ (¬B).
+Negating an implication: ¬(A ⇒ B) ⇔ ¬(¬A ∨ B) ⇔ A ∧ ¬B.
+Quantifiers: to refute ‘P holds for all x’ one failure is enough, so ¬(∀x A(x)) ⇔ ∃x ¬A(x). ‘No x satisfies B’ means every x fails B, so ¬(∃x B(x)) ⇔ ∀x ¬B(x).`,["contra"]],
+["numsys",1,"Number systems","Number systems overview","N = {1, 2, 3, …}; Z; Q = {a/b : a, b ∈ Z, b ≠ 0}. A real is algebraic if it is a root of a non-zero integer polynomial, and transcendental otherwise.",
+`These are informal definitions at this stage. The notes construct Z and Q from N in Chapter 6.1, define R by axioms in 6.3, and prove that transcendental numbers exist in 6.7 and 7.2.`,["construct","lub","liouville"]],
+
+["setops",2,"Sets","Sets and set operations","Order and repetition do not matter. A = B iff A ⊆ B and B ⊆ A. Union, intersection and difference; ∪ and ∩ are commutative, associative and distribute over each other.",
+`Claim: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C).
+(⊆) If x ∈ A ∩ (B ∪ C) then x ∈ A and (x ∈ B or x ∈ C). Case 1: x ∈ B, so x ∈ A ∩ B. Case 2: x ∈ C, so x ∈ A ∩ C. Either way x ∈ (A ∩ B) ∪ (A ∩ C).
+(⊇) If x ∈ A ∩ B then x ∈ A and x ∈ B ∪ C. If x ∈ A ∩ C then x ∈ A and x ∈ C ∪ B. Either way x ∈ A ∩ (B ∪ C).
+Both inclusions hold, so the sets are equal. □`,["func","russell"]],
+["russell",2,"Sets","Power set, products, Russell’s paradox","P(X) is the set of all subsets of X; A × B is the set of ordered pairs. {x ∈ A : P(x)} is always a set but {x : P(x)} need not be.",
+`Russell’s paradox. Let X = {x : x is a set and x ∉ x}. If X ∈ X then X ∉ X by definition, and if X ∉ X then X ∈ X. Both cases are contradictions.
+Resolution: if a universal set Y existed, X = {x ∈ Y : x ∉ x} would be a legitimate subset selection and the contradiction would be unavoidable. So no universal set exists, and sets must be built from known sets by subset selection, products and power sets.`,["powerN"]],
+["func",2,"Functions","Functions, image and preimage","A function f: A → B is a subset of A × B in which every x ∈ A has exactly one y with (x, y) ∈ f. f(X) = {f(x) : x ∈ X}; f⁻¹(Y) = {a : f(a) ∈ Y}.",
+`Well-definedness for maps R → R: x ↦ x² is a function; x ↦ 1/x is not (undefined at 0); x ↦ ±√|x| is not (two outputs); x ↦ 1 if x ∈ Q and 0 otherwise is a function.
+Example 2.8, f(x) = x²: im f = {y : y ≥ 0}; f({x : −1 ≤ x < 4}) = {y : 0 ≤ y < 16}; f⁻¹({y : −1 ≤ y ≤ 4}) = {x : −2 ≤ x ≤ 2}.
+The preimage of a set always exists, but an inverse function may not.`,["fprop","inv"]],
+["fprop",2,"Functions","Injective, surjective, bijective","Injective: f(a) = f(a′) ⇒ a = a′. Surjective: every b has some a with f(a) = b, i.e. im f = B. Bijective means both. A permutation is a bijection A → A.",
+`Finite sets: no surjection A → B if |B| > |A|; no injection if |A| > |B|; for f: A → A, injective ⇔ surjective; no bijection from A to a proper subset. The notes state these without proof.
+They fail for infinite sets:
+f: N → N, x ↦ x + 1 is injective but not surjective (1 is never hit).
+g: N → N with g(x) = x − 1 for x ≠ 1 and g(1) = 1 is surjective but not injective.
+h: N → N ∖ {1}, x ↦ x + 1 is a bijection from N onto a proper subset.
+Injectivity depends on the domain: x ↦ x² is injective on N but not on Z.`,["inv","sizes"]],
+["indic",2,"Functions","Indicator functions","i_A(x) = 1 if x ∈ A and 0 otherwise. i_A = i_B ⇔ A = B; i_{A∩B} = i_A i_B; i_{X∖A} = 1 − i_A; i_{A∪B} = i_A + i_B − i_{A∩B}.",
+`Prop 2.1: i_{A∪B} = i_A + i_B − i_{A∩B}.
+Proof. i_{A∪B} = 1 − i_{X∖(A∪B)} = 1 − i_{(X∖A)∩(X∖B)} = 1 − i_{X∖A} i_{X∖B} = 1 − (1 − i_A)(1 − i_B) = i_A + i_B − i_A i_B = i_A + i_B − i_{A∩B}. □`,["incl"]],
+["comp",2,"Composition and inverses","Composition and associativity","(g ∘ f)(a) = g(f(a)). Composition is not commutative but is associative.",
+`Not commutative: f(x) = 2x and g(x) = x + 1 give (g ∘ f)(x) = 2x + 1 but (f ∘ g)(x) = 2(x + 1).
+Prop 2.2: h ∘ (g ∘ f) = (h ∘ g) ∘ f.
+Proof. For every x ∈ A, (h ∘ (g ∘ f))(x) = h(g(f(x))) = (h ∘ g)(f(x)) = ((h ∘ g) ∘ f)(x). □
+So h ∘ g ∘ f needs no brackets.`,["inv"]],
+["inv",2,"Composition and inverses","Left and right inverses; invertible ⇔ bijective","f is invertible if some g has g ∘ f = id_A and f ∘ g = id_B. A left inverse exists iff f is injective, a right inverse iff f is surjective, and f is invertible iff bijective. The inverse is unique.",
+`Prop 2.3: f has a left inverse (g ∘ f = id_A) iff f is injective.
+(⇒) If f(a) = f(a′) then g(f(a)) = g(f(a′)), so a = a′.
+(⇐) For b ∈ f(A) let g(b) be the unique a with f(a) = b; for b ∉ f(A) let g(b) be any element of A. Then g(f(a)) = a for all a.
+Prop 2.4: f has a right inverse (f ∘ g = id_B) iff f is surjective.
+(⇒) f(g(b)) = b, so every b is hit. (⇐) For each b choose some a with f(a) = b and set g(b) = a.
+Prop 2.5: f is invertible iff bijective.
+(⇒) By Props 2.3 and 2.4. (⇐) Take a left inverse g₁ and a right inverse g₂. Then g₁ = g₁ ∘ id_B = g₁ ∘ f ∘ g₂ = id_A ∘ g₂ = g₂.
+Lemma 2.6: the inverse is unique. If g and h are both inverses then g = g ∘ f ∘ h = h. □
+Warning: f(x) = x + 1 on N has left inverse g(x) = x − 1 (with g(1) = 1), but f ∘ g ≠ id since (f ∘ g)(1) = 2.`,["fprop","comp"]],
+["binop",2,"Operations and relations","Binary operations","A binary operation on A is a function A × A → A. Commutative: x∗y = y∗x. Associative: x∗(y∗z) = (x∗y)∗z. ∗ distributes over ∘ if x∗(y∘z) = (x∗y)∘(x∗z) and (y∘z)∗x = (y∗x)∘(z∗x).",
+`Definitions only. Examples: + and × on N and Z; − on Z and R; ÷ on Q ∖ {0} but not on N (for example 1 ÷ 2 ∉ N).`,["comp"]],
+["rel",2,"Operations and relations","Relations and equivalence relations","A relation on X is a subset R ⊆ X × X. Reflexive: x R x. Symmetric: x R y ⇔ y R x. Transitive: x R y and y R z ⇒ x R z. An equivalence relation has all three.",
+`Relations on N (Example 2.14):
+(i) same final digit: reflexive, symmetric and transitive, so an equivalence relation.
+(ii) a < b: only transitive.
+(iii) a ≠ b: only symmetric.
+(iv) a = b = 1: symmetric and transitive but not reflexive.
+(v) |a − b| ≤ 3: reflexive and symmetric but not transitive (1 R 4 and 4 R 7 but not 1 R 7).`,["eqclass"]],
+["eqclass",2,"Operations and relations","Equivalence classes partition the set","[x] = {y : y ∼ x}. A partition is a family of pairwise disjoint subsets whose union is X. The classes of an equivalence relation form a partition, and every partition comes from one (Theorem 2.7).",
+`Union: by reflexivity x ∈ [x], so the union of the classes is X.
+Disjoint or equal: suppose z ∈ [x] ∩ [y]. Then z ∼ x gives x ∼ z by symmetry, and z ∼ y gives x ∼ y by transitivity. If w ∈ [y] then y ∼ w, so x ∼ w and w ∈ [x]. Hence [y] ⊆ [x], and by the same argument [x] ⊆ [y], so [x] = [y].
+So distinct classes are disjoint and they partition X.
+Converse: given a partition, define a R b iff a and b lie in the same part. This is an equivalence relation whose classes are exactly the parts. □`,["quot","rel"]],
+["quot",2,"Operations and relations","Quotients","X/R = {[x] : x ∈ X}, with quotient map q: X → X/R, x ↦ [x]. On Z × N, (a, b) R (c, d) iff ad = bc gives a copy of Q via [(a, b)] ↦ a/b.",
+`Example 2.16: for ‘same final digit’, N/R = {[0], [1], …, [9]}.
+Example 2.17: [(1,2)] = {(1,2), (2,4), (3,6), …}. The notes leave the equivalence check to the reader. Transitivity: if ad = bc and cf = de then adf = bcf = bde, so af = be after cancelling d.`,["construct"]],
+
+["peano",3,"Naturals and induction","Peano axioms and arithmetic on N","N has an element 1 and a successor map S where: 1 is not a successor; S is injective; any subset containing 1 and closed under S is all of N. Addition and multiplication are defined recursively; a < b means a + c = b for some c.",
+`Recursive definitions: n + 1 = S(n) and n + S(m) = S(n + m); n × 1 = n and n × S(m) = n × m + n.
+Example 3.2: 1 + 2 = 1 + S(1) = S(1 + 1) = S(S(1)) = S(1) + 1 = 2 + 1.
+Example 3.1: if 1 < 2 and 2 < 1 then 1 = 2 + k and 2 = 1 + e, so 1 = 1 + e + k = S(e + k), contradicting that 1 is not a successor.
+Prop 3.1 (commutativity, associativity, distributivity, compatibility with order) follows by induction; the notes state it without a full proof.`,["induct"]],
+["induct",3,"Naturals and induction","Weak and strong induction, well-ordering","WPI: P(1) and P(n) ⇒ P(n+1) give P(n) for all n (equivalent to the third Peano axiom). SPI assumes P(k) for all k ≤ n. WOP: every non-empty subset of N has a least element.",
+`SPI ⇒ WPI: the weak hypothesis is a special case of the strong one. WPI ⇒ SPI: apply WPI to Q(n) = ‘P(k) holds for all k ≤ n’.
+Theorem 3.2: SPI ⇒ WOP.
+Proof. Suppose P holds for some n but there is no least such n. Let Q(n) = ¬P(n). Q(1) holds, otherwise 1 would be least. If Q(k) holds for all k < n then P fails below n, so P(n) must fail (else n is least), i.e. Q(n). By SPI, Q(n) for all n, so P never holds, a contradiction. □
+Remark: WOP does not imply SPI, but most SPI proofs can be redone with the least element m of a set C of counterexamples. For existence of prime factorisations: m = ab with 1 < a, b < m, and one of a, b lies in C and is smaller than m, a contradiction.`,["powerset","div","divalg"]],
+["powerset",3,"Counting","Number of subsets: 2ⁿ","A set of size n has exactly 2ⁿ subsets, so |P(A)| = 2^|A| (Prop 3.3, Cor 3.3.1).",
+`Counting argument: for each of the n distinct elements choose ‘in’ or ‘out’; the 2ⁿ choices give 2ⁿ different subsets.
+Induction. Base n = 0: ∅ has one subset. Step: assume a (k − 1)-element set has 2^{k−1} subsets. Each subset T of {1, …, k−1} extends in exactly two ways to a subset of {1, …, k}: T and T ∪ {k}. So there are 2 × 2^{k−1} = 2^k.
+Corollary: P(A) is the set of all subsets, so |P(A)| = 2^{|A|}. □`,["binom","powerN"]],
+["binom",3,"Counting","Binomial coefficients","C(n, k) = number of k-element subsets of an n-set. They sum to 2ⁿ, satisfy C(n,k) = C(n,n−k) and Pascal’s rule, and equal n!/(k!(n−k)!).",
+`Sum: sorting the 2ⁿ subsets by size gives Σ_k C(n,k) = 2ⁿ.
+Symmetry: choosing the k elements to include is the same as choosing the n − k to exclude.
+Pascal: fix one element. Subsets containing it come from choosing k − 1 of the other n − 1; subsets not containing it from choosing k of the other n − 1. So C(n,k) = C(n−1,k−1) + C(n−1,k).
+Prop 3.4: there are n(n−1)⋯(n−k+1) ways to pick k elements in order. Each k-subset arises in k! orders, so C(n,k) = n(n−1)⋯(n−k+1)/k! = n!/(k!(n−k)!). □`,["binthm","incl"]],
+["binthm",3,"Counting","Binomial theorem","(a + b)ⁿ = Σ_{k=0}^{n} C(n,k) aⁿ⁻ᵏ bᵏ (Theorem 3.5).",
+`Expand (a + b)(a + b)⋯(a + b) with n factors. Each term is aⁿ⁻ᵏ bᵏ, formed by choosing which k brackets give b and taking a from the others. There are C(n,k) such choices, so the coefficient of aⁿ⁻ᵏ bᵏ is C(n,k). □
+Approximation: (1 + x)ⁿ = 1 + nx + n(n−1)x²/2 + …; for small x truncate, e.g. (1.00001)⁸ ≈ 1.00008.`,["incl","gaps"]],
+["incl",3,"Counting","Inclusion–exclusion","|S₁ ∪ … ∪ Sₙ| = Σ_{r=1}^{n} (−1)^{r+1} Σ_{|A|=r} |S_A|, where S_A = ⋂_{i∈A} S_i (Theorem 3.6).",
+`Fix x in the union, lying in exactly k of the sets. The number of index sets A with |A| = r and x ∈ S_A is C(k, r), which is 0 for r > k. So x is counted
+Σ_{r=1}^{k} (−1)^{r+1} C(k,r) = 1 − (1 − 1)^k = 1
+times on the right, by the binomial theorem. Every element of the union is counted exactly once, and elements outside it are never counted. □
+An indicator-function proof appears in IA Probability.`,["binthm","indic"]],
+
+["div",4,"Primes","Divisibility and prime factorisation (existence)","a | b if b = ac for some c ∈ Z. A prime is n ≥ 2 with only factors ±1 and ±n. Every n ≥ 2 is a product of primes (Prop 4.1).",
+`Strong induction. Base n = 2: 2 is prime. Suppose the claim holds for all n < k. If k is prime we are done. Otherwise k = ab with 1 < a, b < k; by hypothesis a and b are products of primes, so k is too. □`,["induct","fta"]],
+["infprimes",4,"Primes","Infinitely many primes (Euclid, Erdős)","There are infinitely many primes (Theorem 4.2), with two proofs.",
+`Euclid. Suppose the primes are p₁, …, pₙ and set N = p₁⋯pₙ + 1. If p₁ | N then p₁ | N − p₁⋯pₙ = 1, impossible; likewise for every pᵢ. So no pᵢ divides N, yet N is a product of primes (Prop 4.1), a contradiction. (N need not itself be prime.)
+Erdős (1930). Suppose the primes are p₁, …, p_k. By unique factorisation every n can be written m²·p₁^{b₁}⋯p_k^{b_k} with each bᵢ ∈ {0, 1}. For n ≤ N we have m ≤ √N, so there are at most √N · 2^k such n. If N > 4^k then √N · 2^k < N, so some n ≤ N is not of this form and has a prime factor outside the list. □`,["fta","div"]],
+["divalg",4,"Euclid’s algorithm","Division algorithm","For n, k ∈ N, n = qk + r with 0 ≤ r ≤ k − 1, and q and r are unique (Prop 4.3, Lemma 4.4).",
+`Existence (induction on n). n = 1: if k = 1 take q = 1, r = 0; otherwise q = 0, r = 1. Step: suppose p − 1 = qk + r with 0 ≤ r ≤ k − 1. If r < k − 1 then p = qk + (r + 1). If r = k − 1 then p = (q + 1)k + 0.
+Uniqueness. If qk + r = q′k + r′ then (q − q′)k = r′ − r with −k < r′ − r < k. A multiple of k strictly between −k and k is 0, so r = r′ and q = q′. □`,["euclid"]],
+["euclid",4,"Euclid’s algorithm","Euclid’s algorithm computes hcf(a, b)","Repeat a = q₁b + r₁, b = q₂r₁ + r₂, … until a remainder is 0. The last non-zero remainder rₙ is hcf(a, b). It terminates in fewer than b steps since b > r₁ > r₂ > … ≥ 0 (Theorem 4.5).",
+`Show rₙ meets both conditions for the hcf.
+(i) rₙ | rₙ₋₁ since the next remainder is 0. Working back up, rₙ | rₙ₋₂, …, rₙ | r₁, rₙ | b, rₙ | a.
+(ii) If d | a and d | b then d | r₁ = a − q₁b, then d | r₂ = b − q₂r₁, and so on down to d | rₙ.
+So rₙ is a common divisor divisible by every common divisor: rₙ = hcf(a, b). □
+Example 4.2: 87 = 1·52 + 35, 52 = 1·35 + 17, 35 = 2·17 + 1, 17 = 17·1 + 0, so hcf(87, 52) = 1.`,["divalg","bezout"]],
+["bezout",4,"Euclid’s algorithm","Bézout’s identity","For a, b ∈ N there are x, y ∈ Z with xa + yb = hcf(a, b). Hence ax + by = c is solvable iff hcf(a, b) | c (Theorem 4.6, Cor 4.6.1).",
+`Constructive proof. Reverse Euclid’s algorithm: each remainder is an integer combination of the two before it, so rₙ = x rᵢ + y rᵢ₋₁ for every i, down to rₙ = xa + yb.
+Existence proof. Let h be the least positive integer of the form xa + yb. If h ∤ a then a = qh + r with 0 < r < h, and r = a(1 − qx) − qyb is a smaller positive combination, a contradiction. So h | a, and similarly h | b. If d | a and d | b then d | xa + yb = h. So h = hcf(a, b).
+Corollary 4.6.1. (⇒) h | a and h | b, so h | c. (⇐) Take x₀, y₀ with ax₀ + by₀ = h; then a(x₀c/h) + b(y₀c/h) = c. □`,["euclid","units","fta"]],
+["fta",4,"Unique factorisation","Euclid’s Lemma and the Fundamental Theorem of Arithmetic","If p is prime and p | ab then p | a or p | b. Every n ≥ 2 is a product of primes, unique up to order (Prop 4.7, Theorem 4.8).",
+`Euclid’s Lemma. Suppose p | ab and p ∤ a. Then hcf(a, p) = 1, so by Bézout xp + ya = 1 for some x, y. Multiply by b: p(xb) + (ab)y = b. Since p divides both terms on the left, p | b.
+FTA (existence is Prop 4.1; uniqueness by strong induction). Suppose k = p₁⋯p_m = q₁⋯q_l with all pᵢ, qⱼ prime. Then p₁ | q₁⋯q_l, so by Euclid’s Lemma p₁ | qᵢ for some i; relabel so i = 1. Both are prime, so p₁ = q₁. Cancelling, k/p₁ = p₂⋯p_m = q₂⋯q_l with k/p₁ < k, so by the induction hypothesis the factorisations agree: m = l and the primes match after reordering. □`,["bezout","ftaapp","units"]],
+["ftaapp",4,"Unique factorisation","Applications: factors, hcf, lcm","The factors of p₁^{a₁}⋯p_k^{a_k} are p₁^{b₁}⋯p_k^{b_k} with 0 ≤ bᵢ ≤ aᵢ. hcf uses the minimum exponents, lcm the maximum, and hcf(x, y)·lcm(x, y) = xy.",
+`Factors: any factor’s prime factorisation must fit inside that of n, and by uniqueness no other primes or higher powers occur. For n = 2³·3⁷·11 the factors are 2ᵃ3ᵇ11ᶜ with 0 ≤ a ≤ 3, 0 ≤ b ≤ 7, 0 ≤ c ≤ 1.
+hcf and lcm: common factors have exponents at most min{aᵢ, bᵢ}; common multiples have exponents at least max{aᵢ, bᵢ}.
+Product: min{aᵢ, bᵢ} + max{aᵢ, bᵢ} = aᵢ + bᵢ, so hcf(x, y)·lcm(x, y) = p₁^{a₁+b₁}⋯p_k^{a_k+b_k} = xy. □
+Non-uniqueness elsewhere (non-examinable): in Z[√−3], 2·2 = 4 = (1 + √−3)(1 − √−3), and 2 and 1 ± √−3 are all ‘prime’ there.`,["fta"]],
+
+["congr",5,"Arithmetic mod n","Congruences and their arithmetic","x ≡ y (mod n) iff n | x − y. Congruences can be added and multiplied (Prop 5.1).",
+`If a ≡ a′ and b ≡ b′ (mod n), i.e. n | a − a′ and n | b − b′:
+(i) n | (a − a′) + (b − b′) = (a + b) − (a′ + b′).
+(ii) n | (a − a′)b + (b − b′)a′ = ab − a′b′. □
+Application (Example 5.2): 2a² + 3b³ = 1 has no integer solution, because mod 3 it would need 2a² ≡ 1, but 2·0², 2·1², 2·2² ≡ 0, 2, 2 (mod 3).`,["units"]],
+["units",5,"Arithmetic mod n","Units and inverses mod n","a is a unit mod n iff hcf(a, n) = 1. Inverses are unique, and mod a prime every non-zero residue is a unit (Props 5.2–5.4, Cor 5.4.1).",
+`Prop 5.2: if ab ≡ ab′ ≡ 1 then b ≡ bab′ ≡ b′, so the inverse is unique.
+Prop 5.4: hcf(a, n) = 1 ⇔ ax + ny = 1 for some x, y (Bézout) ⇔ ax ≡ 1 (mod n).
+Prop 5.3: if p is prime and a ≢ 0 then hcf(a, p) = 1, so a is a unit.
+Corollary 5.4.1: if hcf(a, n) = 1, then ax ≡ b (mod n) has a unique solution x ≡ a⁻¹b.
+Cancellation: ab ≡ ac ⇒ b ≡ c holds for units a, but 4·3 ≡ 4·8 (mod 10) while 3 ≢ 8. □`,["bezout","lincong","crt"]],
+["lincong",5,"Arithmetic mod n","Solving ax ≡ b when hcf(a, n) > 1","If d = hcf(a, n) > 1, then ax ≡ b (mod n) has a solution iff d | b. There are then d solutions mod n, from (a/d)x ≡ b/d (mod n/d) (Prop 5.5).",
+`(⇒) n | ax − b, d | n and d | a, so d | b.
+(⇐) Write a = da′, b = db′, n = dn′ with hcf(a′, n′) = 1. Then a′x ≡ b′ (mod n′) has a unique solution (Cor 5.4.1): a′x − b′ = kn′. Multiplying by d, ax − b = kn, so ax ≡ b (mod n). □
+Example 5.6: 7x ≡ 4 (mod 30): hcf = 1 and 13·7 ≡ 1, so x ≡ 13·4 ≡ 22. And 10x ≡ 12 (mod 34): d = 2 divides 12, so 5x ≡ 6 (mod 17).`,["units","crt"]],
+["crt",5,"Arithmetic mod n","Chinese Remainder Theorem","For coprime m and n, x ≡ a (mod m) and x ≡ b (mod n) have a unique solution mod mn (Theorem 5.6).",
+`Existence. hcf(m, n) = 1, so m is a unit mod n and n is a unit mod m: pick s, t with sm ≡ 1 (mod n) and tn ≡ 1 (mod m). Put x = a(tn) + b(sm). Then x ≡ a (mod m) since sm ≡ 0 (mod m), and x ≡ b (mod n) since tn ≡ 0 (mod n).
+Uniqueness. If y also solves both, then m | y − x and n | y − x, so lcm(m, n) = mn divides y − x (coprime). Hence y ≡ x (mod mn).
+By induction it extends to pairwise coprime m₁, …, m_k. □
+Warning: x ≡ 1 (mod 4) and x ≡ 2 (mod 6) have no solution, since 4 and 6 are not coprime.`,["units","totient"]],
+["totient",5,"Powers and factorials","Euler’s totient function","φ(n) = number of 1 ≤ a ≤ n with hcf(a, n) = 1, which is the number of units mod n; φ(1) = 1.",
+`Example 5.7: φ(9) = 6 (the numbers 1, 2, 4, 5, 7, 8). φ(p) = p − 1. φ(p²) = p² − p, since the p multiples of p up to p² are excluded. For distinct primes p, q: φ(pq) = pq − p − q + 1, removing the p multiples of q and the q multiples of p and adding back pq, which was counted twice.`,["fe"]],
+["flt",5,"Powers and factorials","Fermat’s Little Theorem","If p is prime then aᵖ ≡ a (mod p) for all a, equivalently aᵖ⁻¹ ≡ 1 when p ∤ a (Theorem 5.7).",
+`If a ≢ 0 then a is a unit, so ax ≡ ay ⇔ x ≡ y. The numbers 1, …, p − 1 are pairwise incongruent and non-zero, so a, 2a, …, (p−1)a are too, and hence are 1, …, p − 1 in some order mod p. Therefore
+a·2a⋯(p−1)a ≡ 1·2⋯(p−1), i.e. aᵖ⁻¹(p−1)! ≡ (p−1)! (mod p).
+(p − 1)! is a product of units, so it is a unit and can be cancelled: aᵖ⁻¹ ≡ 1. Multiplying by a gives aᵖ ≡ a, which also holds if p | a. □`,["fe","wilson","units"]],
+["fe",5,"Powers and factorials","Fermat–Euler theorem","If hcf(a, m) = 1 then a^{φ(m)} ≡ 1 (mod m) (Theorem 5.8).",
+`Let u₁, …, u_{φ(m)} be the numbers 0 < x < m coprime to m; they are units. Since a is a unit, au₁, …, au_{φ(m)} are distinct units, so they are u₁, …, u_{φ(m)} in some order mod m. Hence a^{φ(m)} z ≡ z (mod m) where z = u₁⋯u_{φ(m)}. A product of units is a unit (ab has inverse b⁻¹a⁻¹), so z can be cancelled: a^{φ(m)} ≡ 1. □
+For m prime, φ(m) = m − 1 and this is Fermat’s Little Theorem.`,["flt","rsa","totient"]],
+["wilson",5,"Powers and factorials","Wilson’s Theorem","If p is prime then (p − 1)! ≡ −1 (mod p). Lemma 5.9: x² ≡ 1 (mod p) iff x ≡ ±1.",
+`Lemma 5.9. x² ≡ 1 ⇔ p | (x − 1)(x + 1) ⇔ p | x − 1 or p | x + 1 (Euclid’s Lemma) ⇔ x ≡ 1 or x ≡ −1.
+Wilson (p = 2 is trivial, so take p > 2). Pair each unit with its inverse. By the lemma the only self-inverse units are 1 and −1, so the other p − 3 units form (p − 3)/2 inverse pairs, each with product 1. Hence (p − 1)! ≡ 1·(−1)·1 ≡ −1. □
+Example (p = 11): inverse pairs 2↔6, 3↔4, 5↔9, 7↔8, with 1 and 10 self-inverse.`,["sqm1","units"]],
+["sqm1",5,"Powers and factorials","When is −1 a square mod p?","For an odd prime p, −1 is a square mod p iff p ≡ 1 (mod 4) (Prop 5.11).",
+`(⇒) Suppose z² ≡ −1 but p = 4k + 3. By Fermat, 1 ≡ z^{p−1} = z^{4k+2} = (z²)^{2k+1} ≡ (−1)^{2k+1} = −1, a contradiction. So p ≡ 1 (mod 4).
+(⇐) Let p = 4k + 1. By Wilson, −1 ≡ (p − 1)! = 1·2⋯((p−1)/2)·((p+1)/2)⋯(p−1). Replace the second half by negatives (p − j ≡ −j): (p − 1)! ≡ (−1)^{(p−1)/2}[((p−1)/2)!]² = [((p−1)/2)!]² since (p−1)/2 = 2k is even. So [((p−1)/2)!]² ≡ −1. □
+Example: p = 29, so 14!² ≡ −1.`,["wilson","flt"]],
+["rsa",5,"Cryptography","RSA and Fermat’s criterion","A publishes (n, e) with n = pq and e coprime to φ(n) = (p−1)(q−1). B sends Mᵉ mod n. A finds d with ed ≡ 1 (mod φ(n)) and computes (Mᵉ)ᵈ ≡ M.",
+`Correctness (when hcf(M, n) = 1): ed = kφ(n) + 1, so (Mᵉ)ᵈ = M^{kφ(n)+1} = (M^{φ(n)})ᵏ M ≡ M (mod n) by Fermat–Euler. Since M < n, M is recovered uniquely.
+Efficiency and security: Mᵉ mod n takes O(log n) operations by repeated squaring. Decrypting needs φ(n), believed hard to find without factorising n. The case hcf(M, n) ≠ 1 needs extra technicalities not covered.
+Fermat’s criterion (non-examinable): if 2ᵖ ≡ 2 (mod p), then p is probably prime. Exceptions are called pseudoprimes and are rare.`,["fe","totient"]],
+
+["construct",6,"From N to R","Constructing Z and Q","Z = (N × N)/R with (a,b) R (c,d) iff a + d = b + c. Q = (Z × N)/R with (a,b) R (c,d) iff ad = bc.",
+`Integers: (a, b) represents a − b, with 0 = [(1,1)] and −a = [(1, 1 + a)]. Operations: (a,b) + (c,d) = (a + c, b + d) and (a,b) × (c,d) = (ac + bd, bc + ad), motivated by (a − b)(c − d) = (ac + bd) − (bc + ad).
+Rationals: [(a, b)] = a/b with (a,b) + (c,d) = (ad + bc, bd) and (a,b) × (c,d) = (ac, bd). The order on Q satisfies trichotomy and transitivity, and between p < q lies (p + q)/2.`,["quot","gaps","numsys"]],
+["gaps",6,"From N to R","Gaps in Q","No rational squares to 2, and {p ∈ Q : p² < 2} has no largest element, so Q does not have least upper bounds (Prop 6.1, Example 6.1).",
+`Prop 6.1 (proof 1). Suppose (a/b)² = 2 with a, b ∈ N, so a² = 2b². The exponent of 2 in a² is even and in 2b² is odd, contradicting unique factorisation (Theorem 4.8).
+Example 6.1: A = {p ∈ Q : p > 0, p² < 2} has no largest element. For p ∈ A set q = p − (p² − 2)/(p + 2). Then q > p, and q² − 2 = 2(p² − 2)/(p + 2)² < 0, so q ∈ A. So A has no largest element and no least upper bound in Q.
+The notes also give a second proof of Prop 6.1 using the binomial theorem.`,["lub","sqrt2","fta"]],
+["lub",6,"The real numbers","Axioms of R, supremum","R has 0 ≠ 1, +, ×, < obeying the field and order axioms, plus the least upper bound axiom: every non-empty set bounded above has a least upper bound (sup).",
+`Uniqueness of sup: if a and b are both least upper bounds then b ≥ a and a ≥ b, so a = b.
+0 < 1: otherwise 1 < 0, so 0 < −1; multiplying by −1 > 0 gives 0 < 1, a contradiction.
+sup (0, 1) = 1: 1 is an upper bound, and if c < 1 were an upper bound then (c + 1)/2 ∈ (0, 1) exceeds c. A supremum can exist without a maximum, in which case it is not in the set.
+Infimum: if S is non-empty and bounded below then −S is bounded above with sup c, and −c is the greatest lower bound of S.
+Both ‘non-empty’ and ‘bounded above’ are needed: every x is an upper bound of ∅, so there is no least one.`,["arch","sqrt2","mct"]],
+["arch",6,"The real numbers","Axiom of Archimedes","N is not bounded above in R. Hence for every t > 0 there is n ∈ N with 1/n < t (Prop 6.2, Cor 6.2.1).",
+`Suppose N were bounded above and let c = sup N. Then c − 1 is not an upper bound, so some n > c − 1. But n + 1 ∈ N and n + 1 > c, contradicting that c is an upper bound. □
+Corollary 6.2.1: given t > 0 choose n > 1/t, so 1/n < t.
+Consequences: inf{1/n : n ∈ N} = 0, since a lower bound t > 0 would exceed some 1/n. Example 6.3: sup{1 − 1/n} = 1, because an upper bound c < 1 has 1/n < 1 − c for some n, so c < 1 − 1/n ∈ S.`,["dense","conv"]],
+["sqrt2",6,"The real numbers","√2 exists in R","There is x ∈ R with x² = 2 (Theorem 6.3). The same proof gives n-th roots of any positive real.",
+`Let S = {x ∈ R : x² < 2}. It is non-empty (1 ∈ S) and bounded above by 2, so c = sup S exists, with 1 < c < 2. Claim c² = 2.
+If c² < 2: for 0 < t < 1, (c + t)² = c² + 2ct + t² < c² + 5t < 2 when t < (2 − c²)/5. Then c + t ∈ S exceeds c, contradicting that c is an upper bound.
+If c² > 2: for 0 < t < 1, (c − t)² > c² − 4t > 2 when t < (c² − 2)/4. Then c − t is a smaller upper bound, contradicting that c is least.
+By trichotomy c² = 2. □`,["gaps","lub"]],
+["dense",6,"The real numbers","Density of Q and of the irrationals","Between any a < b in R lie a rational and an irrational (Prop 6.4, Cor 6.4.1).",
+`Rationals. WLOG a ≥ 0. Pick n with 1/n < b − a (Archimedes). Let T = {k ∈ N : k/n ≥ b}. It is non-empty (some N > b gives Nn ∈ T), so by well-ordering it has a least element m. Put c = (m − 1)/n. Since m − 1 ∉ T, c < b. Also c = m/n − 1/n ≥ b − 1/n > b − (b − a) = a. So a < c < b.
+Irrationals. Choose a rational c with a√2 < c < b√2. Then a < c/√2 < b, and c/√2 = c√2/2 is irrational. □`,["arch","lub"]],
+["conv",6,"Sequences and series","Convergence of sequences","aₙ → ℓ if ∀ε > 0 ∃N such that |aₙ − ℓ| < ε for all n ≥ N. Limits are unique and convergent sequences are bounded.",
+`Example 6.5(i): aₙ = 1 − 1/n → 1. Given ε > 0 choose N > 1/ε; for n ≥ N, |aₙ − 1| = 1/n ≤ 1/N < ε.
+Divergence of (−1)ⁿ: if aₙ → ℓ take ε = 1; for large n both |1 − ℓ| < 1 and |−1 − ℓ| < 1, so 2 = |(1 − ℓ) + (ℓ + 1)| ≤ |1 − ℓ| + |−1 − ℓ| < 2, a contradiction.
+Prop 6.5 (uniqueness): if aₙ → ℓ and aₙ → k with ℓ ≠ k, take ε = |ℓ − k|/2. For n beyond both thresholds, 2ε = |ℓ − k| ≤ |ℓ − aₙ| + |aₙ − k| < 2ε, a contradiction.
+Bounded: if aₙ → ℓ, take ε = 1: for n ≥ N, |aₙ| < |ℓ| + 1, so |aₙ| ≤ max{|a₁|, …, |a_{N−1}|, |ℓ| + 1}.`,["mct","arch"]],
+["mct",6,"Sequences and series","Monotone Convergence Theorem","Every bounded monotonic real sequence converges (Theorem 6.6). Limits preserve ≤ and sums (Props 6.7, 6.8).",
+`MCT. Say (aₙ) is increasing (otherwise apply this to (−aₙ)). The set {aₙ} is non-empty and bounded above, so ℓ = sup exists. Given ε > 0, ℓ − ε is not an upper bound, so some a_N > ℓ − ε. By monotonicity ℓ − ε < aₙ ≤ ℓ for all n ≥ N, so |aₙ − ℓ| < ε. □
+Prop 6.7: if aₙ ≤ d and aₙ → c but c > d, take ε = c − d; eventually aₙ > c − ε = d, a contradiction. (Strict inequality can be lost: partial sums of Σ 1/2ⁿ are < 1 with limit 1.)
+Prop 6.8: if aₙ → c and bₙ → d, choose N, M with |aₙ − c| < ε/2 for n ≥ N and |bₙ − d| < ε/2 for n ≥ M. For n ≥ max{N, M}, |aₙ + bₙ − (c + d)| < ε.
+Over Q this fails: the truncated decimal expansions of √2 are bounded and increasing but have no limit in Q.`,["lub","series","conv"]],
+["series",6,"Sequences and series","Series: geometric, harmonic, 1/n²","Σ aₙ = lim sₖ of the partial sums. Σ rⁿ = r/(1 − r) for |r| < 1; Σ 1/n diverges; Σ 1/n² converges.",
+`Geometric: sₖ = r(1 − rᵏ)/(1 − r) → r/(1 − r) since rᵏ → 0.
+Harmonic: s_{2^k} ≥ 1 + k/2, because the block 1/(2^m + 1) + … + 1/2^{m+1} has 2^m terms each at least 1/2^{m+1}, so is at least 1/2. A subsequence of the increasing partial sums is unbounded, so the series diverges.
+1/n²: the block 1/(2^m)² + … + 1/(2^{m+1} − 1)² has 2^m terms each at most 1/(2^m)², so is at most 1/2^m. Hence s_{2^k − 1} ≤ 1 + 1/2 + 1/4 + … < 2. The partial sums are increasing and bounded, so converge by the MCT (to π²/6, not proved here).`,["mct","decimals"]],
+["decimals",6,"Sequences and series","Decimal expansions and rationals","Every x ∈ [0, 1) has a decimal expansion. Expansions are non-unique exactly for …a999… = …(a+1)000…. x is rational iff its expansion is eventually periodic.",
+`Existence (Prop 6.9). Choose d₁ maximal with d₁/10 ≤ x, then d₂ maximal with d₂/100 ≤ x − d₁/10, and so on. Maximality gives 0 ≤ x − Σ_{j≤n} dⱼ/10ʲ < 1/10ⁿ with 0 ≤ dₙ ≤ 9. By sandwiching, Σ dⱼ/10ʲ = x.
+Non-uniqueness (Prop 6.10). If two expansions first differ at digit K with a_K < b_K, the tail of a is at most Σ 9/10ʲ = 1/10^K. Since b − a = 0, b_K = a_K + 1, a’s tail is all 9s and b’s tail is all 0s. So 0.47999… = 0.48000….
+Periodic ⇒ rational (Prop 6.11). If dₙ₊ₖ = dₙ for n > l, then 10ˡx minus an integer is a geometric series of ratio 10⁻ᵏ with rational sum, so x ∈ Q.
+Rational ⇒ periodic. Write x = p/(2ᵃ5ᵇq) with hcf(q, 10) = 1. Then 10^{max(a,b)}x = n + c/q with 0 ≤ c < q. By Fermat–Euler 10^{φ(q)} − 1 = kq, so c/q = kc/(10^{φ(q)} − 1) = Σ kc/(10^{φ(q)})ʲ, a repeating block of φ(q) digits since 0 ≤ kc < 10^{φ(q)}. □`,["series","fe","uncount"]],
+["euler",6,"Special numbers","e is irrational","e = Σ_{n≥0} 1/n! converges (it is less than 3) and is irrational (Prop 6.12).",
+`Convergence: 1/n! ≤ 1/2^{n−1}, so the increasing partial sums are bounded by 1 + 1 + 1/2 + 1/4 + … = 3. Also e > 2.
+Irrationality. Suppose e = p/q with q > 1 (since 2 < e < 3). Then q!e ∈ N. But q!e = q!Σ_{n≤q} 1/n! + x, where the first part is an integer N and x = Σ_{j>q} q!/j! = 1/(q+1) + 1/((q+1)(q+2)) + … ≤ 1/(q+1) + 1/(q+1)² + … = 1/q < 1. So 0 < x < 1 and q!e = N + x is not an integer, a contradiction. □`,["series","liouville"]],
+["liouville",6,"Special numbers","Liouville’s constant is transcendental","L = Σ_{n≥1} 1/10^{n!} is not a root of any non-zero integer polynomial (Theorem 6.13).",
+`Lemma 6.14: for an integer polynomial p of degree d there is K with |p(x) − p(y)| ≤ K|x − y| for 0 ≤ x, y ≤ 1. Factor xⁿ − yⁿ = (x − y)(xⁿ⁻¹ + … + yⁿ⁻¹); the bracket is at most n ≤ d on [0, 1], so K = d(|a_d| + … + |a₁|) works.
+Lemma 6.15: a non-zero polynomial of degree d has at most d real roots. Induct on d: if r is a root then p(x) = (x − r)q(x) with q of degree d − 1.
+Proof. Let Lₙ = Σ_{k≤n} 1/10^{k!} → L and suppose p(L) = 0 with p of degree d. Then |p(Lₙ)| = |p(L) − p(Lₙ)| ≤ K|L − Lₙ| ≤ 2K/10^{(n+1)!}. Write p(Lₙ) = t/10^{d·n!} with t ∈ Z. For large n, p(Lₙ) ≠ 0 (finitely many roots), so |t| ≥ 1 and |p(Lₙ)| ≥ 1/10^{d·n!}. Combining, 10^{(n+1)! − d·n!} ≤ 2K, which fails for large n. □
+The same argument covers every Liouville number. e is also transcendental, but this proof does not show it.`,["numsys","union","uncount"]],
+["complex",6,"Special numbers","Complex numbers as pairs","C = R² with (a,b) + (c,d) = (a + c, b + d) and (a,b)(c,d) = (ac − bd, ad + bc). Then i = (0,1) has i² = −1.",
+`R embeds as (a, 0), since (a,0) + (b,0) = (a + b, 0) and (a,0)(b,0) = (ab, 0). Then i² = (0,1)(0,1) = (−1, 0) = −1, so i² + 1 = 0, and (a, b) = a + bi.
+Inverses: for z = a + ib ≠ 0, (a + ib)(a − ib) = a² + b² ≠ 0, so z⁻¹ = (a − ib)/(a² + b²). C satisfies the field axioms. The Fundamental Theorem of Algebra (every non-constant polynomial has a root in C) is stated without proof.`,["numsys"]],
+
+["countable",7,"Countable sets","Countable sets, subsets of N","X is countable if it is finite or in bijection with N. N and Z are countable, and every subset of N is countable (Lemma 7.1).",
+`Z: list 0, 1, −1, 2, −2, …. The bijection N → Z sends n to n/2 if n is even and to −(n − 1)/2 if n is odd.
+Lemma 7.1. Let S ⊆ N be non-empty. By well-ordering let s₁ be its least element, s₂ the least element of S ∖ {s₁}, and so on. If this stops, S is finite. Otherwise n ↦ sₙ is injective (each least element is removed once chosen) and surjective (k ∈ S has fewer than k smaller elements of S, so k = sₙ for some n ≤ k). So S is in bijection with N. □`,["equiv","induct"]],
+["equiv",7,"Countable sets","Equivalent forms of countability","These are equivalent: (i) X is countable; (ii) there is an injection X → N; (iii) X = ∅ or there is a surjection N → X (Theorem 7.2). Subsets of countable sets are countable.",
+`(i ⇒ ii) A finite set injects into N; a set in bijection with N injects.
+(ii ⇒ i) An injection f: X → N is a bijection onto f(X) ⊆ N, which is countable by Lemma 7.1, so X is.
+(i ⇒ iii) A non-empty finite set is the image of N under a map enumerating it and then repeating; an infinite countable set has a bijection N → X.
+(iii ⇒ ii) Given a surjection f: N → X define g(a) = min f⁻¹({a}) (well-ordering). Then g is injective.
+Corollary 7.2.1: if Y ⊆ X and X is countable, restrict an injection X → N to Y. □`,["countable","nxn","disjoint"]],
+["nxn",7,"Countable sets","N × N and Zᵏ are countable","N × N is countable (Theorem 7.3), hence so is Z × Z and every Zᵏ.",
+`Diagonal proof: enumerate N × N along diagonals with a₁ = (1,1) and, given aₙ₋₁ = (p, q), aₙ = (p − 1, q + 1) if p ≠ 1 and (p + q, 1) if p = 1. Every point is reached.
+Injection proof: f(x, y) = 2ˣ3ʸ is injective by unique factorisation, so N × N is countable by Theorem 7.2.
+Z × Z: with an injection f: Z → N, the composite Z × Z → N × N → N (first (f, f), then the injection above) is injective. By induction Zᵏ is countable. □`,["equiv","fta","union"]],
+["union",7,"Countable sets","Countable unions; Q and algebraic numbers","A countable union of countable sets is countable (Theorem 7.4). So Q is countable, and so is the set of algebraic numbers (Theorem 7.5).",
+`Union. Index the sets A₁, A₂, … and enumerate Aᵢ = {a₁⁽ⁱ⁾, a₂⁽ⁱ⁾, …}. Send x to (i, j), where i is the least index with x ∈ Aᵢ and x = aⱼ⁽ⁱ⁾. This is an injection into N × N, which is countable, so the union is countable.
+Q = ⋃_{n∈N} {m/n : m ∈ Z} is a countable union of countable sets.
+Algebraic numbers. Integer polynomials of degree d inject into Z^{d+1} by their coefficients, so are countable. Each has finitely many roots (Lemma 6.15), so the algebraic numbers form a countable union of finite sets. □`,["nxn","uncount","liouville"]],
+["uncount",7,"Uncountable sets","R is uncountable (Cantor’s diagonal argument)","R is uncountable (Theorem 7.6), so there are uncountably many transcendental numbers (Cor 7.6.1).",
+`Suppose R were countable, listed r₁, r₂, … in decimal as rₙ = nₙ.dₙ₁dₙ₂…. Define r = 0.d₁d₂… with dₙ = 1 if dₙₙ ≠ 1 and dₙ = 2 if dₙₙ = 1. This r has a unique decimal expansion (no tail of 0s or 9s) and differs from each rₙ in the n-th digit, so it is not on the list, a contradiction. Hence (0, 1), and every interval (a, b), is uncountable.
+Corollary 7.6.1: if R ∖ A were countable (A = algebraic numbers, countable by Theorem 7.5), then R = (R ∖ A) ∪ A would be countable. So the transcendentals are uncountable. □`,["union","decimals","powerN"]],
+["powerN",7,"Uncountable sets","P(N) is uncountable; Cantor’s theorem","P(N) is uncountable (Theorem 7.7). For any set X there is no bijection X → P(X) (Theorem 7.8), so there is no universal set.",
+`Diagonal. Suppose S₁, S₂, … lists P(N). Let S = {n ∈ N : n ∉ Sₙ}. Then S ≠ Sₙ for all n, since they differ at n.
+Injection. Send x ∈ (0, 1) to {n : xₙ = 1} using its binary expansion not ending in all 1s. This injects (0, 1) into P(N). If P(N) were countable, (0, 1) would inject into N, contradicting Theorem 7.6.
+Theorem 7.8. Given f: X → P(X), let S = {x ∈ X : x ∉ f(x)}. For every x, S and f(x) differ at x, so S is not in the image and f is not surjective.
+No universal set: if V contained every set then P(V) ⊆ V, giving a surjection V → P(V), contradicting Theorem 7.8. □`,["uncount","russell","sizes"]],
+["disjoint",7,"Uncountable sets","Disjoint open intervals","A family of pairwise disjoint open intervals of R is countable (Prop 7.9).",
+`Proof 1 (injection). Each interval Aᵢ contains a rational (Q is dense, Prop 6.4). Choosing one per interval is an injection I → Q, and Q is countable.
+Proof 2 (unions). Let Sₙ = {i : Aᵢ has length ≥ 1/n}. Each Sₙ injects into Z/n (pick a multiple of 1/n in each interval), so is countable. Every interval has positive length, so by Archimedes I = ⋃ Sₙ is a countable union of countable sets. □
+Strategies. To show countability: enumerate, inject into N, or take a countable union of countable sets (near R, inject into Q). To show uncountability: use a diagonal argument, or inject an uncountable set into X.`,["dense","union"]],
+["sizes",7,"Comparing sizes","Injection ⇔ surjection; Schröder–Bernstein","For non-empty sets an injection A → B exists iff a surjection B → A does (Lemma 7.10). Injections A → B and B → A give a bijection A → B (Theorem 7.11).",
+`Lemma 7.10. (⇒) Given an injection f: A → B and a₀ ∈ A, let g(b) be the unique a with f(a) = b if it exists, and a₀ otherwise; g is surjective. (⇐) Given a surjection g: B → A, choose f(a) ∈ g⁻¹({a}); f is injective because g is a function.
+Schröder–Bernstein. Define the ancestor sequence of a ∈ A as g⁻¹(a), f⁻¹(g⁻¹(a)), … (it stops when a preimage does not exist), and similarly for b ∈ B. Let A₀, A₁, A∞ be the points whose sequence stops after an even number of steps, an odd number, or never, and likewise B₀, B₁, B∞. These partition A and B. Then f: A₀ → B₁ is a bijection, g: B₀ → A₁ is a bijection, and f: A∞ → B∞ is a bijection. Define h(a) = f(a) for a ∈ A₀ ∪ A∞ and h(a) = g⁻¹(a) for a ∈ A₁. Then h: A → B is a bijection. □
+Example 7.3: [0, 1] and [0, 1] ∪ [2, 3] are in bijection, using x ↦ x and x ↦ x/3.
+Continuum Hypothesis: no set has size strictly between N and R; it is neither provable nor disprovable in ZFC.`,["fprop","powerN","equiv"]]
+];
+const DET={
+"proofs":"Proofs end with □, ■, ‘Q.E.D.’ or ‘as required’. We prove things to know they are true, to see why, and because proofs can be elegant.",
+"contra":"To prove A ⇒ B by contradiction, assume A ∧ ¬B and derive a contradiction. To disprove ‘∀x P(x)’, exhibit one x with ¬P(x).",
+"logic":"Truth table of A ⇒ B: (F,F) → T, (F,T) → T, (T,F) → F, (T,T) → T.",
+"setops":"{1,3,7} = {1,7,3} and {3,4,4,8} = {3,4,8}. De Morgan for sets: A ∖ (B ∩ C) = (A ∖ B) ∪ (A ∖ C) and A ∖ (B ∪ C) = (A ∖ B) ∩ (A ∖ C). Infinite unions: ⋃ Aₙ = {x : x ∈ Aₙ for some n}; intersections: x ∈ Aₙ for all n.",
+"russell":"P({1,2}) = {∅, {1}, {2}, {1,2}}: do not forget ∅ and the set itself. R³ = R × R × R.",
+"func":"Domain A and codomain (range) B; the image is f(A) = im f. A sequence is a function N → R.",
+"fprop":"{1,2,3} → {1,2,3} with 1↦1, 2↦3, 3↦2 is bijective; {1,2,3} → {1,2,3,4} with 1↦1, 2↦4, 3↦2 is injective but not surjective.",
+"indic":"Since |A| = Σ_{x∈X} i_A(x), indicator functions give a proof of inclusion–exclusion.",
+"comp":"f(x) = 2x, g(x) = x + 1: g ∘ f = 2x + 1 but f ∘ g = 2x + 2.",
+"inv":"f(x) = 2x + 1 has inverse g(x) = (x − 1)/2, since g(f(x)) = x and f(g(x)) = x.",
+"eqclass":"For ‘same final digit’: [35] = {y ∈ N : y ends in 5} = [15] = [5].",
+"induct":"Template: prove P(1), then assume P(k) for all k ≤ n and prove P(n + 1).",
+"powerset":"{1, 2} has 4 subsets; a 3-element set has 8.",
+"binom":"C(4,2) = 6. Pascal’s triangle rows: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1. C(n,2) ∼ n²/2.",
+"binthm":"(1 + x)ⁿ = 1 + nx + n(n − 1)x²/2 + … + xⁿ.",
+"incl":"Three sets: |A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|.",
+"div":"±1 and ±b are always factors of b; all other factors are proper (non-trivial).",
+"infprimes":"Euclid’s argument bounds the k-th prime by 2^{2^k}; Erdős bounds it by 4^k; in fact the k-th prime is about k log k.",
+"euclid":"534 = 1·372 + 162; 372 = 2·162 + 48; 162 = 3·48 + 18; 48 = 2·18 + 12; 18 = 1·12 + 6; 12 = 2·6, so hcf(534, 372) = 6.",
+"bezout":"hcf(87, 52) = 1 = 3·87 − 5·52 (found by reversing Euclid’s algorithm).",
+"congr":"16 ≡ 2 (mod 7); −1 ≡ 2 (mod 3).",
+"units":"In Z₁₀, 3 is the inverse of 7 (3·7 = 21 ≡ 1), but 4 has no inverse.",
+"crt":"x ≡ 1 (mod 4) and x ≡ 2 (mod 3) give x ≡ 5 (mod 12).",
+"flt":"Powers of 2 mod 7 cycle 2, 4, 1, 2, 4, 1, …; mod 11 the cycle has length 10.",
+"wilson":"4! = 24 ≡ −1 (mod 5); 6! = 720 ≡ −1 (mod 7).",
+"sqm1":"−1 is a square mod 5 (2² = 4) and mod 13 (5² = 25) but not mod 7 or 19.",
+"conv":"Advice: to find N, look at |aₙ − ℓ| and bound it by something like 1/n.",
+"decimals":"0.7832147147… = 0.783147̄ with repeating block 147."
+};
+
+D.forEach(n=>n.push(DET[n[0]]||""));
+const by={};D.forEach(n=>by[n[0]]=n);
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
+const NW=440,GW=168,CW=156,GAP=40,PG=14,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
+const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
+const col=c=>c?"var(--c"+c+")":"var(--ink)";
+function wrap(t,w){const m=Math.floor(w/6.4);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
+const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma|Corollary|Claim|Step|Case)\b(?:[^.:]|(?<=\d)\.(?=\d)){0,28}[.:]|(?:Spanning|Independence|Existence|Uniqueness|Components|Remark|Consequence|Check|Product|Geometry|Relativity|Setting|Structure of solutions|Square case|Gaussian elimination|Real|Orthogonal|Equality|Sufficient|Necessary|Necessary and sufficient|Lorentz group|General form|Groups|Active vs passive|Determinant|Rotation|Reflection|Dilation|Shear|R²|R³|In R²|Example|Examples|Method|Recipe|Algorithm|Uses|Caution|Powers|Definition|Properties|Rules)\b[^.:]{0,25}[.:])/;
+const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
+function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
+ if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
+function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
+ x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p;
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(rest))}else r.textContent=p;
+  if(!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest))r.className="eq";d.appendChild(r)}));return d}
+const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
+const tools=document.createElement("div");tools.className="tools";
+[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
+cv.appendChild(tools);
+function sel(id){
+ for(const k in nodes)nodes[k].classList.remove("on","nb");
+ nodes[id].classList.add("on");by[id][6].forEach(l=>nodes[l]&&nodes[l].classList.add("nb"));
+ svg.classList.add("sel");
+ gL.querySelectorAll(".lk").forEach(p=>p.classList.toggle("hl",p.dataset.a===id||p.dataset.b===id));
+}
+function build(){
+ const sl=cv.scrollLeft,st=cv.scrollTop;if(svg)svg.remove();
+ const mz=document.createElement("div");mz.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0";document.body.appendChild(mz);
+ const cards={};
+ D.forEach(n=>{const d=document.createElement("div");d.className="card"+(open.has(n[0])?" open":"");d.style.setProperty("--col",col(n[1]));
+  d.setAttribute("tabindex","0");d.setAttribute("role","button");d.setAttribute("aria-expanded",open.has(n[0]));
+  const h=document.createElement("h5");h.textContent=n[3];d.appendChild(h);
+  const b=document.createElement("div");b.className="body";
+  (n[7]?[["div",n[4],"st"],["h6","Key facts and examples"],["div",n[7],"dt"],["h6","Proof"],["pre",n[5],"pr"]]:[["div",n[4],"st"],["h6","Proof"],["pre",n[5],"pr"]]).forEach(([t,x,c])=>{const f=t==="pre"||c==="dt";const k=f?fmt(x,c):document.createElement(t);if(!f){k.textContent=x;if(c)k.className=c}b.appendChild(k)});
+  d.appendChild(b);
+  const tg=()=>{open.has(n[0])?open.delete(n[0]):open.add(n[0]);selId=n[0];build()};
+  d.onclick=tg;d.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg()}};
+  mz.appendChild(d);cards[n[0]]=d});
+ const items={},edges=[];let Hm=0;
+ [[-1,[1,2,3,4]],[1,[5,6,7]]].forEach(([dir,chs])=>{
+  let y=40;
+  chs.forEach(c=>{
+   const gs=[];
+   D.filter(n=>n[1]===c).forEach(n=>{let g=gs.find(x=>x.name===n[2]);if(!g)gs.push(g={name:n[2],ids:[]});g.ids.push(n[0])});
+   const gl=[];
+   gs.forEach((g,gi)=>{
+    g.ids.forEach(id=>{const h=cards[id].offsetHeight;items[id]={id,x:cx+dir*OFF.n,y:y+h/2,w:NW,h,c,dir,k:"n"};y+=h+PG});
+    const a=items[g.ids[0]].y,b=items[g.ids[g.ids.length-1]].y,gid="g"+c+gi;
+    items[gid]={id:gid,t:g.name,x:cx+dir*OFF.g,y:(a+b)/2,w:GW,h:32,c,dir,k:"g"};
+    g.ids.forEach(id=>edges.push([gid,id]));gl.push(gid)});
+   const cid="c"+c;
+   items[cid]={id:cid,t:c+". "+CH[c-1],x:cx+dir*OFF.c,y:(items[gl[0]].y+items[gl[gl.length-1]].y)/2,w:CW,h:46,c,dir,k:"c"};
+   gl.forEach(g=>edges.push([cid,g]));edges.push(["root",cid]);
+   y+=GAP});
+  Hm=Math.max(Hm,y)});
+ const H=Hm+20;
+ items.root={id:"root",t:"Numbers and Sets",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
+ svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
+ cv.appendChild(svg);svg.style.width=W*s+"px";
+ const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
+ edges.forEach(([a,b])=>{
+  const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
+  const el=e("path",{d:`M${sx},${p.y} C${m},${p.y} ${m},${q.y} ${tx},${q.y}`,class:"te"},gE);el.style.stroke=col(q.c)});
+ const seen={};
+ D.forEach(n=>n[6].forEach(l=>{
+  const k=[n[0],l].sort().join("|");if(seen[k])return;seen[k]=1;
+  const a=items[n[0]],b=items[l];let d;
+  if(a.dir===b.dir){const o=a.dir,ax=a.x+o*NW/2,bx=b.x+o*NW/2,k2=30+Math.min(Math.abs(a.y-b.y)*.12,160);
+   d=`M${ax},${a.y} C${ax+o*k2},${a.y} ${bx+o*k2},${b.y} ${bx},${b.y}`}
+  else{const ax=a.x-a.dir*NW/2,bx=b.x-b.dir*NW/2;d=`M${ax},${a.y} C${cx},${a.y} ${cx},${b.y} ${bx},${b.y}`}
+  const p=e("path",{d,class:"lk"},gL);p.dataset.a=n[0];p.dataset.b=l}));
+ nodes={};
+ for(const id in items){
+  const it=items[id];
+  if(it.k==="n"){
+   const fo=e("foreignObject",{x:it.x-NW/2,y:it.y-it.h/2,width:NW,height:it.h+6},gN);fo.style.overflow="visible";
+   fo.appendChild(cards[id]);nodes[id]=cards[id];continue}
+  const g=e("g",{},gN),solid=it.k==="c"||it.k==="r";
+  const r=e("rect",{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:it.k==="g"?16:8,"stroke-width":2},g);
+  r.style.fill=it.k==="r"?"var(--ink)":solid?col(it.c):"var(--panel)";r.style.stroke=it.k==="r"?"var(--ink)":col(it.c);
+  const ls=wrap(it.t,it.w),t=e("text",{"text-anchor":"middle","font-size":13,"font-weight":solid?700:600},g);
+  ls.forEach((l,i)=>{const ts=e("tspan",{x:it.x,y:it.y-(ls.length-1)*7.5+4.5+i*15},t);ts.textContent=l;if(solid)ts.style.fill=it.k==="r"?"var(--bg)":"#10131a"});
+ }
+ mz.remove();
+ cv.scrollLeft=sl;cv.scrollTop=st;
+ if(selId)sel(selId);
+}
+build();zoom(s);
+requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
+})();
+</script>
+</body></html>
