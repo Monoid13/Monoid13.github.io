@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Differential Equations: mindmap with proofs</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1d21;--mute:#62656e;--line:#d8d9de;--c1:#2f7fd6;--c2:#7a62d9;--c3:#d6487f;--c4:#1f9d6e;--c5:#e0a030;--c6:#2aa6c0;--c7:#8fb339;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
+header{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.flow span.s{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#10131a}
+.flow i{color:var(--mute);font-style:normal}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:12px 24px 28px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.panel h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--col)}
+.grp{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--col)}
+.grp h3{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--col);background:color-mix(in srgb,var(--col) 14%,var(--panel));border-radius:8px;padding:5px 10px}
+.chip:hover{background:color-mix(in srgb,var(--col) 26%,var(--panel))}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.on{background:var(--col);color:#10131a;font-weight:600}
+.chip.linked{outline:2px dashed var(--ink);outline-offset:1px}
+.drawer{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 28px);overflow-y:auto}
+.drawer .tag{font-size:12px;color:var(--mute)}
+.drawer h2{font-size:18px;margin:2px 0 8px;line-height:1.25}
+.drawer .sum{margin:0 0 12px}
+.drawer h4{font-size:12.5px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.proof{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0;border-left:3px solid var(--col);padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.empty{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding-bottom:58vh}
+ .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+}
+@media (max-width:640px){.map{grid-template-columns:1fr}}
+.canvas{position:relative;overflow:auto;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
+.tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.canvas svg{display:block;margin-top:-46px}
+.canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
+.nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
+.lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
+.sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
+.te{fill:none;stroke-width:2;stroke-opacity:.7}
+@media (max-width:1000px){.canvas{height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:380px}}
+.drawer{display:none!important}
+.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
+.card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
+.card h5{margin:0 0 4px;font-size:13.5px}
+.card .st{color:var(--mute);margin:0 0 6px;font-size:11.5px}
+.card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
+.card.on{border-width:4px}.card.nb{border-style:dashed}
+.card .body{display:none}.card.open .body{display:block}
+.card h5{display:flex;gap:6px;align-items:baseline;font-size:13px}
+.card h5:before{content:"\25B8";color:var(--col);flex:none}
+.card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
+.card:not(.open){padding:7px 12px}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card h6{margin:10px 0 4px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.card .dt{white-space:pre-wrap;font-size:12px;line-height:1.5}
+.card .pf p{margin:0 0 7px;line-height:1.65}
+.card .pf.pr{border-left:3px solid var(--col);padding-left:11px;font:13px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.card .pf.dt{font-size:12.5px}
+.card .pf b{color:var(--col);font-weight:700}
+.card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
+</style></head>
+<body>
+<header>
+<h1>Differential Equations: mindmap with proofs</h1>
+</header>
+<div class="layout"><div class="canvas" id="canvas"></div></div>
+<script>
+const CH=["Basic Calculus","Integration","Partial Differentiation","First-Order ODEs","Higher Order Linear ODEs","Multivariate Applications and PDEs"];
+const D=[
+["taylor",1,"Differentiation","Taylor’s theorem and L’Hôpital’s rule","f(a+h) = Σ f⁽ᵏ⁾(a)hᵏ/k! + Rₙ, with Lagrange remainder Rₙ = f⁽ⁿ⁺¹⁾(ξ)hⁿ⁺¹/(n+1)!. L’Hôpital: if f(a) = g(a) = 0 then f/g → f′(a)/g′(a) when g′(a) ≠ 0.",
+`Theorem 1.6 (sketch). Let Rₙ(x) = f(x) − Tₙ(x). Rₙ and its first n derivatives vanish at a. Applying the Mean Value Theorem n + 1 times to Rₙ(x)/(x − a)ⁿ⁺¹ gives Rₙ(x) = f⁽ⁿ⁺¹⁾(ξ)(x − a)ⁿ⁺¹/(n + 1)! for some ξ between a and x. □
+Theorem 1.7. Proof. By Taylor, f(x) = f′(a)(x − a) + O((x − a)²) and g(x) = g′(a)(x − a) + O((x − a)²). So f/g = [f′(a) + O(x − a)]/[g′(a) + O(x − a)] → f′(a)/g′(a). □`,["ftc","bigO"]],
+["bigO",1,"Differentiation","Chain rule, product rule, Leibniz","(f∘g)′ = f′(g)g′, (fg)′ = f′g + fg′, and (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ᵏ⁾g⁽ⁿ⁻ᵏ⁾.",
+`Chain rule. Proof. Write g(x + δ) = g(x) + g′(x)δ + o(δ) and f(u + ε) = f(u) + f′(u)ε + o(ε). With u = g(x) and ε = g′(x)δ + o(δ): f(g(x + δ)) = f(g(x)) + f′(g(x))g′(x)δ + o(δ). □
+Leibniz. Proof. Induct on n, differentiating Σ C(n,k) f⁽ᵏ⁾g⁽ⁿ⁻ᵏ⁾ with the product rule and using Pascal’s rule C(n,k) + C(n,k−1) = C(n+1,k). □`,["taylor"]],
+
+["ftc",2,"Integrals","Fundamental theorem of calculus","If f is continuous and F(x) = ∫ₐˣ f(t)dt then F′ = f. Hence ∫ₐᵇ f′ dx = f(b) − f(a).",
+`Theorem 2.2. Proof. F(x + h) − F(x) = ∫ₓˣ⁺ʰ f(t)dt. By continuity f(t) = f(x) + O(h) on [x, x + h], so the integral is h f(x) + O(h²). Dividing by h and letting h → 0 gives F′(x) = f(x). □
+Consequence: if G′ = f then G − F has zero derivative, so ∫ₐᵇ f = G(b) − G(a).`,["taylor","parts"]],
+["parts",2,"Integrals","Substitution and integration by parts","Substitution is the chain rule backwards, ∫ f(u(x))u′(x)dx = ∫ f(u)du. By parts: ∫ u v′ dx = uv − ∫ u′ v dx.",
+`Proof (parts). Integrate the product rule (uv)′ = u′v + uv′ and use the fundamental theorem: [uv]ₐᵇ = ∫ u′v dx + ∫ uv′ dx. □
+Proof (substitution). If F′ = f then d/dx F(u(x)) = f(u(x))u′(x) by the chain rule, so integrate both sides. □`,["ftc"]],
+
+["partial",3,"Partial derivatives","Partial derivatives and Schwarz’s theorem","∂f/∂x holds y fixed. If the second partials are continuous then fₓᵧ = fᵧₓ.",
+`Theorem 3.1 (Schwarz). The notes state it without proof. Consequence used later: the Hessian ∇∇f is a symmetric matrix, and for P dx + Q dy = df we need ∂P/∂y = ∂²f/∂y∂x = ∂²f/∂x∂y = ∂Q/∂x.`,["mvchain","sep"]],
+["mvchain",3,"Chain rule and applications","Multivariate chain rule","df = fₓ dx + fᵧ dy. Along a path, df/dt = fₓ ẋ + fᵧ ẏ. It gives change of variables and implicit differentiation.",
+`Theorem 3.2. Proof. By Taylor, f(x + δx, y + δy) = f(x, y) + fₓδx + fᵧδy + O(δx², δy²). So δf = fₓδx + fᵧδy plus higher order terms, and letting the increments tend to zero gives df = fₓdx + fᵧdy. □
+Prop 3.4 (reciprocal rule): (∂x/∂y)_z = 1/(∂y/∂x)_z. Implicit differentiation: if F(x, y) = c then 0 = dF = Fₓdx + Fᵧdy, so dy/dx = −Fₓ/Fᵧ.`,["partial","dutis","grad"]],
+["dutis",3,"Chain rule and applications","Differentiation under the integral sign","d/dc ∫ from a(c) to b(c) of f(x, c) dx = f(b, c)b′(c) − f(a, c)a′(c) + ∫ ∂f/∂c dx.",
+`Theorem 3.5 (sketch). Split I(c + δc) − I(c) into the part from the changed limits and the part from the changed integrand. By the Mean Value Theorem the limit pieces give f(b, c)δb and −f(a, c)δa, and the integrand piece gives ∫ [∂f/∂c]δc dx + O(δc²). Divide by δc and let δc → 0. □`,["mvchain","ftc"]],
+
+["expo",4,"Linear first-order","Exponential function and constant coefficients","exp is defined by Σ xⁿ/n! (equivalently lim (1 + x/k)ᵏ, or f′ = f, f(0) = 1). e^{λx} is an eigenfunction of d/dx, so 5y′ − 3y = 0 gives y = A e^{3x/5}.",
+`Method 1 (trial). Try y = Ae^{λx}: Ae^{λx}(5λ − 3) = 0, so λ = 3/5.
+Method 2 (discrete). Forward Euler yₙ₊₁ = (1 + 3h/5)yₙ gives yₙ = (1 + 3x/5n)ⁿ y₀ → y₀ exp(3x/5) as n → ∞.
+Method 3 (series). Substituting y = Σ aₙxⁿ gives 5n aₙ = 3aₙ₋₁, so aₙ = (3/5)ⁿ a₀/n! and y = a₀ exp(3x/5). □`,["forced1","intfac"]],
+["forced1",4,"Linear first-order","Forced ODEs: C.F. + P.I.","For a linear forced ODE, y = y_c + y_p where y_c solves the homogeneous equation. Radioactive decay chain: b′ + k_b b = k_a a₀e^{−k_a t}.",
+`Superposition: if D is linear, D(y_c + y_p) = 0 + f. Constant forcing 5y′ − 3y = 10: try y_p = μ, so μ = −10/3 and y = Ae^{3x/5} − 10/3.
+Decay chain, k_a ≠ k_b: try βe^{−k_a t}, so (k_b − k_a)β = k_a a₀, and with b(0) = 0, b = k_a a₀(e^{−k_a t} − e^{−k_b t})/(k_b − k_a).
+If k_a = k_b the forcing is a C.F., so the P.I. is k_a a₀ t e^{−k_b t}. □`,["intfac","pi"]],
+["intfac",4,"Non-constant coefficients","Integrating factor","For y′ + p(x)y = f(x), multiply by μ = exp(∫p dx), so (μy)′ = μf and μy = ∫ μf dx.",
+`Derivation. Want µy′ + µpy = (µy)′ = µy′ + µ′y, which needs µ′ = pµ, i.e. µ = exp(∫ p). The constant of integration in µ cancels.
+Example 4.6: xy′ + (1 − x)y = 1 gives µ = xe⁻ˣ, (xe⁻ˣy)′ = e⁻ˣ, so y = −1/x + Ceˣ/x. Finiteness at x = 0 forces C = 1. □`,["forced1"]],
+["sep",4,"Non-linear first-order","Separable and exact equations","Separable: Q(y)dy = P(x)dx, integrate both sides. Exact: P dx + Q dy = df, which needs ∂P/∂y = ∂Q/∂x (and this suffices on a simply connected domain).",
+`Example 4.8: y(x² − 3)y′ = 2x(2 + y²) separates to y dy/(2 + y²) = 2x dx/(x² − 3), giving ½ln(2 + y²) = ln|x² − 3| + C.
+Exact: if df = P dx + Q dy then fₓ = P and fᵧ = Q, so ∂P/∂y = fₓᵧ = fᵧₓ = ∂Q/∂x (necessary). The converse is Theorem 4.1 (from Vector Calculus).
+Example 4.10: P = 2x − 3y², Q = 6y(y − x) satisfy ∂P/∂y = −6y = ∂Q/∂x. Integrate P: f = x² − 3xy² + h(y); matching fᵧ = Q gives h′ = 6y², so x² − 3xy² + 2y³ = A. □`,["partial"]],
+["fixed",4,"Fixed points and stability","Autonomous ODEs: fixed points and stability","For y′ = f(y), a fixed point y = c has f(c) = 0. Perturb y = c + ε: ε′ ≈ f′(c)ε, so c is stable if f′(c) < 0 and unstable if f′(c) > 0.",
+`Perturbation analysis. y = c + ε gives ε′ = f(c + ε) = f(c) + εf′(c) + O(ε²) = εf′(c) + O(ε²). So ε ∝ e^{f′(c)t}, which decays iff f′(c) < 0. (If f′(c) = 0, higher order terms decide.)
+Logistic equation y′ = λy(1 − y/Y): f′(0) = λ and f′(Y) = −λ, so for λ > 0, y = 0 is unstable and y = Y is stable.
+Chemical kinetics c′ = λ(a₀ − c)(b₀ − c) with a₀ < b₀: f′(a₀) = λ(a₀ − b₀) < 0 (stable), f′(b₀) > 0 (unstable). □`,["sep","discrete"]],
+["discrete",4,"Fixed points and stability","Discrete equations xₙ₊₁ = f(xₙ)","A fixed point has f(x) = x. Perturbing, εₙ₊₁ ≈ f′(x_F)εₙ, so x_F is stable if |f′(x_F)| < 1 and unstable if |f′(x_F)| > 1. Cobweb diagrams show the iteration.",
+`Proof. xₙ = x_F + εₙ gives x_F + εₙ₊₁ = f(x_F) + εₙf′(x_F) + O(εₙ²), so εₙ₊₁ ≈ f′(x_F)εₙ. □
+Logistic map xₙ₊₁ = rxₙ(1 − xₙ): fixed points 0 and 1 − 1/r. f′(0) = r, so 0 is stable for r < 1. f′(1 − 1/r) = 2 − r, so the other fixed point is stable for 1 < r < 3.`,["fixed","discrete2"]],
+
+["cc",5,"Constant coefficients","Characteristic equation and degenerate roots","For ay″ + by′ + cy = 0 try e^{λx}: aλ² + bλ + c = 0. Distinct roots give Ae^{λ₁x} + Be^{λ₂x}; a repeated root λ gives (A + Bx)e^{λx}.",
+`Characteristic equation. D(e^{λx}) = (aλ² + bλ + c)e^{λx}. Complex roots λ = ±2i give α cos 2x + β sin 2x.
+Degenerate case by detuning. y″ − 4y′ + (4 − ε²)y = 0 has roots 2 ± ε and y = e^{2x}(Ae^{εx} + Be^{−εx}) = e^{2x}[(A + B) + ε(A − B)x + O(εx²)]. With α = A + B and β = ε(A − B) both O(1), letting ε → 0 gives y = αe^{2x} + βxe^{2x}. □`,["reduction","pi"]],
+["reduction",5,"Non-constant coefficients","Reduction of order","Given one solution y₁ of y″ + py′ + qy = 0, a second is y₂ = v y₁ where v′ = (A/y₁²)exp(−∫p).",
+`Proof. Put y₂ = vy₁. Then y₂″ + py₂′ + qy₂ = v″y₁ + v′(2y₁′ + py₁) + v(y₁″ + py₁′ + qy₁) and the last bracket is 0. With u = v′ this is separable: u′/u = −2y₁′/y₁ − p, so u = (A/y₁²)exp(−∫p). Example: y″ − 4y′ + 4y = 0 with y₁ = e^{2x} gives u constant, so y₂ = xe^{2x}. □`,["cc","wronsk"]],
+["wronsk",5,"Non-constant coefficients","Wronskian and Abel’s theorem","W = y₁y₂′ − y₂y₁′. If the solutions are linearly dependent then W ≡ 0. Abel: W(x) = W(x₀)exp(−∫p), so W is either identically zero or never zero.",
+`Theorem 5.1. Proof. W′ = y₁y₂″ − y₂y₁″ = −y₁(py₂′ + qy₂) + y₂(py₁′ + qy₁) = −pW. This is separable, so W(x) = W(x₀)exp(−∫ₓ₀ˣ p). The exponential is never 0, so W(x₀) = 0 ⇒ W ≡ 0 and W(x₀) ≠ 0 ⇒ W ≠ 0 everywhere. □
+Cor 5.1.1: if p = 0 then W is constant. Bessel: p = 1/x so W = x₀W(x₀)/x.`,["reduction","varpar"]],
+["equi",5,"Non-constant coefficients","Equidimensional equations","ax²y″ + bxy′ + cy = f. Try xᵏ: ak² + (b − a)k + c = 0. Equivalently z = ln x gives a constant coefficient equation. If g(x) solves the homogeneous equation, so does g(αx).",
+`Eigenfunction method. x d/dx has eigenfunction xᵏ with eigenvalue k, so xᵏ[ak(k − 1) + bk + c] = 0.
+Substitution z = ln x. dy/dz = x dy/dx and d²y/dz² = x²y″ + xy′, so a(d²y/dz² − dy/dz) + b dy/dz + cy = f(eᶻ). Roots k₁ ≠ k₂ give Axᵏ¹ + Bxᵏ²; a repeated root gives (A + B ln x)xᵏ.
+Scaling (Prop 5.2): with y = g(αx), x y′ = (αx)g′(αx) and x²y″ = (αx)²g″(αx), so the equation reduces to the one satisfied by g. □`,["cc","pi"]],
+["pi",5,"Forced equations","Particular integrals and resonance","Try Ae^{mx}, A sin kx + B cos kx, or a polynomial of the same degree. If the forcing is a complementary function (resonance) multiply by x (or x² for a repeated root).",
+`Example 5.8: y″ − 5y′ + 6y = 2x + e^{4x} with y_p = Ax + B + Ce^{4x} gives C = ½, A = ⅓, B = 5/18.
+Resonance (Example 5.9). ÿ + ω₀²y = sin ω₀t. Detune: y_p = (sin ωt − sin ω₀t)/(ω₀² − ω²) satisfies the detuned equation (the subtracted term is a C.F.). L’Hôpital as ω → ω₀: y_p → −t cos(ω₀t)/(2ω₀). The amplitude grows linearly in t. □`,["cc","varpar","damp"]],
+["varpar",5,"Forced equations","Variation of parameters","For y″ + py′ + qy = f with C.F.s y₁, y₂: y_p = −y₁∫ y₂f/W dx + y₂∫ y₁f/W dx.",
+`Derivation. Write y_p = uy₁ + vy₂ with u′y₁ + v′y₂ = 0 (consistency of the derivative). Then y_p″ + py_p′ + qy_p = u′y₁′ + v′y₂′ = f. Solving the 2 × 2 system with W = y₁y₂′ − y₂y₁′ gives u′ = −y₂f/W and v′ = y₁f/W. Integrate. Constants only add C.F.s. □
+Example 5.10 (y″ + 4y = sin 2x) gives y_p = −¼x cos 2x, which is x × the non-resonant form, as expected.`,["wronsk","pi"]],
+["damp",5,"Forced equations","Damped oscillator: transient and steady state","mÿ + bẏ + ky = F becomes y″ + 2κy′ + y = f. Free response: κ < 1 light, κ = 1 critical, κ > 1 heavy damping; all decay. With forcing, y = transient (decays) + steady state.",
+`Free response. λ = −κ ± √(κ² − 1). κ < 1: y = e^{−κτ}(A sin(τ√(1 − κ²)) + B cos(τ√(1 − κ²))). κ = 1: e^{−κτ}(A + Bτ). κ > 1: Ae^{−|λ₁|τ} + Be^{−|λ₂|τ}, dominated by the smaller |λ|.
+Forced response (Example 5.11): ÿ + µẏ + ω₀²y = (F₀/m) sin ωt has y_p = (F₀/m)[(ω₀² − ω²) sin ωt − µω cos ωt]/[(ω₀² − ω²)² + µ²ω²]. The denominator never vanishes when µ > 0, so there is no resonance blow-up. As t → ∞ y_c decays and y → y_p. □`,["pi"]],
+["delta",5,"Impulses","Delta and Heaviside forcing, jump conditions","δ(t) = lim D(t; ε) with ∫δ = 1 and sampling ∫ g δ = g(0). H′ = δ. For y″ + py′ + qy = δ(x): y is continuous and [y′] jumps by 1. For H forcing: y and y′ are both continuous.",
+`Jump condition. Integrate over (−ε, ε): [y′] + p[y] + ∫ q y = 1, and with y continuous and finite the last two terms → 0, so [y′] → 1.
+Heaviside. The same integral gives [y′] → 0, so y′ is continuous, and y is continuous too.
+General rule: the highest derivative inherits the singularity of the forcing.
+Example 5.13: y″ − y = 3δ(x − π/2), y(0) = y(π) = 0. y = A sinh x on the left and D sinh(x − π) on the right; continuity gives D = −A, the jump condition gives A = 3/(2cosh(π/2)). □`,["varpar"]],
+["discrete2",5,"Discrete and series solutions","Second order discrete equations","ayₙ₊₂ + byₙ₊₁ + cyₙ = fₙ. Try kⁿ: ak² + bk + c = 0. Roots k₁ ≠ k₂ give Ak₁ⁿ + Bk₂ⁿ; a repeated root gives (A + Bn)k₁ⁿ.",
+`Example 5.14 (Fibonacci). yₙ₊₂ − yₙ₊₁ − yₙ = 0 has k = (1 ± √5)/2 = φ₁, φ₂. With y₀ = y₁ = 1: yₙ = (φ₁ⁿ⁺¹ − φ₂ⁿ⁺¹)/√5. Since |φ₂| < 1, yₙ₊₁/yₙ → φ₁. □`,["cc","frob"]],
+["frob",5,"Discrete and series solutions","Series solutions: Fuchs and Frobenius","For py″ + qy′ + ry = 0: at an ordinary point (q/p, r/p analytic) there are two Taylor series solutions. At a regular singular point ((x − x₀)q/p, (x − x₀)²r/p analytic) there is at least one Frobenius solution (x − x₀)^σ Σ aₙ(x − x₀)ⁿ with a₀ ≠ 0.",
+`Theorem 5.3 (Fuchs): stated, not proved.
+Example 5.15: ax²y″ + bxy′ + cy = 0 has a regular singular point at 0, since x q/p = b/a and x² r/p = c/a are constants.
+Example 5.18 (ordinary point). (1 − x²)y″ − 2xy′ + 2y = 0 with y = Σ aₙxⁿ gives (n + 2)(n + 1)aₙ₊₂ − [n(n − 1) + 2n − 2]aₙ = 0, so aₙ₊₂ = (n − 1)aₙ/(n + 1). Then y = a₁x + a₀(1 − x² − x⁴/3 − …). □`,["discrete2","equi"]],
+
+["grad",6,"Gradient and stationary points","Gradient and directional derivative","df/ds = ŝ·∇f = |∇f| cos θ. So ∇f points in the direction of steepest increase, |∇f| is the maximal rate of change, and ∇f ⊥ contours.",
+`Proof. df = fₓdx + fᵧdy = ds·∇f. For ds = ds ŝ, df/ds = ŝ·∇f = |∇f|cos θ, maximal at θ = 0. Along a contour df = 0 = ŝ·∇f, so ∇f is perpendicular to it. A stationary point has df/ds = 0 for all ŝ, i.e. ∇f = 0. □`,["stat","mvchain"]],
+["stat",6,"Gradient and stationary points","Classifying stationary points","At ∇f = 0, f ≈ f(x₀) + ½ δxᵀHδx with Hessian H. H positive definite ⇒ minimum, negative definite ⇒ maximum, indefinite ⇒ saddle. Sylvester: positive definite iff the leading minors are +, +, …, +.",
+`Multivariate Taylor: f(x₀ + δx) = f(x₀) + δx·∇f + ½ δxᵀ(∇∇f)δx + …
+Eigenvalues: H is symmetric, so in principal axes δxᵀHδx = Σ λᵢ(δxᵢ)². All λ > 0 gives a minimum, all λ < 0 a maximum, mixed signs a saddle (zero eigenvalues need higher order terms, e.g. x² + y⁴).
+Example 6.2: f = 4x³ − 12xy + y² + 10y + 6. fₓ = 0 and fᵧ = 0 give y = x² and x² − 6x + 5 = 0, so (1, 1) and (5, 25). H = [[24x, −12], [−12, 2]]: at (1, 1) |H₁| = 24 and |H₂| = −96 (saddle); at (5, 25) |H₁| = 120 and |H₂| = 96 (minimum). □`,["grad","portraits"]],
+["linsys",6,"Systems of ODEs","Linear systems Ẏ = MY + F","Try Y_c = v e^{λt}: M v = λv, so eigenvalues and eigenvectors of M give the complementary function. A higher order ODE can be written as a first order system.",
+`Derivation. Ẏ_c = λv e^{λt} = M v e^{λt} for all t iff M v = λv. For n distinct eigenvalues there are n solutions.
+Particular integral. For forcing F = f₀e^{t}, try Y_p = ue^{t}, so (I − M)u = f₀, solvable when 1 is not an eigenvalue of M (Example 6.3). If the forcing e^{λt} has λ an eigenvalue, (λI − M) is singular and we try (a + bt)e^{λt}. □
+Reduction to one ODE: ÿ₁ − (a + d)ẏ₁ + (ad − bc)y₁ = bf₂ − df₁ + ḟ₁.`,["portraits","cc"]],
+["portraits",6,"Systems of ODEs","Phase portraits of 2D linear systems","Eigenvalues λ₁, λ₂ of M: opposite real signs give a saddle; both positive an unstable node; both negative a stable node; complex with Re λ < 0 a stable spiral, Re λ > 0 an unstable spiral, Re λ = 0 a centre.",
+`Solution Y = a v₁e^{λ₁t} + b v₂e^{λ₂t}. Saddle: solutions flow in along the eigenline with λ < 0 and out along λ > 0. Nodes: with |λ₁| > |λ₂| trajectories become tangent to v₁ for large t (unstable) or as t → −∞ (stable). Complex λ: Y = Cv e^{Re(λ)t}e^{i Im(λ)t} + c.c., giving spirals or closed ellipses. The rotation sense is found from Ẏ at a test point. For autonomous systems trajectories do not cross except at fixed points. □`,["linsys","nonlin"]],
+["nonlin",6,"Systems of ODEs","Non-linear systems: linearisation","At a fixed point (x₀, y₀) of ẋ = f, ẏ = g, perturb by (ξ, η): (ξ̇, η̇)ᵀ = M(ξ, η)ᵀ with M = [[fₓ, fᵧ], [gₓ, gᵧ]] evaluated there. The eigenvalues of M classify the fixed point.",
+`Example 6.4 (predator–prey): ẋ = 8x − 2x² − 2xy and ẏ = xy − y. Fixed points (0, 0), (1, 3), (4, 0). M = [[8 − 4x − 2y, −2x], [y, x − 1]].
+(0, 0): eigenvalues 8, −1, a saddle. (4, 0): eigenvalues −8, 3, a saddle. (1, 3): eigenvalues −1 ± i√5, a stable spiral (anticlockwise). Trajectories in the first quadrant spiral into (1, 3). □`,["portraits","fixed"]],
+["wave",6,"PDEs","First and second order wave equations","∂ψ/∂t − c ∂ψ/∂x = 0 has solutions constant along characteristics x = x₀ − ct; the general solution is f(x + ct), a left-moving wave. The second order wave equation has general solution f(x + ct) + g(x − ct).",
+`Method of characteristics. Along a path x(t), dψ/dt = ψ_t + ẋψ_x. Choosing ẋ = −c makes dψ/dt = 0, so ψ is constant on x = x₀ − ct and ψ = f(x₀) = f(x + ct), with f fixed by ψ(x, 0). Forced case: along ẋ = 5, dψ/dt = e^{−t}, so ψ = f(x − 5t) − e^{−t}.
+Second order: (∂ₜ − c∂ₓ)(∂ₜ + c∂ₓ)ψ = 0. Both f(x + ct) and g(x − ct) are killed by one factor, and the operator is linear, so their sum is a solution.
+Example: ψ(x, 0) = 1/(1 + x²), ψ_t(x, 0) = 0 gives f + g = 1/(1 + x²) and f − g = const, so ψ = ½[1/(1 + (x + ct)²) + 1/(1 + (x − ct)²)]. □`,["nonlin"]],
+["diffus",6,"PDEs","Diffusion equation: similarity solution","∂T/∂t = κ ∂²T/∂x². With η = x/(2√(κt)), T = Θ(η) reduces it to Θ″ + 2ηΘ′ = 0, giving Θ = C erf(η) + B.",
+`Example 6.8. Chain rule: ∂T/∂t = −(η/2t)Θ′ and ∂²T/∂x² = Θ″/(4κt), so Θ″ + 2ηΘ′ = 0. Then Θ′ = Ae^{−η²} and Θ = C erf(η) + B. Conditions: T → 0 as t → 0⁺ (η → ∞) gives C + B = 0; T(0, t) = 1 (η = 0) gives B = 1. So T = 1 − erf(x/(2√(κt))). □`,["wave"]]
+];
+const DET={
+"expo":"e^{x₁}e^{x₂} = e^{x₁+x₂}; the inverse is ln. Also aˣ = e^{x ln a}.",
+"forced1":"Warning: superposition only works for linear equations.",
+"fixed":"Autonomous: y′ = f(y). Solutions are horizontal translates; ∫ du/f(u) = t − t₀.",
+"cc":"Remark: for roots ±k use A cosh kx + B sinh kx.",
+"wronsk":"Warning: W ≡ 0 does not by itself imply linear dependence. If W(x₀) ≠ 0 for some x₀ the functions are independent.",
+"stat":"Contours near a max/min are ellipses; near a saddle they are hyperbolae.",
+"delta":"Ramp function r(x) = ∫H dx. Functions get smoother on integrating."
+};
+
+D.forEach(n=>n.push(DET[n[0]]||""));
+const by={};D.forEach(n=>by[n[0]]=n);
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
+const NW=440,GW=168,CW=156,GAP=40,PG=14,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
+const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
+const col=c=>c?"var(--c"+c+")":"var(--ink)";
+function wrap(t,w){const m=Math.floor(w/6.4);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
+const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma|Corollary|Claim|Step|Case)\b(?:[^.:]|(?<=\d)\.(?=\d)){0,28}[.:]|(?:Spanning|Independence|Existence|Uniqueness|Components|Remark|Consequence|Check|Product|Geometry|Relativity|Setting|Structure of solutions|Square case|Gaussian elimination|Real|Orthogonal|Equality|Sufficient|Necessary|Necessary and sufficient|Lorentz group|General form|Groups|Active vs passive|Determinant|Rotation|Reflection|Dilation|Shear|R²|R³|In R²|Example|Examples|Method|Recipe|Algorithm|Uses|Caution|Powers|Definition|Properties|Rules)\b[^.:]{0,25}[.:])/;
+const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
+function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
+ if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
+function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
+ x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p;
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(rest))}else r.textContent=p;
+  if(!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest))r.className="eq";d.appendChild(r)}));return d}
+const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
+const tools=document.createElement("div");tools.className="tools";
+[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
+cv.appendChild(tools);
+function sel(id){
+ for(const k in nodes)nodes[k].classList.remove("on","nb");
+ nodes[id].classList.add("on");by[id][6].forEach(l=>nodes[l]&&nodes[l].classList.add("nb"));
+ svg.classList.add("sel");
+ gL.querySelectorAll(".lk").forEach(p=>p.classList.toggle("hl",p.dataset.a===id||p.dataset.b===id));
+}
+function build(){
+ const sl=cv.scrollLeft,st=cv.scrollTop;if(svg)svg.remove();
+ const mz=document.createElement("div");mz.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0";document.body.appendChild(mz);
+ const cards={};
+ D.forEach(n=>{const d=document.createElement("div");d.className="card"+(open.has(n[0])?" open":"");d.style.setProperty("--col",col(n[1]));
+  d.setAttribute("tabindex","0");d.setAttribute("role","button");d.setAttribute("aria-expanded",open.has(n[0]));
+  const h=document.createElement("h5");h.textContent=n[3];d.appendChild(h);
+  const b=document.createElement("div");b.className="body";
+  (n[7]?[["div",n[4],"st"],["h6","Key facts and examples"],["div",n[7],"dt"],["h6","Proof"],["pre",n[5],"pr"]]:[["div",n[4],"st"],["h6","Proof"],["pre",n[5],"pr"]]).forEach(([t,x,c])=>{const f=t==="pre"||c==="dt";const k=f?fmt(x,c):document.createElement(t);if(!f){k.textContent=x;if(c)k.className=c}b.appendChild(k)});
+  d.appendChild(b);
+  const tg=()=>{open.has(n[0])?open.delete(n[0]):open.add(n[0]);selId=n[0];build()};
+  d.onclick=tg;d.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg()}};
+  mz.appendChild(d);cards[n[0]]=d});
+ const items={},edges=[];let Hm=0;
+ [[-1,[1,2,3,4]],[1,[5,6]]].forEach(([dir,chs])=>{
+  let y=40;
+  chs.forEach(c=>{
+   const gs=[];
+   D.filter(n=>n[1]===c).forEach(n=>{let g=gs.find(x=>x.name===n[2]);if(!g)gs.push(g={name:n[2],ids:[]});g.ids.push(n[0])});
+   const gl=[];
+   gs.forEach((g,gi)=>{
+    g.ids.forEach(id=>{const h=cards[id].offsetHeight;items[id]={id,x:cx+dir*OFF.n,y:y+h/2,w:NW,h,c,dir,k:"n"};y+=h+PG});
+    const a=items[g.ids[0]].y,b=items[g.ids[g.ids.length-1]].y,gid="g"+c+gi;
+    items[gid]={id:gid,t:g.name,x:cx+dir*OFF.g,y:(a+b)/2,w:GW,h:32,c,dir,k:"g"};
+    g.ids.forEach(id=>edges.push([gid,id]));gl.push(gid)});
+   const cid="c"+c;
+   items[cid]={id:cid,t:c+". "+CH[c-1],x:cx+dir*OFF.c,y:(items[gl[0]].y+items[gl[gl.length-1]].y)/2,w:CW,h:46,c,dir,k:"c"};
+   gl.forEach(g=>edges.push([cid,g]));edges.push(["root",cid]);
+   y+=GAP});
+  Hm=Math.max(Hm,y)});
+ const H=Hm+20;
+ items.root={id:"root",t:"Differential Equations",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
+ svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
+ cv.appendChild(svg);svg.style.width=W*s+"px";
+ const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
+ edges.forEach(([a,b])=>{
+  const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
+  const el=e("path",{d:`M${sx},${p.y} C${m},${p.y} ${m},${q.y} ${tx},${q.y}`,class:"te"},gE);el.style.stroke=col(q.c)});
+ const seen={};
+ D.forEach(n=>n[6].forEach(l=>{
+  const k=[n[0],l].sort().join("|");if(seen[k])return;seen[k]=1;
+  const a=items[n[0]],b=items[l];let d;
+  if(a.dir===b.dir){const o=a.dir,ax=a.x+o*NW/2,bx=b.x+o*NW/2,k2=30+Math.min(Math.abs(a.y-b.y)*.12,160);
+   d=`M${ax},${a.y} C${ax+o*k2},${a.y} ${bx+o*k2},${b.y} ${bx},${b.y}`}
+  else{const ax=a.x-a.dir*NW/2,bx=b.x-b.dir*NW/2;d=`M${ax},${a.y} C${cx},${a.y} ${cx},${b.y} ${bx},${b.y}`}
+  const p=e("path",{d,class:"lk"},gL);p.dataset.a=n[0];p.dataset.b=l}));
+ nodes={};
+ for(const id in items){
+  const it=items[id];
+  if(it.k==="n"){
+   const fo=e("foreignObject",{x:it.x-NW/2,y:it.y-it.h/2,width:NW,height:it.h+6},gN);fo.style.overflow="visible";
+   fo.appendChild(cards[id]);nodes[id]=cards[id];continue}
+  const g=e("g",{},gN),solid=it.k==="c"||it.k==="r";
+  const r=e("rect",{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:it.k==="g"?16:8,"stroke-width":2},g);
+  r.style.fill=it.k==="r"?"var(--ink)":solid?col(it.c):"var(--panel)";r.style.stroke=it.k==="r"?"var(--ink)":col(it.c);
+  const ls=wrap(it.t,it.w),t=e("text",{"text-anchor":"middle","font-size":13,"font-weight":solid?700:600},g);
+  ls.forEach((l,i)=>{const ts=e("tspan",{x:it.x,y:it.y-(ls.length-1)*7.5+4.5+i*15},t);ts.textContent=l;if(solid)ts.style.fill=it.k==="r"?"var(--bg)":"#10131a"});
+ }
+ mz.remove();
+ cv.scrollLeft=sl;cv.scrollTop=st;
+ if(selId)sel(selId);
+}
+build();zoom(s);
+requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
+})();
+</script>
+</body></html>

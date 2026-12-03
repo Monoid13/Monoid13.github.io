@@ -97,7 +97,7 @@ window.SITE = {
       {
         "name": "Mindmaps",
         "key": "mindmaps",
-        "courses": "Groups, Numbers and Sets, Vectors and Matrices"
+        "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations"
       },
       {
         "name": "Definitions",
@@ -110,7 +110,7 @@ window.SITE = {
         "course": "Groups",
         "part": "mindmaps",
         "title": "Mindmap with proofs",
-        "file": "notes/Groups_ mindmap with proofs.html",
+        "file": "notes/Groups_ mindmap with proofs.html?v=2",
         "standalone": true
       },
       {
@@ -122,7 +122,7 @@ window.SITE = {
         "course": "Numbers and Sets",
         "part": "mindmaps",
         "title": "Mindmap with proofs",
-        "file": "notes/Numbers and Sets_ mindmap with proofs.html",
+        "file": "notes/Numbers and Sets_ mindmap with proofs.html?v=2",
         "standalone": true
       },
       {
@@ -152,7 +152,14 @@ window.SITE = {
         "course": "Vectors and Matrices",
         "part": "mindmaps",
         "title": "Mindmap with proofs",
-        "file": "notes/Vectors and Matrices_ mindmap with proofs.html",
+        "file": "notes/Vectors and Matrices_ mindmap with proofs.html?v=2",
+        "standalone": true
+      },
+      {
+        "course": "Differential Equations",
+        "part": "mindmaps",
+        "title": "Mindmap with proofs",
+        "file": "notes/Differential Equations_ mindmap with proofs.html?v=2",
         "standalone": true
       }
     ]

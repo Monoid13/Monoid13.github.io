@@ -42,7 +42,7 @@ header p{margin:0;color:var(--mute);max-width:70ch}
  .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
 }
 @media (max-width:640px){.map{grid-template-columns:1fr}}
-.canvas{position:relative;overflow:auto;height:calc(100vh - 170px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.canvas{position:relative;overflow:auto;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
 .tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
 .canvas svg{display:block;margin-top:-46px}
@@ -52,7 +52,7 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 .lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
 .sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
 .te{fill:none;stroke-width:2;stroke-opacity:.7}
-@media (max-width:1000px){.canvas{height:52vh;min-height:300px}}
+@media (max-width:1000px){.canvas{height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:380px}}
 .drawer{display:none!important}
 .layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
 .card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
@@ -77,13 +77,6 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 <body>
 <header>
 <h1>Vectors and Matrices: mindmap with proofs</h1>
-<p>Based on the Part 1A notes (Michaelmas 2025). Solid lines show the chapter structure. Dashed curves link related results across the notes. Click any node to open its statement and full proof inside it, and click again to close it. The nodes it connects to light up; scroll and zoom to move around.</p>
-<div class="flow" aria-label="Chapter order">
-<span class="s" style="background:var(--c1)">1 Complex numbers</span><i>→</i>
-<span class="s" style="background:var(--c2)">2 Vectors</span><i>→</i>
-<span class="s" style="background:var(--c3)">3 Matrices</span><i>→</i>
-<span class="s" style="background:var(--c4)">4 Eigenvalues</span>
-</div>
 </header>
 <div class="layout"><div class="map" id="map" style="display:none"></div><div class="canvas" id="canvas"></div>
 <aside class="drawer" id="drawer" aria-live="polite"><p class="empty">Select a node to read its proof.</p></aside></div>
