@@ -109,7 +109,7 @@ window.SITE = {
       {
         "course": "Numbers and Sets",
         "title": "Mindmap with proofs",
-        "file": "notes/numbers-and-sets-mindmap.html",
+        "file": "notes/Numbers and Sets_ mindmap with proofs.html",
         "standalone": true
       },
       {
@@ -138,7 +138,7 @@ window.SITE = {
       {
         "course": "Vectors and Matrices",
         "title": "Mindmap with proofs",
-        "file": "notes/vectors-and-matrices-mindmap.html",
+        "file": "notes/Vectors and Matrices_ mindmap with proofs.html",
         "standalone": true
       }
     ]
