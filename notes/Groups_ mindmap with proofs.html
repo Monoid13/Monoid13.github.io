@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groups: mindmap with proofs</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1d21;--mute:#62656e;--line:#d8d9de;--c1:#2f7fd6;--c2:#7a62d9;--c3:#d6487f;--c4:#1f9d6e;--c5:#e0a030;--c6:#2aa6c0;--c7:#8fb339;--c8:#d0583a;--c9:#a35fb5;--c10:#7d8794;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a;--c8:#f08c6a;--c9:#cf9be0;--c10:#aab3c0}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a;--c8:#f08c6a;--c9:#cf9be0;--c10:#aab3c0}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
+header{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.flow span.s{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#10131a}
+.flow i{color:var(--mute);font-style:normal}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:12px 24px 28px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.panel h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--col)}
+.grp{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--col)}
+.grp h3{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--col);background:color-mix(in srgb,var(--col) 14%,var(--panel));border-radius:8px;padding:5px 10px}
+.chip:hover{background:color-mix(in srgb,var(--col) 26%,var(--panel))}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.on{background:var(--col);color:#10131a;font-weight:600}
+.chip.linked{outline:2px dashed var(--ink);outline-offset:1px}
+.drawer{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 28px);overflow-y:auto}
+.drawer .tag{font-size:12px;color:var(--mute)}
+.drawer h2{font-size:18px;margin:2px 0 8px;line-height:1.25}
+.drawer .sum{margin:0 0 12px}
+.drawer h4{font-size:12.5px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.proof{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0;border-left:3px solid var(--col);padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.empty{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding-bottom:58vh}
+ .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+}
+@media (max-width:640px){.map{grid-template-columns:1fr}}
+.canvas{position:relative;overflow:auto;height:calc(100vh - 170px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
+.tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.canvas svg{display:block;margin-top:-46px}
+.canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
+.nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
+.lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
+.sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
+.te{fill:none;stroke-width:2;stroke-opacity:.7}
+@media (max-width:1000px){.canvas{height:52vh;min-height:300px}}
+.drawer{display:none!important}
+.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
+.card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
+.card h5{margin:0 0 4px;font-size:13.5px}
+.card .st{color:var(--mute);margin:0 0 6px;font-size:11.5px}
+.card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
+.card.on{border-width:4px}.card.nb{border-style:dashed}
+.card .body{display:none}.card.open .body{display:block}
+.card h5{display:flex;gap:6px;align-items:baseline;font-size:13px}
+.card h5:before{content:"\25B8";color:var(--col);flex:none}
+.card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
+.card:not(.open){padding:7px 12px}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card h6{margin:10px 0 4px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.card .dt{white-space:pre-wrap;font-size:12px;line-height:1.5}
+.card .pf p{margin:0 0 7px;line-height:1.65}
+.card .pf.pr{border-left:3px solid var(--col);padding-left:11px;font:13px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.card .pf.dt{font-size:12.5px}
+.card .pf b{color:var(--col);font-weight:700}
+.card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
+</style></head>
+<body>
+<header>
+<h1>Groups: mindmap with proofs</h1>
+<p>Based on the Part 1A notes “Groups”. Solid lines show the chapter structure and dashed curves link related results. Click any node to open its key facts and full proof inside it, and click again to close it. The nodes it connects to light up; scroll and zoom to move around.</p>
+<div class="flow" aria-label="Chapter order"><span class="s" style="background:var(--c1)">1 Intro</span><i>→</i><span class="s" style="background:var(--c2)">2 Homomorphisms</span><i>→</i><span class="s" style="background:var(--c3)">3 Lagrange</span><i>→</i><span class="s" style="background:var(--c4)">4 Actions</span><i>→</i><span class="s" style="background:var(--c5)">5 Möbius</span><i>→</i><span class="s" style="background:var(--c6)">6 Small groups</span><i>→</i><span class="s" style="background:var(--c7)">7 Quotients</span><i>→</i><span class="s" style="background:var(--c8)">8 Permutations</span><i>→</i><span class="s" style="background:var(--c9)">9 Matrix groups</span><i>→</i><span class="s" style="background:var(--c10)">10 Platonic solids</span></div>
+</header>
+<div class="layout"><div class="canvas" id="canvas"></div></div>
+<script>
+const CH=["Introduction to Groups","Homomorphisms","Lagrange’s Theorem","Group Actions","The Möbius Group","Small Finite Groups","Quotient Groups","Permutations","Matrix Groups","Platonic Solids"];
+const D=[
+["axioms",1,"Definition and basics","Group axioms and first consequences","A group (G, ·, e) has closure, associativity, a right identity and right inverses. From these: right inverses and identities are also left, both are unique, and (ab)⁻¹ = b⁻¹a⁻¹.",
+`Prop 1.1(i): if a·b = e then b·a = e.
+Proof. b = b·e = b·(a·b) = (b·a)·b. Take c with b·c = e. Then e = b·c = ((b·a)·b)·c = (b·a)·(b·c) = (b·a)·e = b·a. □
+(ii): e·a = (a·b)·a = a·(b·a) = a·e = a, so e is a left identity too.
+(iii) Uniqueness of inverses: if a·b = e = a·b′ then b′ = e·b′ = (b·a)·b′ = b·(a·b′) = b·e = b. □
+(iv) If a·e′ = a, take b with b·a = e. Then e′ = e·e′ = (b·a)·e′ = b·(a·e′) = b·a = e. □
+Inverse of a product: (a·b)·(b⁻¹·a⁻¹) = a·(b·b⁻¹)·a⁻¹ = e.`,["sym","subgp"]],
+["sym",1,"Definition and basics","Symmetric groups Sym(X)","Sym(X) is the set of bijections X → X under composition. |Sₙ| = n!.",
+`Lemma 1.3: composition is associative. ((h∘g)∘f)(w) = h(g(f(w))) = (h∘(g∘f))(w).
+Prop 1.4: (Sym(X), ∘, id) is a group.
+Proof. Closure: a composite of bijections is a bijection. Associativity: Lemma 1.3. Identity: id_X. Inverses: exist by bijectivity. Note (f∘g)⁻¹ = g⁻¹∘f⁻¹. □`,["axioms","action"]],
+["subgp",1,"Subgroups","Subgroups, and subgroups of Z","H ≤ G if e ∈ H and H is closed under products and inverses (associativity is inherited). The subgroups of Z are exactly nZ.",
+`Prop 1.5: if H ≤ Z then H = nZ for some n ≥ 0.
+Proof. If H = {0}, then H = 0Z. Otherwise H contains a positive element (use inverses); let n be the least positive element. By closure nZ ⊆ H. Suppose x ∈ H ∖ nZ. By the division algorithm x = nq + r with 0 < r < n. Then r = x − nq ∈ H, contradicting minimality of n. So H = nZ. □`,["isometry","lagrange"]],
+["isometry",1,"Isometries and dihedral groups","Isometries and the three point lemma","Isom(X) is a subgroup of Sym(X). An isometry fixing three non-collinear points is the identity.",
+`Prop 1.6: Isom(X) ≤ Sym(X).
+Proof. id preserves distance. If f, g are isometries, |fg(x) − fg(y)| = |g(x) − g(y)| = |x − y|. For the inverse, |f⁻¹(x) − f⁻¹(y)| = |f(f⁻¹x) − f(f⁻¹y)| = |x − y|. □
+Lemma 1.7 (Kite): if |y₁ − x₁| = |y₂ − x₁| and |y₁ − x₂| = |y₂ − x₂| then x₂ − x₁ ⊥ y₂ − y₁.
+Lemma 1.8: if f fixes non-collinear x₁, x₂, x₃ then f = id.
+Proof. Suppose f(y) ≠ y. Then |f(y) − xᵢ| = |f(y) − f(xᵢ)| = |y − xᵢ| for each i. By the Kite Lemma both x₂ − x₁ and x₃ − x₁ are perpendicular to the non-zero vector f(y) − y, so x₁, x₂, x₃ are collinear, a contradiction. □`,["dihedral"]],
+["dihedral",1,"Isometries and dihedral groups","Dihedral group D₂ₙ: |D₂ₙ| = 2n","D₂ₙ = Isom of the regular n-gon = {e, r, …, rⁿ⁻¹, s, rs, …, rⁿ⁻¹s}, with r the rotation by 2π/n, s reflection in the real axis, and dihedral relation sr = r⁻¹s.",
+`Theorem 1.9. Proof. r and s are isometries preserving the vertices, so all rᵏ, rᵏs lie in D₂ₙ. Let f ∈ D₂ₙ and x = 1, y = e^{2πi/n}, z = e^{−2πi/n}. Then f(x) = e^{2πik/n}, so r⁻ᵏf fixes x and sends y, z to adjacent vertices of x.
+Case 1: r⁻ᵏf fixes y and z. By the three point lemma r⁻ᵏf = id, so f = rᵏ.
+Case 2: r⁻ᵏf swaps y and z. Then s⁻¹r⁻ᵏf fixes x, y, z, so f = rᵏs.
+Distinctness: rᵏ = rˡ forces k = l (compare images of 1); rᵏ = s would force k = 0 and s = id, which is false; and rᵏs = rˡs reduces to rᵏ = rˡ. So |D₂ₙ| = 2n. □
+Lemma 1.10: sr = r⁻¹s. Both sides agree on the non-collinear points 1, y, z.`,["isometry","dihpres"]],
+
+["hom",2,"Homomorphisms and isomorphisms","Homomorphisms, kernel and image","φ(gg′) = φ(g)φ(g′). Then φ(e) = e, φ(g⁻¹) = φ(g)⁻¹, im φ ≤ H, ker φ ≤ G, and φ is injective iff ker φ = {e}.",
+`Prop 2.1: φ(e)φ(e) = φ(e·e) = φ(e), so φ(e) = e by uniqueness of identity. And φ(g)φ(g⁻¹) = φ(e) = e gives φ(g⁻¹) = φ(g)⁻¹.
+Prop 2.3: im φ and ker φ contain e, are closed under products (φ(g₁g₂) = φ(g₁)φ(g₂)) and inverses (Prop 2.1), so both are subgroups.
+Prop 2.4(ii): (⇒) ker φ = φ⁻¹({e}) has at most one element and contains e. (⇐) If φ(g₁) = φ(g₂) then φ(g₁g₂⁻¹) = e, so g₁g₂⁻¹ = e and g₁ = g₂. □`,["iso","iso1"]],
+["iso",2,"Homomorphisms and isomorphisms","Isomorphisms; ≅ is an equivalence relation","An isomorphism is a bijective homomorphism. Examples: Zₙ ≅ Cₙ via k ↦ e^{2πik/n}, and exp: (R, +) ≅ (R>0, ×).",
+`Prop 2.2(i): if φ is an isomorphism, so is φ⁻¹. For h₁ = φ(g₁), h₂ = φ(g₂): φ⁻¹(h₁)φ⁻¹(h₂) = g₁g₂ = φ⁻¹(φ(g₁g₂)) = φ⁻¹(h₁h₂).
+(ii) A composite of homomorphisms is one: ψφ(g₁g₂) = ψ(φ(g₁)φ(g₂)) = ψφ(g₁)·ψφ(g₂).
+(iii) Reflexive via id, symmetric via (i), transitive via (ii) and composition of bijections, so ≅ is an equivalence relation. □`,["hom","cyclic"]],
+["cyclic",2,"Cyclic groups and D₂ₙ","Cyclic groups are Cₙ or Z","G is cyclic if G = ⟨g⟩. Every cyclic group is isomorphic to Cₙ for some n, or to Z. The order of g is |⟨g⟩|.",
+`Theorem 2.6. Proof. Let S = {k > 0 : gᵏ = e}.
+Case 1: S = ∅. Define φ: Z → G, k ↦ gᵏ. It is a homomorphism (gᵏ⁺ˡ = gᵏgˡ) and surjective. If k ∈ ker φ with k ≠ 0, we may take k > 0, so k ∈ S, a contradiction. So ker φ = {0} and G ≅ Z.
+Case 2: n = min S. Define φ: Zₙ → G, k ↦ gᵏ. It is a homomorphism since gⁿ = e. Surjective: gᵏ = gⁿᵠ⁺ʳ = gʳ. Injective: if gᵏ = e with 0 < k < n then k ∈ S, contradicting minimality. So G ≅ Zₙ ≅ Cₙ. □`,["iso","lagrange"]],
+["dihpres",2,"Cyclic groups and D₂ₙ","Recognising D₂ₙ from a presentation","If G = ⟨a, b⟩ with aⁿ = e, b² = e, ab = ba⁻¹ and |G| = 2n, then G ≅ D₂ₙ.",
+`Lemma 2.7: φ(rᵏ) = aᵏ, φ(rᵏs) = aᵏb defines a homomorphism D₂ₙ → G. Check the four cases rᵏ·rˡ, rᵏ·rˡs, rᵏs·rˡ, rᵏs·rˡs using baˡ = a⁻ˡb and b² = e. For example aᵏb·aˡb = aᵏ⁻ˡb² = aᵏ⁻ˡ = φ(rᵏ⁻ˡ).
+Prop 2.8. Proof. a, b ∈ im φ so G = ⟨a, b⟩ ≤ im φ ≤ G, so φ is surjective. A surjection between finite sets of equal size 2n is a bijection, so φ is an isomorphism. □`,["dihedral","order6"]],
+
+["cosets",3,"Cosets","Cosets partition G","The left coset gH = {gh : h ∈ H}. Left cosets partition G, and every coset is in bijection with H. The index |G : H| is the number of cosets.",
+`Lemma 3.2. Proof. Cover: g = ge ∈ gH. No overlap: suppose k = g₁h₁ = g₂h₂. Then g₁ = g₂h₂h₁⁻¹ ∈ g₂H, and for any h, g₁h = g₂(h₂h₁⁻¹h) ∈ g₂H. So g₁H ⊆ g₂H and by symmetry g₁H = g₂H. □
+Lemma 3.3: H → gH, h ↦ gh has inverse gh ↦ g⁻¹(gh) = h, so all cosets have size |H|.`,["lagrange","orbstab"]],
+["lagrange",3,"Lagrange","Lagrange’s Theorem and corollaries","If |G| < ∞ and H ≤ G then |G| = |G : H|·|H|. Hence o(g) divides |G|, g^{|G|} = e, and a group of prime order is cyclic.",
+`Theorem 3.4. Proof. The cosets partition G and each has size |H|, so |G| = Σ_{gH ∈ G/H} |gH| = |G : H||H|. □
+Cor 3.4.1: o(g) = |⟨g⟩| divides |G|.
+Cor 3.4.2: |G| = k·o(g), so g^{|G|} = (g^{o(g)})ᵏ = e.
+Cor 3.4.3: if |G| is prime and g ≠ e then o(g) | |G| forces o(g) = |G|, so ⟨g⟩ = G and G is cyclic. □`,["cosets","eulerfermat","order4","cauchy"]],
+["eulerfermat",3,"Lagrange","Fermat–Euler theorem","Z×ₙ = {x ∈ Zₙ : hcf(x, n) = 1} is a group under multiplication mod n, of order φ(n).",
+`Theorem 3.5. If hcf(x, n) = 1 then x^{φ(n)} ≡ 1 (mod n).
+Proof. x has an inverse mod n iff xy + mn = 1 is solvable iff hcf(x, n) = 1, so Z×ₙ is a group of order φ(n). By Cor 3.4.2, x^{|Z×ₙ|} = 1 in Z×ₙ, i.e. x^{φ(n)} ≡ 1 (mod n). □`,["lagrange"]],
+
+["action",4,"Actions","Actions are homomorphisms to Sym(X); Cayley","An action has ex = x and (gh)x = g(hx). It is the same as a homomorphism G → Sym(X). Cayley: every group embeds in Sym(G).",
+`Theorem 4.1. Proof. (⇒) t_g: x ↦ gx has inverse t_{g⁻¹}, since g⁻¹(gx) = (g⁻¹g)x = ex = x, so t_g ∈ Sym(X). Also (t_g∘t_h)(x) = g(hx) = (gh)x = t_{gh}(x), so g ↦ t_g is a homomorphism. (⇐) Given φ, define gx = φ(g)(x). Then ex = id(x) = x and (gh)x = φ(g)(φ(h)(x)) = g(hx). □
+Theorem 4.2 (Cayley). Let G act on itself by gγ = gγ, giving φ: G → Sym(G). If g ∈ ker φ then g = g·e = φ(g)(e) = id(e) = e. So φ is injective and G ≅ im φ ≤ Sym(G). □`,["sym","orbstab"]],
+["orbstab",4,"Orbits and stabilisers","Orbit–Stabiliser Theorem","Gx is the orbit, Stab(x) = {g : gx = x} ≤ G. Orbits partition X, and gStab(x) ↦ gx is a bijection G/Stab(x) → Gx, so |G| = |Gx||Stab(x)|.",
+`Theorem 4.4. Proof. Let S = Stab(x) and Φ(gS) = gx.
+Well defined: if g₁ = g₂s with s ∈ S then g₁x = g₂(sx) = g₂x.
+Surjective: by definition of the orbit.
+Injective: if g₁x = g₂x then s = g₂⁻¹g₁ satisfies sx = g₂⁻¹(g₁x) = g₂⁻¹(g₂x) = x, so s ∈ S and g₁ ∈ g₂S, hence g₁S = g₂S. □
+Cor 4.4.1: with Lagrange, |G| = |Gx||Stab(x)|.`,["cosets","cauchy","conj","cube"]],
+["cauchy",4,"Orbits and stabilisers","Cauchy’s Theorem","If a prime p divides |G| then G has an element of order p.",
+`Theorem 4.5. Proof. Let X = {(g₁, …, g_p) : g₁⋯g_p = e}. Then |X| = |G|^{p−1}, since g_p is forced. Cp = ⟨t⟩ acts by cycling the tuple (the product stays e since ab = e ⇒ ba = e).
+Orbits have size 1 or p (orbit–stabiliser, p prime). If l orbits have size 1, then |G|^{p−1} = l + p(k − l), so p | l.
+(e, …, e) is a fixed tuple, so l > 0, hence l ≥ p ≥ 2. So some (g, …, g) ∈ X with g ≠ e, i.e. gᵖ = e, and o(g) = p. □`,["lagrange","orbstab","order6"]],
+["conj",4,"Conjugation","Conjugacy classes and centralisers","G acts on itself by gγ = gγg⁻¹. Orbits are conjugacy classes ccl(g), stabilisers are centralisers C_G(g), so conjugacy classes partition G and |G| = |ccl(g)||C_G(g)|.",
+`Prop 4.6: e·γ = γ and (gh)γ(gh)⁻¹ = g(hγh⁻¹)g⁻¹, so this is an action.
+Prop 4.7: C_G(g) is the stabiliser of g, so it is a subgroup. Directly: e ∈ C(g); if aga⁻¹ = g = bgb⁻¹ then (ab)g(ab)⁻¹ = a(bgb⁻¹)a⁻¹ = g; and a⁻¹ga = a⁻¹(aga⁻¹)a = g.
+The centre Z(G) = ⋂ C_G(g) is a subgroup.`,["orbstab","conjSn"]],
+
+["mobius",5,"The group M","Möbius transformations form a group","μ(z) = (az + b)/(cz + d) with ad − bc ≠ 0, acting on C∞ = C ∪ {∞}. Composition matches multiplication of 2×2 matrices.",
+`Prop 5.1: μ₁∘μ₂ has coefficients a′ = a₁a₂ + b₁c₂, b′ = a₁b₂ + b₁d₂, c′ = c₁a₂ + d₁c₂, d′ = c₁b₂ + d₁d₂ (the matrix product) and a′d′ − b′c′ = (a₁d₁ − b₁c₁)(a₂d₂ − b₂c₂) ≠ 0.
+Theorem 5.2. Proof. Closure: Prop 5.1. Associativity: composition. Identity: (1·z + 0)/(0·z + 1). Inverse of (az + b)/(cz + d) is (dz − b)/(−cz + a), since the composite has matrix (ad − bc)I. □`,["fixed","gl"]],
+["fixed",5,"Fixed points and generators","Fixed points, triple transitivity, cross ratio","A non-identity Möbius map fixes at most 2 points and at least 1. M acts sharply triple transitively. The cross ratio is [z₁, z₂, z₃, z₄] = α(z₄) = (z₄ − z₁)(z₂ − z₃)/((z₄ − z₃)(z₂ − z₁)).",
+`Lemma 5.3: if μ fixes three distinct points then μ = id.
+Proof. If one point is ∞ then c = 0, and (a − d)w + b = 0 has two roots, so a = d and b = 0. Otherwise each fixed point satisfies cw² + (d − a)w − b = 0, a quadratic with three roots, so c = b = 0 and a = d. □
+Prop 5.4: if c = 0 then ∞ is fixed; otherwise cz² + (d − a)z − b = 0 has a root.
+Lemma 5.5: α(z) = ((z − z₁)/(z − z₃))·((z₂ − z₃)/(z₂ − z₁)) sends z₁, z₂, z₃ to 0, 1, ∞. Similarly β for the wᵢ, and β⁻¹α works. It is unique by Lemma 5.3.`,["mobius","mobgen"]],
+["mobgen",5,"Fixed points and generators","Generating set","M is generated by dilations z ↦ az, translations z ↦ z + b and inversion z ↦ 1/z.",
+`Prop 5.6. Proof. Let μ ∈ M and zᵢ = μ(0), μ(1), μ(∞). Step 1: μ₁(z) = 1/(z + b) with b = −z₃ sends z₃ to ∞. Step 2: translate by −z₁′ so z₁′ ↦ 0 and ∞ ↦ ∞. Step 3: dilate by 1/z₂″ so z₂″ ↦ 1. The composite μ̃ sends z₁, z₂, z₃ to 0, 1, ∞, so μ̃⁻¹ and μ agree on three points and are equal by Lemma 5.3. □`,["fixed","circles"]],
+["circles",5,"Circles","Möbius maps preserve circles","A circle in C∞ is a Euclidean circle or a line together with ∞. Möbius maps send circles to circles, and four points are concyclic iff their cross ratio is real.",
+`Theorem 5.7. Proof. Dilations and translations clearly preserve circles and lines, so it suffices to check γ(z) = 1/z. A circle |z − c| = r becomes (|c|² − r²)|z|² − cz̄ − c̄z + 1 = 0. If |c| = r this is a line (through the image of 0, since γ(0) = ∞); otherwise it is a circle. A line |z − a| = |z − b| likewise becomes a circle through 0, or a line through 0 when |a| = |b|. □
+Cor 5.7.1. Proof. Let α send z₁, z₂, z₃ to 0, 1, ∞. The z₁…z₄ lie on a circle iff 0, 1, ∞, α(z₄) do, and the only circle through 0, 1, ∞ is R ∪ {∞}, so iff α(z₄) ∈ R. □`,["mobgen"]],
+
+["dprod",6,"Direct products","Direct product theorem","If H₁, H₂ ≤ G with H₁ ∩ H₂ = {e}, commuting elements and G = H₁H₂ then G ≅ H₁ × H₂. If H₁ ∩ H₂ = {e} then |H₁H₂| = |H₁||H₂|.",
+`Theorem 6.1. Proof. Φ(h₁, h₂) = h₁h₂ is a homomorphism because h₁h₂h₁′h₂′ = h₁h₁′h₂h₂′. It is surjective as G = H₁H₂. If h₁h₂ = e then h₁ = h₂⁻¹ ∈ H₁ ∩ H₂ = {e}, so ker Φ is trivial. □
+Lemma 6.2: if h₁h₂ = h₁′h₂′ then (h₁′)⁻¹h₁ = h₂′h₂⁻¹ ∈ H₁ ∩ H₂ = {e}, so the pair is unique and |H₁H₂| = |H₁||H₂|.
+Cor 6.2.1: if |H₁||H₂| = |G| then H₁ ∩ H₂ = {e} gives G = H₁H₂.`,["order4","lagrange"]],
+["order4",6,"Small groups","Orders 1–4 and the Chinese remainder theorem","Order 1: trivial. Prime order p: Cₚ. Order 4: C₄ or K₄ = C₂ × C₂. If hcf(m, n) = 1 then Cₘ × Cₙ ≅ Cₘₙ.",
+`Lemma 6.3. Proof. Elements have order 1, 2 or 4. If some g has order 4, G = C₄. Otherwise take a ≠ b of order 2. ⟨a⟩ ∩ ⟨b⟩ = {e}, |⟨a⟩||⟨b⟩| = 4, so G = ⟨a⟩⟨b⟩; and (ab)² = e gives abab = e, so ab = ba. By Theorem 6.1, G ≅ C₂ × C₂. □
+Theorem 6.4 (CRT). Let Cₘₙ = ⟨g⟩, H₁ = ⟨gⁿ⟩ ≅ Cₘ and H₂ = ⟨gᵐ⟩ ≅ Cₙ. gᵏ ∈ H₁ ∩ H₂ iff n | k and m | k iff mn | k, so the intersection is trivial. Cₘₙ is abelian and |H₁||H₂| = mn, so Cₘₙ ≅ Cₘ × Cₙ. □`,["dprod","order6"]],
+["order6",6,"Small groups","Order 6: C₆ or D₆","Every group of order 6 is cyclic or dihedral (≅ S₃).",
+`Lemma 6.5. Proof. By Cauchy there are r of order 3 and s of order 2. ⟨r⟩ has index 2 and s ∉ ⟨r⟩, so s⟨r⟩ = G ∖ ⟨r⟩ = ⟨r⟩s, giving sr = rⁱs for some i.
+Case 1: i = 0 gives r = e, a contradiction.
+Case 2: i = 1 gives sr = rs; by the direct product theorem and CRT, G ≅ C₃ × C₂ ≅ C₆.
+Case 3: i = 2 gives sr = r⁻¹s, the dihedral relation, so G ≅ D₆ by Prop 2.8. □`,["cauchy","dihpres","order8"]],
+["order8",6,"Small groups","Order 8: five groups","C₈, C₄ × C₂, C₂³, D₈ and the quaternion group Q₈ = {±1, ±i, ±j, ±k}. Q₈ has i² = j² = k² = ijk = −1 and a unique element of order 2.",
+`Lemma 6.6 (sketch of the classification). The five are pairwise non-isomorphic: D₈ is non-abelian with 5 elements of order 2; Q₈ is non-abelian with one; C₈ has an element of order 8; C₄ × C₂ has an element of order 4 but C₂³ does not.
+Existence: if all non-trivial elements have order 2, G ≅ C₂³ by two applications of Theorem 6.1. Otherwise take a of order 4 and b ∉ ⟨a⟩. Index 2 gives ba = aⁱb, and conjugation preserves order, so i = 1 or 3, and b² ∈ ⟨a⟩ with b² = e or a².
+(i = 1, b² = e) gives C₄ × C₂. (i = 3, b² = e) gives D₈. (i = 1, b² = a²) gives C₄ × C₂ via ab of order 2. (i = 3, b² = a²) gives Q₈ via i ↦ a, j ↦ b. □`,["order6","dihpres"]],
+
+["normal",7,"Normal subgroups","Normal subgroups","H ◁ G if ghg⁻¹ ∈ H for all g, h. Equivalently gH = Hg for all g. Kernels are normal, subgroups of index 2 are normal, and every subgroup of an abelian group is normal.",
+`Lemma 7.1. Proof. (⇒) gh = (ghg⁻¹)g ∈ Hg and hg = g(g⁻¹hg) ∈ gH, so gH = Hg. (⇐) gh ∈ gH = Hg means gh = h′g, so ghg⁻¹ = h′ ∈ H. □
+Examples: ⟨r⟩ ◁ D₂ₙ since s rᵏ s⁻¹ = r⁻ᵏ, but ⟨s⟩ is not normal since rsr⁻¹ = sr⁻² ∉ ⟨s⟩. For a kernel, φ(ghg⁻¹) = φ(g)φ(g)⁻¹ = e. If |G : H| = 2 then gH = G ∖ H = Hg.`,["quotient","conj"]],
+["quotient",7,"Quotient groups","Quotient groups G/H","If H ◁ G then G/H is a group with (g₁H)(g₂H) = g₁g₂H. For example Z/nZ ≅ Cₙ and D₂ₙ/Cₙ ≅ C₂.",
+`Theorem 7.2. Proof. Well defined: if g₁H = g₁′H and g₂H = g₂′H then g₁ = g₁′h₁ and g₂ = h₂g₂′ (using Hg₂′ = g₂′H), so g₁g₂ = g₁′(h₁h₂)g₂′ = g₁′g₂′h₃ ∈ g₁′g₂′H. Associativity is inherited, the identity is H, and (gH)⁻¹ = g⁻¹H. □`,["normal","iso1"]],
+["iso1",7,"Quotient groups","First Isomorphism Theorem","For φ: G → H, G/ker φ ≅ im φ. In particular |G| = |im φ||ker φ|.",
+`Theorem 7.3. Proof. Define Ψ(g ker φ) = φ(g).
+Well defined: if g₁ = g₂k with k ∈ ker φ then φ(g₁) = φ(g₂)φ(k) = φ(g₂).
+Homomorphism: Ψ(g₁g₂ ker φ) = φ(g₁)φ(g₂).
+Injective: Ψ(g ker φ) = e means g ∈ ker φ, so g ker φ is the trivial coset.
+Surjective: φ(g) = Ψ(g ker φ). □
+Examples: Z → Cₙ gives Z/nZ ≅ Cₙ, and t ↦ e^{2πit} gives R/Z ≅ U(1).`,["hom","quotient","glsl"]],
+
+["cycles",8,"Cycles and parity","Disjoint cycle decomposition","Every σ ∈ Sₙ is a product of disjoint cycles, unique up to reordering cycles and rotating within cycles. The order is the lcm of the cycle lengths.",
+`Theorem 8.1. Proof. ⟨σ⟩ acts on {1, …, n}, partitioning it into orbits. On the orbit of i, σ is the cycle (i σ(i) ⋯ σⁿʲ⁻¹(i)), giving existence. The only choices are the orbit representatives and the order of the cycles, which gives uniqueness. □
+Remark: disjoint cycles commute, o(σ) = lcm(k₁, …, k_l).`,["sign","orbstab"]],
+["sign",8,"Cycles and parity","Transpositions and the sign homomorphism","Transpositions generate Sₙ. The sign map Sₙ → {±1}, τ₁⋯τₖ ↦ (−1)ᵏ is a well defined homomorphism, and Aₙ = ker(sign) has index 2.",
+`Theorem 8.2. Proof. Induct on n. If σ(k) = k then σ ∈ Sₖ₋₁. Otherwise τ = (k σ(k)) gives τσ ∈ Sₖ₋₁, so σ = τ(τσ) is a product of transpositions. □
+Lemma 8.3: (i j) = (j−1 j)(i j−1)(j−1 j), so by induction each transposition is an odd product of adjacent ones.
+Lemma 8.4: if σ is a product of k adjacent transpositions then k ≡ #inversions of σ (mod 2), since each factor changes the number of inversions by ±1.
+Lemma 8.5: τ₁⋯τₖ = e forces k even (identity has 0 inversions).
+Theorem 8.6. Proof. If τ₁⋯τₖ = τ₁′⋯τₗ′ then k + l is even by Lemma 8.5, so (−1)ᵏ = (−1)ˡ. It is a homomorphism because the exponents add. □`,["cycles","conjSn","a5"]],
+["conjSn",8,"Conjugacy","Conjugacy in Sₙ: classes = cycle types","Two permutations are conjugate in Sₙ iff they have the same cycle type. Class sizes are counted combinatorially, and |C(γ)| = n!/|ccl(γ)|.",
+`Theorem 8.7. Proof. (⇒) Write σ₁ and σ₂ with the same cycle type as cycles (aᵢ₀ ⋯) and (bᵢ₀ ⋯). Let τ(aᵢⱼ) = bᵢⱼ. Then τσ₁τ⁻¹(bᵢⱼ) = τσ₁(aᵢⱼ) = τ(aᵢ,ⱼ₊₁) = bᵢ,ⱼ₊₁ = σ₂(bᵢⱼ), so σ₂ = τσ₁τ⁻¹. (⇐) Conjugating by τ relabels each entry aᵢⱼ as τ(aᵢⱼ), which preserves the cycle lengths. □
+S₄ classes: e (1), (1 2) (6), (1 2)(3 4) (3), (1 2 3) (8), (1 2 3 4) (6); total 24.`,["conj","conjAn"]],
+["conjAn",8,"Conjugacy","Conjugacy in Aₙ: when classes split","For γ ∈ Aₙ: if some odd permutation commutes with γ then ccl_{Aₙ}(γ) = ccl_{Sₙ}(γ); otherwise the Sₙ-class splits into two equal Aₙ-classes.",
+`Lemma 8.8. Proof. Orbit–stabiliser in Sₙ and Aₙ with |Sₙ| = 2|Aₙ| gives |ccl_{Sₙ}(γ)| = 2|ccl_{Aₙ}(γ)|·|C_{Aₙ}(γ)|/|C_{Sₙ}(γ)|. Now C_{Aₙ}(γ) is the kernel of sign on C_{Sₙ}(γ), of index 1 or 2.
+(i) Index 2 (an odd element commutes): the classes have equal size, so they coincide.
+(ii) Index 1: |ccl_{Sₙ}| = 2|ccl_{Aₙ}|. For odd τ, τγτ⁻¹ ∉ ccl_{Aₙ}(γ), since equality τγτ⁻¹ = αγα⁻¹ would put the odd element τ⁻¹α in C_{Sₙ}(γ) = C_{Aₙ}(γ). So the class splits into two equal halves. □
+A₅ classes: 1, 15, 20, 12, 12 (the 5-cycles split).`,["conjSn","a5"]],
+["a5",8,"Conjugacy","A₅ is simple","A group is simple if its only normal subgroups are 1 and itself. A₅ is simple.",
+`Theorem 8.9. Proof. A normal subgroup of A₅ is a union of conjugacy classes, so its order is a sum containing 1 and a subset of {20, 15, 12, 12}. By Lagrange the order must divide 60. Checking every sum, only 1 and 1 + 20 + 15 + 12 + 12 = 60 divide 60. So H = 1 or H = A₅. □`,["conjAn","dodec"]],
+
+["gl",9,"GL, SL and O(n)","General and special linear groups","GLₙ(R) = invertible matrices, det: GLₙ → R× is a homomorphism with kernel SLₙ, so GLₙ/SLₙ ≅ R×. Also M ≅ GL₂(C)/C×.",
+`First iso: det is surjective since diag(x, 1, …, 1) has determinant x, so GLₙ(R)/SLₙ(R) ≅ R×.
+Prop 9.4. Proof. Φ: GL₂(C) → M, (a b; c d) ↦ (az + b)/(cz + d) is a homomorphism by Prop 5.1 and is surjective. A matrix is in ker Φ iff the map fixes 0, 1, ∞ (Lemma 5.3), iff b = c = 0 and a = d, i.e. the scalar matrices C×. By the First Isomorphism Theorem M ≅ GL₂(C)/C×. □`,["mobius","iso1"]],
+["glsl",9,"GL, SL and O(n)","Orthogonal groups","O(n) = {A : |Av| = |v|} = {A : (Ax)·(Ay) = x·y} = {A : AᵀA = I} = matrices with orthonormal columns. det = ±1 and SO(n) is the index 2 kernel of det.",
+`Lemma 9.5 (polarisation): 2(u·v) = |u|² + |v|² − |u − v|².
+Lemma 9.6. Proof. Dot product preserved ⇒ norms preserved (take x = y). Conversely, if norms are preserved, apply polarisation to Ax, Ay and A(x − y): 2(Ax·Ay) = |x|² + |y|² − |x − y|² = 2(x·y). □
+Lemma 9.7. (i ⇒ ii) (Aeᵢ)·(Aeⱼ) = eᵢ·eⱼ = δᵢⱼ. (ii ⇒ iii) (AᵀA)ᵢⱼ = (Aeᵢ)ᵀ(Aeⱼ) = δᵢⱼ. (iii ⇒ i) (Au)·(Av) = uᵀAᵀAv = u·v. □
+Also 1 = det(AᵀA) = (det A)², so det A = ±1.`,["iso1","refl"]],
+["refl",9,"Reflections and rotations","Reflections generate O(n)","S_v(x) = x − 2(x·v)v/|v|² satisfies S_v² = I, det S_v = −1, and every A ∈ O(n) is a product of at most n reflections.",
+`Lemma 9.8: S_v(x)·v = −(x·v), so S_v²(x) = S_v(x) + 2(x·v)v = x. And |S_v x|² = |x|² − 4(x·v)² + 4(x·v)² = |x|².
+Theorem 9.9. Proof. Induct on n (n = 1: O(1) = {±1} = ⟨S₁⟩). Let v = eₙ − Aeₙ (if zero, skip this step). S_v sends Aeₙ to eₙ, so S_vA fixes eₙ and preserves the plane orthogonal to it, which is Rⁿ⁻¹. By induction S_vA = S_{v₁}⋯S_{vₙ₋₁} there, and both sides fix eₙ, so A = S_vS_{v₁}⋯S_{vₙ₋₁}. □`,["glsl","rot"]],
+["rot",9,"Reflections and rotations","Elements of O(2) and SO(3)","Elements of O(2) ∖ SO(2) are reflections and elements of SO(2) are rotations. Every element of SO(3) is a rotation about an axis.",
+`Lemma 9.10. Proof. det(S_{v₁}⋯S_{vₖ}) = (−1)ᵏ with k ≤ 2. If det A = −1 then k = 1 and A is a reflection. If det A = 1 and A ≠ I then A = S_uS_v with u, v non-parallel. If A fixed some x ≠ 0 then S_ux = S_vx gives (x·u)u = (x·v)v, forcing u ∥ v. So A fixes only 0 and is a rotation. □
+Lemma 9.11. For A ∈ SO(3), k ∈ {0, 2}, so A = S_uS_v. The planes P_u and P_v meet in a line ℓ fixed by A, and the same argument shows nothing else is fixed, so A is a rotation about ℓ. □`,["refl","tetra"]],
+
+["tetra",10,"Symmetry groups","Tetrahedron: S₄ and A₄","Full symmetry group G ≅ S₄ (order 24), rotation group G₀ ≅ A₄ (order 12).",
+`Proof. A face has orbit size 4 and stabiliser D₆ of order 6, so |G| = 24. G acts on the 4 vertices, giving θ: G → S₄. If θ(g) = e then g fixes 4 non-coplanar points, so g = id (the 4-point lemma). So θ is injective and, by size, G ≅ S₄.
+G₀ = ker(det: G → C₂) has index 2 (reflections exist). Lemma 10.2: a subgroup of Sₙ of index 2 is Aₙ. (Index 2 gives a surjection θ: Sₙ → C₂; transpositions are all conjugate, so θ is −1 on all transpositions, hence θ = sign and the kernel is Aₙ.) So G₀ ≅ A₄. □`,["orbstab","a5","cube"]],
+["cube",10,"Symmetry groups","Cube and octahedron: S₄ × C₂","|Isom(cube)| = 48 by orbit–stabiliser (6 faces × D₈). Rotations G₀ ≅ S₄ and the full group is S₄ × C₂.",
+`Proof. |G₀| = 24. G₀ acts on the four long diagonals, giving θ: G₀ → S₄. A rotation by π about the axis through midpoints of opposite edges swaps exactly two diagonals, so θ hits a transposition; the 6 edge pairs give all 6 transpositions, which generate S₄. So θ is surjective, hence bijective by size, and G₀ ≅ S₄.
+−I ∉ G₀ commutes with everything, has order 2, and |G₀||⟨−I⟩| = 48 with G₀ ∩ ⟨−I⟩ = {id}. By the direct product theorem G ≅ S₄ × C₂. □`,["orbstab","tetra","dodec","dprod"]],
+["dodec",10,"Symmetry groups","Dodecahedron and icosahedron: A₅ × C₂ (non-examinable)","|G| = 12 × 10 = 120, rotation group G₀ ≅ A₅ and full group A₅ × C₂.",
+`Proof. G₀ acts on the 5 cubes inscribed in the dodecahedron, giving θ: G₀ → S₅. Rotations by 2π/3 about opposite vertex pairs give all 20 three-cycles of S₅. Lemma 10.3: the 3-cycles generate A₅ (they form a conjugacy class, so they generate a normal subgroup of the simple group A₅). So 60 = |G₀| ≥ |im θ| ≥ |A₅| = 60, hence G₀ ≅ A₅. As for the cube, −I gives G ≅ A₅ × C₂. □`,["a5","cube"]]
+];
+const DET={
+"axioms":"Warning: (ab)⁻¹ = b⁻¹a⁻¹, not a⁻¹b⁻¹. Examples: (Z, +), (Q∖{0}, ×), Cₙ = {zⁿ = 1}, Zₙ under +ₙ. (N, +) is not a group.",
+"sym":"Sₙ is the group of ways to permute n objects; S₅₂ shuffles a deck.",
+"subgp":"nZ = {nk : k ∈ Z} ≤ Z. Intersections of subgroups are subgroups; ⟨X⟩ is the smallest subgroup containing X.",
+"dihedral":"Dihedral relation: sr = r⁻¹s, so s rˡ = r⁻ˡ s for all l ∈ Z.",
+"hom":"Examples: det: GL₂(R) → R×, z ↦ z^{m/n} from Cₘ → Cₙ, trivial and inclusion maps.",
+"cyclic":"Cₙ ≅ Zₙ. Write C∞ ≅ Z.",
+"lagrange":"Index: |G : H| = number of cosets, |G| = |G : H||H|.",
+"conj":"Conjugation is like a change of basis. In an abelian group ccl(g) = {g}.",
+"orbstab":"Example: D₂ₙ acting on the n-gon, orbit of vertex 1 has size n and stabiliser {e, s}, so |D₂ₙ| = 2n.",
+"mobius":"Example: z + 1 fixes only ∞; 2z fixes 0 and ∞.",
+"order6":"S₃ ≅ D₆ is the non-abelian group of order 6.",
+"normal":"Example: SLₙ(R) ◁ GLₙ(R) and A_n ◁ Sₙ since both are kernels.",
+"sign":"A k-cycle has sign (−1)^{k−1}. |Sₙ| = 2|Aₙ|.",
+"a5":"Cₚ is simple for p prime."
+};
+
+D.forEach(n=>n.push(DET[n[0]]||""));
+const by={};D.forEach(n=>by[n[0]]=n);
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
+const NW=440,GW=168,CW=156,GAP=40,PG=14,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
+const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
+const col=c=>c?"var(--c"+c+")":"var(--ink)";
+function wrap(t,w){const m=Math.floor(w/6.4);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
+const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma|Corollary|Claim|Step|Case)\b(?:[^.:]|(?<=\d)\.(?=\d)){0,28}[.:]|(?:Spanning|Independence|Existence|Uniqueness|Components|Remark|Consequence|Check|Product|Geometry|Relativity|Setting|Structure of solutions|Square case|Gaussian elimination|Real|Orthogonal|Equality|Sufficient|Necessary|Necessary and sufficient|Lorentz group|General form|Groups|Active vs passive|Determinant|Rotation|Reflection|Dilation|Shear|R²|R³|In R²|Example|Examples|Method|Recipe|Algorithm|Uses|Caution|Powers|Definition|Properties|Rules)\b[^.:]{0,25}[.:])/;
+const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
+function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
+ if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
+function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
+ x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p;
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(rest))}else r.textContent=p;
+  if(!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest))r.className="eq";d.appendChild(r)}));return d}
+const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
+const tools=document.createElement("div");tools.className="tools";
+[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
+cv.appendChild(tools);
+function sel(id){
+ for(const k in nodes)nodes[k].classList.remove("on","nb");
+ nodes[id].classList.add("on");by[id][6].forEach(l=>nodes[l]&&nodes[l].classList.add("nb"));
+ svg.classList.add("sel");
+ gL.querySelectorAll(".lk").forEach(p=>p.classList.toggle("hl",p.dataset.a===id||p.dataset.b===id));
+}
+function build(){
+ const sl=cv.scrollLeft,st=cv.scrollTop;if(svg)svg.remove();
+ const mz=document.createElement("div");mz.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0";document.body.appendChild(mz);
+ const cards={};
+ D.forEach(n=>{const d=document.createElement("div");d.className="card"+(open.has(n[0])?" open":"");d.style.setProperty("--col",col(n[1]));
+  d.setAttribute("tabindex","0");d.setAttribute("role","button");d.setAttribute("aria-expanded",open.has(n[0]));
+  const h=document.createElement("h5");h.textContent=n[3];d.appendChild(h);
+  const b=document.createElement("div");b.className="body";
+  (n[7]?[["div",n[4],"st"],["h6","Key facts and examples"],["div",n[7],"dt"],["h6","Proof"],["pre",n[5],"pr"]]:[["div",n[4],"st"],["h6","Proof"],["pre",n[5],"pr"]]).forEach(([t,x,c])=>{const f=t==="pre"||c==="dt";const k=f?fmt(x,c):document.createElement(t);if(!f){k.textContent=x;if(c)k.className=c}b.appendChild(k)});
+  d.appendChild(b);
+  const tg=()=>{open.has(n[0])?open.delete(n[0]):open.add(n[0]);selId=n[0];build()};
+  d.onclick=tg;d.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg()}};
+  mz.appendChild(d);cards[n[0]]=d});
+ const items={},edges=[];let Hm=0;
+ [[-1,[1,2,3,4,5]],[1,[6,7,8,9,10]]].forEach(([dir,chs])=>{
+  let y=40;
+  chs.forEach(c=>{
+   const gs=[];
+   D.filter(n=>n[1]===c).forEach(n=>{let g=gs.find(x=>x.name===n[2]);if(!g)gs.push(g={name:n[2],ids:[]});g.ids.push(n[0])});
+   const gl=[];
+   gs.forEach((g,gi)=>{
+    g.ids.forEach(id=>{const h=cards[id].offsetHeight;items[id]={id,x:cx+dir*OFF.n,y:y+h/2,w:NW,h,c,dir,k:"n"};y+=h+PG});
+    const a=items[g.ids[0]].y,b=items[g.ids[g.ids.length-1]].y,gid="g"+c+gi;
+    items[gid]={id:gid,t:g.name,x:cx+dir*OFF.g,y:(a+b)/2,w:GW,h:32,c,dir,k:"g"};
+    g.ids.forEach(id=>edges.push([gid,id]));gl.push(gid)});
+   const cid="c"+c;
+   items[cid]={id:cid,t:c+". "+CH[c-1],x:cx+dir*OFF.c,y:(items[gl[0]].y+items[gl[gl.length-1]].y)/2,w:CW,h:46,c,dir,k:"c"};
+   gl.forEach(g=>edges.push([cid,g]));edges.push(["root",cid]);
+   y+=GAP});
+  Hm=Math.max(Hm,y)});
+ const H=Hm+20;
+ items.root={id:"root",t:"Groups",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
+ svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
+ cv.appendChild(svg);svg.style.width=W*s+"px";
+ const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
+ edges.forEach(([a,b])=>{
+  const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
+  const el=e("path",{d:`M${sx},${p.y} C${m},${p.y} ${m},${q.y} ${tx},${q.y}`,class:"te"},gE);el.style.stroke=col(q.c)});
+ const seen={};
+ D.forEach(n=>n[6].forEach(l=>{
+  const k=[n[0],l].sort().join("|");if(seen[k])return;seen[k]=1;
+  const a=items[n[0]],b=items[l];let d;
+  if(a.dir===b.dir){const o=a.dir,ax=a.x+o*NW/2,bx=b.x+o*NW/2,k2=30+Math.min(Math.abs(a.y-b.y)*.12,160);
+   d=`M${ax},${a.y} C${ax+o*k2},${a.y} ${bx+o*k2},${b.y} ${bx},${b.y}`}
+  else{const ax=a.x-a.dir*NW/2,bx=b.x-b.dir*NW/2;d=`M${ax},${a.y} C${cx},${a.y} ${cx},${b.y} ${bx},${b.y}`}
+  const p=e("path",{d,class:"lk"},gL);p.dataset.a=n[0];p.dataset.b=l}));
+ nodes={};
+ for(const id in items){
+  const it=items[id];
+  if(it.k==="n"){
+   const fo=e("foreignObject",{x:it.x-NW/2,y:it.y-it.h/2,width:NW,height:it.h+6},gN);fo.style.overflow="visible";
+   fo.appendChild(cards[id]);nodes[id]=cards[id];continue}
+  const g=e("g",{},gN),solid=it.k==="c"||it.k==="r";
+  const r=e("rect",{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:it.k==="g"?16:8,"stroke-width":2},g);
+  r.style.fill=it.k==="r"?"var(--ink)":solid?col(it.c):"var(--panel)";r.style.stroke=it.k==="r"?"var(--ink)":col(it.c);
+  const ls=wrap(it.t,it.w),t=e("text",{"text-anchor":"middle","font-size":13,"font-weight":solid?700:600},g);
+  ls.forEach((l,i)=>{const ts=e("tspan",{x:it.x,y:it.y-(ls.length-1)*7.5+4.5+i*15},t);ts.textContent=l;if(solid)ts.style.fill=it.k==="r"?"var(--bg)":"#10131a"});
+ }
+ mz.remove();
+ cv.scrollLeft=sl;cv.scrollTop=st;
+ if(selId)sel(selId);
+}
+build();zoom(s);
+requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
+})();
+</script>
+</body></html>
