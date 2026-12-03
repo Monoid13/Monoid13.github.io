@@ -45,7 +45,7 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 .canvas{position:relative;overflow:auto;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
 .tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
-.canvas svg{display:block;margin-top:-46px}
+.canvas svg{display:block;margin-top:0}
 .canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
 .nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
 .nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
@@ -100,6 +100,7 @@ header{max-width:none;padding:10px 16px 2px}
 .layout{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:none!important;padding:8px 12px 12px!important}
 .canvas{width:100%;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0;border-radius:8px}
 @media(max-width:1000px){.canvas{height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0}}
+@media(max-width:640px){header{padding:10px 12px 4px}h1{font-size:24px}.layout{padding:4px 8px 8px!important}.canvas{height:calc(100vh - 72px);height:calc(100dvh - 72px)}.tools{top:4px;left:4px;gap:8px;margin:6px;height:44px}.tools button{min-width:44px;min-height:44px;padding:4px 10px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -331,7 +332,7 @@ function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls
  x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
   if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);if(eq&&mathReady){const f=document.createElement("span");renderFormula(f,rest,true);r.appendChild(f)}else inlineMath(r,rest)}else if(eq&&mathReady)renderFormula(r,p,true);else inlineMath(r,p);
   if(eq)r.className="eq";d.appendChild(r)}));return d}
-const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const open=new Set(),mobile=window.matchMedia("(max-width:640px)").matches;let selId=null,svg=null,nodes={},gL=null,s=mobile?Math.min(.8,Math.max(.55,(cv.clientWidth-32)/NW)):.8;
 const sizeSvg=()=>{if(svg){svg.style.width=W*s+"px";svg.style.height=svg.viewBox.baseVal.height*s+"px"}};
 const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));sizeSvg()};
 const tools=document.createElement("div");tools.className="tools";
@@ -407,7 +408,7 @@ function build(){
  typesetMath();
 }
 window.addEventListener("load",typesetMath,{once:true});
-build();zoom(s);document.fonts?.ready.then(()=>build());
+build();zoom(s);if(mobile){cv.scrollLeft=Math.max(0,(svg.clientWidth-cv.clientWidth)/2);cv.scrollTop=Math.max(0,(svg.clientHeight+56-cv.clientHeight)/2)}document.fonts?.ready.then(()=>build());
 requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
 })();
 </script>
