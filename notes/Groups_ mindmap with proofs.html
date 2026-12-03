@@ -89,6 +89,11 @@ h1{font-size:30px;line-height:1.25}
 .card .pf p{line-height:1.75;margin-bottom:10px}
 .card .pf p.eq{padding:6px 12px;margin:4px 0 11px 8px}
 .card .pf .katex{font-size:1.12em}
+.card .pf p{margin:0 0 12px;line-height:1.8}
+.card .pf p:last-child{margin-bottom:0}
+.card .pf p.eq{margin:6px 0 14px 8px;padding:7px 13px}
+.card .pf h6{margin:16px 0 8px}
+.card{padding:16px 18px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -295,7 +300,7 @@ function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=
  if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
 const SCRIPTED="(?:[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ⁰-⁹¹²³⁺⁻⁽⁾ⁱⁿᵀ†]+|[_^](?:[A-Za-z0-9]+|\\{[^{}]{1,24}\\}))";
 const SCRIPT="(?:"+SCRIPTED+")*";
-const ATOM="(?:[A-Za-z]{1,4}[α-ωΑ-Ω]|[α-ωΑ-Ω][A-Z]|[A-Za-z]{1,5}(?:\\([^()]{1,64}\\))?|[α-ωΑ-Ω]|[ΣΠ∏∫∇]|[ℝℕℤℚℂ]|[0-9]+(?:/[0-9]+)?|∞|∅|\\([^()]{1,24}\\)|\\{[^{}]{1,24}\\})";
+const ATOM="(?:\\|[^|]{1,64}\\||[A-Za-z]{1,4}[α-ωΑ-Ω]|[α-ωΑ-Ω][A-Z]|[A-Za-z]{1,5}(?:\\([^()]{1,64}\\))?|[α-ωΑ-Ω]|[ΣΠ∏∫∇]|[ℝℕℤℚℂ]|[0-9]+(?:/[0-9]+)?|∞|∅|\\([^()]{1,24}\\)|\\{[^{}]{1,24}\\})";
 const TERM=ATOM+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}";
 const CHAIN=TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*";
 const REL="(?:=|≡|≤|≥|≠|∈|∉|⊂|⊆|⊃|⊇|→|⇒|⇔|↔|∼|≈|∝|∣|∤)";
@@ -307,6 +312,7 @@ function texify(s){
  const sup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"-","⁽":"(","⁾":")","ⁱ":"i","ⁿ":"n","ᵀ":"T","†":"\\dagger"};
  return s.replace(/[₀-₉₊₋ₐₑₕₖₗₘₙₒₚₛₜᵢⱼᵣᵤᵥ]+/g,m=>"_{"+[...m].map(c=>sub[c]).join("") +"}")
   .replace(/[⁰-⁹¹²³⁺⁻⁽⁾ⁱⁿᵀ†]+/g,m=>"^{"+[...m].map(c=>sup[c]).join("")+"}")
+  .replace(/\bR(?=\^(?:\{[nm23]\}|[nm23]\b))/g,"\\mathbb{R}").replace(/\bC(?=\^(?:\{[nm23]\}|[nm23]\b))/g,"\\mathbb{C}")
   .replace(/ℝ/g,"\\mathbb{R}").replace(/ℕ/g,"\\mathbb{N}").replace(/ℤ/g,"\\mathbb{Z}").replace(/ℚ/g,"\\mathbb{Q}").replace(/ℂ/g,"\\mathbb{C}").replace(/ℓ/g,"\\ell")
   .replace(/√\s*([A-Za-z0-9]+)/g,"\\sqrt{$1}").replace(/Σ/g,"\\sum").replace(/∏/g,"\\prod").replace(/∫/g,"\\int").replace(/∇/g,"\\nabla").replace(/∞/g,"\\infty").replace(/∅/g,"\\varnothing")
   .replace(/∈/g,"\\in").replace(/∉/g,"\\notin").replace(/⊆/g,"\\subseteq").replace(/⊂/g,"\\subset").replace(/⊇/g,"\\supseteq").replace(/⊃/g,"\\supset").replace(/∩/g,"\\cap").replace(/∪/g,"\\cup")
