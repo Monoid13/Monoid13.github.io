@@ -296,7 +296,7 @@ const by={};D.forEach(n=>by[n[0]]=n);
 <script>
 (function(){
 const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
-const NW=480,GW=168,CW=156,GAP=40,PG=14,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
+const NW=480,GW=168,CW=156,GAP=56,PG=24,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
 const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
 const col=c=>c?"var(--c"+c+")":"var(--ink)";
 function wrap(t,w){const m=Math.floor(w/8);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
@@ -333,8 +333,7 @@ function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls
   if(eq)r.className="eq";d.appendChild(r)}));return d}
 const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
 const sizeSvg=()=>{if(svg){svg.style.width=W*s+"px";svg.style.height=svg.viewBox.baseVal.height*s+"px"}};
-const zoom=(f,px=cv.clientWidth/2,py=cv.clientHeight/2)=>{const old=s;s=Math.min(1.6,Math.max(.25,f));if(svg){const x=cv.scrollLeft+px,y=cv.scrollTop+py;sizeSvg();cv.scrollLeft=x*s/old-px;cv.scrollTop=y*s/old-py}};
-cv.addEventListener("wheel",ev=>{ev.preventDefault();const r=cv.getBoundingClientRect();zoom(s*Math.exp(-ev.deltaY*.001),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));sizeSvg()};
 const tools=document.createElement("div");tools.className="tools";
 [["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
 cv.appendChild(tools);
@@ -408,7 +407,7 @@ function build(){
  typesetMath();
 }
 window.addEventListener("load",typesetMath,{once:true});
-build();zoom(s);
+build();zoom(s);document.fonts?.ready.then(()=>build());
 requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
 })();
 </script>
