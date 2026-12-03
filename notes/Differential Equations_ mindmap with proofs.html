@@ -100,7 +100,6 @@ header{max-width:none;padding:10px 16px 2px}
 .layout{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:none!important;padding:8px 12px 12px!important}
 .canvas{width:100%;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0;border-radius:8px}
 @media(max-width:1000px){.canvas{height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0}}
-.canvas svg{margin-top:0;margin-inline:auto}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -264,11 +263,10 @@ function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls
  x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
   if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);if(eq&&mathReady){const f=document.createElement("span");renderFormula(f,rest,true);r.appendChild(f)}else inlineMath(r,rest)}else if(eq&&mathReady)renderFormula(r,p,true);else inlineMath(r,p);
   if(eq)r.className="eq";d.appendChild(r)}));return d}
-const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8,autoFit=true;
-const zoom=(f,manual=false)=>{if(manual)autoFit=false;s=Math.min(1.6,Math.max(.08,f));if(svg)svg.style.width=W*s+"px"};
-const fit=()=>{if(!svg)return;const b=svg.viewBox.baseVal;zoom(Math.min((cv.clientWidth-24)/b.width,(cv.clientHeight-58)/b.height));cv.scrollLeft=0;cv.scrollTop=0};
+const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
 const tools=document.createElement("div");tools.className="tools";
-[["\u2212",()=>zoom(s-.1,true)],["+",()=>zoom(s+.1,true)],["Fit",fit]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
+[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
 cv.appendChild(tools);
 function sel(id){
  for(const k in nodes)nodes[k].classList.remove("on","nb");
@@ -337,11 +335,11 @@ function build(){
  mz.remove();
  cv.scrollLeft=sl;cv.scrollTop=st;
  if(selId)sel(selId);
- typesetMath();if(autoFit)fit();
+ typesetMath();
 }
 window.addEventListener("load",typesetMath,{once:true});
-window.addEventListener("resize",()=>{if(autoFit)fit()});
-build();fit();requestAnimationFrame(fit);
+build();zoom(s);
+requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
 })();
 </script>
 </body></html>
