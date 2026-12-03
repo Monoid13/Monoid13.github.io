@@ -125,6 +125,17 @@
       var parts = items(sec.parts).filter(function (p) { return p.name || p.courses; });
       if (!parts.length) return "";
       return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") + parts.map(function (p) {
+        if (String(p.key || "").trim().toLowerCase() === "mindmaps") {
+          return (p.name ? "<h3 class=\"part\">" + esc(p.name) + "</h3>" : "") + '<div class="courses mindmap-links">' + list(p.courses).map(function (c) {
+            return notes.filter(function (n) {
+              return String(n.course || "").trim().toLowerCase() === c.toLowerCase() &&
+                String(n.part || "").trim().toLowerCase() === "mindmaps";
+            }).map(function (n) {
+              var f = safeUrl(n.file);
+              return f ? '<p class="note-standalone"><a href="' + esc(f) + '" target="_blank" rel="noopener">' + esc(n.title || (c + " Mindmap")) + ' <span aria-hidden="true">↗</span></a></p>' : "";
+            }).join("");
+          }).join("") + "</div>";
+        }
         return (p.name ? "<h3 class=\"part\">" + esc(p.name) + "</h3>" : "") + '<div class="courses">' + list(p.courses).map(function (c) {
           var mine = notes.filter(function (n) {
             return String(n.course || "").trim().toLowerCase() === c.toLowerCase() &&
