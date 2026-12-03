@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vectors and Matrices: mindmap with proofs</title>
+<style>
+:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1d21;--mute:#62656e;--line:#d8d9de;--c1:#2f7fd6;--c2:#7a62d9;--c3:#d6487f;--c4:#1f9d6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0}}
+:root[data-theme="dark"]{--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
+header{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.flow span.s{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#10131a}
+.flow i{color:var(--mute);font-style:normal}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:12px 24px 28px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.panel h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--col)}
+.grp{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--col)}
+.grp h3{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--col);background:color-mix(in srgb,var(--col) 14%,var(--panel));border-radius:8px;padding:5px 10px}
+.chip:hover{background:color-mix(in srgb,var(--col) 26%,var(--panel))}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip.on{background:var(--col);color:#10131a;font-weight:600}
+.chip.linked{outline:2px dashed var(--ink);outline-offset:1px}
+.drawer{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 28px);overflow-y:auto}
+.drawer .tag{font-size:12px;color:var(--mute)}
+.drawer h2{font-size:18px;margin:2px 0 8px;line-height:1.25}
+.drawer .sum{margin:0 0 12px}
+.drawer h4{font-size:12.5px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.proof{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0;border-left:3px solid var(--col);padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.empty{color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding-bottom:58vh}
+ .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+}
+@media (max-width:640px){.map{grid-template-columns:1fr}}
+.canvas{position:relative;overflow:auto;height:calc(100vh - 170px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
+.tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.canvas svg{display:block;margin-top:-46px}
+.canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
+.nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
+.nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
+.lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
+.sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
+.te{fill:none;stroke-width:2;stroke-opacity:.7}
+@media (max-width:1000px){.canvas{height:52vh;min-height:300px}}
+.drawer{display:none!important}
+.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
+.card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
+.card h5{margin:0 0 4px;font-size:13.5px}
+.card .st{color:var(--mute);margin:0 0 6px;font-size:11.5px}
+.card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
+.card.on{border-width:4px}.card.nb{border-style:dashed}
+.card .body{display:none}.card.open .body{display:block}
+.card h5{display:flex;gap:6px;align-items:baseline;font-size:13px}
+.card h5:before{content:"\25B8";color:var(--col);flex:none}
+.card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
+.card:not(.open){padding:7px 12px}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.card h6{margin:10px 0 4px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.card .dt{white-space:pre-wrap;font-size:12px;line-height:1.5}
+.card .pf p{margin:0 0 7px;line-height:1.65}
+.card .pf.pr{border-left:3px solid var(--col);padding-left:11px;font:13px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.card .pf.dt{font-size:12.5px}
+.card .pf b{color:var(--col);font-weight:700}
+.card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
+</style></head>
+<body>
+<header>
+<h1>Vectors and Matrices: mindmap with proofs</h1>
+<p>Based on the Part 1A notes (Michaelmas 2025). Solid lines show the chapter structure. Dashed curves link related results across the notes. Click any node to open its statement and full proof inside it, and click again to close it. The nodes it connects to light up; scroll and zoom to move around.</p>
+<div class="flow" aria-label="Chapter order">
+<span class="s" style="background:var(--c1)">1 Complex numbers</span><i>→</i>
+<span class="s" style="background:var(--c2)">2 Vectors</span><i>→</i>
+<span class="s" style="background:var(--c3)">3 Matrices</span><i>→</i>
+<span class="s" style="background:var(--c4)">4 Eigenvalues</span>
+</div>
+</header>
+<div class="layout"><div class="map" id="map" style="display:none"></div><div class="canvas" id="canvas"></div>
+<aside class="drawer" id="drawer" aria-live="polite"><p class="empty">Select a node to read its proof.</p></aside></div>
+<script>
+const CH=["Complex Numbers","Basics of Vectors","Matrices","Eigenvalues and Eigenvectors"];
+// [id, chapter, group, title, summary, proof, links]
+const D=[
+["def",1,"Basics","Definition and uniqueness","C is R with an element i, i² = −1. z = x + iy; Re z = x, Im z = y. Add componentwise; multiply using i² = −1.",
+`Prop 1.1: the representation x + iy is unique.
+Suppose x₁ + iy₁ = x₂ + iy₂. Then x₁ − x₂ = i(y₂ − y₁). Squaring gives (x₁ − x₂)² = −(y₂ − y₁)². The left side is ≥ 0 and the right side is ≤ 0, so both vanish: x₁ = x₂ and y₁ = y₂.`,["mod","fta"]],
+["arg",1,"Basics","Argand diagram and polar form","z ↔ point (x, y). |z| = √(x² + y²), arg z = θ, z = r(cos θ + i sin θ). Conjugate z̄ = x − iy.",
+`|z|² = (x + iy)(x − iy) = x² + y² = z z̄.
+This is why division uses the conjugate: 1/z = z̄/|z|².`,["mod","exp"]],
+["mod",1,"Basics","Modulus properties","|z₁z₂| = |z₁||z₂|; |z₁ + z₂| ≤ |z₁| + |z₂|; |z₁ − z₂| ≥ ||z₁| − |z₂||",
+`(i) |z₁z₂|² = (x₁x₂ − y₁y₂)² + (x₁y₂ + x₂y₁)². The cross terms cancel, leaving (x₁² + y₁²)(x₂² + y₂²).
+(ii) |z₁ + z₂|² = |z₁|² + |z₂|² + 2 Re(z₁z̄₂) ≤ |z₁|² + |z₂|² + 2|z₁||z₂| = (|z₁| + |z₂|)², since Re w ≤ |w|.
+(iii) Apply (ii) to z₁ = (z₁ − z₂) + z₂ to get |z₁| − |z₂| ≤ |z₁ − z₂|, then swap the roles of z₁ and z₂.`,["ctri"]],
+["fta",1,"Basics","Fundamental theorem of algebra","A degree-n polynomial over C factors as cₙ(z − αₙ)…(z − α₀): n roots counted with multiplicity.",
+`Stated without proof in the notes.
+Consequence used later: every complex matrix has at least one eigenvalue, because its characteristic polynomial has a root.`,["eig"]],
+["exp",1,"Exponentials","Euler and De Moivre","e^{iθ} = cos θ + i sin θ. For n ∈ Z: (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ.",
+`Lemma 1.5: z₁z₂ = r₁r₂[cos θ₁ cos θ₂ − sin θ₁ sin θ₂ + i(cos θ₁ sin θ₂ + cos θ₂ sin θ₁)] = r₁r₂(cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)) by the addition formulae. Moduli multiply and arguments add.
+De Moivre: induct on n ≥ 0 using Lemma 1.5. For negative n use 1/(cos θ + i sin θ) = cos θ − i sin θ.`,["exp1","roots"]],
+["exp1",1,"Exponentials","e^z = 1 ⇔ z = 2nπi","The kernel of the exponential map: z is a multiple of 2πi.",
+`(⇒) Write z = x + iy. Then e^z = e^x(cos y + i sin y) = 1.
+The imaginary part gives e^x sin y = 0, so sin y = 0. The modulus gives e^x = 1, so x = 0, and then cos y = 1. Together y = 2nπ, so z = 2nπi.
+(⇐) e^{2πni} = cos 2πn + i sin 2πn = 1.`,["roots","log"]],
+["roots",1,"Exponentials","Roots of unity","zⁿ = 1 has exactly n solutions e^{2πik/n}, k = 0, …, n − 1.",
+`Write z = re^{iθ}. Then rⁿe^{inθ} = 1, so rⁿ = 1 (hence r = 1) and e^{inθ} = 1. By the lemma e^z = 1 ⇔ z = 2nπi, nθ = 2πk. The values k and k + n give the same point, so k = 0, …, n − 1 give n distinct roots.`,["exp1"]],
+["log",1,"Logs, powers, geometry","Complex logarithm and powers","log z = ln|z| + i arg z is multivalued. z^w = e^{w log z}.",
+`e^{log z} = e^{ln|z|} e^{i arg z} = |z| e^{i arg z} = z, so log is an inverse to exp. Two values of log z differ by 2πin, exactly the ambiguity allowed by e^z = 1 ⇔ z = 2nπi.`,["exp1"]],
+["lines",1,"Logs, powers, geometry","Lines and circles in C","Circle: |z − c| = r. Line: z = a + λb with λ ∈ R.",
+`Circle: with z = x + iy and c = p + iq, |z − c|² = r² expands to (x − p)² + (y − q)² = r².
+Line: λ = (z − a)/b is real exactly when Im((z − a)b̄) = 0, a linear equation in x and y.`,[]],
+
+["axioms",2,"Structure","Vector space axioms and span","Closure under + and scalar multiplication, zero and negatives, distributivity. A linear combination is Σαᵢvᵢ; the span is the set of all of them.",
+`Definitions only; nothing to prove.`,["sub"]],
+["sub",2,"Structure","Subspaces and independence","U ⊆ V is a subspace if closed under + and scalars. {vᵢ} is independent if Σαᵢvᵢ = 0 forces every αᵢ = 0.",
+`Subspace test: U is non-empty and αu + βw ∈ U for all u, w ∈ U and scalars α, β.
+Dependence means some vₚ is a combination of the others (divide the relation by a non-zero αₚ).`,["ortho","basis","lin"]],
+["basis",2,"Structure","Bases and dimension","A basis is independent and spanning. Theorem 2.4: all bases have the same size, dim V. Prop 2.5: n spanning vectors, or n independent vectors, in an n-dimensional space form a basis.",
+`Theorem 2.4 and Prop 2.5 are not proved in these notes: both are deferred to IB Linear Algebra.`,["rn"]],
+["dot",2,"Products","Scalar product and Cauchy–Schwarz","x·y = Σxᵢyᵢ = |x||y| cos θ. |x·y| ≤ |x||y|, with equality iff x ∥ y.",
+`Theorem 2.1. For x, y ∈ Rⁿ, |x·y| ≤ |x||y|, with equality iff x ∥ y.
+Proof. If y = 0 both sides are 0 and x ∥ 0 trivially. Otherwise, for λ ∈ R,
+0 ≤ |x − λy|² = (x − λy)·(x − λy) = |x|² − 2λ(x·y) + λ²|y|².
+This quadratic in λ (leading coefficient |y|² > 0) is never negative, so it has at most one real root and its discriminant is ≤ 0:
+4(x·y)² − 4|x|²|y|² ≤ 0, i.e. |x·y| ≤ |x||y|.
+Equality holds iff the discriminant is 0, iff the quadratic has exactly one root λ, iff |x − λy| = 0 for a unique λ, iff x = λy, i.e. x ∥ y. □`,["ctri","ortho"]],
+["ctri",2,"Products","Triangle inequality","|x + y| ≤ |x| + |y| for x, y ∈ Rⁿ.",
+`Corollary 2.1.1. |x + y| ≤ |x| + |y|.
+Proof. |x + y|² = (x + y)·(x + y) = |x|² + |y|² + 2x·y
+≤ |x|² + |y|² + 2|x·y| (since a ≤ |a|)
+≤ |x|² + |y|² + 2|x||y| (Cauchy–Schwarz)
+= (|x| + |y|)². Take square roots. □
+Remark: exactly as for complex numbers (Prop 1.3), applying this to x = (x − y) + y gives |x − y| ≥ ||x| − |y||. The proof uses only the axioms of an inner product, so it holds for every inner product, not just the dot product.`,["dot","mod"]],
+["ortho",2,"Products","Orthogonality and independence","Non-zero, mutually orthogonal vectors are linearly independent (Prop 2.3).",
+`Suppose Σαᵢvᵢ = 0. Take the inner product with vⱼ: Σαᵢ(vⱼ, vᵢ) = αⱼ(vⱼ, vⱼ) = 0 because (vⱼ, vᵢ) = 0 for i ≠ j. As vⱼ ≠ 0, (vⱼ, vⱼ) > 0, so αⱼ = 0 for every j.`,["gs","unit"]],
+["cross",2,"Products","Vector (cross) product","a × b has magnitude |a||b| sin θ and is perpendicular to a and b. In components a × b = ε_ijk aᵢ bⱼ eₖ.",
+`Lemma 2.2: write a = Σaᵢeᵢ and b = Σbⱼeⱼ. Bilinearity gives a × b = Σ aᵢbⱼ (eᵢ × eⱼ), and for a right-handed orthonormal basis eᵢ × eⱼ = ε_ijk eₖ.`,["eps","trip"]],
+["trip",2,"Products","Triple products","[a, b, c] = a·(b × c) = ε_ijk aᵢbⱼcₖ is the signed volume. a × (b × c) = (a·c)b − (a·b)c.",
+`Component i: ε_ijk aⱼ ε_klm bₗ cₘ. Since ε_ijk = ε_kij and ε_kij ε_klm = δᵢₗδⱼₘ − δᵢₘδⱼₗ, this is aⱼbₗcₘ(δᵢₗδⱼₘ − δᵢₘδⱼₗ) = bᵢ(a·c) − cᵢ(a·b).`,["eps","det"]],
+["lp",2,"Products","Lines, planes, vector equations","Line r = a + λu. Plane r·n = d, or r = a + λu + μv. r × u = c is solvable when c·u = 0.",
+`Plane: n is normal to the plane, so (r − a)·n = 0, giving r·n = a·n = d.
+r × u = c (c·u = 0): try r₀ = (u × c)/|u|². Then r₀ × u = [c|u|² − u(c·u)]/|u|² = c. Add any multiple of u, since u × u = 0.`,["trip"]],
+["eps",2,"Suffix notation","Kronecker δ, Levi-Civita ε, summation","δᵢⱼ = 1 if i = j, else 0. ε_ijk = ±1 for even/odd permutations of 123, else 0. A repeated index is summed. ε_ijk ε_ilm = δⱼₗδₖₘ − δⱼₘδₖₗ.",
+`Both sides vanish unless j ≠ k and l ≠ m, in which case {j, k} = {l, m}. If (j, k) = (l, m) both sides equal 1; if (j, k) = (m, l) both equal −1. Checking these cases proves the identity.`,["trip","det"]],
+["rn",2,"Generalised spaces","Rⁿ and Cⁿ inner products","Real: x·y = Σxᵢyᵢ. Complex: (z, w) = Σ z̄ᵢwᵢ = z†w, linear in the second argument and conjugate-symmetric.",
+`The conjugate makes (z, z) = Σ|zᵢ|² real and positive. Without it, (z, z) could be negative or complex. Cauchy–Schwarz and the triangle inequality carry over to Cⁿ.`,["dot","herm"]],
+
+["lin",3,"Linear maps","Kernel, image, subspaces","T(αu + βv) = αT(u) + βT(v). ker T ⊆ V and im T ⊆ W are subspaces (Prop 3.1).",
+`If u′ = T(u) and v′ = T(v) lie in im T, then αu′ + βv′ = T(αu + βv) ∈ im T.
+If u, v ∈ ker T then T(αu + βv) = αT(u) + βT(v) = 0, so αu + βv ∈ ker T.`,["rank","sub"]],
+["rank",3,"Linear maps","Rank–nullity theorem","rank T + nullity T = dim V.",
+`Take a basis e₁, …, eₘ of ker T and extend it to a basis e₁, …, eₙ of V. Claim: T(eₘ₊₁), …, T(eₙ) is a basis of im T.
+Spanning: T(Σαᵢeᵢ) = Σ_{i>m} αᵢT(eᵢ), as T(eᵢ) = 0 for i ≤ m.
+Independence: if Σ_{i>m} βᵢT(eᵢ) = 0 then Σ_{i>m} βᵢeᵢ ∈ ker T, so it equals Σ_{j≤m} γⱼeⱼ. Independence of e₁, …, eₙ forces every β = 0.
+So rank = n − m. (The notes mark this proof as non-examinable.)`,["lin","sys"]],
+["mat",3,"Linear maps","Matrices as linear maps","T(eⱼ) = Σᵢ Mᵢⱼeᵢ: column j of M is the image of eⱼ. Examples: rotations, reflections, dilations, shears.",
+`By linearity T(x) = T(Σxⱼeⱼ) = Σxⱼ T(eⱼ), so (Tx)ᵢ = Mᵢⱼxⱼ. T acts as multiplication by M.`,["mult"]],
+["mult",3,"Algebra","Multiplication and inverses","(AB)ᵢⱼ = AᵢₖBₖⱼ is composition of maps. (MN)⁻¹ = N⁻¹M⁻¹ (Prop 3.3).",
+`(N⁻¹M⁻¹)(MN) = N⁻¹(M⁻¹M)N = N⁻¹N = I, so N⁻¹M⁻¹ is the inverse of MN. The order reverses because the last map applied must be undone first.`,["mp","tr"]],
+["tr",3,"Algebra","Transpose, Hermitian conjugate, trace","(AB)ᵀ = BᵀAᵀ, (AB)† = B†A†, tr(AB) = tr(BA).",
+`Proposition 3.6: det(MN) = det M det N.
+Proof. det(MN) = Σ_σ ε(σ)(MN)_{σ(1)1}…(MN)_{σ(n)n}, with (MN)_ij = Σ_k M_ik N_kj. Expanding,
+det(MN) = Σ_{k₁…kₙ} N_{k₁1}…N_{kₙn} · S, where S = Σ_σ ε(σ) M_{σ(1)k₁}…M_{σ(n)kₙ}.
+S is the determinant of a matrix whose columns are columns k₁, …, kₙ of M. If kᵢ = kⱼ for some i ≠ j two columns coincide and S = 0. So only k = (ρ(1), …, ρ(n)) for a permutation ρ contribute:
+det(MN) = Σ_ρ N_{ρ(1)1}…N_{ρ(n)n} Σ_σ ε(σ) M_{σ(1)ρ(1)}…M_{σ(n)ρ(n)}.
+Reorder the product of M entries by the column index: M_{σ(1)ρ(1)}…M_{σ(n)ρ(n)} = M_{α(1)1}…M_{α(n)n} with α = σ∘ρ⁻¹, equivalently σ = α∘ρ. As σ runs over Sₙ so does α, and ε(σ) = ε(α)ε(ρ). Hence
+det(MN) = Σ_ρ ε(ρ) N_{ρ(1)1}…N_{ρ(n)n} · Σ_α ε(α) M_{α(1)1}…M_{α(n)n} = det N · det M. □
+Consequence: if M is invertible, (det M⁻¹)(det M) = det I = 1, so det M⁻¹ = 1/det M.`,["unit","sim"]],
+["unit",3,"Algebra","Orthogonal and unitary matrices","Orthogonal: RᵀR = I. Unitary: U†U = I. Columns are orthonormal; lengths and inner products are preserved.",
+`(U†U)ᵢⱼ = (column i)†(column j), which equals δᵢⱼ exactly when the columns are orthonormal. Then (Ux, Uy) = x†U†Uy = x†y.`,["herm","sym"]],
+["det",3,"Determinants","Determinant via ε and permutations","det M = ε_ijk Mᵢ₁Mⱼ₂Mₖ₃ in 3D; in general Σ_ρ ε(ρ) ∏ M_{ρ(i) i}. It is an alternating multilinear form [v₁, …, vₙ].",
+`Prop 3.4: every cycle is a product of 2-cycles (proved in IA Groups), so the sign ε(ρ) = (−1)^r is well-defined.
+Swapping two arguments flips the sign, so a repeated argument gives 0.`,["detind","lap","mp"]],
+["detind",3,"Determinants","[v₁…vₙ] ≠ 0 ⇔ independent","The determinant detects linear independence (Prop 3.5).",
+`(⇒) Suppose dependent: some vₚ = Σ_{i≠p} λᵢvᵢ. By multilinearity the form expands into terms each with a repeated argument, all 0, contradicting [v₁…vₙ] ≠ 0.
+(⇐) Independent vectors form a basis, so each eᵢ is a combination of them. If the form vanished on the vᵢ, multilinearity would make it vanish on the eᵢ too, contradicting [e₁…eₙ] = 1.`,["det","sub"]],
+["lap",3,"Determinants","Laplace expansion","det M = Σᵢ MᵢⱼΔᵢⱼ along any column j, where the cofactor Δᵢⱼ = (−1)^{i+j} × (minor).",
+`Write vⱼ = ΣMᵢⱼeᵢ and use multilinearity: [v₁…vⱼ…vₙ] = ΣMᵢⱼ[v₁…eᵢ…vₙ]. Moving eᵢ to the front takes (−1)^{i+j} swaps, and what remains is the minor.`,["det"]],
+["mp",3,"Determinants","det(AB) = det A det B","Also det Mᵀ = det M, and a block-triangular matrix has determinant equal to the product of its block determinants.",
+`The map (v₁, …, vₙ) ↦ [Av₁, …, Avₙ] is alternating and multilinear, so it equals c·[v₁, …, vₙ] with c = [Ae₁, …, Aeₙ] = det A. Take vᵢ to be the columns of B.`,["mult","sim"]],
+["sys",3,"Linear systems","Linear systems and Gaussian elimination","Ax = b. Solutions = one particular solution + ker A. Row operations preserve the solution set.",
+`Setting: A is m×n, Ax = b.
+Structure of solutions. If Ax₀ = b and Ax = b then A(x − x₀) = 0, so x − x₀ ∈ ker A; conversely x₀ + k with k ∈ ker A solves it. So the solution set is empty or a translate x₀ + ker A.
+Existence. Ax = b is solvable iff b ∈ im A (the span of the columns). Uniqueness iff ker A = {0}.
+Square case. If det A ≠ 0 then A⁻¹ exists and x = A⁻¹b is the unique solution. If det A = 0 the columns are dependent, so ker A ≠ {0}: either no solutions or infinitely many; the homogeneous system Ax = 0 has non-trivial solutions.
+Gaussian elimination. Each row operation (swap rows, scale a row by λ ≠ 0, add a multiple of one row to another) is left-multiplication by an invertible elementary matrix E, since EAx = Eb ⇔ Ax = b. Reduce to row-echelon form, then read off the pivot columns (determined variables) and free columns (parameters).`,["rank","det"]],
+
+["eig",4,"Eigen-basics","Eigenvalues and multiplicity","Av = λv, v ≠ 0 ⇔ det(A − λI) = 0. Mλ = algebraic multiplicity, mλ = dim Eλ, and 1 ≤ mλ ≤ Mλ.",
+`Av = λv has a non-zero solution iff A − λI has a non-trivial kernel iff det(A − λI) = 0.
+Mλ ≥ mλ (Prop 4.2) is proved in §4.3.3 using similarity.`,["fta","indep","sim"]],
+["indep",4,"Eigen-basics","Distinct eigenvalues ⇒ independent eigenvectors","Theorem 4.4, with a corollary for bases of several eigenspaces.",
+`Suppose dependent and take a relation Σ_{j≤p} αⱼvⱼ = 0 of minimal length (all αⱼ ≠ 0). Apply (A − λₚI): Σ_{j<p} αⱼ(λⱼ − λₚ)vⱼ = 0. Since the eigenvalues are distinct, this is a shorter non-trivial relation. Contradiction.`,["diag"]],
+["diag",4,"Eigen-basics","Diagonalisation","P⁻¹AP = D ⇔ the columns of P are a basis of eigenvectors. n distinct eigenvalues suffices; in general A is diagonalisable ⇔ Mλ = mλ for all λ.",
+`If Avᵢ = λᵢvᵢ and P = (v₁ … vₙ) then AP = PD, so P⁻¹AP = D, and P is invertible iff the columns are independent.
+Sufficient: n distinct eigenvalues give n independent eigenvectors by Thm 4.4.
+Necessary and sufficient: ΣMλ = n and mλ ≤ Mλ. A basis of eigenvectors needs Σmλ = n, which forces mλ = Mλ for all λ.`,["jordan","sim","cay"]],
+["sim",4,"Eigen-basics","Similarity and change of basis","B = P⁻¹AP. Similar matrices share det, trace and characteristic polynomial. Change of basis: B = Q⁻¹AP.",
+`Prop 4.12 (2×2). Let A be 2×2 complex with eigenvalues λ₁, λ₂.
+(i) λ₁ ≠ λ₂: A is similar to diag(λ₁, λ₂).
+(ii) λ₁ = λ₂ = λ, mλ = 2: A is similar to λI.
+(iii) λ₁ = λ₂ = λ, mλ = 1: A is similar to J₂(λ) = [[λ, 1], [0, λ]].
+Proof. χ_A has two roots over C counted with multiplicity.
+(i) Mλ₁ = mλ₁ = 1 and Mλ₂ = mλ₂ = 1, so by Prop 4.6 A is diagonalisable: P⁻¹AP = diag(λ₁, λ₂) with eigenvectors as columns of P.
+(ii) Mλ = mλ = 2, so again diagonalisable, to λI.
+(iii) Mλ = 2 ≠ mλ = 1. Take an eigenvector v (Av = λv) and extend to a basis {v, w} of C². Write Aw = αv + βw; α ≠ 0, else w would be a second independent eigenvector. In this basis T is [[λ, α], [0, β]], which is similar to A and so has the same characteristic polynomial, forcing β = λ. Put u = αv. Then Au = λu and Aw = u + λw, so in the basis {u, w} T has matrix [[λ, 1], [0, λ]]. Hence B = P⁻¹AP with columns u, w. □
+Theorem 4.13 (Jordan normal form in Cⁿ). Every n×n complex A is similar to a block-diagonal matrix of Jordan blocks J_p(λ) (λ on the diagonal, 1 on the superdiagonal, 0 elsewhere). The notes give it without proof. A is diagonalisable iff all blocks are 1×1.`,["eig"]],
+["herm",4,"Hermitian","Hermitian matrices","A† = A. Real eigenvalues; eigenvectors for distinct eigenvalues are orthogonal (Thm 4.8). Always diagonalisable (Thm 4.9, stated without proof).",
+`Real: for Av = λv, λ(v†v) = v†Av. Taking † of v†Av gives v†A†v = v†Av, so it equals its own conjugate and is real. As v†v > 0, λ is real.
+Orthogonal: Av = λv, Aw = μw. Then v†Aw = μ v†w, and also v†Aw = (Av)†w = λ v†w. So (λ − μ) v†w = 0 and v†w = 0.`,["gs","unit","qf"]],
+["gs",4,"Hermitian","Gram–Schmidt, orthogonal diagonalisation","Orthonormalise a basis of each eigenspace. Then A = UDU† with U unitary (R orthogonal when A is real symmetric).",
+`u₁ = v₁/|v₁|. Then uₖ is vₖ − Σ_{j<k}(uⱼ, vₖ)uⱼ, normalised. Each step removes the components along earlier uⱼ, so uₖ ⊥ uⱼ. Eigenvectors from different eigenspaces are already orthogonal by Thm 4.8, so the union is orthonormal.`,["ortho","qf"]],
+["cay",4,"Applications","Cayley–Hamilton","χ_A(A) = O: a matrix satisfies its own characteristic polynomial.",
+`Theorem 4.11. χ_A(t) = det(A − tI) = Σ c_r t^r. Then χ_A(A) = Σ c_r A^r = O (A⁰ = I).
+Proof (2×2). χ_A(t) = t² − (tr A)t + det A. Substitute A into this expression and use the explicit entries: every entry of A² − (tr A)A + (det A)I vanishes, so χ_A(A) = O.
+Proof (diagonalisable n×n). Let P⁻¹AP = D with D = diag(λ₁, …, λₙ). Then Dʳ = diag(λ₁ʳ, …, λₙʳ), so χ_A(D) = diag(χ_A(λ₁), …, χ_A(λₙ)) = O since each λᵢ is a root of χ_A. Also Aʳ = (PDP⁻¹)ʳ = PDʳP⁻¹, so χ_A(A) = Σ c_r PDʳP⁻¹ = P(Σ c_r Dʳ)P⁻¹ = Pχ_A(D)P⁻¹ = O.
+Proof (general n×n; non-examinable). Let M = A − tI, so det M = Σ c_r t^r, and let adj M = M̃ satisfy M̃M = (det M)I. Each entry of M̃ is a cofactor, a polynomial in t of degree ≤ n−1, so M̃ = Σ_{r=0}^{n−1} B_r t^r with constant matrices B_r. Then
+M̃M = Σ B_r t^r (A − tI) = B₀A − (B₁A − B₀)t − … + (B_{n−1}A − B_{n−2})t^{n−1} − B_{n−1}tⁿ.
+Compare coefficients of t^r with (det M)I:
+c₀I = B₀A; c_rI = B_rA − B_{r−1} (1 ≤ r ≤ n−1); cₙI = −B_{n−1}.
+Multiply the r-th equation by A^r on the right: c_rA^r = B_rA^{r+1} − B_{r−1}A^r, and cₙAⁿ = −B_{n−1}Aⁿ. Summing, the right-hand sides telescope to O, while the left-hand sides sum to χ_A(A). So χ_A(A) = O. □`,["diag","jordan"]],
+["qf",4,"Applications","Quadratic forms, quadrics, conics","F(x) = xᵀAx with A symmetric. In principal axes F = Σλᵢyᵢ². The signs of the λᵢ classify conics and quadrics.",
+`Diagonalise A = RDRᵀ with R orthogonal and set y = Rᵀx. Then xᵀAx = yᵀDy = Σλᵢyᵢ², with no cross terms. F is positive-definite iff every λᵢ > 0.`,["herm","gs"]],
+["jordan",4,"Applications","Jordan normal form","Every complex matrix is similar to a block-diagonal matrix of Jordan blocks Jₚ(λ). In 2×2: diag(λ₁, λ₂), λI, or J₂(λ).",
+`2×2 with λ₁ = λ₂ = λ and mλ = 1 (Prop 4.12): χ_A(t) = (t − λ)², so (A − λI)² = O by Cayley–Hamilton. Pick w with (A − λI)w ≠ 0 and set v = (A − λI)w. Then Av = λv and Aw = λw + v, so in the basis {v, w} A becomes J₂(λ).
+The general Cⁿ statement (Thm 4.13) is only stated here, not proved.`,["cay","diag"]],
+["sym",4,"Applications","Orthogonal transformations and rotations","Orthogonal R: RᵀR = I, preserves lengths and angles, det R = ±1. O(n) is the orthogonal group and SO(n) the rotations.",
+`Equivalent statements for a real n×n matrix R:
+(a) R is orthogonal; (b) RᵀR = RRᵀ = I; (c) (Rx)·(Ry) = x·y for all x, y; (d) the columns of R are an orthonormal basis.
+Proof. (a)⇔(b)⇔(d): (RᵀR)_ij = (column i)·(column j), which equals δ_ij iff the columns are orthonormal. (b)⇒(c): (Rx)·(Ry) = xᵀRᵀRy = x·y. (c)⇒(b): take x = eᵢ, y = eⱼ to get (RᵀR)_ij = δ_ij.
+Determinant: det(RᵀR) = det I = 1 and det Rᵀ = det R give (det R)² = 1, so det R = ±1.
+Groups. O(n) = {orthogonal n×n} is a group; SO(n) = {R ∈ O(n): det R = 1} is the subgroup of rotations, which also preserve orientation. Reflections lie in O(n) but not SO(n), so every element of O(n) is R or RH with R ∈ SO(n) and H a fixed reflection.
+In R²: the first column is a unit vector (cos θ, sin θ); the second is unit and perpendicular, so ±(−sin θ, cos θ). The + sign gives the rotation [[cos θ, −sin θ], [sin θ, cos θ]] (det 1), the − sign a reflection (det −1).
+Active vs passive. Active: x′ᵢ = R_ij x_j moves the vector in a fixed basis. Passive: keep x fixed and use the new orthonormal basis uᵢ = R_ij eⱼ = eⱼ(R⁻¹)_ji, because R⁻¹ = Rᵀ. Comparing with Section 4.4, the change-of-basis matrix is P = R⁻¹.`,["unit"]],
+["decomp",3,"Algebra","Decomposition of a square matrix","Every square matrix M = S + A uniquely, with S = ½(M + Mᵀ) symmetric and A = ½(M − Mᵀ) antisymmetric (Hermitian and anti-Hermitian over C).",`Existence. Sᵀ = ½(Mᵀ + M) = S and Aᵀ = ½(Mᵀ − M) = −A, and S + A = M.
+Uniqueness. If S + A = S′ + A′ with S, S′ symmetric and A, A′ antisymmetric, then S − S′ = A′ − A. The left side is symmetric and the right side antisymmetric, so Xᵀ = X and Xᵀ = −X, which forces X = O. □
+Over C the same argument gives M = H + K with H = ½(M + M†) Hermitian and K = ½(M − M†) anti-Hermitian.`,["tr"]],
+["geom",3,"Linear maps","Geometric examples in R² and R³","Rotations, reflections, dilations and shears, found by reading off the images of the basis vectors.",`R²: the columns are the images of e₁ and e₂.
+Rotation by θ: Re₁ = (cos θ, sin θ), Re₂ = (−sin θ, cos θ), so R = [[cos θ, −sin θ], [sin θ, cos θ]].
+Reflection in the line at angle θ to the x-axis: e₁ ↦ (cos 2θ, sin 2θ), e₂ ↦ (sin 2θ, −cos 2θ), so the matrix is [[cos 2θ, sin 2θ], [sin 2θ, −cos 2θ]].
+Dilation: diag(λ, μ) (e₁ ↦ λe₁, e₂ ↦ μe₂). Shear along x: [[1, λ], [0, 1]] since e₁ ↦ e₁ and e₂ ↦ (λ, 1).
+R³: rotation by θ about the z-axis is [[cos θ, −sin θ, 0], [sin θ, cos θ, 0], [0, 0, 1]] since e₃ is fixed.
+Reflection in the plane through 0 with unit normal n: write x = (x·n)n + x⊥. The reflection flips the n-component, so x ↦ x − 2(x·n)n, with matrix I − 2nnᵀ, i.e. Mᵢⱼ = δᵢⱼ − 2nᵢnⱼ.`,["mat"]],
+["det23",3,"Determinants","Determinants in R² and R³","R²: det [[a, b], [c, d]] = ad − bc, the signed area of the parallelogram spanned by the columns. R³: det = a·(b × c), the signed volume.",`R²: with columns C₁ = (a, c) and C₂ = (b, d), the alternating form is [C₁, C₂] = ε_ij C₁ᵢ C₂ⱼ = ad − cb. Its modulus is the area of the parallelogram on C₁, C₂, since |C₁||C₂| sin θ is the magnitude of the 2D cross product.
+R³: for columns a, b, c, det M = ε_ijk aᵢbⱼcₖ = a·(b × c) = [a, b, c] (Section 2.5.1). Its modulus is the volume of the parallelepiped, and the sign is positive iff (a, b, c) is right-handed. Hence det measures the factor by which the linear map scales signed volume, and det = 0 means the image is squashed into a lower dimension.`,["det","trip"]],
+["detprop",3,"Determinants","Properties of the determinant","Multilinear and alternating in columns; unchanged by Cᵢ → Cᵢ + λCⱼ; det Mᵀ = det M; det M⁻¹ = 1/det M; orthogonal ⇒ det = ±1; unitary ⇒ |det| = 1.",`(i) det(λM) = λⁿ det M by multilinearity. (ii) Swapping two columns flips the sign. (iii) det I = 1. (iv) Two equal columns give 0.
+(v) Dependent columns give 0, and column operations Cᵢ → Cᵢ + λCⱼ (i ≠ j) leave det unchanged. Proof: let N equal M except column i is Cᵢ + λCⱼ. By multilinearity det N = det M + λ[…, Cⱼ, …, Cⱼ, …] = det M, since the second term has two equal columns. If Cᵢ + λCⱼ = 0, the new column is 0 so det N = 0 = det M.
+(vi) det M ≠ 0 iff the columns are independent (Prop 3.5).
+(vii) det Mᵀ = det M. Proof: a term ε(ρ)M_{ρ(1)1}…M_{ρ(n)n} is unchanged by reordering the factors by σ. Choose σ = ρ⁻¹ to get ε(ρ⁻¹)M_{1ρ⁻¹(1)}…M_{nρ⁻¹(n)}, using ε(ρ) = ε(ρ⁻¹). As ρ runs over Sₙ so does ρ⁻¹, so det M = Σ ε(ρ)M_{1ρ(1)}…M_{nρ(n)} = det Mᵀ. So all column properties hold for rows too. Likewise det M† = conj(det M).
+(viii) det M⁻¹ = 1/det M from det(MN) = det M det N.
+(ix) Orthogonal: (det M)² = det Mᵀ det M = det I = 1, so det M = ±1.
+(x) Unitary: |det M|² = det M · conj(det M) = det M det M† = det(MM†) = 1.`,["det","mp","unit"]],
+["adj",3,"Determinants","Adjugate and matrix inverse","adj M has entries (adj M)ᵢⱼ = Δⱼᵢ (transposed cofactors) and (adj M)M = (det M)I, so M⁻¹ = adj M / det M when det M ≠ 0.",`[(adj M)M]ᵢⱼ = Σₖ Δₖᵢ Mₖⱼ.
+If i = j this is the Laplace expansion of det M down column i, so it equals det M.
+If i ≠ j it is the Laplace expansion of the determinant of the matrix obtained by replacing column i of M with a copy of column j. That matrix has two equal columns, so its determinant is 0.
+Hence (adj M)M = (det M)I. If det M ≠ 0, M⁻¹ = (1/det M) adj M. □
+This identity is exactly what the general proof of Cayley–Hamilton uses.`,["lap","cay"]],
+["block",3,"Determinants","Block matrices","det [[A, B], [O, D]] = det A · det D (A is k×k, D is (n−k)×(n−k)).",`In the permutation sum det M = Σ ε(ρ)M_{ρ(1)1}…M_{ρ(n)n}, the bottom-left block is zero. Column i ≤ k has non-zero entries only in rows ≤ k, so a term is non-zero only if ρ maps {1, …, k} to itself, hence also {k+1, …, n} to itself. Such ρ is a pair (ρ_A, ρ_D) of permutations of the two blocks, and ε(ρ) = ε(ρ_A)ε(ρ_D). The sum factorises as (Σ ε(ρ_A)∏A) · (Σ ε(ρ_D)∏D) = det A · det D. The same holds for block lower-triangular matrices, by taking transposes. □`,["det","mp"]],
+["cob",4,"Eigen-basics","Change of basis","Matrix of T in new bases: B = Q⁻¹AP. Vector components transform as x′ = P⁻¹x.",`Let T: V → W have matrix A with respect to bases {eⱼ} of V and {fᵢ} of W, so T(eⱼ) = Σᵢ Aᵢⱼfᵢ. Define new bases e′ⱼ = Σₖ Pₖⱼeₖ and f′ⱼ = Σᵢ Qᵢⱼfᵢ, with P, Q invertible. Let B be the matrix of T in the new bases: T(e′ⱼ) = Σₗ Bₗⱼf′ₗ.
+Compute T(e′ⱼ) two ways:
+T(e′ⱼ) = Σₖ Pₖⱼ T(eₖ) = Σₖ Pₖⱼ Σᵢ Aᵢₖ fᵢ = Σᵢ (AP)ᵢⱼ fᵢ,
+T(e′ⱼ) = Σₗ Bₗⱼ Σᵢ Qᵢₗ fᵢ = Σᵢ (QB)ᵢⱼ fᵢ.
+The fᵢ are independent, so AP = QB and B = Q⁻¹AP.
+Components: x = Σ xₖeₖ = Σ x′ⱼe′ⱼ = Σₖ(Σⱼ Pₖⱼx′ⱼ)eₖ gives x = Px′, so x′ = P⁻¹x. For T: V → V with one basis change, B = P⁻¹AP, which is similarity. □`,["sim","diag"]],
+["conic",4,"Applications","Conics and quadrics: classification","Reduce F(x) = xᵀAx + b·x + c = 0 by rotating to principal axes and completing squares. In 2D the signs of the eigenvalues decide ellipse, hyperbola or parabola.",`Step 1 (principal axes). A is real symmetric, so A = RDRᵀ with R orthogonal and D = diag(λ₁, λ₂). Setting y = Rᵀx gives λ₁y₁² + λ₂y₂² + b′·y + c = 0 with b′ = Rᵀb. A rotation has no cross terms.
+Step 2 (complete the square) in each variable with λᵢ ≠ 0: λᵢ(yᵢ + b′ᵢ/2λᵢ)² − b′ᵢ²/4λᵢ. After translating the origin this becomes λ₁u₁² + λ₂u₂² = k.
+Step 3 (classify) in 2D:
+ λ₁λ₂ > 0 (same sign): ellipse (circle if λ₁ = λ₂), or a point or empty set if k = 0 or the sign is wrong.
+ λ₁λ₂ < 0: hyperbola, or a pair of lines if k = 0.
+ one eigenvalue 0: the linear term in that variable survives, giving a parabola (or parallel lines or empty).
+In 3D the same method gives the quadrics: three non-zero eigenvalues give ellipsoid, hyperboloid of one or two sheets, or cone, according to signs and k; a zero eigenvalue gives paraboloids and cylinders.`,["qf","gs"]],
+["lor",4,"Applications","Minkowski space and Lorentz transformations","On R² with (x, y) = xᵀJy = x₀y₀ − x₁y₁, J = diag(1, −1). The maps preserving it are M(θ) = [[cosh θ, sinh θ], [sinh θ, cosh θ]] (Lorentz group), with M(θ₁)M(θ₂) = M(θ₁ + θ₂).",`M preserves the metric iff (Mx, My) = (x, y) for all x, y iff xᵀ(MᵀJM)y = xᵀJy for all x, y iff MᵀJM = J (take x = eᵢ, y = eⱼ). Taking determinants, (det M)² = 1, so det M = ±1.
+Lorentz group: det M = 1 and M₀₀ > 0. General form: preserving (e₀, e₀) = 1, (e₁, e₁) = −1, (e₀, e₁) = 0 requires
+M₀₀² − M₁₀² = 1, M₀₁² − M₁₁² = −1, M₀₀M₀₁ − M₁₀M₁₁ = 0.
+From the first and M₀₀ > 0: M₀₀ = cosh θ, M₁₀ = ± sinh θ. From the second: M₁₁ = ± cosh φ, M₀₁ = sinh φ. det M = 1 forces M₁₁ = + cosh φ, since the other sign would need cosh(φ + θ) = −1. The third gives cosh θ sinh φ − sinh θ cosh φ = sinh(φ − θ) = 0, so φ = θ and M = M(θ).
+Check: M(θ)ᵀJM(θ) = J because cosh²θ − sinh²θ = 1.
+Product: M(θ₁)M(θ₂) = M(θ₁ + θ₂) by the addition formulae for cosh and sinh.
+Geometry: (x, x) = x₀² − x₁² = k is preserved, so images lie on the same hyperbola branch (k ≠ 0) or line (k = 0).
+Relativity: with c = 1 put v = tanh θ, x₀ = t, x₁ = x. Then t′ = γ(t + vx), x′ = γ(x + vt), with γ = 1/√(1 − v²). Composing boosts gives the velocity addition law v₃ = (v₁ + v₂)/(1 + v₁v₂).`,["sym","unit"]]
+];
+const DET={"def": "C = {x + iy : x, y ∈ R} with i² = −1, and it is a field.\nSum: (a+ib) + (c+id) = (a+c) + i(b+d). Product: (a+ib)(c+id) = (ac−bd) + i(ad+bc). Reciprocal: 1/z = z̄/|z|².\nExample: (2+3i)(1−i) = 2 − 2i + 3i − 3i² = 5 + i.", "arg": "Polar form: z = re^{iθ}, r = |z|, θ = arg z (defined modulo 2π; the principal value Arg z lies in (−π, π]).\nConjugation reflects in the real axis: Re z = (z + z̄)/2, Im z = (z − z̄)/2i.\nExample: −1 + i has r = √2 and Arg = 3π/4.", "mod": "|z − w| is the distance between z and w, so the triangle inequality says one side of a triangle is at most the sum of the other two.\nEquality |z₁ + z₂| = |z₁| + |z₂| holds iff z₁ and z₂ point in the same direction.", "fta": "Example: z² + 1 = (z − i)(z + i); z³ − 1 = (z − 1)(z − ω)(z − ω²) with ω = e^{2πi/3}.\nFor a real polynomial, non-real roots come in conjugate pairs, so it factors over R into linear and quadratic factors.", "exp": "Definition: e^{x+iy} = eˣ(cos y + i sin y); e^{z+w} = e^z e^w.\ncos θ = (e^{iθ} + e^{−iθ})/2, sin θ = (e^{iθ} − e^{−iθ})/2i.\nExample: (1+i)⁸ = (√2 e^{iπ/4})⁸ = 16e^{2πi} = 16. Taking real parts of (cos θ + i sin θ)³ gives cos 3θ = 4cos³θ − 3cos θ.", "exp1": "So e^z = e^w iff z − w ∈ 2πiZ: exp is periodic with period 2πi and not injective on C.\nExample: e^{iπ} = −1, i.e. e^{iπ} + 1 = 0.", "roots": "The n-th roots of unity are the vertices of a regular n-gon on the unit circle and sum to 0 for n ≥ 2.\nThe n-th roots of w = ρe^{iφ} are ρ^{1/n} e^{i(φ + 2πk)/n}, k = 0, …, n−1.\nExample: z⁴ = 1 gives ±1, ±i. z³ = 8i gives 2e^{iπ/6}, 2e^{5iπ/6}, 2e^{−iπ/2}.", "log": "Principal value: Log z = ln|z| + i Arg z.\nExample: log(−1) = iπ(1 + 2n). i^i = e^{i log i} = e^{−π/2 − 2πn}, all real.\nlog(zw) = log z + log w holds only modulo 2πi.", "lines": "A line is {z : (z − a)b̄ ∈ R}. The perpendicular bisector of a and b is |z − a| = |z − b|. The Apollonius circle |z − a| = k|z − b| (k ≠ 1) is a circle.\nExample: |z − 1| = |z + i| gives (x−1)² + y² = x² + (y+1)², i.e. the line y = −x.", "axioms": "A real vector space V has + and scalar multiplication with: (u+v)+w = u+(v+w); u+v = v+u; a zero 0; negatives −u; α(u+v) = αu + αv; (α+β)u = αu + βu; (αβ)u = α(βu); 1u = u.\nExamples: Rⁿ, Cⁿ, polynomials of degree ≤ n, continuous functions [0,1] → R, m×n matrices.", "sub": "A line or plane through 0 in R³ is a subspace; a plane not through 0 is not (it has no zero vector). The solution set of Ax = 0 is a subspace.\nExample of dependence: (1,0,1), (0,1,1), (1,1,2) are dependent since the third is the sum of the first two.", "basis": "Standard basis e₁, …, eₙ of Rⁿ. dim Rⁿ = n; dim of polynomials of degree ≤ n is n+1; dim of m×n matrices is mn.\nEvery vector has unique coordinates in a basis: x = Σ xᵢeᵢ.", "dot": "x·y = Σ xᵢyᵢ; |x| = √(x·x); cos θ = x·y/(|x||y|), well defined since Cauchy–Schwarz gives |cos θ| ≤ 1.\nProperties: symmetric, bilinear, positive definite. Projection of x onto y: ((x·y)/|y|²) y.\nExample: (1,2,2)·(2,1,−2) = 2 + 2 − 4 = 0, so they are orthogonal.", "ctri": "Geometric meaning: a straight line is the shortest path. For any three points, |x − z| ≤ |x − y| + |y − z|.\nIt holds for any norm coming from an inner product.", "ortho": "Orthonormal basis: (uᵢ, uⱼ) = δᵢⱼ. Then coordinates are xᵢ = (uᵢ, x) and x·y = Σ xᵢyᵢ in those coordinates.\nExample: (1,1)/√2 and (1,−1)/√2 form an orthonormal basis of R².", "cross": "Rules: a×b = −b×a; a×a = 0; bilinear. |a×b| is the area of the parallelogram on a, b; a×b = 0 iff a ∥ b.\nExample: i×j = k, j×k = i, k×i = j.", "trip": "[a,b,c] = [b,c,a] = [c,a,b] = −[b,a,c]. |[a,b,c]| is the volume of the parallelepiped on a, b, c, and [a,b,c] = 0 iff they are coplanar.\nExample: [i,j,k] = 1. Consequence: a×(b×c) + b×(c×a) + c×(a×b) = 0.", "lp": "Line through a with direction u: r = a + λu, equivalently (r − a)×u = 0.\nPlane with normal n through a: n·(r − a) = 0. Distance from p to the plane r·n = d (n unit): |p·n − d|. Distance from p to the line: |(p − a)×u|/|u|.\nExample: the plane through (1,0,0), (0,1,0), (0,0,1) is x + y + z = 1.", "eps": "δᵢᵢ = 3 in R³; δᵢⱼδⱼₖ = δᵢₖ; δᵢⱼaⱼ = aᵢ.\nε₁₂₃ = ε₂₃₁ = ε₃₁₂ = 1, ε₁₃₂ = −1, and ε is antisymmetric in any pair of indices.\nContractions: ε_ijk ε_ijl = 2δ_kl; ε_ijk ε_ijk = 6.\nSummation convention: a repeated (dummy) index is summed; a free index appears once in every term.", "rn": "Example: in R⁴, (1,2,3,4)·(4,3,2,1) = 20.\nIn C²: z = (1, i), w = (i, 1) give (z, w) = 1̄·i + ī·1 = i − i = 0.\nAxioms: (x,y) = conj(y,x); linear in the second argument; (x,x) > 0 for x ≠ 0.", "lin": "Examples: differentiation on polynomials; rotation R_θ; projection of R³ onto the xy-plane (kernel is the z-axis, image the xy-plane).\nT is injective iff ker T = {0}; surjective iff im T = W. Always T(0) = 0.", "rank": "Example: A = [[1,2],[2,4]] has rank 1 (parallel columns) and nullity 1 (kernel spanned by (2,−1)), and 1 + 1 = 2 = dim R².\nFor an m×n matrix rank + nullity = n. Rank equals the number of independent columns and also of independent rows.", "mat": "For T: Rⁿ → Rᵐ the matrix is m×n. Composition of maps is matrix multiplication; the identity map is I.\nExample: projection of R³ onto the xy-plane is diag(1,1,0).", "mult": "(m×n)(n×p) is m×p. Multiplication is associative and distributive but not commutative.\nExample: [[0,1],[0,0]]·[[0,0],[1,0]] = [[1,0],[0,0]], while the reverse order gives [[0,0],[0,1]].\n2×2 inverse: [[a,b],[c,d]]⁻¹ = (1/(ad − bc))[[d,−b],[−c,a]].", "tr": "(Aᵀ)ᵢⱼ = Aⱼᵢ; A† = conj(A)ᵀ; tr A = ΣAᵢᵢ. Symmetric: Aᵀ = A. Antisymmetric: Aᵀ = −A. Hermitian: A† = A. Anti-Hermitian: A† = −A.\nExample: [[1, 2−i],[2+i, 3]] is Hermitian. tr is linear and cyclic: tr(ABC) = tr(BCA).", "unit": "Rotations and reflections in R² are orthogonal. [[1,1],[i,−i]]/√2 is unitary (columns have inner product 1̄·1 + ī·(−i) = 1 + i² = 0 and unit length).\nOrthogonal matrices form the group O(n); unitary ones U(n). |Ux|² = x†U†Ux = |x|².", "det": "2×2: ad − bc. 3×3: aei + bfg + cdh − ceg − bdi − afh. ε(ρ) = (−1)^{number of transpositions}.\nExample: det [[1,2],[3,4]] = −2. The determinant of a triangular matrix is the product of its diagonal entries.", "detind": "A square matrix is invertible iff det ≠ 0 iff its columns (or rows) are independent iff ker = {0}.\nExample: [[1,2],[2,4]] has det 0 and dependent columns.", "lap": "Expansion along any row or column gives the same value; the signs follow a checkerboard (+ − + …).\nExample: expanding det [[1,2,0],[0,3,1],[2,0,1]] down column 1: 1·(3·1 − 1·0) − 0 + 2·(2·1 − 0·3) = 3 + 4 = 7.", "mp": "det(Aᵏ) = (det A)ᵏ; det(PAP⁻¹) = det A; AB is invertible iff both A and B are.\nExample: det [[1,2],[3,4]] = −2 and det [[0,1],[1,0]] = −1; the product [[2,1],[4,3]] has det 6 − 4 = 2 = (−2)(−1).", "sys": "Square system with det A ≠ 0: unique solution, and Cramer's rule gives xᵢ = det Aᵢ/det A (column i replaced by b).\ndet A = 0: no solution or infinitely many.\nExample: x + y = 1, 2x + 2y = 3 has no solution; x + y = 1, 2x + 2y = 2 has the line of solutions (1 − t, t).", "decomp": "Example: [[1,2],[4,3]] = [[1,3],[3,3]] (symmetric) + [[0,−1],[1,0]] (antisymmetric).\nThe trace of an antisymmetric matrix is 0.", "geom": "R(θ₁)R(θ₂) = R(θ₁ + θ₂); R(θ)⁻¹ = R(−θ) = R(θ)ᵀ; det R = 1.\nReflections have det −1 and square to I. A shear has det 1 (it preserves area).\nExample: rotation by 90° is [[0,−1],[1,0]], sending e₁ to e₂.", "det23": "Example: the parallelogram with sides (3,0) and (1,2) has area |3·2 − 0·1| = 6.\nA tetrahedron with edge vectors a, b, c has volume |[a,b,c]|/6.", "detprop": "Practical use: reduce with operations Cᵢ → Cᵢ + λCⱼ (det unchanged) to triangular form and multiply the diagonal. Swapping flips the sign; scaling a row or column by λ scales det by λ.\nExample: [[2,4],[1,3]] → R₁ − 2R₂ gives [[0,−2],[1,3]] with det 0·3 − (−2)(1) = 2, matching 2·3 − 4·1 = 2.", "adj": "Cofactor Δᵢⱼ = (−1)^{i+j} × det of M with row i and column j deleted. 2×2: adj [[a,b],[c,d]] = [[d,−b],[−c,a]].\nExample: [[1,2],[3,4]]⁻¹ = (1/−2)[[4,−2],[−3,1]] = [[−2,1],[3/2,−1/2]].", "block": "Example: det [[1,2,5],[3,4,6],[0,0,7]] = det [[1,2],[3,4]] · 7 = −14.\nCaution: det [[A,B],[C,D]] is not det A det D − det B det C in general.", "eig": "Method: solve det(A − tI) = 0 for λ, then solve (A − λI)v = 0. Eλ = ker(A − λI).\nExample: A = [[2,1],[1,2]]: χ = (2−t)² − 1, so λ = 1, 3 with eigenvectors (1,−1) and (1,1).\nSum of eigenvalues = tr A and product = det A (counted with multiplicity).", "indep": "Consequence: n distinct eigenvalues give n independent eigenvectors, hence a basis. A 3×3 matrix with eigenvalues 1, 2, 5 is diagonalisable.\nRepeated eigenvalues can fail: [[1,1],[0,1]] has only one eigenvector direction.", "diag": "Recipe: find the eigenvalues, a basis of each eigenspace, put them as columns of P, then D = P⁻¹AP. Use: Aⁿ = PDⁿP⁻¹.\nExample: A = [[2,1],[1,2]], P = [[1,1],[−1,1]], D = diag(1,3), so Aⁿ = ½[[3ⁿ+1, 3ⁿ−1],[3ⁿ−1, 3ⁿ+1]].", "sim": "Similar matrices represent the same map in different bases, so they share eigenvalues, determinant, trace and rank.\nWhy mλ ≤ Mλ: extend a basis of Eλ (dimension m) to a basis of Cⁿ. In it the matrix has a λIₘ block, so (t − λ)ᵐ divides χ.", "herm": "Real symmetric matrices are Hermitian.\nExample: [[2, i],[−i, 2]] has χ = (2−t)² − 1, eigenvalues 1 and 3 (real), with eigenvectors (−i, 1) and (i, 1), whose inner product is (−i)‾·i + 1 = i² + 1 = 0.", "gs": "Algorithm: u₁ = v₁/|v₁|; wₖ = vₖ − Σ_{j<k}(uⱼ, vₖ)uⱼ; uₖ = wₖ/|wₖ|.\nExample: v₁ = (1,1,0), v₂ = (1,0,1): u₁ = (1,1,0)/√2; w₂ = (1,0,1) − ½(1,1,0) = (½, −½, 1); u₂ = (1,−1,2)/√6.", "cay": "Uses: for 2×2, A² = (tr A)A − (det A)I. If det A ≠ 0, A⁻¹ is a polynomial in A, from the constant term of χ.\nExample: A = [[1,1],[0,1]] has χ = (t−1)², and (A − I)² = [[0,1],[0,0]]² = O.", "qf": "Example: F = 2x² + 2xy + 2y² = xᵀ[[2,1],[1,2]]x. Eigenvalues 1, 3 with principal axes (1,−1)/√2 and (1,1)/√2, so F = u² + 3v².\nPositive definite iff all λ > 0; negative definite iff all λ < 0; indefinite if the signs are mixed.", "jordan": "Example: A = [[3,1],[−1,1]] has χ = (t−2)², and A − 2I = [[1,1],[−1,−1]] ≠ O, so mλ = 1 and A is similar to J₂(2).\nPowers: J₂(λ)ⁿ = [[λⁿ, nλⁿ⁻¹],[0, λⁿ]].", "sym": "Reflection in the x-axis, diag(1,−1), lies in O(2) with det −1; rotation by θ lies in SO(2).\nEvery rotation in R³ fixes an axis (eigenvalue 1, Euler's theorem).", "cob": "Example: reflection in y = x is [[0,1],[1,0]]. In the basis f₁ = (1,1), f₂ = (1,−1) we have Tf₁ = f₁ and Tf₂ = −f₂, so with P = [[1,1],[1,−1]], P⁻¹AP = diag(1,−1).", "conic": "Example: x² + 4xy + y² = 1 has A = [[1,2],[2,1]] with λ = 3, −1, so 3u² − v² = 1: a hyperbola.\n2x² + 2xy + 2y² = 3 has λ = 1, 3: the ellipse u² + 3v² = 3. x² − 2xy + y² + x = 0 has λ = 0, 2: a parabola.", "lor": "Example: v = 0.6 gives γ = 1.25, so t′ = 1.25(t + 0.6x).\nVelocity addition: 0.5 and 0.5 combine to (0.5+0.5)/(1+0.25) = 0.8, never reaching 1. Rapidities add: θ₃ = θ₁ + θ₂ with v = tanh θ."};D.forEach(n=>n.push(DET[n[0]]||""));
+const by={};D.forEach(n=>by[n[0]]=n);
+const map=document.getElementById("map"),dr=document.getElementById("drawer");
+for(let c=1;c<=4;c++){
+ const p=document.createElement("section");p.className="panel";p.style.setProperty("--col","var(--c"+c+")");
+ p.innerHTML="<h2>"+c+". "+CH[c-1]+"</h2>";
+ const gs={};
+ D.filter(n=>n[1]===c).forEach(n=>{(gs[n[2]]=gs[n[2]]||[]).push(n)});
+ for(const g in gs){
+  const d=document.createElement("div");d.className="grp";d.innerHTML="<h3>"+g+"</h3><div class='chips'></div>";
+  gs[g].forEach(n=>{const b=document.createElement("button");b.className="chip";b.id="n-"+n[0];b.textContent=n[3];b.onclick=()=>show(n[0]);d.lastChild.appendChild(b)});
+  p.appendChild(d);
+ }
+ map.appendChild(p);
+}
+function show(id){
+ const n=by[id];
+ document.querySelectorAll(".chip").forEach(b=>b.classList.remove("on","linked"));
+ document.getElementById("n-"+id).classList.add("on");
+ n[6].forEach(l=>document.getElementById("n-"+l).classList.add("linked"));
+ dr.style.setProperty("--col","var(--c"+n[1]+")");
+ dr.innerHTML="";
+ const add=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;dr.appendChild(e);return e};
+ add("div","Chapter "+n[1]+": "+CH[n[1]-1]+" · "+n[2],"tag");
+ add("h2",n[3]);add("p",n[4],"sum");
+ add("h4","Proof");add("pre",n[5],"proof");
+ if(n[6].length){add("h4","Connected nodes");const w=document.createElement("div");w.className="links";
+  n[6].forEach(l=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--col","var(--c"+by[l][1]+")");b.textContent=by[l][3];b.onclick=()=>show(l);w.appendChild(b)});dr.appendChild(w)}
+ add("p","Proofs are condensed restatements of the notes’ arguments. Where the notes defer or omit a proof, the node says so.","note");
+ dr.scrollTop=0;
+}
+</script>
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
+const NW=440,GW=168,CW=156,GAP=40,PG=14,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
+const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
+const col=c=>c?"var(--c"+c+")":"var(--ink)";
+function wrap(t,w){const m=Math.floor(w/6.4);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
+const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma|Corollary|Claim|Step|Case)\b(?:[^.:]|(?<=\d)\.(?=\d)){0,28}[.:]|(?:Spanning|Independence|Existence|Uniqueness|Components|Remark|Consequence|Check|Product|Geometry|Relativity|Setting|Structure of solutions|Square case|Gaussian elimination|Real|Orthogonal|Equality|Sufficient|Necessary|Necessary and sufficient|Lorentz group|General form|Groups|Active vs passive|Determinant|Rotation|Reflection|Dilation|Shear|R²|R³|In R²|Example|Examples|Method|Recipe|Algorithm|Uses|Caution|Powers|Definition|Properties|Rules)\b[^.:]{0,25}[.:])/;
+const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
+function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
+ if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
+function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
+ x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p;
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(rest))}else r.textContent=p;
+  if(!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest))r.className="eq";d.appendChild(r)}));return d}
+const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
+const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
+const tools=document.createElement("div");tools.className="tools";
+[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
+cv.appendChild(tools);
+function sel(id){
+ for(const k in nodes)nodes[k].classList.remove("on","nb");
+ nodes[id].classList.add("on");by[id][6].forEach(l=>nodes[l]&&nodes[l].classList.add("nb"));
+ svg.classList.add("sel");
+ gL.querySelectorAll(".lk").forEach(p=>p.classList.toggle("hl",p.dataset.a===id||p.dataset.b===id));
+}
+function build(){
+ const sl=cv.scrollLeft,st=cv.scrollTop;if(svg)svg.remove();
+ const mz=document.createElement("div");mz.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0";document.body.appendChild(mz);
+ const cards={};
+ D.forEach(n=>{const d=document.createElement("div");d.className="card"+(open.has(n[0])?" open":"");d.style.setProperty("--col",col(n[1]));
+  d.setAttribute("tabindex","0");d.setAttribute("role","button");d.setAttribute("aria-expanded",open.has(n[0]));
+  const h=document.createElement("h5");h.textContent=n[3];d.appendChild(h);
+  const b=document.createElement("div");b.className="body";
+  [["div",n[4],"st"],["h6","Key facts and examples"],["div",n[7],"dt"],["h6","Proof"],["pre",n[5],"pr"]].forEach(([t,x,c])=>{const f=t==="pre"||c==="dt";const k=f?fmt(x,c):document.createElement(t);if(!f){k.textContent=x;if(c)k.className=c}b.appendChild(k)});
+  d.appendChild(b);
+  const tg=()=>{open.has(n[0])?open.delete(n[0]):open.add(n[0]);selId=n[0];build()};
+  d.onclick=tg;d.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg()}};
+  mz.appendChild(d);cards[n[0]]=d});
+ const items={},edges=[];let Hm=0;
+ [[-1,[1,3]],[1,[2,4]]].forEach(([dir,chs])=>{
+  let y=40;
+  chs.forEach(c=>{
+   const gs=[];
+   D.filter(n=>n[1]===c).forEach(n=>{let g=gs.find(x=>x.name===n[2]);if(!g)gs.push(g={name:n[2],ids:[]});g.ids.push(n[0])});
+   const gl=[];
+   gs.forEach((g,gi)=>{
+    g.ids.forEach(id=>{const h=cards[id].offsetHeight;items[id]={id,x:cx+dir*OFF.n,y:y+h/2,w:NW,h,c,dir,k:"n"};y+=h+PG});
+    const a=items[g.ids[0]].y,b=items[g.ids[g.ids.length-1]].y,gid="g"+c+gi;
+    items[gid]={id:gid,t:g.name,x:cx+dir*OFF.g,y:(a+b)/2,w:GW,h:32,c,dir,k:"g"};
+    g.ids.forEach(id=>edges.push([gid,id]));gl.push(gid)});
+   const cid="c"+c;
+   items[cid]={id:cid,t:c+". "+CH[c-1],x:cx+dir*OFF.c,y:(items[gl[0]].y+items[gl[gl.length-1]].y)/2,w:CW,h:46,c,dir,k:"c"};
+   gl.forEach(g=>edges.push([cid,g]));edges.push(["root",cid]);
+   y+=GAP});
+  Hm=Math.max(Hm,y)});
+ const H=Hm+20;
+ items.root={id:"root",t:"Vectors and Matrices",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
+ svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
+ cv.appendChild(svg);svg.style.width=W*s+"px";
+ const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
+ edges.forEach(([a,b])=>{
+  const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
+  const el=e("path",{d:`M${sx},${p.y} C${m},${p.y} ${m},${q.y} ${tx},${q.y}`,class:"te"},gE);el.style.stroke=col(q.c)});
+ const seen={};
+ D.forEach(n=>n[6].forEach(l=>{
+  const k=[n[0],l].sort().join("|");if(seen[k])return;seen[k]=1;
+  const a=items[n[0]],b=items[l];let d;
+  if(a.dir===b.dir){const o=a.dir,ax=a.x+o*NW/2,bx=b.x+o*NW/2,k2=30+Math.min(Math.abs(a.y-b.y)*.12,160);
+   d=`M${ax},${a.y} C${ax+o*k2},${a.y} ${bx+o*k2},${b.y} ${bx},${b.y}`}
+  else{const ax=a.x-a.dir*NW/2,bx=b.x-b.dir*NW/2;d=`M${ax},${a.y} C${cx},${a.y} ${cx},${b.y} ${bx},${b.y}`}
+  const p=e("path",{d,class:"lk"},gL);p.dataset.a=n[0];p.dataset.b=l}));
+ nodes={};
+ for(const id in items){
+  const it=items[id];
+  if(it.k==="n"){
+   const fo=e("foreignObject",{x:it.x-NW/2,y:it.y-it.h/2,width:NW,height:it.h+6},gN);fo.style.overflow="visible";
+   fo.appendChild(cards[id]);nodes[id]=cards[id];continue}
+  const g=e("g",{},gN),solid=it.k==="c"||it.k==="r";
+  const r=e("rect",{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:it.k==="g"?16:8,"stroke-width":2},g);
+  r.style.fill=it.k==="r"?"var(--ink)":solid?col(it.c):"var(--panel)";r.style.stroke=it.k==="r"?"var(--ink)":col(it.c);
+  const ls=wrap(it.t,it.w),t=e("text",{"text-anchor":"middle","font-size":13,"font-weight":solid?700:600},g);
+  ls.forEach((l,i)=>{const ts=e("tspan",{x:it.x,y:it.y-(ls.length-1)*7.5+4.5+i*15},t);ts.textContent=l;if(solid)ts.style.fill=it.k==="r"?"var(--bg)":"#10131a"});
+ }
+ mz.remove();
+ cv.scrollLeft=sl;cv.scrollTop=st;
+ if(selId)sel(selId);
+}
+build();zoom(s);
+requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
+})();
+</script>
+</body></html>
