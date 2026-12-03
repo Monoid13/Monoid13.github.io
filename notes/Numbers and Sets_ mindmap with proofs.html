@@ -77,7 +77,6 @@ header p{margin:0;color:var(--mute);max-width:70ch}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
 <header>
@@ -408,11 +407,12 @@ function texify(s){
   .replace(/∈/g,"\\in").replace(/∉/g,"\\notin").replace(/⊆/g,"\\subseteq").replace(/⊂/g,"\\subset").replace(/⊇/g,"\\supseteq").replace(/⊃/g,"\\supset").replace(/∩/g,"\\cap").replace(/∪/g,"\\cup")
   .replace(/≤/g,"\\le").replace(/≥/g,"\\ge").replace(/≠/g,"\\ne").replace(/≡/g,"\\equiv").replace(/≈/g,"\\approx").replace(/∼/g,"\\sim").replace(/∝/g,"\\propto").replace(/∣/g,"\\mid").replace(/∤/g,"\\nmid").replace(/→/g,"\\to").replace(/⇒/g,"\\Rightarrow").replace(/⇔/g,"\\Leftrightarrow").replace(/↔/g,"\\leftrightarrow").replace(/×/g,"\\times").replace(/·/g,"\\cdot").replace(/±/g,"\\pm").replace(/…/g,"\\ldots");
 }
-function inlineMath(s){return mathReady?s.replace(INLINE_MATH,(m,before,expr)=>before+"\\("+texify(expr)+"\\)"):s}
-function typesetMath(){if(!window.renderMathInElement)return;if(!mathReady){mathReady=true;build();return}window.renderMathInElement(cv,{throwOnError:false,delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]})}
+function renderFormula(target,s,display){try{window.katex.render(texify(s),target,{displayMode:display,throwOnError:true});return true}catch(_){target.textContent=s;return false}}
+function inlineMath(target,s){if(!mathReady){target.textContent=s;return}const re=new RegExp(INLINE_MATH.source,"gu");let last=0,m;while((m=re.exec(s))){const start=m.index+m[1].length;target.appendChild(document.createTextNode(s.slice(last,start)));const span=document.createElement("span");renderFormula(span,m[2],false);target.appendChild(span);last=start+m[2].length}target.appendChild(document.createTextNode(s.slice(last)))}
+function typesetMath(){if(window.katex&&!mathReady){mathReady=true;build()}}
 function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
  x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
-  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);r.appendChild(document.createTextNode(eq&&mathReady?"$$"+texify(rest)+"$$":inlineMath(rest)))}else r.textContent=eq&&mathReady?"$$"+texify(p)+"$$":inlineMath(p);
+  if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);if(eq&&mathReady){const f=document.createElement("span");renderFormula(f,rest,true);r.appendChild(f)}else inlineMath(r,rest)}else if(eq&&mathReady)renderFormula(r,p,true);else inlineMath(r,p);
   if(eq)r.className="eq";d.appendChild(r)}));return d}
 const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
 const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
