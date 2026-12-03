@@ -264,7 +264,9 @@ function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls
   if(m){const b=document.createElement("b");b.textContent=m[0];r.appendChild(b);if(eq&&mathReady){const f=document.createElement("span");renderFormula(f,rest,true);r.appendChild(f)}else inlineMath(r,rest)}else if(eq&&mathReady)renderFormula(r,p,true);else inlineMath(r,p);
   if(eq)r.className="eq";d.appendChild(r)}));return d}
 const open=new Set();let selId=null,svg=null,nodes={},gL=null,s=.8;
-const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));if(svg)svg.style.width=W*s+"px"};
+const sizeSvg=()=>{if(svg){svg.style.width=W*s+"px";svg.style.height=svg.viewBox.baseVal.height*s+"px"}};
+const zoom=(f,px=cv.clientWidth/2,py=cv.clientHeight/2)=>{const old=s;s=Math.min(1.6,Math.max(.25,f));if(svg){const x=cv.scrollLeft+px,y=cv.scrollTop+py;sizeSvg();cv.scrollLeft=x*s/old-px;cv.scrollTop=y*s/old-py}};
+cv.addEventListener("wheel",ev=>{ev.preventDefault();const r=cv.getBoundingClientRect();zoom(s*Math.exp(-ev.deltaY*.001),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
 const tools=document.createElement("div");tools.className="tools";
 [["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
 cv.appendChild(tools);
@@ -307,7 +309,7 @@ function build(){
  const H=Hm+20;
  items.root={id:"root",t:"Differential Equations",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
  svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
- cv.appendChild(svg);svg.style.width=W*s+"px";
+ cv.appendChild(svg);sizeSvg();
  const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
  edges.forEach(([a,b])=>{
   const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
