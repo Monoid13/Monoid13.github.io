@@ -132,6 +132,9 @@
           });
           var body = mine.length ? mine.map(function (n) {
             var f = safeUrl(n.file);
+            if (n.standalone && f) {
+              return '<p class="note-standalone"><a href="' + esc(f) + '" target="_blank" rel="noopener">' + esc(n.title || "Open resource") + ' <span aria-hidden="true">↗</span></a></p>';
+            }
             if (n.inline && f) {                              // shown as soon as the course opens (e.g. a definitions list)
               return '<div class="note-slot inline-slot" data-src="' + esc(f) + '"><p class="muted">Loading…</p></div>';
             }
