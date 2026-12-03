@@ -91,17 +91,12 @@ window.SITE = {
     "intro": "Notes and proofs from the Cambridge Mathematical Tripos. Click a course to open it.",
     "parts": [
       {
-        "name": "Part IA",
-        "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations, Analysis I, Probability, Vector Calculus, Dynamics and Relativity"
-      },
-      {
         "name": "Mindmaps",
         "key": "mindmaps",
         "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations"
       },
       {
-        "name": "Definitions",
-        "key": "definitions",
+        "name": "Part IA",
         "courses": "Groups, Numbers and Sets, Vectors and Matrices, Differential Equations, Analysis I, Probability, Vector Calculus, Dynamics and Relativity"
       }
     ],
@@ -109,7 +104,7 @@ window.SITE = {
       {
         "course": "Groups",
         "part": "mindmaps",
-        "title": "Mindmap with proofs",
+        "title": "Groups Mindmap",
         "file": "notes/Groups_ mindmap with proofs.html?v=2",
         "standalone": true
       },
@@ -121,17 +116,9 @@ window.SITE = {
       {
         "course": "Numbers and Sets",
         "part": "mindmaps",
-        "title": "Mindmap with proofs",
+        "title": "Numbers and Sets Mindmap",
         "file": "notes/Numbers and Sets_ mindmap with proofs.html?v=2",
         "standalone": true
-      },
-      {
-        "course": "Groups",
-        "part": "definitions",
-        "title": "Definitions",
-        "file": "notes/groups-definitions.html",
-        "inline": true,
-        "countLabel": "34 definitions"
       },
       {
         "course": "Groups",
@@ -151,14 +138,14 @@ window.SITE = {
       {
         "course": "Vectors and Matrices",
         "part": "mindmaps",
-        "title": "Mindmap with proofs",
+        "title": "Vectors and Matrices Mindmap",
         "file": "notes/Vectors and Matrices_ mindmap with proofs.html?v=2",
         "standalone": true
       },
       {
         "course": "Differential Equations",
         "part": "mindmaps",
-        "title": "Mindmap with proofs",
+        "title": "Differential Equations Mindmap",
         "file": "notes/Differential Equations_ mindmap with proofs.html?v=2",
         "standalone": true
       }
