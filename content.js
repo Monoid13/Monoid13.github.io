@@ -97,7 +97,7 @@ window.SITE = {
       {
         "name": "Mindmaps",
         "key": "mindmaps",
-        "courses": "Numbers and Sets, Vectors and Matrices"
+        "courses": "Groups, Numbers and Sets, Vectors and Matrices"
       },
       {
         "name": "Definitions",
@@ -106,6 +106,13 @@ window.SITE = {
       }
     ],
     "notes": [
+      {
+        "course": "Groups",
+        "part": "mindmaps",
+        "title": "Mindmap with proofs",
+        "file": "notes/Groups_ mindmap with proofs.html",
+        "standalone": true
+      },
       {
         "course": "Numbers and Sets",
         "title": "Countable and uncountable sets",
