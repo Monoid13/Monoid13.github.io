@@ -17,7 +17,7 @@ window.SITE = {
     "avatar": "",
     "banner": "",
     "email": "jw2585@cam.ac.uk",
-    "cvUrl": "assets/Joe_Wu_CV.pdf?v=9"
+    "cvUrl": "assets/Joe_Wu_CV.pdf?v=10"
   },
   "links": [
     {
