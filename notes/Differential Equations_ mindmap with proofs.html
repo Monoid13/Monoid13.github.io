@@ -247,7 +247,30 @@ const REL="(?:=|<|>|≡|≢|≤|≥|≠|≅|≃|∈|∉|⊂|⊆|⊃|⊇|→|↦|
 const MATH_TOKEN="(?:"+REL+"\\s*"+CHAIN+"|\\[\\[[^\\n]{1,100}?\\]\\]|(?:[A-Za-z]{1,5}|[A-Z])"+SCRIPT+"\\([^()]{1,64}\\)|[A-Z]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[A-Za-z][α-ωΑ-Ω]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[α-ωΑ-Ω]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[ẋẏẎḟ]|[A-Za-z][̃̄̇]|[∀∃∂ΣΠ∏∫∇ℝℕℤℚℂℓ↦⊥∥∅√½⅓□■◁⋂⋃⋯∖∗∘∧∨¬÷≅≃≢]|⌊[^⌋]{1,64}⌋|⟨[^⟩]{1,64}⟩|⌈[^⌉]{1,64}⌉|\\([^()]{1,24}\\)‾?|[A-Za-z])";
 const INLINE_MATH=new RegExp("(^|[^\\p{L}\\p{N}])((?:"+CHAIN+"\\s*(?:"+REL+")\\s*"+CHAIN+"(?:\\s*"+REL+"\\s*"+CHAIN+")*|"+TERM+"\\s*[+−×·*/-]\\s*"+TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*))(?=$|[^\\p{L}\\p{N}])|(^|[^'’\\p{L}\\p{N}])("+MATH_TOKEN+")(?=$|[^\\p{L}\\p{N}])","gu");
 let mathReady=false;
+function matrixShorthandToLatex(s){
+ const text=s.trim();if(!text.startsWith("[[")||!text.endsWith("]]"))return s;
+ let i=1;const rows=[];
+ while(i<text.length-1){
+  while(/\s/.test(text[i]||""))i++;
+  if(text[i]!=="[")return s;i++;const cells=[];let cell="",square=0,round=0,curly=0,closed=false;
+  while(i<text.length){const ch=text[i++];
+   if(ch==="[" )square++;
+   else if(ch==="]"){if(square===0){cells.push(cell.trim());closed=true;break}square--}
+   if(ch===","&&square===0&&round===0&&curly===0){cells.push(cell.trim());cell="";continue}
+   if(ch==="(")round++;else if(ch===")")round=Math.max(0,round-1);
+   if(ch==="{")curly++;else if(ch==="}")curly=Math.max(0,curly-1);
+   cell+=ch;
+  }
+  if(!closed||cells.some(x=>!x))return s;
+  rows.push(cells);while(/\s/.test(text[i]||""))i++;
+  if(i===text.length-1)break;
+  if(text[i]!==",")return s;i++;
+ }
+ if(i!==text.length-1||!rows.length||rows.some(r=>r.length!==rows[0].length))return s;
+ return "\\begin{bmatrix}"+rows.map(r=>r.join(" & ")).join(" \\\\ ")+"\\end{bmatrix}";
+}
 function texify(s){
+ s=matrixShorthandToLatex(s);
  const sub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"-","ₐ":"a","ₑ":"e","ₒ":"o","ₓ":"x","ₕ":"h","ₖ":"k","ₗ":"l","ₘ":"m","ₙ":"n","ₚ":"p","ₛ":"s","ₜ":"t","ᵢ":"i","ⱼ":"j","ᵣ":"r","ᵤ":"u","ᵥ":"v","ᵧ":"y"};
  const sup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"-","⁽":"(","⁾":")","ⁱ":"i","ⁿ":"n","ᵀ":"T","†":"\\dagger","ʰ":"h","ʲ":"j","ʳ":"r","ʸ":"y","ˡ":"l","ˣ":"x","ᵃ":"a","ᵇ":"b","ᵈ":"d","ᵉ":"e","ᵏ":"k","ᵐ":"m","ᵖ":"p","ᵠ":"\\phi","ᶜ":"c","ᶻ":"z","′":String.fromCharCode(92)+"prime","″":String.fromCharCode(92)+"prime"+String.fromCharCode(92)+"prime"};
  const greek={"α":"\\alpha","β":"\\beta","γ":"\\gamma","δ":"\\delta","ε":"\\epsilon","ζ":"\\zeta","η":"\\eta","θ":"\\theta","ι":"\\iota","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ν":"\\nu","ξ":"\\xi","ο":"o","π":"\\pi","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","υ":"\\upsilon","φ":"\\varphi","ϕ":"\\phi","χ":"\\chi","ψ":"\\psi","ω":"\\omega","Α":"A","Β":"B","Γ":"\\Gamma","Δ":"\\Delta","Ε":"E","Ζ":"Z","Η":"H","Θ":"\\Theta","Ι":"I","Κ":"K","Λ":"\\Lambda","Μ":"M","Ν":"N","Ξ":"\\Xi","Ο":"O","Π":"\\Pi","Ρ":"P","Σ":"\\Sigma","Τ":"T","Υ":"\\Upsilon","Φ":"\\Phi","Χ":"X","Ψ":"\\Psi","Ω":"\\Omega"};
@@ -357,3 +380,4 @@ requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0})
 })();
 </script>
 </body></html>
+
