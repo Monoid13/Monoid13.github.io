@@ -248,26 +248,31 @@ const MATH_TOKEN="(?:"+REL+"\\s*"+CHAIN+"|\\[\\[[^\\n]{1,100}?\\]\\]|(?:[A-Za-z]
 const INLINE_MATH=new RegExp("(^|[^\\p{L}\\p{N}])((?:"+CHAIN+"\\s*(?:"+REL+")\\s*"+CHAIN+"(?:\\s*"+REL+"\\s*"+CHAIN+")*|"+TERM+"\\s*[+−×·*/-]\\s*"+TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*))(?=$|[^\\p{L}\\p{N}])|(^|[^'’\\p{L}\\p{N}])("+MATH_TOKEN+")(?=$|[^\\p{L}\\p{N}])","gu");
 let mathReady=false;
 function matrixShorthandToLatex(s){
- const text=s.trim();if(!text.startsWith("[[")||!text.endsWith("]]"))return s;
- let i=1;const rows=[];
- while(i<text.length-1){
-  while(/\s/.test(text[i]||""))i++;
-  if(text[i]!=="[")return s;i++;const cells=[];let cell="",square=0,round=0,curly=0,closed=false;
-  while(i<text.length){const ch=text[i++];
-   if(ch==="[" )square++;
-   else if(ch==="]"){if(square===0){cells.push(cell.trim());closed=true;break}square--}
-   if(ch===","&&square===0&&round===0&&curly===0){cells.push(cell.trim());cell="";continue}
-   if(ch==="(")round++;else if(ch===")")round=Math.max(0,round-1);
-   if(ch==="{")curly++;else if(ch==="}")curly=Math.max(0,curly-1);
-   cell+=ch;
+ const parseAt=(text,start)=>{
+  if(text.slice(start,start+2)!=='[[')return null;
+  let i=start+1;const rows=[];
+  while(i<text.length){
+   while(/\s/.test(text[i]||''))i++;
+   if(text[i]!=='[')return null;i++;const cells=[];let cell='',square=0,round=0,curly=0,closed=false;
+   while(i<text.length){const ch=text[i++];
+    if(ch==='[')square++;
+    else if(ch===']'){if(square===0){cells.push(cell.trim());closed=true;break}square--}
+    if(ch===','&&square===0&&round===0&&curly===0){cells.push(cell.trim());cell='';continue}
+    if(ch==='(')round++;else if(ch===')')round=Math.max(0,round-1);
+    if(ch==='{')curly++;else if(ch==='}')curly=Math.max(0,curly-1);
+    cell+=ch;
+   }
+   if(!closed||cells.some(x=>!x))return null;rows.push(cells);
+   while(/\s/.test(text[i]||''))i++;
+   if(text[i]===']'){i++;break}
+   if(text[i]!==',')return null;i++;
   }
-  if(!closed||cells.some(x=>!x))return s;
-  rows.push(cells);while(/\s/.test(text[i]||""))i++;
-  if(i===text.length-1)break;
-  if(text[i]!==",")return s;i++;
- }
- if(i!==text.length-1||!rows.length||rows.some(r=>r.length!==rows[0].length))return s;
- return "\\begin{bmatrix}"+rows.map(r=>r.join(" & ")).join(" \\\\ ")+"\\end{bmatrix}";
+  if(!rows.length||rows.some(r=>r.length!==rows[0].length))return null;
+  return {end:i,latex:'\\begin{bmatrix}'+rows.map(r=>r.join(' & ')).join(' \\\\ ')+'\\end{bmatrix}'};
+ };
+ let out='',last=0,search=0;
+ while(search<s.length){const start=s.indexOf('[[',search);if(start<0)break;const matrix=parseAt(s,start);if(!matrix){search=start+2;continue}out+=s.slice(last,start)+matrix.latex;last=matrix.end;search=matrix.end}
+ return last?out+s.slice(last):s;
 }
 function texify(s){
  s=matrixShorthandToLatex(s);
