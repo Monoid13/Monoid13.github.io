@@ -34,10 +34,11 @@ button { font: inherit; color: inherit; }
 .mm-view { flex: 1; min-height: 0; overflow: auto; position: relative; cursor: grab; overscroll-behavior: contain; }
 .mm-view.panning { cursor: grabbing; user-select: none; }
 .mm-sizer { position: relative; }
-.mm-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-columns: auto auto auto; column-gap: 60px; align-items: center; padding: 40px 48px 80px; }
+.mm-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; grid-template-columns: auto auto auto; column-gap: 60px; align-items: center; padding: 110px 150px 130px; }
 .mm-edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .mm-edges path { fill: none; stroke-width: 2; stroke-opacity: .75; }
-.mm-edges path.lk { stroke: var(--ink); stroke-width: 2; stroke-opacity: .85; stroke-dasharray: 6 5; }
+.mm-edges path.lk { stroke: var(--ink); stroke-width: 2; stroke-opacity: .8; stroke-dasharray: 7 6; }
+.mm-edges circle.lkd { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
 .mm-side { display: flex; flex-direction: column; gap: 46px; position: relative; }
 .mm-hub { display: flex; justify-content: center; position: relative; }
 .mm-root { font: 600 26px/1.1 "Cormorant Garamond", Georgia, serif; padding: 16px 26px; border-radius: 14px; background: var(--ink); color: var(--bg); white-space: nowrap; box-shadow: 0 0 0 3px var(--accent); }

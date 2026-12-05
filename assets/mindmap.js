@@ -272,24 +272,67 @@
       var x1 = l ? a.x : a.x + a.w, x2 = l ? b.x + b.w : b.x;
       out += '<path d="' + curve(x1, ya, x2, yb) + '" style="stroke:' + e[2] + '"/>';
     });
-    if (selected) {
-      var c = byId[selected], A = pos(cardEl[selected]), ah = cardEl[selected].querySelector(".mm-head").offsetHeight / 2;
-      c.links.forEach(function (id) {
-        if (!cardEl[id]) return;
-        var B = pos(cardEl[id]), bh = cardEl[id].querySelector(".mm-head").offsetHeight / 2, o = byId[id];
-        var d;
-        if (o.side === c.side) {
-          var s = c.side === "l" ? -1 : 1, ax = c.side === "l" ? A.x : A.x + A.w, bx = c.side === "l" ? B.x : B.x + B.w;
-          var k = 40 + Math.min(Math.abs(A.y - B.y) * 0.15, 180);
-          d = "M" + ax + "," + (A.y + ah) + " C" + (ax + s * k) + "," + (A.y + ah) + " " + (bx + s * k) + "," + (B.y + bh) + " " + bx + "," + (B.y + bh);
-        } else {
-          var ax2 = c.side === "l" ? A.x + A.w : A.x, bx2 = o.side === "l" ? B.x + B.w : B.x;
-          d = curve(ax2, A.y + ah, bx2, B.y + bh);
-        }
-        out += '<path class="lk" d="' + d + '"/>';
-      });
-    }
+    if (selected) out += links(selected);
     svg.innerHTML = out;
+  }
+  // Dashed links from the selected card to its related cards. Each one leaves and enters a card at the
+  // middle of its heading, on the outer side, and runs in its own lane outside every card it passes,
+  // so it never crosses a card. Links to the other side of the map go round above or below everything.
+  function elbow(pts, r) {
+    var d = "M" + pts[0][0] + "," + pts[0][1];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i - 1], q = pts[i], n = pts[i + 1];
+      var l1 = Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]), l2 = Math.abs(n[0] - q[0]) + Math.abs(n[1] - q[1]);
+      var k = Math.min(r, l1 / 2, l2 / 2);
+      var ax = q[0] - Math.sign(q[0] - p[0]) * k, ay = q[1] - Math.sign(q[1] - p[1]) * k;
+      var bx = q[0] + Math.sign(n[0] - q[0]) * k, by = q[1] + Math.sign(n[1] - q[1]) * k;
+      d += " L" + ax + "," + ay + " Q" + q[0] + "," + q[1] + " " + bx + "," + by;
+    }
+    var e = pts[pts.length - 1];
+    return d + " L" + e[0] + "," + e[1];
+  }
+  function links(id) {
+    var c = byId[id], rects = [], top = Infinity, bottom = -Infinity;
+    Object.keys(cardEl).forEach(function (k) { var r = pos(cardEl[k]); r.side = byId[k].side; rects.push(r); });
+    Array.prototype.forEach.call(stage.querySelectorAll(".mm-card, .mm-pill"), function (el) {
+      var r = pos(el); top = Math.min(top, r.y); bottom = Math.max(bottom, r.y + r.h);
+    });
+    function outer(r, side) { return side === "l" ? r.x : r.x + r.w; }
+    function lane(side, y1, y2, i) {                    // just outside every card on this side between y1 and y2
+      var lo = Math.min(y1, y2), hi = Math.max(y1, y2), s = side === "l" ? -1 : 1, ext = null;
+      rects.forEach(function (r) {
+        if (r.side !== side || r.y > hi || r.y + r.h < lo) return;
+        var x = outer(r, side);
+        if (ext === null || s * x > s * ext) ext = x;
+      });
+      return ext + s * (26 + 14 * i);
+    }
+    var A = pos(cardEl[id]), ay = A.y + cardEl[id].querySelector(".mm-head").offsetHeight / 2, ax = outer(A, c.side);
+    var out = "", ends = [[ax, ay]], i = 0;
+    var targets = c.links.filter(function (lid) { return cardEl[lid] && lid !== id; }).map(function (lid) {
+      var B = pos(cardEl[lid]);
+      return { o: byId[lid], B: B, by: B.y + cardEl[lid].querySelector(".mm-head").offsetHeight / 2 };
+    });
+    // nearer targets take the inner lanes, so links never cross one another
+    targets.sort(function (p, q) {
+      return (p.o.side !== c.side) - (q.o.side !== c.side) || Math.abs(p.by - ay) - Math.abs(q.by - ay);
+    });
+    targets.forEach(function (t) {
+      var o = t.o, B = t.B, by = t.by, bx = outer(B, o.side), pts;
+      if (o.side === c.side) {
+        var X = lane(c.side, ay, by, i);
+        pts = [[ax, ay], [X, ay], [X, by], [bx, by]];
+      } else {
+        var mid = (top + bottom) / 2, up = ay + by < 2 * mid;
+        var Y = up ? top - 26 - 14 * i : bottom + 26 + 14 * i;
+        var XA = lane(c.side, ay, Y, i), XB = lane(o.side, by, Y, i);
+        pts = [[ax, ay], [XA, ay], [XA, Y], [XB, Y], [XB, by], [bx, by]];
+      }
+      out += '<path class="lk" d="' + elbow(pts, 14) + '"/>';
+      ends.push([bx, by]); i++;
+    });
+    if (!i) return "";
+    return out + ends.map(function (e) { return '<circle class="lkd" cx="' + e[0] + '" cy="' + e[1] + '" r="5"/>'; }).join("");
   }
   function zoomTo(s) {
     s = Math.max(0.3, Math.min(1.6, s));
