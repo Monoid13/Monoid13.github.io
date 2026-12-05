@@ -105,7 +105,7 @@ window.SITE = {
         "course": "Groups",
         "part": "mindmaps",
         "title": "Groups Mindmap",
-        "file": "notes/Groups_ mindmap with proofs.html?v=32",
+        "file": "notes/Groups_ mindmap with proofs.html?v=33",
         "standalone": true
       },
       {
@@ -117,7 +117,7 @@ window.SITE = {
         "course": "Numbers and Sets",
         "part": "mindmaps",
         "title": "Numbers and Sets Mindmap",
-        "file": "notes/Numbers and Sets_ mindmap with proofs.html?v=32",
+        "file": "notes/Numbers and Sets_ mindmap with proofs.html?v=33",
         "standalone": true
       },
       {
@@ -139,14 +139,14 @@ window.SITE = {
         "course": "Vectors and Matrices",
         "part": "mindmaps",
         "title": "Vectors and Matrices Mindmap",
-        "file": "notes/Vectors and Matrices_ mindmap with proofs.html?v=32",
+        "file": "notes/Vectors and Matrices_ mindmap with proofs.html?v=33",
         "standalone": true
       },
       {
         "course": "Differential Equations",
         "part": "mindmaps",
         "title": "Differential Equations Mindmap",
-        "file": "notes/Differential Equations_ mindmap with proofs.html?v=32",
+        "file": "notes/Differential Equations_ mindmap with proofs.html?v=33",
         "standalone": true
       }
     ]
@@ -916,7 +916,7 @@ window.SITE = {
       {
         "course": "Numbers and Sets",
         "front": "Monotone Convergence Theorem",
-        "back": "Every increasing sequence of reals that is bounded above converges (to its supremum). This is equivalent to the least upper bound axiom.",
+        "back": "Every increasing sequence of reals that is bounded above converges (to its supremum).",
         "proof": "Let \\((a_n)\\) increase and be bounded above, and let \\(s=\\sup_na_n\\). Given \\(\\varepsilon>0\\), some \\(a_N>s-\\varepsilon\\).\nFor \\(n\\ge N\\): \\(s-\\varepsilon<a_N\\le a_n\\le s\\), so \\(|a_n-s|<\\varepsilon\\). For a decreasing sequence, apply this to \\(-a_n\\). \\(\\square\\)"
       },
       {
@@ -947,7 +947,7 @@ window.SITE = {
         "course": "Numbers and Sets",
         "front": "Liouville’s Theorem",
         "back": "If \\(\\alpha\\) is a real algebraic number of degree \\(n\\ge2\\), there is \\(C>0\\) with \\(\\big|\\alpha-\\frac pq\\big|>\\frac C{q^n}\\) for all rationals \\(p/q\\). So \\(\\sum10^{-k!}\\) is transcendental.",
-        "proof": "Let \\(P\\) be an integer polynomial of degree \\(n\\ge2\\) with root \\(\\alpha\\) and no rational roots (e.g. its minimal polynomial). Let \\(M\\) bound \\(|P'|\\) on \\([\\alpha-1,\\alpha+1]\\).\nFor \\(|\\alpha-\\frac pq|<1\\), the mean value theorem gives \\(|P(\\frac pq)|=|P(\\frac pq)-P(\\alpha)|\\le M|\\frac pq-\\alpha|\\). But \\(q^nP(\\frac pq)\\) is a non-zero integer, so \\(|P(\\frac pq)|\\ge\\frac1{q^n}\\). Hence \\(|\\alpha-\\frac pq|\\ge\\frac1{Mq^n}\\), and \\(C=\\min(1,\\frac1{2M})\\) works.\n**Liouville’s constant.** With \\(\\frac pq=\\sum_{k\\le m}10^{-k!}\\) and \\(q=10^{m!}\\), \\(|L-\\frac pq|<2\\cdot10^{-(m+1)!}=2q^{-(m+1)}\\). For large \\(m\\) this beats \\(C/q^n\\) for every \\(n\\), and \\(L\\) is irrational (its expansion is not periodic), so \\(L\\) is transcendental. \\(\\square\\)"
+        "proof": "Let \\(P\\) be an integer polynomial of degree \\(n\\ge2\\) with root \\(\\alpha\\) and no rational roots (e.g. its minimal polynomial). Let \\(M\\) bound \\(|P'|\\) on \\([\\alpha-1,\\alpha+1]\\).\nFor \\(|\\alpha-\\frac pq|<1\\), the mean value theorem gives \\(|P(\\frac pq)|=|P(\\frac pq)-P(\\alpha)|\\le M|\\frac pq-\\alpha|\\). But \\(q^nP(\\frac pq)\\) is a non-zero integer, so \\(|P(\\frac pq)|\\ge\\frac1{q^n}\\). Hence \\(|\\alpha-\\frac pq|\\ge\\frac1{Mq^n}\\), and \\(C=\\min\\big(\\frac12,\\frac1{2M}\\big)\\) works (if \\(|\\alpha-\\frac pq|\\ge1\\) the bound is immediate).\n**Liouville’s constant.** With \\(\\frac pq=\\sum_{k\\le m}10^{-k!}\\) and \\(q=10^{m!}\\), \\(|L-\\frac pq|<2\\cdot10^{-(m+1)!}=2q^{-(m+1)}\\). For large \\(m\\) this beats \\(C/q^n\\) for every \\(n\\), and \\(L\\) is irrational (its expansion is not periodic), so \\(L\\) is transcendental. \\(\\square\\)"
       },
       {
         "course": "Numbers and Sets",

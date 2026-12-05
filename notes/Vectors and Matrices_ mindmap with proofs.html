@@ -602,8 +602,7 @@ An orthogonal \(R\) has \(R^{\mathsf T}R=I\), preserves lengths and angles, and 
 The reflection in the \(x\)-axis, \(\operatorname{diag}(1,-1)\), lies in \(O(2)\) with determinant \(-1\); rotation by \(\theta\) lies in \(SO(2)\).
 Every rotation of \(\R^3\) fixes an axis (it has eigenvalue \(1\): Euler’s theorem).
 @proof
-For a real \(n\times n\) matrix \(R\) the following are equivalent: (a) \(R\) is orthogonal; (b) \(R^{\mathsf T}R=RR^{\mathsf T}=I\); (c) \(Rx\cdot Ry=x\cdot y\) for all \(x,y\); (d) the columns of \(R\) are an orthonormal basis.
-**Proof.** (a) \(\iff\) (b) \(\iff\) (d): \((R^{\mathsf T}R)_{ij}=(\text{column }i)\cdot(\text{column }j)\), which is \(\delta_{ij}\) iff the columns are orthonormal. (b) \(\Rightarrow\) (c): \(Rx\cdot Ry=x^{\mathsf T}R^{\mathsf T}Ry=x\cdot y\). (c) \(\Rightarrow\) (b): take \(x=e_i\), \(y=e_j\) to get \((R^{\mathsf T}R)_{ij}=\delta_{ij}\).
+**Lengths and angles.** \(R^{\mathsf T}R=I\) iff the columns are orthonormal iff \(Rx\cdot Ry=x\cdot y\) for all \(x,y\) (proved in the Orthogonal and unitary matrices card), so lengths and angles are preserved.
 **Determinant.** \(\det(R^{\mathsf T}R)=\det I=1\) and \(\det R^{\mathsf T}=\det R\) give \((\det R)^2=1\), so \(\det R=\pm1\).
 **Groups.** \(O(n)\) is a group, and \(SO(n)=\{R\in O(n):\det R=1\}\) is the subgroup of rotations, which also preserve orientation. Reflections lie in \(O(n)\) but not \(SO(n)\); fixing one reflection \(H\), every element of \(O(n)\) is \(R\) or \(RH\) with \(R\in SO(n)\).
 **In \(\R^2\).** The first column is a unit vector \((\cos\theta,\sin\theta)\); the second is a unit vector perpendicular to it, so \(\pm(-\sin\theta,\cos\theta)\). The \(+\) sign gives the rotation \(\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\) (determinant \(1\)), and the \(-\) sign a reflection (determinant \(-1\)).

@@ -34,6 +34,7 @@ links: taylor
 Prop 1.1: \(f(x_0+h)=f(x_0)+hf'(x_0)+o(h)\) as \(h\to0\), since \(\frac{f(x_0+h)-f(x_0)}h-f'(x_0)\to0\).
 @proof
 **Chain rule.** Write \(g(x+\delta)=g(x)+g'(x)\delta+o(\delta)\) and \(f(u+\varepsilon)=f(u)+f'(u)\varepsilon+o(\varepsilon)\). With \(u=g(x)\) and \(\varepsilon=g'(x)\delta+o(\delta)\), \(f(g(x+\delta))=f(g(x))+f'(g(x))g'(x)\delta+o(\delta)\). \(\square\)
+**Product rule.** \(f(x+h)g(x+h)-f(x)g(x)=f(x+h)\big(g(x+h)-g(x)\big)+\big(f(x+h)-f(x)\big)g(x)\). Divide by \(h\) and let \(h\to0\), using continuity of \(f\): \((fg)'=fg'+f'g\). \(\square\)
 **Leibniz.** Induct on \(n\): differentiate \(\sum_k\binom nkf^{(k)}g^{(n-k)}\) with the product rule and use Pascal’s rule \(\binom nk+\binom n{k-1}=\binom{n+1}k\). \(\square\)
 
 # Integration

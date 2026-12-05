@@ -127,8 +127,6 @@ $$\begin{aligned}i_{A\cup B}&=1-i_{X\setminus(A\cup B)}=1-i_{(X\setminus A)\cap(
 links: inv
 @sum
 \((g\circ f)(a)=g(f(a))\). Composition is not commutative, but it is associative.
-@facts
-\(f(x)=2x\), \(g(x)=x+1\): \((g\circ f)(x)=2x+1\) but \((f\circ g)(x)=2x+2\).
 @proof
 **Not commutative.** \(f(x)=2x\) and \(g(x)=x+1\) give \((g\circ f)(x)=2x+1\) but \((f\circ g)(x)=2(x+1)\).
 **Prop 2.2.** \(h\circ(g\circ f)=(h\circ g)\circ f\).
@@ -200,8 +198,8 @@ links: induct
 \(\N\) has an element \(1\) and a successor map \(S\) such that: \(1\) is not a successor; \(S\) is injective; and any subset containing \(1\) and closed under \(S\) is all of \(\N\). Addition and multiplication are defined recursively, and \(a<b\) means \(a+c=b\) for some \(c\).
 @proof
 **Recursive definitions.** \(n+1=S(n)\) and \(n+S(m)=S(n+m)\); \(n\times1=n\) and \(n\times S(m)=n\times m+n\).
-**Example 3.2.** \(1+2=1+S(1)=S(1+1)=S(S(1))=S(1)+1=2+1\).
 **Example 3.1.** If \(1<2\) and \(2<1\) then \(2=1+e\) and \(1=2+k\), so \(1=1+e+k=S(e+k)\), contradicting that \(1\) is not a successor.
+**Example 3.2.** \(1+2=1+S(1)=S(1+1)=S(S(1))=S(1)+1=2+1\).
 **Prop 3.1** (commutativity, associativity, distributivity, compatibility with the order) follows by induction; the notes state it without a full proof.
 
 ### induct | Weak and strong induction, well-ordering
@@ -358,8 +356,8 @@ links: bezout, lincong, crt
 In \(\Z_{10}\), \(3\) is the inverse of \(7\) (\(3\cdot7=21\equiv1\)), but \(4\) has no inverse.
 @proof
 **Prop 5.2.** If \(ab\equiv ab'\equiv1\) then \(b\equiv b(ab')=(ba)b'\equiv b'\), so the inverse is unique.
+**Prop 5.3.** If \(p\) is prime and \(a\not\equiv0\) then \(\operatorname{hcf}(a,p)=1\), so \(a\) is a unit (by Prop 5.4).
 **Prop 5.4.** \(\operatorname{hcf}(a,n)=1\iff ax+ny=1\) for some \(x,y\) (Bézout) \(\iff ax\equiv1\pmod n\).
-**Prop 5.3.** If \(p\) is prime and \(a\not\equiv0\) then \(\operatorname{hcf}(a,p)=1\), so \(a\) is a unit.
 **Corollary 5.4.1.** If \(\operatorname{hcf}(a,n)=1\), then \(ax\equiv b\pmod n\) has a unique solution \(x\equiv a^{-1}b\).
 **Cancellation.** \(ab\equiv ac\Rightarrow b\equiv c\) holds when \(a\) is a unit, but \(4\cdot3\equiv4\cdot8\pmod{10}\) while \(3\not\equiv8\). \(\square\)
 
@@ -369,7 +367,8 @@ links: units, crt
 If \(d=\operatorname{hcf}(a,n)\), then \(ax\equiv b\pmod n\) has a solution iff \(d\mid b\). There are then \(d\) solutions mod \(n\), coming from \(\frac ad x\equiv\frac bd\pmod{\frac nd}\) (Prop 5.5).
 @proof
 (\(\Rightarrow\)) \(n\mid ax-b\), \(d\mid n\) and \(d\mid a\), so \(d\mid b\).
-(\(\Leftarrow\)) Write \(a=da'\), \(b=db'\), \(n=dn'\) with \(\operatorname{hcf}(a',n')=1\). Then \(a'x\equiv b'\pmod{n'}\) has a unique solution (Cor 5.4.1): \(a'x-b'=kn'\). Multiplying by \(d\), \(ax-b=kn\), so \(ax\equiv b\pmod n\). \(\square\)
+(\(\Leftarrow\)) Write \(a=da'\), \(b=db'\), \(n=dn'\) with \(\operatorname{hcf}(a',n')=1\). Then \(a'x\equiv b'\pmod{n'}\) has a unique solution (Cor 5.4.1): \(a'x-b'=kn'\). Multiplying by \(d\), \(ax-b=kn\), so \(ax\equiv b\pmod n\).
+**Number of solutions.** Dividing by \(d\) shows that \(x\) solves \(ax\equiv b\pmod n\) iff it solves \(a'x\equiv b'\pmod{n'}\), i.e. iff \(x\equiv x_0\pmod{n'}\). Mod \(n\) these are \(x_0,x_0+n',\dots,x_0+(d-1)n'\): exactly \(d\) solutions. \(\square\)
 **Example 5.6.** \(7x\equiv4\pmod{30}\): the hcf is \(1\) and \(13\cdot7\equiv1\), so \(x\equiv13\cdot4\equiv22\). And \(10x\equiv12\pmod{34}\): \(d=2\) divides \(12\), so solve \(5x\equiv6\pmod{17}\).
 
 ### crt | Chinese Remainder Theorem
