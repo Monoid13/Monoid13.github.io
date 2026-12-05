@@ -227,12 +227,14 @@
           return '<button type="button" class="fc-deck' + (i ? "" : " on") + '" data-deck="' + esc(d) + '" aria-pressed="' + !i + '">' + esc(d) + ' <span class="fc-n">' + n + "</span></button>";
         }).join("") + "</div>" +
         '<div class="fc-stage">' + l.map(function (c, i) {
-          var link = safeUrl(c.link);
           return '<div class="fc-card" data-course="' + esc(c.course || "") + '" tabindex="0" role="button" aria-expanded="false"' + (i ? " hidden" : "") + ">" +
             '<div class="fc-course">' + esc(c.course || "") + "</div>" +
             '<div class="fc-front">' + rich(c.front) + "</div>" +
             '<div class="fc-back" hidden>' + rich(c.back) +
-            (link ? '<a class="fc-link" href="' + esc(link) + '">Proof in the mindmap →</a>' : "") + "</div>" +
+            (c.kind === "definition" ? '<div class="fc-tag">Definition</div>' : "") +
+            (c.proof ? '<div class="fc-proof"><div class="fc-proof-h">Proof</div>' + String(c.proof).split(/\n+/).map(function (para) {
+              return "<p>" + rich(para) + "</p>";
+            }).join("") + "</div>" : "") + "</div>" +
             '<div class="fc-hint">Tap to reveal</div></div>';
         }).join("") + "</div>" +
         '<div class="fc-nav"><button type="button" class="fc-btn" data-go="-1" aria-label="Previous card">← Prev</button>' +

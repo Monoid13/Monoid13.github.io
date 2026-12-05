@@ -299,7 +299,13 @@ ol.numbered p { margin: 4px 0; }
 .fc-back { font-size: 16px; line-height: 1.6; max-width: 100%; border-top: 1px solid var(--border); padding-top: 14px; }
 .fc-back .katex-display, .fc-back .katex { max-width: 100%; }
 .fc-back .katex-display { overflow-x: auto; overflow-y: hidden; }
-.fc-link { display: block; margin-top: 14px; font-size: 14px; }
+.fc-tag { display: inline-block; margin-top: 14px; padding: 2px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fc-proof { margin-top: 18px; padding: 14px 0 0 16px; border-top: 1px solid var(--border); border-left: 3px solid var(--accent); text-align: left; font-size: 15px; line-height: 1.7; }
+.fc-proof-h { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.fc-proof p { margin: 0 0 10px; }
+.fc-proof p:last-child { margin-bottom: 0; }
+.fc-proof strong { color: var(--accent); }
+.fc-proof .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; }
 .fc-hint { font-size: 13px; color: var(--muted); }
 .fc-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .fc-btn { font: 400 14px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
