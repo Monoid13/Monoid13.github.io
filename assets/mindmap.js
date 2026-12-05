@@ -190,6 +190,15 @@
         cardEl[c.id] = el;
         edges.push([gp, el, col, side, head]);
         head.addEventListener("click", function () { toggle(c.id); });
+        var down = null;
+        body.addEventListener("pointerdown", function (ev) { down = [ev.clientX, ev.clientY]; });
+        body.addEventListener("click", function (ev) {        // a click anywhere in an open card closes it
+          if (ev.target.closest("button, a")) return;          // except on its buttons and links
+          if (down && Math.abs(ev.clientX - down[0]) + Math.abs(ev.clientY - down[1]) > 4) return;   // or after a drag, e.g. selecting text
+          var sel = window.getSelection && window.getSelection();
+          if (sel && !sel.isCollapsed && body.contains(sel.anchorNode)) return;
+          toggle(c.id);
+        });
       });
     });
     (side === "l" ? left : right).appendChild(sec);
