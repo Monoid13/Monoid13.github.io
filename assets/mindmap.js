@@ -218,11 +218,10 @@
     el.querySelector(".mm-head").setAttribute("aria-expanded", String(open));
   }
   function select(id) {
-    Object.keys(cardEl).forEach(function (k) { cardEl[k].classList.remove("sel", "nb"); });
+    Object.keys(cardEl).forEach(function (k) { cardEl[k].classList.remove("sel"); });
     selected = id;
     if (id) {
       cardEl[id].classList.add("sel");
-      byId[id].links.forEach(function (l) { if (cardEl[l]) cardEl[l].classList.add("nb"); });
     }
   }
   // keep the clicked heading where it was on screen while the layout around it moves
@@ -259,8 +258,25 @@
     return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
   }
   function curve(x1, y1, x2, y2) { var m = (x1 + x2) / 2; return "M" + x1 + "," + y1 + " C" + m + "," + y1 + " " + m + "," + y2 + " " + x2 + "," + y2; }
+  // Give every chapter label on a side the same width, and every group label too,
+  // so that the cards on each side line up in one straight column.
+  function align() {
+    [left, right].forEach(function (side) {
+      [".mm-chapter", ".mm-group"].forEach(function (sel) {
+        var ps = side.querySelectorAll(sel), w = 0;
+        Array.prototype.forEach.call(ps, function (p) { p.style.minWidth = ""; });
+        Array.prototype.forEach.call(ps, function (p) { w = Math.max(w, p.offsetWidth); });
+        Array.prototype.forEach.call(ps, function (p) { p.style.minWidth = w + "px"; });
+      });
+    });
+  }
   function layout() {
-    if (narrow.matches) { svg.innerHTML = ""; return; }
+    if (narrow.matches) {
+      svg.innerHTML = "";
+      Array.prototype.forEach.call(stage.querySelectorAll(".mm-pill"), function (p) { p.style.minWidth = ""; });
+      return;
+    }
+    align();
     var W = stage.offsetWidth, H = stage.offsetHeight;
     stage.style.transform = "scale(" + scale + ")";
     sizer.style.width = W * scale + "px"; sizer.style.height = H * scale + "px";
@@ -272,69 +288,7 @@
       var x1 = l ? a.x : a.x + a.w, x2 = l ? b.x + b.w : b.x;
       out += '<path d="' + curve(x1, ya, x2, yb) + '" style="stroke:' + e[2] + '"/>';
     });
-    if (selected) out += links(selected);
     svg.innerHTML = out;
-  }
-  // Dashed links from the selected card to its related cards. Each one leaves and enters a card at the
-  // middle of its heading, on the outer side, and runs in its own lane outside every card it passes,
-  // so it never crosses a card. Links to the other side of the map take a curve through the middle.
-  function elbow(pts, r) {
-    var d = "M" + pts[0][0] + "," + pts[0][1];
-    for (var i = 1; i < pts.length - 1; i++) {
-      var p = pts[i - 1], q = pts[i], n = pts[i + 1];
-      var l1 = Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]), l2 = Math.abs(n[0] - q[0]) + Math.abs(n[1] - q[1]);
-      var k = Math.min(r, l1 / 2, l2 / 2);
-      var ax = q[0] - Math.sign(q[0] - p[0]) * k, ay = q[1] - Math.sign(q[1] - p[1]) * k;
-      var bx = q[0] + Math.sign(n[0] - q[0]) * k, by = q[1] + Math.sign(n[1] - q[1]) * k;
-      d += " L" + ax + "," + ay + " Q" + q[0] + "," + q[1] + " " + bx + "," + by;
-    }
-    var e = pts[pts.length - 1];
-    return d + " L" + e[0] + "," + e[1];
-  }
-  function links(id) {
-    var c = byId[id], rects = [], top = Infinity, bottom = -Infinity;
-    Object.keys(cardEl).forEach(function (k) { var r = pos(cardEl[k]); r.side = byId[k].side; rects.push(r); });
-    Array.prototype.forEach.call(stage.querySelectorAll(".mm-card, .mm-pill"), function (el) {
-      var r = pos(el); top = Math.min(top, r.y); bottom = Math.max(bottom, r.y + r.h);
-    });
-    function outer(r, side) { return side === "l" ? r.x : r.x + r.w; }
-    function inner(r, side) { return side === "l" ? r.x + r.w : r.x; }
-    function lane(side, y1, y2, i) {                    // just outside every card on this side between y1 and y2
-      var lo = Math.min(y1, y2), hi = Math.max(y1, y2), s = side === "l" ? -1 : 1, ext = null;
-      rects.forEach(function (r) {
-        if (r.side !== side || r.y > hi || r.y + r.h < lo) return;
-        var x = outer(r, side);
-        if (ext === null || s * x > s * ext) ext = x;
-      });
-      return ext + s * (26 + 14 * i);
-    }
-    var A = pos(cardEl[id]), ay = A.y + cardEl[id].querySelector(".mm-head").offsetHeight / 2, ax = outer(A, c.side);
-    var out = "", ends = [], i = 0;
-    var targets = c.links.filter(function (lid) { return cardEl[lid] && lid !== id; }).map(function (lid) {
-      var B = pos(cardEl[lid]);
-      return { o: byId[lid], B: B, by: B.y + cardEl[lid].querySelector(".mm-head").offsetHeight / 2 };
-    });
-    // nearer targets take the inner lanes, so links never cross one another
-    targets.sort(function (p, q) {
-      return (p.o.side !== c.side) - (q.o.side !== c.side) || Math.abs(p.by - ay) - Math.abs(q.by - ay);
-    });
-    targets.forEach(function (t) {
-      var o = t.o, B = t.B, by = t.by, bx = outer(B, o.side);
-      if (o.side === c.side) {
-        var X = lane(c.side, ay, by, i);
-        out += '<path class="lk" d="' + elbow([[ax, ay], [X, ay], [X, by], [bx, by]], 14) + '"/>';
-        ends.push([ax, ay], [bx, by]);
-      } else {                                         // other side: a curve through the middle, inner edge to inner edge
-        var ix = inner(A, c.side), jx = inner(B, o.side);
-        out += '<path class="lk" d="' + curve(ix, ay, jx, by) + '"/>';
-        ends.push([ix, ay], [jx, by]);
-      }
-      i++;
-    });
-    if (!i) return "";
-    var seen = {};
-    ends = ends.filter(function (e) { var k = e.join(); return seen[k] ? false : (seen[k] = true); });
-    return out + ends.map(function (e) { return '<circle class="lkd" cx="' + e[0] + '" cy="' + e[1] + '" r="5"/>'; }).join("");
   }
   function zoomTo(s) {
     s = Math.max(0.3, Math.min(1.6, s));
