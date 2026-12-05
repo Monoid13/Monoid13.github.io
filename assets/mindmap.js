@@ -277,7 +277,7 @@
   }
   // Dashed links from the selected card to its related cards. Each one leaves and enters a card at the
   // middle of its heading, on the outer side, and runs in its own lane outside every card it passes,
-  // so it never crosses a card. Links to the other side of the map go round above or below everything.
+  // so it never crosses a card. Links to the other side of the map take a curve through the middle.
   function elbow(pts, r) {
     var d = "M" + pts[0][0] + "," + pts[0][1];
     for (var i = 1; i < pts.length - 1; i++) {
@@ -298,6 +298,7 @@
       var r = pos(el); top = Math.min(top, r.y); bottom = Math.max(bottom, r.y + r.h);
     });
     function outer(r, side) { return side === "l" ? r.x : r.x + r.w; }
+    function inner(r, side) { return side === "l" ? r.x + r.w : r.x; }
     function lane(side, y1, y2, i) {                    // just outside every card on this side between y1 and y2
       var lo = Math.min(y1, y2), hi = Math.max(y1, y2), s = side === "l" ? -1 : 1, ext = null;
       rects.forEach(function (r) {
@@ -308,7 +309,7 @@
       return ext + s * (26 + 14 * i);
     }
     var A = pos(cardEl[id]), ay = A.y + cardEl[id].querySelector(".mm-head").offsetHeight / 2, ax = outer(A, c.side);
-    var out = "", ends = [[ax, ay]], i = 0;
+    var out = "", ends = [], i = 0;
     var targets = c.links.filter(function (lid) { return cardEl[lid] && lid !== id; }).map(function (lid) {
       var B = pos(cardEl[lid]);
       return { o: byId[lid], B: B, by: B.y + cardEl[lid].querySelector(".mm-head").offsetHeight / 2 };
@@ -318,20 +319,21 @@
       return (p.o.side !== c.side) - (q.o.side !== c.side) || Math.abs(p.by - ay) - Math.abs(q.by - ay);
     });
     targets.forEach(function (t) {
-      var o = t.o, B = t.B, by = t.by, bx = outer(B, o.side), pts;
+      var o = t.o, B = t.B, by = t.by, bx = outer(B, o.side);
       if (o.side === c.side) {
         var X = lane(c.side, ay, by, i);
-        pts = [[ax, ay], [X, ay], [X, by], [bx, by]];
-      } else {
-        var mid = (top + bottom) / 2, up = ay + by < 2 * mid;
-        var Y = up ? top - 26 - 14 * i : bottom + 26 + 14 * i;
-        var XA = lane(c.side, ay, Y, i), XB = lane(o.side, by, Y, i);
-        pts = [[ax, ay], [XA, ay], [XA, Y], [XB, Y], [XB, by], [bx, by]];
+        out += '<path class="lk" d="' + elbow([[ax, ay], [X, ay], [X, by], [bx, by]], 14) + '"/>';
+        ends.push([ax, ay], [bx, by]);
+      } else {                                         // other side: a curve through the middle, inner edge to inner edge
+        var ix = inner(A, c.side), jx = inner(B, o.side);
+        out += '<path class="lk" d="' + curve(ix, ay, jx, by) + '"/>';
+        ends.push([ix, ay], [jx, by]);
       }
-      out += '<path class="lk" d="' + elbow(pts, 14) + '"/>';
-      ends.push([bx, by]); i++;
+      i++;
     });
     if (!i) return "";
+    var seen = {};
+    ends = ends.filter(function (e) { var k = e.join(); return seen[k] ? false : (seen[k] = true); });
     return out + ends.map(function (e) { return '<circle class="lkd" cx="' + e[0] + '" cy="' + e[1] + '" r="5"/>'; }).join("");
   }
   function zoomTo(s) {
