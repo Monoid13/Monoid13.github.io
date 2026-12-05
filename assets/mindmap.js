@@ -46,7 +46,47 @@
   var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ESC[c]; }); }
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
-  function paras(lines) { return lines.map(function (l) { return "<p>" + rich(l) + "</p>"; }).join(""); }
+  // Readability: one sentence per line, and matrices or long formulas on a line of their own.
+  var ABBR = /(?:^|\s)(?:e\.g|i\.e|etc|cf|vs|resp|Prop|Cor|Thm|Lem|Ex|Def|No|ca)\.$/;
+  function big(tex) {
+    if (/\\begin\{[pbvV]?matrix\}|\\begin\{cases\}|\\dfrac|\\displaystyle/.test(tex)) return true;
+    return tex.replace(/\\[a-zA-Z]+/g, "x").replace(/[\s{}_^]/g, "").length > 44;
+  }
+  function sentences(line) {
+    var maths = [];
+    var t = line.replace(/(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\))([.,;:]?)/g, function (m, x, p) {
+      var tex = x.slice(2, -2);
+      if (x.charAt(0) === "$" || big(tex)) {            // displayed: the punctuation after it goes inside
+        maths.push("$$" + tex.replace(/\\quad\\square\s*$/, "") + (p ? "\\," + p : "") + (/\\quad\\square\s*$/.test(tex) ? "\\quad\\square" : "") + "$$");
+        return "\u0001" + (maths.length - 1) + "\u0002";
+      }
+      maths.push(x);
+      return "\u0001" + (maths.length - 1) + "\u0002" + p;
+    });
+    var out = [], cur = "", re = /([.?!])(\s+)(?=[A-Z\u0001(‘"*]|\d+\.)/g, last = 0, m;
+    while ((m = re.exec(t))) {
+      var head = t.slice(last, m.index + 1);
+      if (ABBR.test(cur + head)) { cur += t.slice(last, re.lastIndex); last = re.lastIndex; continue; }
+      out.push(cur + head); cur = ""; last = re.lastIndex;
+    }
+    out.push(cur + t.slice(last));
+    out = out.reduce(function (acc, x) {                 // a lone end-of-proof mark stays with its sentence
+      var i = /^\u0001(\d+)\u0002$/.exec(x.trim());
+      if (i && acc.length && /^\\\(\\(square|blacksquare)\\\)$/.test(maths[+i[1]])) acc[acc.length - 1] += " " + x.trim();
+      else acc.push(x);
+      return acc;
+    }, []);
+    return out.map(function (x) {
+      return rich(x).replace(/\u0001(\d+)\u0002/g, function (_, i) { return esc(maths[+i]); });
+    });
+  }
+  function para(l) {
+    return sentences(l).map(function (x) {
+      return /^\$\$[\s\S]*\$\$$/.test(x) ? '<div class="mm-eq">' + x + "</div>" : '<span class="mm-s">' + x + "</span>";
+    }).join("");
+  }
+  function paras(lines) { return lines.map(function (l) { return "<p>" + para(l) + "</p>"; }).join(""); }
+  function bullets(lines) { return '<ul class="mm-list">' + lines.map(function (l) { return "<li>" + para(l) + "</li>"; }).join("") + "</ul>"; }
 
   /* ---------- KaTeX ---------- */
   var katexReady = null;
@@ -150,7 +190,7 @@
     var el = cardEl[c.id], body = el.querySelector(".mm-body");
     if (body.childNodes.length) return;
     var h = '<div class="mm-sum">' + paras(c.sum) + "</div>";
-    if (c.facts.length) h += "<h6>Key facts and examples</h6><div>" + paras(c.facts) + "</div>";
+    if (c.facts.length) h += "<h6>Key facts and examples</h6>" + bullets(c.facts);
     if (c.proof.length) h += '<h6>Proof</h6><div class="mm-proof">' + paras(c.proof) + "</div>";
     var rel = c.links.filter(function (id) { return byId[id]; });
     if (rel.length) h += '<div class="mm-rel">Related:' + rel.map(function (id) {
