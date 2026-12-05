@@ -103,6 +103,13 @@
     }).join("") + "</figure>";
   }
 
+  function triposCards(site) {                               // flashcards sit in the Tripos section, under the mindmaps
+    var fc = (site || {}).flashcards;
+    if (!fc || fc.show === false) return "";
+    var inner = RENDER.flashcards(fc);
+    return inner ? '<h3 class="part">' + esc(fc.title || "Flashcards") + "</h3>" + inner : "";
+  }
+
   var RENDER = {
     highlights: function (sec) {
       var l = items(sec.items).filter(function (h) { return h.value || h.label; });
@@ -120,7 +127,7 @@
           "</td></tr>";
       }).join("") + "</tbody></table>";
     },
-    tripos: function (sec) {
+    tripos: function (sec, site) {
       var notes = items(sec.notes);
       var parts = items(sec.parts).filter(function (p) { return p.name || p.courses; });
       if (!parts.length) return "";
@@ -134,7 +141,7 @@
               var f = safeUrl(n.file);
               return f ? '<p class="note-standalone"><a href="' + esc(f) + '" target="_blank" rel="noopener">' + esc(n.title || (c + " Mindmap")) + ' <span aria-hidden="true">↗</span></a></p>' : "";
             }).join("");
-          }).join("") + "</div>";
+          }).join("") + "</div>" + triposCards(site);
         }
         return (p.name ? "<h3 class=\"part\">" + esc(p.name) + "</h3>" : "") + '<div class="courses">' + list(p.courses).map(function (c) {
           var mine = notes.filter(function (n) {
