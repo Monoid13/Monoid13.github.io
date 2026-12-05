@@ -81,7 +81,8 @@
     });
   }
   function para(l) {
-    return sentences(l).map(function (x) {
+    return sentences(l).map(function (x, i) {
+      if (!i && x.indexOf("<b>") === 0) x = '<b class="mm-lbl">' + x.slice(3);   // a step label such as "Theorem 4.4."
       return /^\$\$[\s\S]*\$\$$/.test(x) ? '<div class="mm-eq">' + x + "</div>" : '<span class="mm-s">' + x + "</span>";
     }).join("");
   }
@@ -112,6 +113,10 @@
   function glue(el) {
     Array.prototype.forEach.call(el.querySelectorAll(".katex"), function (k) {
       if (k.parentNode.classList && k.parentNode.classList.contains("katex-display")) return;
+      var w0 = k.parentNode;                              // auto-render wraps each formula in a bare <span>
+      if (w0 && w0.tagName === "SPAN" && !w0.className && w0.childNodes.length === 1) k = w0;
+      var tex = k.querySelector("annotation");
+      if (tex && tex.textContent.length > 28) return;      // long formulas must stay free to wrap
       var t = k.nextSibling;
       if (!t || t.nodeType !== 3) return;
       var m = t.nodeValue.match(/^[,.;:!?)\u2019]+/);
