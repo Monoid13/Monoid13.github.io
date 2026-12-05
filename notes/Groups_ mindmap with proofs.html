@@ -22,6 +22,7 @@ A group \((G,\cdot,e)\) has closure, associativity, a right identity and right i
 @facts
 Warning: \((ab)^{-1}=b^{-1}a^{-1}\), not \(a^{-1}b^{-1}\).
 Examples: \((\Z,+)\), \((\Q\setminus\{0\},\times)\), \(C_n=\{z: z^n=1\}\), \(\Z_n\) under addition mod \(n\). \((\N,+)\) is not a group.
+Powers (Prop 1.2): \(a^ma^n=a^{m+n}\) and \((a^m)^n=a^{mn}\) for all \(m,n\in\Z\).
 @proof
 **Prop 1.1(i).** If \(ab=e\) then \(ba=e\).
 **Proof.** \(b=be=b(ab)=(ba)b\). Take \(c\) with \(bc=e\). Then \(e=bc=((ba)b)c=(ba)(bc)=(ba)e=ba\). \(\square\)
@@ -86,6 +87,7 @@ links: iso, iso1
 A homomorphism satisfies \(\varphi(gg')=\varphi(g)\varphi(g')\). Then \(\varphi(e)=e\), \(\varphi(g^{-1})=\varphi(g)^{-1}\), \(\operatorname{im}\varphi\le H\), \(\ker\varphi\le G\), and \(\varphi\) is injective if and only if \(\ker\varphi=\{e\}\).
 @facts
 Examples: \(\det:GL_2(\R)\to\R^\times\); \(z\mapsto z^{m/n}\) from \(C_m\to C_n\) when \(n\mid m\); the trivial map and inclusions.
+Prop 2.5: a homomorphism \(\varphi:G\to H\) is an isomorphism if and only if \(\operatorname{im}\varphi=H\) and \(\ker\varphi=\{e\}\).
 @proof
 **Prop 2.1.** \(\varphi(e)\varphi(e)=\varphi(ee)=\varphi(e)\), so \(\varphi(e)=e\) by uniqueness of the identity. And \(\varphi(g)\varphi(g^{-1})=\varphi(e)=e\) gives \(\varphi(g^{-1})=\varphi(g)^{-1}\).
 **Prop 2.3.** \(\operatorname{im}\varphi\) and \(\ker\varphi\) contain \(e\), are closed under products (\(\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)\)) and under inverses (Prop 2.1), so both are subgroups.
@@ -157,6 +159,9 @@ links: lagrange
 links: sym, orbstab
 @sum
 An action of \(G\) on \(X\) has \(ex=x\) and \((gh)x=g(hx)\). It is the same thing as a homomorphism \(G\to\operatorname{Sym}(X)\). Cayley: every group embeds in \(\operatorname{Sym}(G)\).
+@facts
+**Transitive** (Def 4.4): \(Gx=X\) for some, and hence every, \(x\in X\).
+**Faithful** (Def 4.5): every \(g\ne e\) moves some \(x\in X\). Equivalently, the homomorphism \(G\to\operatorname{Sym}(X)\) is injective.
 @proof
 **Theorem 4.1.** (\(\Rightarrow\)) \(t_g: x\mapsto gx\) has inverse \(t_{g^{-1}}\), since \(g^{-1}(gx)=(g^{-1}g)x=ex=x\), so \(t_g\in\operatorname{Sym}(X)\). Also \((t_g\circ t_h)(x)=g(hx)=(gh)x=t_{gh}(x)\), so \(g\mapsto t_g\) is a homomorphism. (\(\Leftarrow\)) Given \(\varphi\), define \(gx=\varphi(g)(x)\). Then \(ex=\mathrm{id}(x)=x\) and \((gh)x=\varphi(g)(\varphi(h)(x))=g(hx)\). \(\square\)
 **Theorem 4.2 (Cayley).** Let \(G\) act on itself by left multiplication, giving \(\varphi:G\to\operatorname{Sym}(G)\). If \(g\in\ker\varphi\) then \(g=ge=\varphi(g)(e)=\mathrm{id}(e)=e\). So \(\varphi\) is injective and \(G\cong\operatorname{im}\varphi\le\operatorname{Sym}(G)\). \(\square\)
@@ -375,6 +380,8 @@ A group is simple if its only normal subgroups are \(1\) and itself. \(A_5\) is 
 links: mobius, iso1
 @sum
 \(GL_n(\R)\) is the group of invertible matrices. \(\det:GL_n(\R)\to\R^\times\) is a homomorphism with kernel \(SL_n(\R)\), so \(GL_n/SL_n\cong\R^\times\). Also \(M\cong GL_2(\C)/\C^\times\).
+@facts
+Prop 9.3: if \(A\) represents a linear map \(\alpha:V\to V\) in some basis, then its orbit under conjugation, \(\{PAP^{-1}: P\in GL_n(\R)\}\), is exactly the set of matrices representing \(\alpha\) in some basis. A change of basis with matrix \(P\) turns \(A\) into \(PAP^{-1}\).
 @proof
 **First isomorphism theorem.** \(\det\) is surjective, since \(\operatorname{diag}(x,1,\dots,1)\) has determinant \(x\), so \(GL_n(\R)/SL_n(\R)\cong\R^\times\).
 **Prop 9.4.** \(\Phi:GL_2(\C)\to M\), \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\mapsto\frac{az+b}{cz+d}\) is a homomorphism by Prop 5.1, and is surjective. A matrix is in \(\ker\Phi\) iff the map fixes \(0,1,\infty\) (Lemma 5.3) iff \(b=c=0\) and \(a=d\), that is, the scalar matrices \(\C^\times I\). By the First Isomorphism Theorem \(M\cong GL_2(\C)/\C^\times\). \(\square\)
@@ -420,6 +427,8 @@ A face has orbit of size \(4\) and stabiliser \(D_6\) of order \(6\), so \(|G|=2
 links: orbstab, tetra, dodec, dprod
 @sum
 \(|\operatorname{Isom}(\text{cube})|=48\) by orbit–stabiliser (\(6\) faces, each with stabiliser \(D_8\)). The rotation group is \(G_0\cong S_4\) and the full group is \(S_4\times C_2\).
+@facts
+Dual solids (Def 10.2): put a vertex at the centre of each face and join the vertices of adjacent faces. The cube and octahedron are dual, as are the dodecahedron and icosahedron, so dual solids share a symmetry group; the tetrahedron is self-dual.
 @proof
 \(|G_0|=24\). \(G_0\) acts on the four long diagonals, giving \(\theta:G_0\to S_4\). A rotation by \(\pi\) about the axis through the midpoints of opposite edges swaps exactly two diagonals, so \(\theta\) hits a transposition; the \(6\) such axes give all \(6\) transpositions, which generate \(S_4\). So \(\theta\) is surjective, hence bijective by size, and \(G_0\cong S_4\).
 \(-I\notin G_0\) commutes with everything and has order \(2\); \(|G_0|\,|\langle-I\rangle|=48\) and \(G_0\cap\langle-I\rangle=\{I\}\). By the direct product theorem \(G\cong S_4\times C_2\). \(\square\)

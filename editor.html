@@ -237,7 +237,7 @@
     highlights: { label: "Highlights", desc: "Big numbers under the header — results, grades, rankings." },
     puzzles: { label: "Puzzle corner", desc: "Brain teasers with a reveal-answer button." },
     questions: { label: "Questions", desc: "Shown on the IA page under the flashcards, with a Work In Progress badge for now." },
-    flashcards: { label: "Flashcards", desc: "Shown on the IA page under the mindmaps. Theorem cards: the front is a name, the back is the statement (maths in \\( \\) or $$ $$)." },
+    flashcards: { label: "Flashcards", desc: "Shown on the IA page under the mindmaps. Theorem cards: the front is a name, the back is the statement, with its proof underneath (one paragraph per line; maths in \\( \\) or $$ $$)." },
     about: { label: "About", desc: "Your introduction." },
     news: { label: "News", desc: "Short dated updates." },
     tripos: { label: "Tripos resources", desc: "Courses by Part (comma-separated) and notes. A note's file is an HTML fragment with \\( \\) and $$ $$ maths." },
@@ -294,7 +294,7 @@
     question: MD, answer: MD
   };
   const ENUMS = { theme: ["auto", "light", "dark"], icon: ["auto", "github", "linkedin", "twitter", "mail", "scholar", "cv", "link"] };
-  const LONG = new Set(["text", "description", "tagline", "question", "answer", "more"]);
+  const LONG = new Set(["text", "description", "tagline", "question", "answer", "more", "back", "proof"]);
   const PLACEHOLDERS = { url: "https://…", repo: "https://github.com/…", image: "assets/…", pdf: "https://… or assets/….pdf" };
   const SINGULAR = {
     links: "link", "news.items": "news item", "experience.items": "position", "education.items": "degree",
@@ -309,7 +309,7 @@
     "projects.items": { name: "", description: "", url: "", repo: "", image: "", tags: "", chart: "", chartLabel: "" },
     "highlights.items": { value: "", label: "" },
     "puzzles.items": { question: "", answer: "" },
-    "flashcards.items": { course: "", front: "", back: "", link: "" },
+    "flashcards.items": { course: "", front: "", back: "", proof: "" },
     "publications.items": { title: "", authors: "", venue: "", year: "", url: "", pdf: "", code: "" },
     "skills.groups": { name: "", list: "" },
     customSections: { show: true, title: "New section", text: "" },
