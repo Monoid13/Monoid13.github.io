@@ -59,6 +59,7 @@ button { font: inherit; color: inherit; }
 .mm-head:hover { background: color-mix(in srgb, var(--col) 12%, transparent); }
 .mm-body { padding: 6px 26px 24px; overflow-wrap: break-word; font-size: 16px; }
 .mm-body[hidden] { display: none; }
+.mm-card.open .mm-body { cursor: pointer; }
 .mm-body h6 { margin: 26px 0 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--col) 30%, transparent); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
 .mm-body p { margin: 0 0 22px; line-height: 1.85; }
 .mm-body p:last-child { margin-bottom: 0; }
