@@ -103,12 +103,16 @@
     }).join("") + "</figure>";
   }
 
-  function triposCards(site) {                               // flashcards sit in the Tripos section, under the mindmaps
-    var fc = (site || {}).flashcards;
-    if (!fc || fc.show === false) return "";
-    var inner = RENDER.flashcards(fc);
-    return inner ? '<h3 class="part">' + esc(fc.title || "Flashcards") + "</h3>" + inner : "";
+  function triposCards(site) {                               // flashcards and questions sit in the Tripos section, under the mindmaps
+    var fc = (site || {}).flashcards, q = (site || {}).questions, h = "";
+    if (fc && fc.show !== false) {
+      var inner = RENDER.flashcards(fc);
+      if (inner) h += '<h3 class="part">' + esc(fc.title || "Flashcards") + "</h3>" + inner;
+    }
+    if (q && q.show !== false) h += '<h3 class="part">' + esc(q.title || "Questions") + "</h3>" + RENDER.questions(q);
+    return h;
   }
+  var WIP_LOGO = '<svg class="wip-logo" viewBox="0 0 200 200" role="img" aria-label="Work in progress">  <defs>    <pattern id="wip-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">      <rect width="6" height="12" fill="var(--accent)"/>    </pattern>    <path id="wip-top" d="M34,100 A66,66 0 0 1 166,100"/>    <path id="wip-bottom" d="M18,100 A82,82 0 0 0 182,100"/>  </defs>  <circle cx="100" cy="100" r="95" fill="var(--soft)" stroke="var(--accent)" stroke-width="3"/>  <circle cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".8"/>  <text class="wip-arc"><textPath href="#wip-top" startOffset="50%" text-anchor="middle">WORK IN PROGRESS</textPath></text>  <text class="wip-arc wip-small"><textPath href="#wip-bottom" startOffset="50%" text-anchor="middle">CHECK BACK SOON</textPath></text>  <circle cx="24" cy="100" r="3" fill="var(--accent)"/><circle cx="176" cy="100" r="3" fill="var(--accent)"/>  <text class="wip-q" x="100" y="122" text-anchor="middle">?</text>  <rect x="64" y="130" width="72" height="14" rx="3" fill="url(#wip-stripes)" stroke="var(--accent)" stroke-width="1.5"/></svg>';
 
   var RENDER = {
     highlights: function (sec) {
@@ -235,6 +239,10 @@
         '<span class="fc-pos" aria-live="polite"></span>' +
         '<button type="button" class="fc-btn" data-go="1" aria-label="Next card">Next →</button>' +
         '<button type="button" class="fc-btn" data-shuffle>Shuffle</button></div></div>';
+    },
+    questions: function (sec) {                            // a "work in progress" badge until questions are written
+      return '<div class="wip">' + WIP_LOGO + '<div class="wip-text">' +
+        (sec.text ? '<div class="prose">' + md(sec.text) + "</div>" : "") + "</div></div>";
     },
     contact: function (sec, site) {
       var email = (site.profile || {}).email;

@@ -1593,6 +1593,11 @@ window.SITE = {
       }
     ]
   },
+  "questions": {
+    "show": true,
+    "title": "Questions",
+    "text": "**Practice questions are on the way.**\n\nI am writing Tripos-style questions with full solutions for each Part IA course. Until then, try the flashcards above and the proofs in the mindmaps."
+  },
   "puzzles": {
     "show": true,
     "title": "Puzzle corner",

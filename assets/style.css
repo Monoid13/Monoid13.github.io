@@ -311,6 +311,20 @@ ol.numbered p { margin: 4px 0; }
   .fc-back { font-size: 15px; }
 }
 
+/* Questions: work-in-progress badge */
+.wip { display: flex; align-items: center; gap: 28px; max-width: 680px; padding: 22px 26px; margin: 4px 0 8px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--soft) 60%, transparent); }
+.wip-logo { flex: none; width: 168px; height: 168px; }
+.wip-arc { font: 700 15px "Cormorant Garamond", Georgia, serif; letter-spacing: .16em; fill: var(--accent); }
+.wip-small { font: 500 10px Roboto, Arial, sans-serif; letter-spacing: .22em; fill: var(--muted); }
+.wip-q { font: 600 64px "Cormorant Garamond", Georgia, serif; fill: var(--accent); }
+.wip-text .prose p:first-child { margin-top: 0; }
+.wip-text .prose p:last-child { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .wip { flex-direction: column; text-align: center; padding: 20px 16px; gap: 16px; }
+  .wip-logo { width: 150px; height: 150px; }
+}
+
 /* Publications */
 .pub { margin-bottom: 18px; }
 
