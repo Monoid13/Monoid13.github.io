@@ -1,389 +1,319 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Differential Equations Mindmap</title>
-<style>
-:root{--bg:#f6f6f3;--panel:#fff;--ink:#1c1d21;--mute:#62656e;--line:#d8d9de;--c1:#2f7fd6;--c2:#7a62d9;--c3:#d6487f;--c4:#1f9d6e;--c5:#e0a030;--c6:#2aa6c0;--c7:#8fb339;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}}
-:root[data-theme="dark"]{--bg:#17181b;--panel:#202226;--ink:#ececf0;--mute:#a0a3ad;--line:#33353c;--c1:#6aaaf0;--c2:#a99bf0;--c3:#ef7fae;--c4:#6fd0a0;--c5:#f0b95e;--c6:#6ccbe0;--c7:#bfd96a}
-*,*:before,*:after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
-header{padding:22px 24px 6px;max-width:1500px;margin:0 auto}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
-header p{margin:0;color:var(--mute);max-width:70ch}
-.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
-.flow span.s{padding:7px 12px;border-radius:8px;font-weight:600;font-size:13px;color:#10131a}
-.flow i{color:var(--mute);font-style:normal}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;max-width:1500px;margin:0 auto;padding:12px 24px 28px;align-items:start}
-.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
-.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.panel h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--col)}
-.grp{margin:0 0 10px;padding-left:12px;border-left:2px solid var(--col)}
-.grp h3{font-size:12.5px;color:var(--mute);font-weight:600;margin:0 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:13px;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--col);background:color-mix(in srgb,var(--col) 14%,var(--panel));border-radius:8px;padding:5px 10px}
-.chip:hover{background:color-mix(in srgb,var(--col) 26%,var(--panel))}
-.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.chip.on{background:var(--col);color:#10131a;font-weight:600}
-.chip.linked{outline:2px dashed var(--ink);outline-offset:1px}
-.drawer{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:calc(100vh - 28px);overflow-y:auto}
-.drawer .tag{font-size:12px;color:var(--mute)}
-.drawer h2{font-size:18px;margin:2px 0 8px;line-height:1.25}
-.drawer .sum{margin:0 0 12px}
-.drawer h4{font-size:12.5px;color:var(--mute);margin:12px 0 4px;font-weight:600}
-.proof{white-space:pre-wrap;font:14px/1.6 Georgia,"Times New Roman",serif;margin:0;border-left:3px solid var(--col);padding-left:12px}
-.links{display:flex;flex-wrap:wrap;gap:6px}
-.empty{color:var(--mute)}
-.note{font-size:12.5px;color:var(--mute);margin:12px 0 0}
-@media (max-width:1000px){
- .layout{grid-template-columns:1fr;padding-bottom:58vh}
- .drawer{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:50vh;z-index:5;box-shadow:0 -4px 20px rgba(0,0,0,.25)}
-}
-@media (max-width:640px){.map{grid-template-columns:1fr}}
-.canvas{position:relative;overflow:auto;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.tools{position:sticky;top:8px;left:8px;z-index:2;display:flex;gap:6px;width:max-content;margin:8px;height:30px}
-.tools button{font:inherit;padding:2px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
-.canvas svg{display:block;margin-top:0}
-.canvas text{fill:var(--ink);font-family:inherit;pointer-events:none}
-.nd{cursor:pointer}.nd.on rect{stroke-width:3.5}.nd.nb rect{stroke-dasharray:5 3;stroke-width:2.5}
-.nd:focus-visible rect{stroke:var(--ink);stroke-width:3.5}
-.lk{fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.2;stroke-dasharray:5 4}
-.sel .lk{stroke-opacity:.07}.sel .lk.hl{stroke-opacity:.95;stroke-width:2.4}
-.te{fill:none;stroke-width:2;stroke-opacity:.7}
-@media (max-width:1000px){.canvas{height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:380px}}
-.drawer{display:none!important}
-.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:28px!important;max-width:1800px}
-.card{width:440px;box-sizing:border-box;padding:10px 12px;border:2px solid var(--col);border-radius:10px;background:color-mix(in srgb,var(--col) 10%,var(--panel));color:var(--ink);font:12px/1.45 "Inter",system-ui,sans-serif;cursor:pointer}
-.card h5{margin:0 0 4px;font-size:13.5px}
-.card .st{color:var(--mute);margin:0 0 6px;font-size:11.5px}
-.card pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 Georgia,"Times New Roman",serif;border-left:3px solid var(--col);padding-left:8px}
-.card.on{border-width:4px}.card.nb{border-style:dashed}
-.card .body{display:none}.card.open .body{display:block}
-.card h5{display:block;position:relative;padding-left:18px;overflow-wrap:anywhere}
-.card h5:before{content:"\25B8";color:var(--col);position:absolute;left:0;top:0;line-height:1.4}
-.card.open h5{margin-bottom:6px}.card.open h5:before{content:"\25BE"}
-.card:not(.open){padding:7px 12px}
-.card:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.card h6{margin:10px 0 4px;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.card .dt{white-space:pre-wrap;font-size:12px;line-height:1.5}
-.card .pf p{margin:0 0 7px;line-height:1.65}
-.card .pf.pr{border-left:3px solid var(--col);padding-left:11px;font:13px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-.card .pf.dt{font-size:12.5px}
-.card .pf b{color:var(--col);font-weight:700}
-.card .pf p.eq{margin:2px 0 9px 8px;padding:4px 9px;background:color-mix(in srgb,var(--col) 9%,transparent);border-radius:6px;overflow-x:auto}
-.card .pf .katex{font-size:1.08em}.card .pf .katex-display{margin:4px 0;overflow-x:auto;overflow-y:hidden}
-body{font-size:16px;line-height:1.6}
-header{padding-top:26px;padding-bottom:10px}
-h1{font-size:30px;line-height:1.25}
-.tools button{font-size:14px;min-width:38px;min-height:34px}
-.card{width:480px;padding:14px 16px;font:14px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-.card:not(.open){padding:9px 14px}
-.card h5{font-size:16px;line-height:1.4;margin-bottom:7px}
-
-.card.open h5{margin-bottom:9px}
-.card .st{font-size:15px;line-height:1.65;margin-bottom:10px}
-.card h6{font-size:12px;margin:13px 0 6px}
-.card .dt,.card .pf.dt{font-size:15px;line-height:1.7}
-.card .pf.pr{font-size:16px;line-height:1.75}
-.card .pf p{line-height:1.75;margin-bottom:10px}
-.card .pf p.eq{padding:6px 12px;margin:4px 0 11px 8px}
-.card .pf .katex{font-size:1.12em}
-.card .pf p{margin:0 0 12px;line-height:1.8}
-.card .pf p:last-child{margin-bottom:0}
-.card .pf p.eq{margin:6px 0 14px 8px;padding:7px 13px}
-.card .pf h6{margin:16px 0 8px}
-.card{padding:16px 18px}
-
-/* Let the mindmap use nearly all of the available browser viewport. */
-header{max-width:none;padding:10px 16px 2px}
-.layout{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:none!important;padding:8px 12px 12px!important}
-.canvas{width:100%;height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0;border-radius:8px}
-@media(max-width:1000px){.canvas{height:calc(100vh - 66px);height:calc(100dvh - 66px);min-height:0}}
-@media(max-width:640px){header{padding:10px 12px 4px}h1{font-size:24px}.layout{padding:4px 8px 8px!important}.canvas{height:calc(100vh - 72px);height:calc(100dvh - 72px)}.tools{top:4px;left:4px;gap:8px;margin:6px;height:44px}.tools button{min-width:44px;min-height:44px;padding:4px 10px}}
-</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential Equations mindmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/mindmap.css?v=1">
 </head>
 <body>
-<header>
-<h1>Differential Equations Mindmap</h1>
-</header>
-<div class="layout"><div class="canvas" id="canvas"></div></div>
-<script>
-const CH=["Basic Calculus","Integration","Partial Differentiation","First-Order ODEs","Higher Order Linear ODEs","Multivariate Applications and PDEs"];
-const D=[
-["taylor",1,"Differentiation","Taylor’s theorem and L’Hôpital’s rule","f(a+h) = Σ f⁽ᵏ⁾(a)hᵏ/k! + Rₙ, with Lagrange remainder Rₙ = f⁽ⁿ⁺¹⁾(ξ)hⁿ⁺¹/(n+1)!. L’Hôpital: if f(a) = g(a) = 0 then f/g → f′(a)/g′(a) when g′(a) ≠ 0.",
-`Theorem 1.6 (sketch). Let Rₙ(x) = f(x) − Tₙ(x). Rₙ and its first n derivatives vanish at a. Applying the Mean Value Theorem n + 1 times to Rₙ(x)/(x − a)ⁿ⁺¹ gives Rₙ(x) = f⁽ⁿ⁺¹⁾(ξ)(x − a)ⁿ⁺¹/(n + 1)! for some ξ between a and x. □
-Theorem 1.7. Proof. By Taylor, f(x) = f′(a)(x − a) + O((x − a)²) and g(x) = g′(a)(x − a) + O((x − a)²). So f/g = [f′(a) + O(x − a)]/[g′(a) + O(x − a)] → f′(a)/g′(a). □`,["ftc","bigO"]],
-["bigO",1,"Differentiation","Chain rule, product rule, Leibniz","(f∘g)′ = f′(g)g′, (fg)′ = f′g + fg′, and (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ᵏ⁾g⁽ⁿ⁻ᵏ⁾.",
-`Chain rule. Proof. Write g(x + δ) = g(x) + g′(x)δ + o(δ) and f(u + ε) = f(u) + f′(u)ε + o(ε). With u = g(x) and ε = g′(x)δ + o(δ): f(g(x + δ)) = f(g(x)) + f′(g(x))g′(x)δ + o(δ). □
-Leibniz. Proof. Induct on n, differentiating Σ C(n,k) f⁽ᵏ⁾g⁽ⁿ⁻ᵏ⁾ with the product rule and using Pascal’s rule C(n,k) + C(n,k−1) = C(n+1,k). □`,["taylor"]],
+<script type="text/x-mindmap">
+title: Differential Equations
 
-["ftc",2,"Integrals","Fundamental theorem of calculus","If f is continuous and F(x) = ∫ₐˣ f(t)dt then F′ = f. Hence ∫ₐᵇ f′ dx = f(b) − f(a).",
-`Theorem 2.2. Proof. F(x + h) − F(x) = ∫ₓˣ⁺ʰ f(t)dt. By continuity f(t) = f(x) + O(h) on [x, x + h], so the integral is h f(x) + O(h²). Dividing by h and letting h → 0 gives F′(x) = f(x). □
-Consequence: if G′ = f then G − F has zero derivative, so ∫ₐᵇ f = G(b) − G(a).`,["taylor","parts"]],
-["parts",2,"Integrals","Substitution and integration by parts","Substitution is the chain rule backwards, ∫ f(u(x))u′(x)dx = ∫ f(u)du. By parts: ∫ u v′ dx = uv − ∫ u′ v dx.",
-`Proof (parts). Integrate the product rule (uv)′ = u′v + uv′ and use the fundamental theorem: [uv]ₐᵇ = ∫ u′v dx + ∫ uv′ dx. □
-Proof (substitution). If F′ = f then d/dx F(u(x)) = f(u(x))u′(x) by the chain rule, so integrate both sides. □`,["ftc"]],
+# Basic Calculus
+## Differentiation
+### taylor | Taylor’s theorem and L’Hôpital’s rule
+links: ftc, bigO
+@sum
+\(f(a+h)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}h^k+R_n\), with Lagrange remainder \(R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}h^{n+1}\) for some \(\xi\) between \(a\) and \(a+h\). L’Hôpital: if \(f(a)=g(a)=0\) and \(g'(a)\ne0\), then \(f(x)/g(x)\to f'(a)/g'(a)\) as \(x\to a\).
+@proof
+**Theorem 1.6 (sketch).** Let \(R_n(x)=f(x)-T_n(x)\), where \(T_n\) is the Taylor polynomial. \(R_n\) and its first \(n\) derivatives vanish at \(a\). Applying the Mean Value Theorem \(n+1\) times to \(R_n(x)/(x-a)^{n+1}\) gives \(R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\) for some \(\xi\) between \(a\) and \(x\). \(\square\)
+**Theorem 1.7.** By Taylor, \(f(x)=f'(a)(x-a)+O((x-a)^2)\) and \(g(x)=g'(a)(x-a)+O((x-a)^2)\). So
+$$\frac{f(x)}{g(x)}=\frac{f'(a)+O(x-a)}{g'(a)+O(x-a)}\to\frac{f'(a)}{g'(a)}.\quad\square$$
 
-["partial",3,"Partial derivatives","Partial derivatives and Schwarz’s theorem","∂f/∂x holds y fixed. If the second partials are continuous then fₓᵧ = fᵧₓ.",
-`Theorem 3.1 (Schwarz). The notes state it without proof. Consequence used later: the Hessian ∇∇f is a symmetric matrix, and for P dx + Q dy = df we need ∂P/∂y = ∂²f/∂y∂x = ∂²f/∂x∂y = ∂Q/∂x.`,["mvchain","sep"]],
-["mvchain",3,"Chain rule and applications","Multivariate chain rule","df = fₓ dx + fᵧ dy. Along a path, df/dt = fₓ ẋ + fᵧ ẏ. It gives change of variables and implicit differentiation.",
-`Theorem 3.2. Proof. By Taylor, f(x + δx, y + δy) = f(x, y) + fₓδx + fᵧδy + O(δx², δy²). So δf = fₓδx + fᵧδy plus higher order terms, and letting the increments tend to zero gives df = fₓdx + fᵧdy. □
-Prop 3.4 (reciprocal rule): (∂x/∂y)_z = 1/(∂y/∂x)_z. Implicit differentiation: if F(x, y) = c then 0 = dF = Fₓdx + Fᵧdy, so dy/dx = −Fₓ/Fᵧ.`,["partial","dutis","grad"]],
-["dutis",3,"Chain rule and applications","Differentiation under the integral sign","d/dc ∫ from a(c) to b(c) of f(x, c) dx = f(b, c)b′(c) − f(a, c)a′(c) + ∫ ∂f/∂c dx.",
-`Theorem 3.5 (sketch). Split I(c + δc) − I(c) into the part from the changed limits and the part from the changed integrand. By the Mean Value Theorem the limit pieces give f(b, c)δb and −f(a, c)δa, and the integrand piece gives ∫ [∂f/∂c]δc dx + O(δc²). Divide by δc and let δc → 0. □`,["mvchain","ftc"]],
+### bigO | Chain rule, product rule, Leibniz
+links: taylor
+@sum
+\((f\circ g)'=f'(g)\,g'\), \((fg)'=f'g+fg'\), and Leibniz’s rule \((fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}\).
+@proof
+**Chain rule.** Write \(g(x+\delta)=g(x)+g'(x)\delta+o(\delta)\) and \(f(u+\varepsilon)=f(u)+f'(u)\varepsilon+o(\varepsilon)\). With \(u=g(x)\) and \(\varepsilon=g'(x)\delta+o(\delta)\), \(f(g(x+\delta))=f(g(x))+f'(g(x))g'(x)\delta+o(\delta)\). \(\square\)
+**Leibniz.** Induct on \(n\): differentiate \(\sum_k\binom nkf^{(k)}g^{(n-k)}\) with the product rule and use Pascal’s rule \(\binom nk+\binom n{k-1}=\binom{n+1}k\). \(\square\)
 
-["expo",4,"Linear first-order","Exponential function and constant coefficients","exp is defined by Σ xⁿ/n! (equivalently lim (1 + x/k)ᵏ, or f′ = f, f(0) = 1). e^{λx} is an eigenfunction of d/dx, so 5y′ − 3y = 0 gives y = A e^{3x/5}.",
-`Method 1 (trial). Try y = Ae^{λx}: Ae^{λx}(5λ − 3) = 0, so λ = 3/5.
-Method 2 (discrete). Forward Euler yₙ₊₁ = (1 + 3h/5)yₙ gives yₙ = (1 + 3x/5n)ⁿ y₀ → y₀ exp(3x/5) as n → ∞.
-Method 3 (series). Substituting y = Σ aₙxⁿ gives 5n aₙ = 3aₙ₋₁, so aₙ = (3/5)ⁿ a₀/n! and y = a₀ exp(3x/5). □`,["forced1","intfac"]],
-["forced1",4,"Linear first-order","Forced ODEs: C.F. + P.I.","For a linear forced ODE, y = y_c + y_p where y_c solves the homogeneous equation. Radioactive decay chain: b′ + k_b b = k_a a₀e^{−k_a t}.",
-`Superposition: if D is linear, D(y_c + y_p) = 0 + f. Constant forcing 5y′ − 3y = 10: try y_p = μ, so μ = −10/3 and y = Ae^{3x/5} − 10/3.
-Decay chain, k_a ≠ k_b: try βe^{−k_a t}, so (k_b − k_a)β = k_a a₀, and with b(0) = 0, b = k_a a₀(e^{−k_a t} − e^{−k_b t})/(k_b − k_a).
-If k_a = k_b the forcing is a C.F., so the P.I. is k_a a₀ t e^{−k_b t}. □`,["intfac","pi"]],
-["intfac",4,"Non-constant coefficients","Integrating factor","For y′ + p(x)y = f(x), multiply by μ = exp(∫p dx), so (μy)′ = μf and μy = ∫ μf dx.",
-`Derivation. Want µy′ + µpy = (µy)′ = µy′ + µ′y, which needs µ′ = pµ, i.e. µ = exp(∫ p). The constant of integration in µ cancels.
-Example 4.6: xy′ + (1 − x)y = 1 gives µ = xe⁻ˣ, (xe⁻ˣy)′ = e⁻ˣ, so y = −1/x + Ceˣ/x. Finiteness at x = 0 forces C = 1. □`,["forced1"]],
-["sep",4,"Non-linear first-order","Separable and exact equations","Separable: Q(y)dy = P(x)dx, integrate both sides. Exact: P dx + Q dy = df, which needs ∂P/∂y = ∂Q/∂x (and this suffices on a simply connected domain).",
-`Example 4.8: y(x² − 3)y′ = 2x(2 + y²) separates to y dy/(2 + y²) = 2x dx/(x² − 3), giving ½ln(2 + y²) = ln|x² − 3| + C.
-Exact: if df = P dx + Q dy then fₓ = P and fᵧ = Q, so ∂P/∂y = fₓᵧ = fᵧₓ = ∂Q/∂x (necessary). The converse is Theorem 4.1 (from Vector Calculus).
-Example 4.10: P = 2x − 3y², Q = 6y(y − x) satisfy ∂P/∂y = −6y = ∂Q/∂x. Integrate P: f = x² − 3xy² + h(y); matching fᵧ = Q gives h′ = 6y², so x² − 3xy² + 2y³ = A. □`,["partial"]],
-["fixed",4,"Fixed points and stability","Autonomous ODEs: fixed points and stability","For y′ = f(y), a fixed point y = c has f(c) = 0. Perturb y = c + ε: ε′ ≈ f′(c)ε, so c is stable if f′(c) < 0 and unstable if f′(c) > 0.",
-`Perturbation analysis. y = c + ε gives ε′ = f(c + ε) = f(c) + εf′(c) + O(ε²) = εf′(c) + O(ε²). So ε ∝ e^{f′(c)t}, which decays iff f′(c) < 0. (If f′(c) = 0, higher order terms decide.)
-Logistic equation y′ = λy(1 − y/Y): f′(0) = λ and f′(Y) = −λ, so for λ > 0, y = 0 is unstable and y = Y is stable.
-Chemical kinetics c′ = λ(a₀ − c)(b₀ − c) with a₀ < b₀: f′(a₀) = λ(a₀ − b₀) < 0 (stable), f′(b₀) > 0 (unstable). □`,["sep","discrete"]],
-["discrete",4,"Fixed points and stability","Discrete equations xₙ₊₁ = f(xₙ)","A fixed point has f(x) = x. Perturbing, εₙ₊₁ ≈ f′(x_F)εₙ, so x_F is stable if |f′(x_F)| < 1 and unstable if |f′(x_F)| > 1. Cobweb diagrams show the iteration.",
-`Proof. xₙ = x_F + εₙ gives x_F + εₙ₊₁ = f(x_F) + εₙf′(x_F) + O(εₙ²), so εₙ₊₁ ≈ f′(x_F)εₙ. □
-Logistic map xₙ₊₁ = rxₙ(1 − xₙ): fixed points 0 and 1 − 1/r. f′(0) = r, so 0 is stable for r < 1. f′(1 − 1/r) = 2 − r, so the other fixed point is stable for 1 < r < 3.`,["fixed","discrete2"]],
+# Integration
+## Integrals
+### ftc | Fundamental theorem of calculus
+links: taylor, parts
+@sum
+If \(f\) is continuous and \(F(x)=\int_a^xf(t)\,dt\), then \(F'=f\). Hence \(\int_a^bf'(x)\,dx=f(b)-f(a)\).
+@proof
+**Theorem 2.2.** \(F(x+h)-F(x)=\int_x^{x+h}f(t)\,dt\). By continuity \(f(t)=f(x)+o(1)\) on \([x,x+h]\) as \(h\to0\), so the integral is \(hf(x)+o(h)\). Dividing by \(h\) and letting \(h\to0\) gives \(F'(x)=f(x)\). \(\square\)
+**Consequence.** If \(G'=f\) then \(G-F\) has zero derivative, so it is constant and \(\int_a^bf=G(b)-G(a)\).
 
-["cc",5,"Constant coefficients","Characteristic equation and degenerate roots","For ay″ + by′ + cy = 0 try e^{λx}: aλ² + bλ + c = 0. Distinct roots give Ae^{λ₁x} + Be^{λ₂x}; a repeated root λ gives (A + Bx)e^{λx}.",
-`Characteristic equation. D(e^{λx}) = (aλ² + bλ + c)e^{λx}. Complex roots λ = ±2i give α cos 2x + β sin 2x.
-Degenerate case by detuning. y″ − 4y′ + (4 − ε²)y = 0 has roots 2 ± ε and y = e^{2x}(Ae^{εx} + Be^{−εx}) = e^{2x}[(A + B) + ε(A − B)x + O(εx²)]. With α = A + B and β = ε(A − B) both O(1), letting ε → 0 gives y = αe^{2x} + βxe^{2x}. □`,["reduction","pi"]],
-["reduction",5,"Non-constant coefficients","Reduction of order","Given one solution y₁ of y″ + py′ + qy = 0, a second is y₂ = v y₁ where v′ = (A/y₁²)exp(−∫p).",
-`Proof. Put y₂ = vy₁. Then y₂″ + py₂′ + qy₂ = v″y₁ + v′(2y₁′ + py₁) + v(y₁″ + py₁′ + qy₁) and the last bracket is 0. With u = v′ this is separable: u′/u = −2y₁′/y₁ − p, so u = (A/y₁²)exp(−∫p). Example: y″ − 4y′ + 4y = 0 with y₁ = e^{2x} gives u constant, so y₂ = xe^{2x}. □`,["cc","wronsk"]],
-["wronsk",5,"Non-constant coefficients","Wronskian and Abel’s theorem","W = y₁y₂′ − y₂y₁′. If the solutions are linearly dependent then W ≡ 0. Abel: W(x) = W(x₀)exp(−∫p), so W is either identically zero or never zero.",
-`Theorem 5.1. Proof. W′ = y₁y₂″ − y₂y₁″ = −y₁(py₂′ + qy₂) + y₂(py₁′ + qy₁) = −pW. This is separable, so W(x) = W(x₀)exp(−∫ₓ₀ˣ p). The exponential is never 0, so W(x₀) = 0 ⇒ W ≡ 0 and W(x₀) ≠ 0 ⇒ W ≠ 0 everywhere. □
-Cor 5.1.1: if p = 0 then W is constant. Bessel: p = 1/x so W = x₀W(x₀)/x.`,["reduction","varpar"]],
-["equi",5,"Non-constant coefficients","Equidimensional equations","ax²y″ + bxy′ + cy = f. Try xᵏ: ak² + (b − a)k + c = 0. Equivalently z = ln x gives a constant coefficient equation. If g(x) solves the homogeneous equation, so does g(αx).",
-`Eigenfunction method. x d/dx has eigenfunction xᵏ with eigenvalue k, so xᵏ[ak(k − 1) + bk + c] = 0.
-Substitution z = ln x. dy/dz = x dy/dx and d²y/dz² = x²y″ + xy′, so a(d²y/dz² − dy/dz) + b dy/dz + cy = f(eᶻ). Roots k₁ ≠ k₂ give Axᵏ¹ + Bxᵏ²; a repeated root gives (A + B ln x)xᵏ.
-Scaling (Prop 5.2): with y = g(αx), x y′ = (αx)g′(αx) and x²y″ = (αx)²g″(αx), so the equation reduces to the one satisfied by g. □`,["cc","pi"]],
-["pi",5,"Forced equations","Particular integrals and resonance","Try Ae^{mx}, A sin kx + B cos kx, or a polynomial of the same degree. If the forcing is a complementary function (resonance) multiply by x (or x² for a repeated root).",
-`Example 5.8: y″ − 5y′ + 6y = 2x + e^{4x} with y_p = Ax + B + Ce^{4x} gives C = ½, A = ⅓, B = 5/18.
-Resonance (Example 5.9). ÿ + ω₀²y = sin ω₀t. Detune: y_p = (sin ωt − sin ω₀t)/(ω₀² − ω²) satisfies the detuned equation (the subtracted term is a C.F.). L’Hôpital as ω → ω₀: y_p → −t cos(ω₀t)/(2ω₀). The amplitude grows linearly in t. □`,["cc","varpar","damp"]],
-["varpar",5,"Forced equations","Variation of parameters","For y″ + py′ + qy = f with C.F.s y₁, y₂: y_p = −y₁∫ y₂f/W dx + y₂∫ y₁f/W dx.",
-`Derivation. Write y_p = uy₁ + vy₂ with u′y₁ + v′y₂ = 0 (consistency of the derivative). Then y_p″ + py_p′ + qy_p = u′y₁′ + v′y₂′ = f. Solving the 2 × 2 system with W = y₁y₂′ − y₂y₁′ gives u′ = −y₂f/W and v′ = y₁f/W. Integrate. Constants only add C.F.s. □
-Example 5.10 (y″ + 4y = sin 2x) gives y_p = −¼x cos 2x, which is x × the non-resonant form, as expected.`,["wronsk","pi"]],
-["damp",5,"Forced equations","Damped oscillator: transient and steady state","mÿ + bẏ + ky = F becomes y″ + 2κy′ + y = f. Free response: κ < 1 light, κ = 1 critical, κ > 1 heavy damping; all decay. With forcing, y = transient (decays) + steady state.",
-`Free response. λ = −κ ± √(κ² − 1). κ < 1: y = e^{−κτ}(A sin(τ√(1 − κ²)) + B cos(τ√(1 − κ²))). κ = 1: e^{−κτ}(A + Bτ). κ > 1: Ae^{−|λ₁|τ} + Be^{−|λ₂|τ}, dominated by the smaller |λ|.
-Forced response (Example 5.11): ÿ + µẏ + ω₀²y = (F₀/m) sin ωt has y_p = (F₀/m)[(ω₀² − ω²) sin ωt − µω cos ωt]/[(ω₀² − ω²)² + µ²ω²]. The denominator never vanishes when µ > 0, so there is no resonance blow-up. As t → ∞ y_c decays and y → y_p. □`,["pi"]],
-["delta",5,"Impulses","Delta and Heaviside forcing, jump conditions","δ(t) = lim D(t; ε) with ∫δ = 1 and sampling ∫ g δ = g(0). H′ = δ. For y″ + py′ + qy = δ(x): y is continuous and [y′] jumps by 1. For H forcing: y and y′ are both continuous.",
-`Jump condition. Integrate over (−ε, ε): [y′] + p[y] + ∫ q y = 1, and with y continuous and finite the last two terms → 0, so [y′] → 1.
-Heaviside. The same integral gives [y′] → 0, so y′ is continuous, and y is continuous too.
-General rule: the highest derivative inherits the singularity of the forcing.
-Example 5.13: y″ − y = 3δ(x − π/2), y(0) = y(π) = 0. y = A sinh x on the left and D sinh(x − π) on the right; continuity gives D = −A, the jump condition gives A = 3/(2cosh(π/2)). □`,["varpar"]],
-["discrete2",5,"Discrete and series solutions","Second order discrete equations","ayₙ₊₂ + byₙ₊₁ + cyₙ = fₙ. Try kⁿ: ak² + bk + c = 0. Roots k₁ ≠ k₂ give Ak₁ⁿ + Bk₂ⁿ; a repeated root gives (A + Bn)k₁ⁿ.",
-`Example 5.14 (Fibonacci). yₙ₊₂ − yₙ₊₁ − yₙ = 0 has k = (1 ± √5)/2 = φ₁, φ₂. With y₀ = y₁ = 1: yₙ = (φ₁ⁿ⁺¹ − φ₂ⁿ⁺¹)/√5. Since |φ₂| < 1, yₙ₊₁/yₙ → φ₁. □`,["cc","frob"]],
-["frob",5,"Discrete and series solutions","Series solutions: Fuchs and Frobenius","For py″ + qy′ + ry = 0: at an ordinary point (q/p, r/p analytic) there are two Taylor series solutions. At a regular singular point ((x − x₀)q/p, (x − x₀)²r/p analytic) there is at least one Frobenius solution (x − x₀)^σ Σ aₙ(x − x₀)ⁿ with a₀ ≠ 0.",
-`Theorem 5.3 (Fuchs): stated, not proved.
-Example 5.15: ax²y″ + bxy′ + cy = 0 has a regular singular point at 0, since x q/p = b/a and x² r/p = c/a are constants.
-Example 5.18 (ordinary point). (1 − x²)y″ − 2xy′ + 2y = 0 with y = Σ aₙxⁿ gives (n + 2)(n + 1)aₙ₊₂ − [n(n − 1) + 2n − 2]aₙ = 0, so aₙ₊₂ = (n − 1)aₙ/(n + 1). Then y = a₁x + a₀(1 − x² − x⁴/3 − …). □`,["discrete2","equi"]],
+### parts | Substitution and integration by parts
+links: ftc
+@sum
+Substitution is the chain rule backwards: \(\int f(u(x))\,u'(x)\,dx=\int f(u)\,du\). By parts: \(\int uv'\,dx=uv-\int u'v\,dx\).
+@proof
+**By parts.** Integrate the product rule \((uv)'=u'v+uv'\) and use the fundamental theorem: \([uv]_a^b=\int_a^bu'v\,dx+\int_a^buv'\,dx\). \(\square\)
+**Substitution.** If \(F'=f\) then \(\frac d{dx}F(u(x))=f(u(x))\,u'(x)\) by the chain rule; integrate both sides. \(\square\)
 
-["grad",6,"Gradient and stationary points","Gradient and directional derivative","df/ds = ŝ·∇f = |∇f| cos θ. So ∇f points in the direction of steepest increase, |∇f| is the maximal rate of change, and ∇f ⊥ contours.",
-`Proof. df = fₓdx + fᵧdy = ds·∇f. For ds = ds ŝ, df/ds = ŝ·∇f = |∇f|cos θ, maximal at θ = 0. Along a contour df = 0 = ŝ·∇f, so ∇f is perpendicular to it. A stationary point has df/ds = 0 for all ŝ, i.e. ∇f = 0. □`,["stat","mvchain"]],
-["stat",6,"Gradient and stationary points","Classifying stationary points","At ∇f = 0, f ≈ f(x₀) + ½ δxᵀHδx with Hessian H. H positive definite ⇒ minimum, negative definite ⇒ maximum, indefinite ⇒ saddle. Sylvester: positive definite iff the leading minors are +, +, …, +.",
-`Multivariate Taylor: f(x₀ + δx) = f(x₀) + δx·∇f + ½ δxᵀ(∇∇f)δx + …
-Eigenvalues: H is symmetric, so in principal axes δxᵀHδx = Σ λᵢ(δxᵢ)². All λ > 0 gives a minimum, all λ < 0 a maximum, mixed signs a saddle (zero eigenvalues need higher order terms, e.g. x² + y⁴).
-Example 6.2: f = 4x³ − 12xy + y² + 10y + 6. fₓ = 0 and fᵧ = 0 give y = x² and x² − 6x + 5 = 0, so (1, 1) and (5, 25). H = [[24x, −12], [−12, 2]]: at (1, 1) |H₁| = 24 and |H₂| = −96 (saddle); at (5, 25) |H₁| = 120 and |H₂| = 96 (minimum). □`,["grad","portraits"]],
-["linsys",6,"Systems of ODEs","Linear systems Ẏ = MY + F","Try Y_c = v e^{λt}: M v = λv, so eigenvalues and eigenvectors of M give the complementary function. A higher order ODE can be written as a first order system.",
-`Derivation. Ẏ_c = λv e^{λt} = M v e^{λt} for all t iff M v = λv. For n distinct eigenvalues there are n solutions.
-Particular integral. For forcing F = f₀e^{t}, try Y_p = ue^{t}, so (I − M)u = f₀, solvable when 1 is not an eigenvalue of M (Example 6.3). If the forcing e^{λt} has λ an eigenvalue, (λI − M) is singular and we try (a + bt)e^{λt}. □
-Reduction to one ODE: ÿ₁ − (a + d)ẏ₁ + (ad − bc)y₁ = bf₂ − df₁ + ḟ₁.`,["portraits","cc"]],
-["portraits",6,"Systems of ODEs","Phase portraits of 2D linear systems","Eigenvalues λ₁, λ₂ of M: opposite real signs give a saddle; both positive an unstable node; both negative a stable node; complex with Re λ < 0 a stable spiral, Re λ > 0 an unstable spiral, Re λ = 0 a centre.",
-`Solution Y = a v₁e^{λ₁t} + b v₂e^{λ₂t}. Saddle: solutions flow in along the eigenline with λ < 0 and out along λ > 0. Nodes: with |λ₁| > |λ₂| trajectories become tangent to v₁ for large t (unstable) or as t → −∞ (stable). Complex λ: Y = Cv e^{Re(λ)t}e^{i Im(λ)t} + c.c., giving spirals or closed ellipses. The rotation sense is found from Ẏ at a test point. For autonomous systems trajectories do not cross except at fixed points. □`,["linsys","nonlin"]],
-["nonlin",6,"Systems of ODEs","Non-linear systems: linearisation","At a fixed point (x₀, y₀) of ẋ = f, ẏ = g, perturb by (ξ, η): (ξ̇, η̇)ᵀ = M(ξ, η)ᵀ with M = [[fₓ, fᵧ], [gₓ, gᵧ]] evaluated there. The eigenvalues of M classify the fixed point.",
-`Example 6.4 (predator–prey): ẋ = 8x − 2x² − 2xy and ẏ = xy − y. Fixed points (0, 0), (1, 3), (4, 0). M = [[8 − 4x − 2y, −2x], [y, x − 1]].
-(0, 0): eigenvalues 8, −1, a saddle. (4, 0): eigenvalues −8, 3, a saddle. (1, 3): eigenvalues −1 ± i√5, a stable spiral (anticlockwise). Trajectories in the first quadrant spiral into (1, 3). □`,["portraits","fixed"]],
-["wave",6,"PDEs","First and second order wave equations","∂ψ/∂t − c ∂ψ/∂x = 0 has solutions constant along characteristics x = x₀ − ct; the general solution is f(x + ct), a left-moving wave. The second order wave equation has general solution f(x + ct) + g(x − ct).",
-`Method of characteristics. Along a path x(t), dψ/dt = ψ_t + ẋψ_x. Choosing ẋ = −c makes dψ/dt = 0, so ψ is constant on x = x₀ − ct and ψ = f(x₀) = f(x + ct), with f fixed by ψ(x, 0). Forced case: along ẋ = 5, dψ/dt = e^{−t}, so ψ = f(x − 5t) − e^{−t}.
-Second order: (∂ₜ − c∂ₓ)(∂ₜ + c∂ₓ)ψ = 0. Both f(x + ct) and g(x − ct) are killed by one factor, and the operator is linear, so their sum is a solution.
-Example: ψ(x, 0) = 1/(1 + x²), ψ_t(x, 0) = 0 gives f + g = 1/(1 + x²) and f − g = const, so ψ = ½[1/(1 + (x + ct)²) + 1/(1 + (x − ct)²)]. □`,["nonlin"]],
-["diffus",6,"PDEs","Diffusion equation: similarity solution","∂T/∂t = κ ∂²T/∂x². With η = x/(2√(κt)), T = Θ(η) reduces it to Θ″ + 2ηΘ′ = 0, giving Θ = C erf(η) + B.",
-`Example 6.8. Chain rule: ∂T/∂t = −(η/2t)Θ′ and ∂²T/∂x² = Θ″/(4κt), so Θ″ + 2ηΘ′ = 0. Then Θ′ = Ae^{−η²} and Θ = C erf(η) + B. Conditions: T → 0 as t → 0⁺ (η → ∞) gives C + B = 0; T(0, t) = 1 (η = 0) gives B = 1. So T = 1 − erf(x/(2√(κt))). □`,["wave"]]
-];
-const DET={
-"expo":"e^{x₁}e^{x₂} = e^{x₁+x₂}; the inverse is ln. Also aˣ = e^{x ln a}.",
-"forced1":"Warning: superposition only works for linear equations.",
-"fixed":"Autonomous: y′ = f(y). Solutions are horizontal translates; ∫ du/f(u) = t − t₀.",
-"cc":"Remark: for roots ±k use A cosh kx + B sinh kx.",
-"wronsk":"Warning: W ≡ 0 does not by itself imply linear dependence. If W(x₀) ≠ 0 for some x₀ the functions are independent.",
-"stat":"Contours near a max/min are ellipses; near a saddle they are hyperbolae.",
-"delta":"Ramp function r(x) = ∫H dx. Functions get smoother on integrating."
-};
+# Partial Differentiation
+## Partial derivatives
+### partial | Partial derivatives and Schwarz’s theorem
+links: mvchain, sep
+@sum
+\(\partial f/\partial x\) holds \(y\) fixed. If the second partial derivatives are continuous then \(f_{xy}=f_{yx}\).
+@proof
+**Theorem 3.1 (Schwarz).** The notes state it without proof. Consequences used later: the Hessian \(\nabla\nabla f\) is a symmetric matrix, and for \(P\,dx+Q\,dy=df\) we need \(\frac{\partial P}{\partial y}=\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial^2f}{\partial x\,\partial y}=\frac{\partial Q}{\partial x}\).
 
-D.forEach(n=>n.push(DET[n[0]]||""));
-const by={};D.forEach(n=>by[n[0]]=n);
+## Chain rule and applications
+### mvchain | Multivariate chain rule
+links: partial, dutis, grad
+@sum
+\(df=f_x\,dx+f_y\,dy\). Along a path, \(\frac{df}{dt}=f_x\dot x+f_y\dot y\). It gives changes of variables and implicit differentiation.
+@proof
+**Theorem 3.2.** By Taylor, \(f(x+\delta x,y+\delta y)=f(x,y)+f_x\delta x+f_y\delta y+O(\delta x^2,\delta y^2)\). So \(\delta f=f_x\delta x+f_y\delta y\) plus higher-order terms, and letting the increments tend to zero gives \(df=f_x\,dx+f_y\,dy\). \(\square\)
+**Prop 3.4 (reciprocal rule).** \(\left(\frac{\partial x}{\partial y}\right)_z=1\Big/\left(\frac{\partial y}{\partial x}\right)_z\).
+**Implicit differentiation.** If \(F(x,y)=c\) then \(0=dF=F_x\,dx+F_y\,dy\), so \(\frac{dy}{dx}=-\frac{F_x}{F_y}\).
+
+### dutis | Differentiation under the integral sign
+links: mvchain, ftc
+@sum
+$$\frac d{dc}\int_{a(c)}^{b(c)}f(x,c)\,dx=f(b,c)\,b'(c)-f(a,c)\,a'(c)+\int_{a(c)}^{b(c)}\frac{\partial f}{\partial c}\,dx.$$
+@proof
+**Theorem 3.5 (sketch).** Split \(I(c+\delta c)-I(c)\) into the part from the changed limits and the part from the changed integrand. By the Mean Value Theorem the limit pieces give \(f(b,c)\,\delta b\) and \(-f(a,c)\,\delta a\), and the integrand piece gives \(\int\frac{\partial f}{\partial c}\delta c\,dx+O(\delta c^2)\). Divide by \(\delta c\) and let \(\delta c\to0\). \(\square\)
+
+# First-Order ODEs
+## Linear first-order
+### expo | Exponential function and constant coefficients
+links: forced1, intfac
+@sum
+\(\exp\) is defined by \(\sum x^n/n!\) (equivalently \(\lim_k(1+x/k)^k\), or by \(f'=f\), \(f(0)=1\)). \(e^{\lambda x}\) is an eigenfunction of \(\frac d{dx}\), so \(5y'-3y=0\) gives \(y=Ae^{3x/5}\).
+@facts
+\(e^{x_1}e^{x_2}=e^{x_1+x_2}\); the inverse function is \(\ln\); and \(a^x=e^{x\ln a}\).
+@proof
+**Method 1 (trial).** Try \(y=Ae^{\lambda x}\): \(Ae^{\lambda x}(5\lambda-3)=0\), so \(\lambda=3/5\).
+**Method 2 (discrete).** Forward Euler with step \(h=x/n\), \(y_{k+1}=(1+\frac{3h}5)y_k\), gives \(y_n=\big(1+\frac{3x}{5n}\big)^ny_0\to y_0\exp(3x/5)\) as \(n\to\infty\).
+**Method 3 (series).** Substituting \(y=\sum a_nx^n\) gives \(5na_n=3a_{n-1}\), so \(a_n=\frac{(3/5)^n}{n!}a_0\) and \(y=a_0\exp(3x/5)\). \(\square\)
+
+### forced1 | Forced ODEs: complementary function + particular integral
+links: intfac, pi
+@sum
+For a linear forced ODE, \(y=y_c+y_p\), where the complementary function \(y_c\) solves the homogeneous equation and \(y_p\) is any particular integral. Radioactive decay chain: \(b'+k_bb=k_aa_0e^{-k_at}\).
+@facts
+Warning: superposition only works for linear equations.
+@proof
+**Superposition.** If \(D\) is linear, \(D(y_c+y_p)=0+f\).
+**Constant forcing.** For \(5y'-3y=10\), try \(y_p=\mu\): \(\mu=-10/3\), so \(y=Ae^{3x/5}-10/3\).
+**Decay chain, \(k_a\ne k_b\).** Try \(\beta e^{-k_at}\): \((k_b-k_a)\beta=k_aa_0\), and with \(b(0)=0\),
+$$b=\frac{k_aa_0}{k_b-k_a}\big(e^{-k_at}-e^{-k_bt}\big).$$
+If \(k_a=k_b\) the forcing is a complementary function, and the particular integral is \(k_aa_0\,t\,e^{-k_bt}\). \(\square\)
+
+## Non-constant coefficients
+### intfac | Integrating factor
+links: forced1
+@sum
+For \(y'+p(x)y=f(x)\), multiply by \(\mu=\exp\big(\int p\,dx\big)\). Then \((\mu y)'=\mu f\), so \(\mu y=\int\mu f\,dx\).
+@proof
+**Derivation.** We want \(\mu y'+\mu py=(\mu y)'=\mu y'+\mu'y\), which needs \(\mu'=p\mu\), that is \(\mu=\exp\int p\). The constant of integration in \(\mu\) cancels.
+**Example 4.6.** \(xy'+(1-x)y=1\), that is \(y'+(\frac1x-1)y=\frac1x\), gives \(\mu=xe^{-x}\) and \((xe^{-x}y)'=e^{-x}\), so \(y=-\frac1x+\frac{Ce^x}x\). Finiteness at \(x=0\) forces \(C=1\). \(\square\)
+
+## Non-linear first-order
+### sep | Separable and exact equations
+links: partial
+@sum
+Separable: \(Q(y)\,dy=P(x)\,dx\); integrate both sides. Exact: \(P\,dx+Q\,dy=df\), which needs \(\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}\) (and this suffices on a simply connected domain).
+@proof
+**Example 4.8.** \(y(x^2-3)y'=2x(2+y^2)\) separates to \(\frac{y\,dy}{2+y^2}=\frac{2x\,dx}{x^2-3}\), giving \(\frac12\ln(2+y^2)=\ln|x^2-3|+C\).
+**Exact.** If \(df=P\,dx+Q\,dy\) then \(f_x=P\) and \(f_y=Q\), so \(\frac{\partial P}{\partial y}=f_{xy}=f_{yx}=\frac{\partial Q}{\partial x}\) is necessary. The converse is Theorem 4.1 (from Vector Calculus).
+**Example 4.10.** \(P=2x-3y^2\) and \(Q=6y(y-x)\) satisfy \(\frac{\partial P}{\partial y}=-6y=\frac{\partial Q}{\partial x}\). Integrating \(P\), \(f=x^2-3xy^2+h(y)\); matching \(f_y=Q\) gives \(h'=6y^2\), so the solutions are \(x^2-3xy^2+2y^3=A\). \(\square\)
+
+## Fixed points and stability
+### fixed | Autonomous ODEs: fixed points and stability
+links: sep, discrete
+@sum
+For \(y'=f(y)\), a fixed point \(c\) has \(f(c)=0\). Perturbing, \(y=c+\varepsilon\) gives \(\varepsilon'\approx f'(c)\varepsilon\), so \(c\) is stable if \(f'(c)<0\) and unstable if \(f'(c)>0\).
+@facts
+Autonomous means \(y'=f(y)\). Solutions are horizontal translates of each other, and \(\int\frac{du}{f(u)}=t-t_0\).
+@proof
+**Perturbation analysis.** \(y=c+\varepsilon\) gives \(\varepsilon'=f(c+\varepsilon)=f(c)+\varepsilon f'(c)+O(\varepsilon^2)=\varepsilon f'(c)+O(\varepsilon^2)\). So \(\varepsilon\propto e^{f'(c)t}\), which decays iff \(f'(c)<0\). (If \(f'(c)=0\), higher-order terms decide.)
+**Logistic equation** \(y'=\lambda y(1-y/Y)\): \(f'(0)=\lambda\) and \(f'(Y)=-\lambda\), so for \(\lambda>0\), \(y=0\) is unstable and \(y=Y\) is stable.
+**Chemical kinetics** \(c'=\lambda(a_0-c)(b_0-c)\) with \(a_0<b_0\) and \(\lambda>0\): \(f'(a_0)=\lambda(a_0-b_0)<0\) (stable) and \(f'(b_0)>0\) (unstable). \(\square\)
+
+### discrete | Discrete equations \(x_{n+1}=f(x_n)\)
+links: fixed, discrete2
+@sum
+A fixed point has \(f(x)=x\). Perturbing, \(\varepsilon_{n+1}\approx f'(x_F)\varepsilon_n\), so \(x_F\) is stable if \(|f'(x_F)|<1\) and unstable if \(|f'(x_F)|>1\). Cobweb diagrams show the iteration.
+@proof
+\(x_n=x_F+\varepsilon_n\) gives \(x_F+\varepsilon_{n+1}=f(x_F)+\varepsilon_nf'(x_F)+O(\varepsilon_n^2)\), so \(\varepsilon_{n+1}\approx f'(x_F)\varepsilon_n\). \(\square\)
+**Logistic map** \(x_{n+1}=rx_n(1-x_n)\): the fixed points are \(0\) and \(1-1/r\). \(f'(0)=r\), so \(0\) is stable for \(r<1\). \(f'(1-1/r)=2-r\), so the other fixed point is stable for \(1<r<3\).
+
+# Higher Order Linear ODEs
+## Constant coefficients
+### cc | Characteristic equation and degenerate roots
+links: reduction, pi
+@sum
+For \(ay''+by'+cy=0\), try \(e^{\lambda x}\): \(a\lambda^2+b\lambda+c=0\). Distinct roots give \(Ae^{\lambda_1x}+Be^{\lambda_2x}\); a repeated root \(\lambda\) gives \((A+Bx)e^{\lambda x}\).
+@facts
+For roots \(\pm k\) it is often neater to write \(A\cosh kx+B\sinh kx\).
+@proof
+**Characteristic equation.** \(D(e^{\lambda x})=(a\lambda^2+b\lambda+c)e^{\lambda x}\). Complex roots such as \(\lambda=\pm2i\) give \(\alpha\cos2x+\beta\sin2x\).
+**Degenerate case by detuning.** \(y''-4y'+(4-\varepsilon^2)y=0\) has roots \(2\pm\varepsilon\), and
+$$y=e^{2x}\big(Ae^{\varepsilon x}+Be^{-\varepsilon x}\big)=e^{2x}\big[(A+B)+\varepsilon(A-B)x+O(\varepsilon^2x^2)\big].$$
+With \(\alpha=A+B\) and \(\beta=\varepsilon(A-B)\) both \(O(1)\), letting \(\varepsilon\to0\) gives \(y=\alpha e^{2x}+\beta xe^{2x}\). \(\square\)
+
+## Non-constant coefficients
+### reduction | Reduction of order
+links: cc, wronsk
+@sum
+Given one solution \(y_1\) of \(y''+py'+qy=0\), a second is \(y_2=vy_1\), where \(v'=\frac A{y_1^2}\exp\big(-\int p\big)\).
+@proof
+Put \(y_2=vy_1\). Then \(y_2''+py_2'+qy_2=v''y_1+v'(2y_1'+py_1)+v(y_1''+py_1'+qy_1)\), and the last bracket is \(0\). With \(u=v'\) this is separable: \(\frac{u'}u=-\frac{2y_1'}{y_1}-p\), so \(u=\frac A{y_1^2}\exp\big(-\int p\big)\).
+**Example.** \(y''-4y'+4y=0\) with \(y_1=e^{2x}\) gives \(u\) constant, so \(y_2=xe^{2x}\). \(\square\)
+
+### wronsk | Wronskian and Abel’s theorem
+links: reduction, varpar
+@sum
+\(W=y_1y_2'-y_2y_1'\). If the solutions are linearly dependent then \(W\equiv0\). Abel: \(W(x)=W(x_0)\exp\big(-\int_{x_0}^xp\big)\), so \(W\) is either identically zero or never zero.
+@facts
+Warning: for general functions, \(W\equiv0\) does not by itself imply linear dependence. If \(W(x_0)\ne0\) for some \(x_0\), the functions are independent.
+@proof
+**Theorem 5.1.** \(W'=y_1y_2''-y_2y_1''=-y_1(py_2'+qy_2)+y_2(py_1'+qy_1)=-pW\). This is separable, so \(W(x)=W(x_0)\exp\big(-\int_{x_0}^xp\big)\). The exponential is never \(0\), so \(W(x_0)=0\Rightarrow W\equiv0\), and \(W(x_0)\ne0\Rightarrow W\ne0\) everywhere. \(\square\)
+**Cor 5.1.1.** If \(p=0\) then \(W\) is constant. For Bessel’s equation \(p=1/x\), so \(W=x_0W(x_0)/x\).
+
+### equi | Equidimensional equations
+links: cc, pi
+@sum
+\(ax^2y''+bxy'+cy=f\). Try \(x^k\): \(ak^2+(b-a)k+c=0\). Equivalently, \(z=\ln x\) gives a constant-coefficient equation. If \(g(x)\) solves the homogeneous equation, so does \(g(\alpha x)\).
+@proof
+**Eigenfunction method.** \(x\frac d{dx}\) has eigenfunction \(x^k\) with eigenvalue \(k\), so \(x^k\big[ak(k-1)+bk+c\big]=0\).
+**Substitution \(z=\ln x\).** \(\frac{dy}{dz}=xy'\) and \(\frac{d^2y}{dz^2}=x^2y''+xy'\), so \(a\big(\frac{d^2y}{dz^2}-\frac{dy}{dz}\big)+b\frac{dy}{dz}+cy=f(e^z)\). Roots \(k_1\ne k_2\) give \(Ax^{k_1}+Bx^{k_2}\); a repeated root gives \((A+B\ln x)x^k\).
+**Scaling (Prop 5.2).** With \(y=g(\alpha x)\), \(xy'=(\alpha x)g'(\alpha x)\) and \(x^2y''=(\alpha x)^2g''(\alpha x)\), so the equation for \(y\) at \(x\) is the equation for \(g\) at \(\alpha x\). \(\square\)
+
+## Forced equations
+### pi | Particular integrals and resonance
+links: cc, varpar, damp
+@sum
+Try \(Ae^{mx}\), \(A\sin kx+B\cos kx\), or a polynomial of the same degree as the forcing. If the forcing is a complementary function (resonance), multiply the trial function by \(x\) (or \(x^2\) for a repeated root).
+@proof
+**Example 5.8.** \(y''-5y'+6y=2x+e^{4x}\) with \(y_p=Ax+B+Ce^{4x}\) gives \(C=\frac12\), \(A=\frac13\), \(B=\frac5{18}\).
+**Resonance (Example 5.9).** \(\ddot y+\omega_0^2y=\sin\omega_0t\). Detune: \(y_p=\frac{\sin\omega t-\sin\omega_0t}{\omega_0^2-\omega^2}\) solves \(\ddot y+\omega_0^2y=\sin\omega t\) (the subtracted term is a complementary function). By L’Hôpital as \(\omega\to\omega_0\),
+$$y_p\to-\frac{t\cos\omega_0t}{2\omega_0}.$$
+The amplitude grows linearly in \(t\). \(\square\)
+
+### varpar | Variation of parameters
+links: wronsk, pi
+@sum
+For \(y''+py'+qy=f\) with complementary functions \(y_1,y_2\) and Wronskian \(W\):
+$$y_p=-y_1\int\frac{y_2f}W\,dx+y_2\int\frac{y_1f}W\,dx.$$
+@proof
+**Derivation.** Write \(y_p=uy_1+vy_2\) and impose \(u'y_1+v'y_2=0\), so that \(y_p'=uy_1'+vy_2'\). Then \(y_p''+py_p'+qy_p=u'y_1'+v'y_2'=f\). Solving this \(2\times2\) system with \(W=y_1y_2'-y_2y_1'\) gives \(u'=-\frac{y_2f}W\) and \(v'=\frac{y_1f}W\). Integrate; the constants only add complementary functions. \(\square\)
+**Example 5.10.** \(y''+4y=\sin2x\) gives \(y_p=-\frac14x\cos2x\): \(x\) times the non-resonant form, as expected.
+
+### damp | Damped oscillator: transient and steady state
+links: pi
+@sum
+\(m\ddot y+b\dot y+ky=F\) becomes \(y''+2\kappa y'+y=f\) in scaled time \(\tau\). Free response: \(\kappa<1\) light, \(\kappa=1\) critical, \(\kappa>1\) heavy damping; all decay. With forcing, \(y\) = transient (decays) + steady state.
+@proof
+**Free response.** \(\lambda=-\kappa\pm\sqrt{\kappa^2-1}\). For \(\kappa<1\), \(y=e^{-\kappa\tau}\big(A\sin(\tau\sqrt{1-\kappa^2})+B\cos(\tau\sqrt{1-\kappa^2})\big)\). For \(\kappa=1\), \(y=e^{-\kappa\tau}(A+B\tau)\). For \(\kappa>1\), \(y=Ae^{-|\lambda_1|\tau}+Be^{-|\lambda_2|\tau}\), dominated by the smaller \(|\lambda|\).
+**Forced response (Example 5.11).** \(\ddot y+\mu\dot y+\omega_0^2y=\frac{F_0}m\sin\omega t\) has
+$$y_p=\frac{F_0}m\cdot\frac{(\omega_0^2-\omega^2)\sin\omega t-\mu\omega\cos\omega t}{(\omega_0^2-\omega^2)^2+\mu^2\omega^2}.$$
+The denominator never vanishes when \(\mu>0\), so there is no resonant blow-up. As \(t\to\infty\), \(y_c\) decays and \(y\to y_p\). \(\square\)
+
+## Impulses
+### delta | Delta and Heaviside forcing, jump conditions
+links: varpar
+@sum
+\(\delta(t)=\lim_{\varepsilon\to0}D(t;\varepsilon)\), with \(\int\delta=1\) and the sampling property \(\int g\,\delta=g(0)\); \(H'=\delta\). For \(y''+py'+qy=\delta(x)\), \(y\) is continuous and \(y'\) jumps by \(1\). For \(H\) forcing, \(y\) and \(y'\) are both continuous.
+@facts
+The ramp function is \(r(x)=\int H\,dx\). Functions get smoother on integrating.
+@proof
+**Jump condition.** Integrate over \((-\varepsilon,\varepsilon)\): \([y']+p[y]+\int qy=1\). With \(y\) continuous and finite, the last two terms tend to \(0\), so \([y']\to1\).
+**Heaviside.** The same integral gives \([y']\to0\), so \(y'\) is continuous, and \(y\) is too.
+**General rule.** The highest derivative inherits the singularity of the forcing.
+**Example 5.13.** \(y''-y=3\delta(x-\frac\pi2)\) with \(y(0)=y(\pi)=0\). Then \(y=A\sinh x\) on the left and \(y=D\sinh(x-\pi)\) on the right. Continuity at \(\frac\pi2\) gives \(D=-A\), and the jump condition \(D\cosh\frac\pi2-A\cosh\frac\pi2=3\) gives \(A=-\frac3{2\cosh(\pi/2)}\). \(\square\)
+
+## Discrete and series solutions
+### discrete2 | Second order discrete equations
+links: cc, frob
+@sum
+\(ay_{n+2}+by_{n+1}+cy_n=f_n\). Try \(k^n\): \(ak^2+bk+c=0\). Roots \(k_1\ne k_2\) give \(Ak_1^n+Bk_2^n\); a repeated root gives \((A+Bn)k_1^n\).
+@proof
+**Example 5.14 (Fibonacci).** \(y_{n+2}-y_{n+1}-y_n=0\) has \(k=\frac{1\pm\sqrt5}2=\varphi_1,\varphi_2\). With \(y_0=y_1=1\),
+$$y_n=\frac{\varphi_1^{n+1}-\varphi_2^{n+1}}{\sqrt5}.$$
+Since \(|\varphi_2|<1\), \(y_{n+1}/y_n\to\varphi_1\). \(\square\)
+
+### frob | Series solutions: Fuchs and Frobenius
+links: discrete2, equi
+@sum
+For \(py''+qy'+ry=0\): at an ordinary point (\(q/p\) and \(r/p\) analytic) there are two Taylor series solutions. At a regular singular point (\((x-x_0)q/p\) and \((x-x_0)^2r/p\) analytic) there is at least one Frobenius solution \((x-x_0)^\sigma\sum_na_n(x-x_0)^n\) with \(a_0\ne0\).
+@proof
+**Theorem 5.3 (Fuchs).** Stated, not proved.
+**Example 5.15.** \(ax^2y''+bxy'+cy=0\) has a regular singular point at \(0\), since \(xq/p=b/a\) and \(x^2r/p=c/a\) are constants.
+**Example 5.18 (ordinary point).** \((1-x^2)y''-2xy'+2y=0\) with \(y=\sum a_nx^n\) gives \((n+2)(n+1)a_{n+2}-\big[n(n-1)+2n-2\big]a_n=0\), so \(a_{n+2}=\frac{n-1}{n+1}a_n\). Then \(y=a_1x+a_0\big(1-x^2-\frac{x^4}3-\cdots\big)\). \(\square\)
+
+# Multivariate Applications and PDEs
+## Gradient and stationary points
+### grad | Gradient and directional derivative
+links: stat, mvchain
+@sum
+\(\frac{df}{ds}=\hat s\cdot\nabla f=|\nabla f|\cos\theta\). So \(\nabla f\) points in the direction of steepest increase, \(|\nabla f|\) is the maximal rate of change, and \(\nabla f\) is perpendicular to the contours.
+@proof
+\(df=f_x\,dx+f_y\,dy=d\mathbf s\cdot\nabla f\). For \(d\mathbf s=ds\,\hat s\), \(\frac{df}{ds}=\hat s\cdot\nabla f=|\nabla f|\cos\theta\), which is largest at \(\theta=0\). Along a contour \(df=0=\hat s\cdot\nabla f\), so \(\nabla f\) is perpendicular to it. A stationary point has \(\frac{df}{ds}=0\) for every \(\hat s\), that is \(\nabla f=0\). \(\square\)
+
+### stat | Classifying stationary points
+links: grad, portraits
+@sum
+At \(\nabla f=0\), \(f\approx f(x_0)+\frac12\delta x^{\mathsf T}H\delta x\) with Hessian \(H\). \(H\) positive definite \(\Rightarrow\) minimum; negative definite \(\Rightarrow\) maximum; indefinite \(\Rightarrow\) saddle. Sylvester: \(H\) is positive definite iff its leading minors are all positive.
+@facts
+Contours near a maximum or minimum are ellipses; near a saddle they are hyperbolae.
+@proof
+**Multivariate Taylor.** \(f(x_0+\delta x)=f(x_0)+\delta x\cdot\nabla f+\frac12\delta x^{\mathsf T}(\nabla\nabla f)\delta x+\cdots\)
+**Eigenvalues.** \(H\) is symmetric, so in principal axes \(\delta x^{\mathsf T}H\delta x=\sum_i\lambda_i(\delta x_i)^2\). All \(\lambda_i>0\) gives a minimum, all \(\lambda_i<0\) a maximum, and mixed signs a saddle (zero eigenvalues need higher-order terms, as for \(x^2+y^4\)).
+**Example 6.2.** \(f=4x^3-12xy+y^2+10y+6\). \(f_x=0\) and \(f_y=0\) give \(y=x^2\) and \(x^2-6x+5=0\), so the stationary points are \((1,1)\) and \((5,25)\). \(H=\begin{pmatrix}24x&-12\\-12&2\end{pmatrix}\): at \((1,1)\), \(|H_1|=24\) and \(|H_2|=-96\), a saddle; at \((5,25)\), \(|H_1|=120\) and \(|H_2|=96\), a minimum. \(\square\)
+
+## Systems of ODEs
+### linsys | Linear systems \(\dot{\mathbf Y}=M\mathbf Y+\mathbf F\)
+links: portraits, cc
+@sum
+Try \(\mathbf Y_c=\mathbf ve^{\lambda t}\): \(M\mathbf v=\lambda\mathbf v\), so the eigenvalues and eigenvectors of \(M\) give the complementary function. A higher-order ODE can be written as a first-order system.
+@proof
+**Derivation.** \(\dot{\mathbf Y}_c=\lambda\mathbf ve^{\lambda t}=M\mathbf ve^{\lambda t}\) for all \(t\) iff \(M\mathbf v=\lambda\mathbf v\). With \(n\) distinct eigenvalues there are \(n\) independent solutions.
+**Particular integral.** For forcing \(\mathbf F=\mathbf f_0e^t\), try \(\mathbf Y_p=\mathbf ue^t\), so \((I-M)\mathbf u=\mathbf f_0\), which is solvable when \(1\) is not an eigenvalue of \(M\) (Example 6.3). If the forcing is \(e^{\lambda t}\) with \(\lambda\) an eigenvalue, \(\lambda I-M\) is singular, and we try \((\mathbf a+\mathbf bt)e^{\lambda t}\). \(\square\)
+**Reduction to one ODE.** With \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\), \(\ddot y_1-(a+d)\dot y_1+(ad-bc)y_1=bf_2-df_1+\dot f_1\).
+
+### portraits | Phase portraits of 2D linear systems
+links: linsys, nonlin
+@sum
+Classify by the eigenvalues \(\lambda_1,\lambda_2\) of \(M\): real with opposite signs, a saddle; both positive, an unstable node; both negative, a stable node; complex with \(\operatorname{Re}\lambda<0\), a stable spiral; \(\operatorname{Re}\lambda>0\), an unstable spiral; \(\operatorname{Re}\lambda=0\), a centre.
+@proof
+The solution is \(\mathbf Y=a\mathbf v_1e^{\lambda_1t}+b\mathbf v_2e^{\lambda_2t}\).
+**Saddle.** Solutions flow in along the eigenline with \(\lambda<0\) and out along the one with \(\lambda>0\).
+**Nodes.** With \(|\lambda_1|>|\lambda_2|\), trajectories become tangent to \(\mathbf v_2\), the slow direction, near the node: as \(t\to-\infty\) for an unstable node and as \(t\to\infty\) for a stable one.
+**Complex \(\lambda\).** \(\mathbf Y=C\mathbf ve^{(\operatorname{Re}\lambda)t}e^{i(\operatorname{Im}\lambda)t}+\text{c.c.}\), giving spirals or closed ellipses. The sense of rotation is found from \(\dot{\mathbf Y}\) at a test point.
+For autonomous systems, trajectories do not cross except at fixed points. \(\square\)
+
+### nonlin | Non-linear systems: linearisation
+links: portraits, fixed
+@sum
+At a fixed point \((x_0,y_0)\) of \(\dot x=f\), \(\dot y=g\), perturb by \((\xi,\eta)\): \(\begin{pmatrix}\dot\xi\\\dot\eta\end{pmatrix}=M\begin{pmatrix}\xi\\\eta\end{pmatrix}\) with \(M=\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}\) evaluated there. The eigenvalues of \(M\) classify the fixed point.
+@proof
+**Example 6.4 (predator–prey).** \(\dot x=8x-2x^2-2xy\) and \(\dot y=xy-y\). The fixed points are \((0,0)\), \((1,3)\) and \((4,0)\), and \(M=\begin{pmatrix}8-4x-2y&-2x\\y&x-1\end{pmatrix}\).
+\((0,0)\): eigenvalues \(8,-1\), a saddle. \((4,0)\): eigenvalues \(-8,3\), a saddle. \((1,3)\): \(M=\begin{pmatrix}-2&-2\\3&0\end{pmatrix}\) with eigenvalues \(-1\pm i\sqrt5\), a stable spiral (anticlockwise). Trajectories in the first quadrant spiral into \((1,3)\). \(\square\)
+
+## PDEs
+### wave | First and second order wave equations
+links: nonlin
+@sum
+\(\frac{\partial\psi}{\partial t}-c\frac{\partial\psi}{\partial x}=0\) has solutions that are constant along the characteristics \(x=x_0-ct\); the general solution is \(f(x+ct)\), a left-moving wave. The second-order wave equation has general solution \(f(x+ct)+g(x-ct)\).
+@proof
+**Method of characteristics.** Along a path \(x(t)\), \(\frac{d\psi}{dt}=\psi_t+\dot x\psi_x\). Choosing \(\dot x=-c\) makes \(\frac{d\psi}{dt}=0\), so \(\psi\) is constant on \(x=x_0-ct\) and \(\psi=f(x_0)=f(x+ct)\), with \(f\) fixed by \(\psi(x,0)\).
+**Forced case.** For \(\psi_t+5\psi_x=e^{-t}\), along \(\dot x=5\) we have \(\frac{d\psi}{dt}=e^{-t}\), so \(\psi=f(x-5t)-e^{-t}\).
+**Second order.** \((\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi=0\). Each of \(f(x+ct)\) and \(g(x-ct)\) is killed by one factor (the factors commute), and the operator is linear, so their sum is a solution.
+**Example.** \(\psi(x,0)=\frac1{1+x^2}\), \(\psi_t(x,0)=0\) give \(f+g=\frac1{1+x^2}\) and \(f-g=\) const, so
+$$\psi=\frac12\left[\frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}\right].\quad\square$$
+
+### diffus | Diffusion equation: similarity solution
+links: wave
+@sum
+\(\frac{\partial T}{\partial t}=\kappa\frac{\partial^2T}{\partial x^2}\). With \(\eta=\frac x{2\sqrt{\kappa t}}\), \(T=\Theta(\eta)\) reduces it to \(\Theta''+2\eta\Theta'=0\), giving \(\Theta=C\operatorname{erf}(\eta)+B\).
+@proof
+**Example 6.8.** By the chain rule, \(\frac{\partial T}{\partial t}=-\frac\eta{2t}\Theta'\) and \(\frac{\partial^2T}{\partial x^2}=\frac{\Theta''}{4\kappa t}\), so \(\Theta''+2\eta\Theta'=0\). Then \(\Theta'=Ae^{-\eta^2}\) and \(\Theta=C\operatorname{erf}(\eta)+B\). The conditions: \(T\to0\) as \(t\to0^+\) (\(\eta\to\infty\)) gives \(C+B=0\); \(T(0,t)=1\) (\(\eta=0\)) gives \(B=1\). So
+$$T=1-\operatorname{erf}\Big(\frac x{2\sqrt{\kappa t}}\Big).\quad\square$$
 </script>
-<script>
-(function(){
-const NS="http://www.w3.org/2000/svg",cv=document.getElementById("canvas");
-const NW=480,GW=168,CW=156,GAP=56,PG=24,W=2160,cx=W/2,OFF={c:230,g:460,n:830};
-const e=(n,a,p)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x};
-const col=c=>c?"var(--c"+c+")":"var(--ink)";
-function wrap(t,w){const m=Math.floor(w/8);if(t.length<=m)return[t];let i=t.lastIndexOf(" ",Math.ceil(t.length/2)+3);if(i<1)i=t.indexOf(" ");return i<1?[t]:[t.slice(0,i),t.slice(i+1)]}
-const LB=/^(\((?:[ivx]+|[a-z]|⇒|⇐)\)|(?:Proof|Theorem|Prop(?:osition)?|Lemma|Corollary|Claim|Step|Case)\b(?:[^.:]|(?<=\d)\.(?=\d)){0,28}[.:]|(?:Spanning|Independence|Existence|Uniqueness|Components|Remark|Consequence|Check|Product|Geometry|Relativity|Setting|Structure of solutions|Square case|Gaussian elimination|Real|Orthogonal|Equality|Sufficient|Necessary|Necessary and sufficient|Lorentz group|General form|Groups|Active vs passive|Determinant|Rotation|Reflection|Dilation|Shear|R²|R³|In R²|Example|Examples|Method|Recipe|Algorithm|Uses|Caution|Powers|Definition|Properties|Rules)\b[^.:]{0,25}[.:])/;
-const ABBR=/\b(?:Prop|Thm|Lemma|Cor|Section|Theorem|Corollary|Eq|e\.g|i\.e)\.?\s?[\d.]*\.$/;
-function pieces(line){const out=[];line.split(/(?<=\.)\s+(?=[A-Z(])/).forEach(p=>{const pr=out[out.length-1];
- if(pr&&(ABBR.test(pr)||(LB.test(pr)&&pr.replace(LB,"").trim()===""))){out[out.length-1]=pr+" "+p}else out.push(p)});return out}
-const SCRIPTED="(?:[₀-₉₊₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥᵧ⁰-⁹¹²³⁺⁻⁽⁾ⁱⁿᵀ†ʰʲʳʸˡˣᵃᵇᵈᵉᵏᵐᵖᵠᶜᶻ′″]+|[_^](?:[A-Za-z0-9]+|\\{[^{}]{1,24}\\}))";
-const SCRIPT="(?:"+SCRIPTED+")*";
-const ATOM="(?:\\|[^|]{1,64}\\||[A-Za-z]{1,4}[α-ωΑ-Ω]|[α-ωΑ-Ω][A-Z]|(?:det|diag|hcf|lcm|rank|dim|tr|trace|ker|im|span|log|exp|sin|cos|tan|arg|sup|inf|lim|Re|Im)|[A-Za-z]{1,5}"+SCRIPT+"\\([^()]{1,64}\\)|[A-Za-z]|[α-ωΑ-Ω]|⌊[^⌋]{1,64}⌋|⟨[^⟩]{1,64}⟩|⌈[^⌉]{1,64}⌉|[∀∃∂ΣΠ∏∑∫∇ℝℕℤℚℂℓ↦⊥∥∅√½¼⅓□■◁⋂⋃⋯∖∗∘∧∨¬÷≅≃≢⌊⌋⌈⌉⟨⟩]|[ẋẏẎḟ]|[A-Za-z][̃̄̇]|[0-9]+(?:/[0-9]+)?|∞|\\([^()]{1,24}\\)‾?|\\{[^{}]{1,24}\\})";
-const TERM=ATOM+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}";
-const CHAIN=TERM+"(?:\\s*[+−×·*/∗∘∩∪∖-]\\s*"+TERM+")*";
-const REL="(?:=|<|>|≡|≢|≤|≥|≠|≅|≃|∈|∉|⊂|⊆|⊃|⊇|→|↦|⇒|⇐|⇔|↔|∼|≈|∝|∣|∤|∥|⊥|∧|∨)";
-const MATH_TOKEN="(?:"+REL+"\\s*"+CHAIN+"|\\[\\[[^\\n]{1,100}?\\]\\]|(?:[A-Za-z]{1,5}|[A-Z])"+SCRIPT+"\\([^()]{1,64}\\)|[A-Z]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[A-Za-z][α-ωΑ-Ω]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[α-ωΑ-Ω]"+SCRIPT+"(?:[A-Za-z]"+SCRIPT+"){0,3}|[ẋẏẎḟ]|[A-Za-z][̃̄̇]|[∀∃∂ΣΠ∏∫∇ℝℕℤℚℂℓ↦⊥∥∅√½⅓□■◁⋂⋃⋯∖∗∘∧∨¬÷≅≃≢]|⌊[^⌋]{1,64}⌋|⟨[^⟩]{1,64}⟩|⌈[^⌉]{1,64}⌉|\\([^()]{1,24}\\)‾?|[A-Za-z])";
-const INLINE_MATH=new RegExp("(^|[^\\p{L}\\p{N}])((?:"+CHAIN+"\\s*(?:"+REL+")\\s*"+CHAIN+"(?:\\s*"+REL+"\\s*"+CHAIN+")*|"+TERM+"\\s*[+−×·*/-]\\s*"+TERM+"(?:\\s*[+−×·*/-]\\s*"+TERM+")*))(?=$|[^\\p{L}\\p{N}])|(^|[^'’\\p{L}\\p{N}])("+MATH_TOKEN+")(?=$|[^\\p{L}\\p{N}])","gu");
-let mathReady=false;
-function matrixShorthandToLatex(s){
- const parseAt=(text,start)=>{
-  if(text.slice(start,start+2)!=='[[')return null;
-  let i=start+1;const rows=[];
-  while(i<text.length){
-   while(/\s/.test(text[i]||''))i++;
-   if(text[i]!=='[')return null;i++;const cells=[];let cell='',square=0,round=0,curly=0,closed=false;
-   while(i<text.length){const ch=text[i++];
-    if(ch==='[')square++;
-    else if(ch===']'){if(square===0){cells.push(cell.trim());closed=true;break}square--}
-    if(ch===','&&square===0&&round===0&&curly===0){cells.push(cell.trim());cell='';continue}
-    if(ch==='(')round++;else if(ch===')')round=Math.max(0,round-1);
-    if(ch==='{')curly++;else if(ch==='}')curly=Math.max(0,curly-1);
-    cell+=ch;
-   }
-   if(!closed||cells.some(x=>!x))return null;rows.push(cells);
-   while(/\s/.test(text[i]||''))i++;
-   if(text[i]===']'){i++;break}
-   if(text[i]!==',')return null;i++;
-  }
-  if(!rows.length||rows.some(r=>r.length!==rows[0].length))return null;
-  return {end:i,latex:'\\begin{bmatrix}'+rows.map(r=>r.join(' & ')).join(' \\\\ ')+'\\end{bmatrix}'};
- };
- let out='',last=0,search=0;
- while(search<s.length){const start=s.indexOf('[[',search);if(start<0)break;const matrix=parseAt(s,start);if(!matrix){search=start+2;continue}out+=s.slice(last,start)+matrix.latex;last=matrix.end;search=matrix.end}
- return last?out+s.slice(last):s;
-}
-function texify(s){
- s=matrixShorthandToLatex(s);
- s=s.replace(/([A-Za-z0-9α-ωΑ-Ω])_([A-Za-z0-9]+)/g,"$1_{$2}").replace(/([A-Za-z0-9α-ωΑ-Ω])\^([A-Za-z0-9]+)/g,"$1^{$2}");
- const sub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"-","ₐ":"a","ₑ":"e","ₒ":"o","ₓ":"x","ₕ":"h","ₖ":"k","ₗ":"l","ₘ":"m","ₙ":"n","ₚ":"p","ₛ":"s","ₜ":"t","ᵢ":"i","ⱼ":"j","ᵣ":"r","ᵤ":"u","ᵥ":"v","ᵧ":"y"};
- const sup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"-","⁽":"(","⁾":")","ⁱ":"i","ⁿ":"n","ᵀ":"T","†":"\\dagger","ʰ":"h","ʲ":"j","ʳ":"r","ʸ":"y","ˡ":"l","ˣ":"x","ᵃ":"a","ᵇ":"b","ᵈ":"d","ᵉ":"e","ᵏ":"k","ᵐ":"m","ᵖ":"p","ᵠ":"\\phi","ᶜ":"c","ᶻ":"z","′":String.fromCharCode(92)+"prime","″":String.fromCharCode(92)+"prime"+String.fromCharCode(92)+"prime"};
- const greek={"α":"\\alpha","β":"\\beta","γ":"\\gamma","δ":"\\delta","ε":"\\epsilon","ζ":"\\zeta","η":"\\eta","θ":"\\theta","ι":"\\iota","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ν":"\\nu","ξ":"\\xi","ο":"o","π":"\\pi","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","υ":"\\upsilon","φ":"\\varphi","ϕ":"\\phi","χ":"\\chi","ψ":"\\psi","ω":"\\omega","Α":"A","Β":"B","Γ":"\\Gamma","Δ":"\\Delta","Ε":"E","Ζ":"Z","Η":"H","Θ":"\\Theta","Ι":"I","Κ":"K","Λ":"\\Lambda","Μ":"M","Ν":"N","Ξ":"\\Xi","Ο":"O","Π":"\\Pi","Ρ":"P","Σ":"\\Sigma","Τ":"T","Υ":"\\Upsilon","Φ":"\\Phi","Χ":"X","Ψ":"\\Psi","Ω":"\\Omega"};
- const symbols={"∀":"\\forall","∃":"\\exists","∂":"\\partial","∅":"\\varnothing","∇":"\\nabla","∈":"\\in","∉":"\\notin","∖":"\\setminus","∗":"\\ast","∘":"\\circ","√":"\\sqrt","∝":"\\propto","∞":"\\infty","∣":"\\mid","∤":"\\nmid","∥":"\\parallel","∧":"\\land","∨":"\\lor","∩":"\\cap","∪":"\\cup","⋂":"\\bigcap","⋃":"\\bigcup","∫":"\\int","∏":"\\prod","∑":"\\sum","≅":"\\cong","≃":"\\simeq","≢":"\\not\\equiv","⊥":"\\perp","↦":"\\mapsto","⇐":"\\Leftarrow","÷":"\\div","⋯":"\\cdots","⟨":"\\langle","⟩":"\\rangle","□":"\\square","■":"\\blacksquare","◁":"\\triangleleft","¬":"\\neg","½":"\\tfrac{1}{2}","¼":"\\tfrac{1}{4}","⅓":"\\tfrac{1}{3}","°":"^{\\circ}"};
- return s.replace(/[₀-₉₊₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥᵧ]+/g,m=>"_{"+[...m].map(c=>sub[c]||c).join("")+"}")
-  .replace(/[⁰-⁹¹²³⁺⁻⁽⁾ⁱⁿᵀ†ʰʲʳʸˡˣᵃᵇᵈᵉᵏᵐᵖᵠᶜᶻ′″]+/g,m=>"^{"+[...m].map(c=>sup[c]||c).join("")+"}")
-  .replace(/\bR(?=\^(?:\{[nm23]\}|[nm23]\b))/g,"\\mathbb{R}").replace(/\bC(?=\^(?:\{[nm23]\}|[nm23]\b))/g,"\\mathbb{C}")
-  .replace(/ℝ/g,"\\mathbb{R}").replace(/ℕ/g,"\\mathbb{N}").replace(/ℤ/g,"\\mathbb{Z}").replace(/ℚ/g,"\\mathbb{Q}").replace(/ℂ/g,"\\mathbb{C}").replace(/ℓ/g,"\\ell")
-  .replace(/√\s*([A-Za-z0-9]+)/g,"\\sqrt{$1}").replace(/Σ/g,"\\sum").replace(/∏/g,"\\prod").replace(/∫/g,"\\int").replace(/∇/g,"\\nabla").replace(/∞/g,"\\infty").replace(/∅/g,"\\varnothing")
-  .replace(/∈/g,"\\in").replace(/∉/g,"\\notin").replace(/⊆/g,"\\subseteq").replace(/⊂/g,"\\subset").replace(/⊇/g,"\\supseteq").replace(/⊃/g,"\\supset").replace(/∩/g,"\\cap").replace(/∪/g,"\\cup")
-  .replace(/≤/g,"\\le").replace(/≥/g,"\\ge").replace(/≠/g,"\\ne").replace(/≡/g,"\\equiv").replace(/≈/g,"\\approx").replace(/∼/g,"\\sim").replace(/∝/g,"\\propto").replace(/∣/g,"\\mid").replace(/∤/g,"\\nmid").replace(/→/g,"\\to").replace(/⇒/g,"\\Rightarrow").replace(/⇔/g,"\\Leftrightarrow").replace(/↔/g,"\\leftrightarrow").replace(/×/g,"\\times").replace(/·/g,"\\cdot").replace(/±/g,"\\pm").replace(/…/g,"\\ldots").replace(/\b(det|diag|hcf|lcm|rank|dim|tr|trace|ker|im|span|log|exp|sin|cos|tan|arg|sup|inf|lim|Re|Im)\b/g,m=>"\\operatorname{"+m+"}")
-  .replace(/µ/g,"\\mu").replace(/ÿ/g,"\\ddot{y}").replace(/¼/g,"\\tfrac{1}{4}")
-  .replace(/[α-ωΑ-Ω]/g,m=>greek[m]||m)
-  .replace(/((?:\([^()]*\)|[A-Za-z0-9]+))‾/g,"\\overline{$1}")
-  .replace(/([A-Za-z])̃/g,"\\tilde{$1}").replace(/([A-Za-z])̄/g,"\\bar{$1}").replace(/([A-Za-z])̇/g,"\\dot{$1}").replace(/([A-Za-z])̂/g,"\\hat{$1}")
-  .replace(/ẋ/g,"\\dot{x}").replace(/ẏ/g,"\\dot{y}").replace(/Ẏ/g,"\\dot{Y}").replace(/ḟ/g,"\\dot{f}").replace(/ī/g,"\\bar{i}").replace(/ŝ/g,"\\hat{s}").replace(/ô/g,"\\hat{o}").replace(/ö/g,"\\ddot{o}").replace(/ő/g,"\\H{o}")
-  .replace(/⟨([^⟩]{1,64})⟩/g,"\\left\\langle{$1}\\right\\rangle")
-  .replace(/⌊([^⌋]{1,64})⌋/g,"\\left\\lfloor{$1}\\right\\rfloor").replace(/⌈([^⌉]{1,64})⌉/g,"\\left\\lceil{$1}\\right\\rceil")
-  .replace(/[∀∃∂∅∇∖∗∘√∥∧∨⋂⋃∑≅≃≢⊥↦⇐÷⋯⟨⟩□■◁¬½¼⅓°]/g,m=>symbols[m]||m);
-}
-function renderFormula(target,s,display){try{window.katex.render(texify(s),target,{displayMode:display,throwOnError:true});return true}catch(_){target.textContent=s;return false}}
-function autoMath(target,s){if(!mathReady){target.textContent=s;return}const allowed=new Set(["det","diag","hcf","lcm","rank","dim","tr","trace","ker","im","span","log","exp","sin","cos","tan","arg","sup","inf","lim","re","im","hom","aut","end","gl","sl","so","id","sgn","gcd","ord","fix","stab","orb","sym","char","deg","vol","var","cov"]);const relation=/(?:=|≡|≢|≤|≥|≠|≅|≃|∈|∉|⊂|⊆|⊃|⊇|→|↦|⇒|⇐|⇔|↔|∼|≈|∝|∣|∤|∥|⊥|∧|∨)/;const words=/\b(?:and|or|so|but|if|then|iff|since|because|where|which|that|when|while|with|for|thus|hence|therefore|as|although|however|unless|except|same|all|any|each|only)\b/i;const re=new RegExp(INLINE_MATH.source,"gu");const renderPart=part=>{const leading=(part.match(/^\s*/)||[""])[0],trailing=(part.match(/\s*$/)||[""])[0],formulaText=part.slice(leading.length,part.length-trailing.length);if(relation.test(formulaText)&&!words.test(formulaText)&&(formulaText.match(/[A-Za-z]{4,}/g)||[]).every(w=>allowed.has(w.toLowerCase()))){if(leading)target.appendChild(document.createTextNode(leading));const span=document.createElement("span");renderFormula(span,formulaText,false);target.appendChild(span);if(trailing)target.appendChild(document.createTextNode(trailing));return}let last=0,m;re.lastIndex=0;while((m=re.exec(part))){const prefix=m[1]||m[3]||"",token=m[2]||m[4]||m[0],start=m.index+prefix.length;if(m[4]&&/^[A-Za-z]$/.test(token))continue;const longWords=token.match(/[A-Za-z]{4,}/g)||[];if(longWords.some(w=>!allowed.has(w.toLowerCase()))){const ri=token.search(relation);if(ri<0)continue;const tail=token.slice(ri),tailWords=tail.match(/[A-Za-z]{4,}/g)||[];if(tailWords.some(w=>!allowed.has(w.toLowerCase())))continue;target.appendChild(document.createTextNode(part.slice(last,start)+token.slice(0,ri)));const formula=document.createElement("span");renderFormula(formula,tail,false);target.appendChild(formula);last=start+token.length;continue}target.appendChild(document.createTextNode(part.slice(last,start)));const span=document.createElement("span");renderFormula(span,token,false);target.appendChild(span);last=start+token.length}target.appendChild(document.createTextNode(part.slice(last)))};const parts=s.split(/(\b(?:and|or|so|but|if|then|iff|since|because|where|which|that|when|while|with|for|thus|hence|therefore|as|although|however|unless|except|same|all|any|each|only)\b)/i);parts.forEach(part=>{if(words.test(part)){target.appendChild(document.createTextNode(part));words.lastIndex=0}else renderPart(part)})}
-function inlineMath(target,s){if(!mathReady){target.textContent=s;return}const delims=/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\\\(([\s\S]*?)\\\)|\$([^$\n]+)\$/g;let last=0,m;while((m=delims.exec(s))){autoMath(target,s.slice(last,m.index));const formula=m[1]??m[2]??m[3]??m[4],display=m[1]!==undefined||m[2]!==undefined,span=document.createElement("span");renderFormula(span,formula,display);target.appendChild(span);last=delims.lastIndex}autoMath(target,s.slice(last))}
-function typesetMath(){if(window.katex&&!mathReady){mathReady=true;build()}}
-function fmt(x,cls){const d=document.createElement("div");d.className="pf "+(cls||"");
- x.split("\n").forEach(line=>pieces(line).forEach(p=>{const r=document.createElement("p"),m=p.match(LB),rest=m?p.slice(m[0].length):p,eq=!/[a-zA-Z]{4,}/.test(rest)&&!/(?:^|\b)(?:and|or|so|but|if|then|iff|since|because|where|which|that|when|while|with|for|thus|hence|therefore|as)\b/i.test(rest)&&/[=≤≥<>⇒⇔]/.test(rest);
-  if(m){const b=document.createElement("b");inlineMath(b,m[0]);r.appendChild(b);if(eq&&mathReady){const f=document.createElement("span");renderFormula(f,rest,true);r.appendChild(f)}else inlineMath(r,rest)}else if(eq&&mathReady)renderFormula(r,p,true);else inlineMath(r,p);
-  if(eq)r.className="eq";d.appendChild(r)}));return d}
-const open=new Set(),mobile=window.matchMedia("(max-width:640px)").matches;let selId=null,svg=null,nodes={},gL=null,s=mobile?Math.min(.8,Math.max(.55,(cv.clientWidth-32)/NW)):.8;
-const sizeSvg=()=>{if(svg){svg.style.width=W*s+"px";svg.style.height=svg.viewBox.baseVal.height*s+"px"}};
-const zoom=f=>{s=Math.min(1.6,Math.max(.25,f));sizeSvg()};
-const tools=document.createElement("div");tools.className="tools";
-[["\u2212",()=>zoom(s-.1)],["+",()=>zoom(s+.1)],["Fit",()=>zoom((cv.clientWidth-2)/W)]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;tools.appendChild(b)});
-cv.appendChild(tools);
-function sel(id){
- for(const k in nodes)nodes[k].classList.remove("on","nb");
- nodes[id].classList.add("on");by[id][6].forEach(l=>nodes[l]&&nodes[l].classList.add("nb"));
- svg.classList.add("sel");
- gL.querySelectorAll(".lk").forEach(p=>p.classList.toggle("hl",p.dataset.a===id||p.dataset.b===id));
-}
-function build(){
- const sl=cv.scrollLeft,st=cv.scrollTop;if(svg)svg.remove();
- const mz=document.createElement("div");mz.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0";document.body.appendChild(mz);
- const cards={};
- D.forEach(n=>{const d=document.createElement("div");d.className="card"+(open.has(n[0])?" open":"");d.style.setProperty("--col",col(n[1]));
-  d.setAttribute("tabindex","0");d.setAttribute("role","button");d.setAttribute("aria-expanded",open.has(n[0]));
-  const h=document.createElement("h5");h.textContent=n[3];d.appendChild(h);
-  const b=document.createElement("div");b.className="body";
-  (n[7]?[["div",n[4],"st"],["h6","Key facts and examples"],["div",n[7],"dt"],["h6","Proof"],["pre",n[5],"pr"]]:[["div",n[4],"st"],["h6","Proof"],["pre",n[5],"pr"]]).forEach(([t,x,c])=>{const f=t==="pre"||c==="dt";const k=f?fmt(x,c):document.createElement(t);if(!f){if(c==="st")inlineMath(k,x);else k.textContent=x;if(c)k.className=c}b.appendChild(k)});
-  d.appendChild(b);
-  const tg=()=>{open.has(n[0])?open.delete(n[0]):open.add(n[0]);selId=n[0];build()};
-  d.onclick=tg;d.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg()}};
-  mz.appendChild(d);cards[n[0]]=d});
- const items={},edges=[];let Hm=0;
- [[-1,[1,2,3,4]],[1,[5,6]]].forEach(([dir,chs])=>{
-  let y=40;
-  chs.forEach(c=>{
-   const gs=[];
-   D.filter(n=>n[1]===c).forEach(n=>{let g=gs.find(x=>x.name===n[2]);if(!g)gs.push(g={name:n[2],ids:[]});g.ids.push(n[0])});
-   const gl=[];
-   gs.forEach((g,gi)=>{
-    g.ids.forEach(id=>{const h=cards[id].offsetHeight;items[id]={id,x:cx+dir*OFF.n,y:y+h/2,w:NW,h,c,dir,k:"n"};y+=h+PG});
-    const a=items[g.ids[0]].y,b=items[g.ids[g.ids.length-1]].y,gid="g"+c+gi;
-    items[gid]={id:gid,t:g.name,x:cx+dir*OFF.g,y:(a+b)/2,w:GW,h:32,c,dir,k:"g"};
-    g.ids.forEach(id=>edges.push([gid,id]));gl.push(gid)});
-   const cid="c"+c;
-   items[cid]={id:cid,t:c+". "+CH[c-1],x:cx+dir*OFF.c,y:(items[gl[0]].y+items[gl[gl.length-1]].y)/2,w:CW,h:46,c,dir,k:"c"};
-   gl.forEach(g=>edges.push([cid,g]));edges.push(["root",cid]);
-   y+=GAP});
-  Hm=Math.max(Hm,y)});
- const H=Hm+20;
- items.root={id:"root",t:"Differential Equations",x:cx,y:H/2,w:150,h:64,c:0,dir:0,k:"r"};
- svg=e("svg",{viewBox:"0 0 "+W+" "+H,role:"group","aria-label":"Mindmap"});
- cv.appendChild(svg);sizeSvg();
- const gE=e("g",{},svg);gL=e("g",{},svg);const gN=e("g",{},svg);
- edges.forEach(([a,b])=>{
-  const p=items[a],q=items[b],d=q.dir,sx=p.x+d*p.w/2,tx=q.x-d*q.w/2,m=(sx+tx)/2;
-  const el=e("path",{d:`M${sx},${p.y} C${m},${p.y} ${m},${q.y} ${tx},${q.y}`,class:"te"},gE);el.style.stroke=col(q.c)});
- const seen={};
- D.forEach(n=>n[6].forEach(l=>{
-  const k=[n[0],l].sort().join("|");if(seen[k])return;seen[k]=1;
-  const a=items[n[0]],b=items[l];let d;
-  if(a.dir===b.dir){const o=a.dir,ax=a.x+o*NW/2,bx=b.x+o*NW/2,k2=30+Math.min(Math.abs(a.y-b.y)*.12,160);
-   d=`M${ax},${a.y} C${ax+o*k2},${a.y} ${bx+o*k2},${b.y} ${bx},${b.y}`}
-  else{const ax=a.x-a.dir*NW/2,bx=b.x-b.dir*NW/2;d=`M${ax},${a.y} C${cx},${a.y} ${cx},${b.y} ${bx},${b.y}`}
-  const p=e("path",{d,class:"lk"},gL);p.dataset.a=n[0];p.dataset.b=l}));
- nodes={};
- for(const id in items){
-  const it=items[id];
-  if(it.k==="n"){
-   const fo=e("foreignObject",{x:it.x-NW/2,y:it.y-it.h/2,width:NW,height:it.h+6},gN);fo.style.overflow="visible";
-   fo.appendChild(cards[id]);nodes[id]=cards[id];continue}
-  const g=e("g",{},gN),solid=it.k==="c"||it.k==="r";
-  const r=e("rect",{x:it.x-it.w/2,y:it.y-it.h/2,width:it.w,height:it.h,rx:it.k==="g"?16:8,"stroke-width":2},g);
-  r.style.fill=it.k==="r"?"var(--ink)":solid?col(it.c):"var(--panel)";r.style.stroke=it.k==="r"?"var(--ink)":col(it.c);
-  const ls=wrap(it.t,it.w),t=e("text",{"text-anchor":"middle","font-size":15,"font-weight":solid?700:600},g);
-  ls.forEach((l,i)=>{const ts=e("tspan",{x:it.x,y:it.y-(ls.length-1)*8.5+5+i*17},t);ts.textContent=l;if(solid)ts.style.fill=it.k==="r"?"var(--bg)":"#10131a"});
- }
- mz.remove();
- cv.scrollLeft=sl;cv.scrollTop=st;
- if(selId)sel(selId);
- typesetMath();
-}
-window.addEventListener("load",typesetMath,{once:true});
-build();zoom(s);if(mobile){cv.scrollLeft=Math.max(0,(svg.clientWidth-cv.clientWidth)/2);cv.scrollTop=Math.max(0,(svg.clientHeight+56-cv.clientHeight)/2)}document.fonts?.ready.then(()=>build());
-requestAnimationFrame(()=>{cv.scrollLeft=(W*s-cv.clientWidth)/2;cv.scrollTop=0});
-})();
-</script>
-</body></html>
-
+<script src="../assets/mindmap.js?v=1"></script>
+</body>
+</html>

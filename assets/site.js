@@ -14,7 +14,7 @@
     sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
   };
-  var DEFAULT_ORDER = ["about", "news", "tripos", "experience", "projects", "custom", "education", "publications", "skills", "puzzles", "contact"];
+  var DEFAULT_ORDER = ["about", "news", "tripos", "experience", "projects", "custom", "education", "publications", "skills", "puzzles", "flashcards", "contact"];
   var THEME_KEY = "site-theme";
   var root = document.documentElement;
   var app = document.getElementById("app");
@@ -204,6 +204,31 @@
             '<div class="puzzle-a prose" hidden>' + md(p.answer) + "</div>" : "") + "</div>";
       }).join("");
     },
+    flashcards: function (sec) {
+      var l = items(sec.items).filter(function (c) { return c.front && c.back; });
+      if (!l.length) return "";
+      var decks = [];
+      l.forEach(function (c) { if (c.course && decks.indexOf(c.course) < 0) decks.push(c.course); });
+      function rich(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); }
+      return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") + '<div class="fc" data-fc>' +
+        '<div class="fc-decks" role="group" aria-label="Choose a deck">' + ["All"].concat(decks).map(function (d, i) {
+          var n = d === "All" ? l.length : l.filter(function (c) { return c.course === d; }).length;
+          return '<button type="button" class="fc-deck' + (i ? "" : " on") + '" data-deck="' + esc(d) + '" aria-pressed="' + !i + '">' + esc(d) + ' <span class="fc-n">' + n + "</span></button>";
+        }).join("") + "</div>" +
+        '<div class="fc-stage">' + l.map(function (c, i) {
+          var link = safeUrl(c.link);
+          return '<div class="fc-card" data-course="' + esc(c.course || "") + '" tabindex="0" role="button" aria-expanded="false"' + (i ? " hidden" : "") + ">" +
+            '<div class="fc-course">' + esc(c.course || "") + "</div>" +
+            '<div class="fc-front">' + rich(c.front) + "</div>" +
+            '<div class="fc-back" hidden>' + rich(c.back) +
+            (link ? '<a class="fc-link" href="' + esc(link) + '">Proof in the mindmap →</a>' : "") + "</div>" +
+            '<div class="fc-hint">Tap to reveal</div></div>';
+        }).join("") + "</div>" +
+        '<div class="fc-nav"><button type="button" class="fc-btn" data-go="-1" aria-label="Previous card">← Prev</button>' +
+        '<span class="fc-pos" aria-live="polite"></span>' +
+        '<button type="button" class="fc-btn" data-go="1" aria-label="Next card">Next →</button>' +
+        '<button type="button" class="fc-btn" data-shuffle>Shuffle</button></div></div>';
+    },
     contact: function (sec, site) {
       var email = (site.profile || {}).email;
       var h = sec.text ? '<div class="prose">' + md(sec.text) + "</div>" : "";
@@ -371,7 +396,8 @@
   function typeset(el) {
     return katex().then(function () {
       window.renderMathInElement(el, { throwOnError: false, delimiters: [
-        { left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }] });
+        { left: "$$", right: "$$", display: true }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }],
+        macros: { "\\R": "\\mathbb{R}", "\\Z": "\\mathbb{Z}", "\\N": "\\mathbb{N}", "\\Q": "\\mathbb{Q}", "\\C": "\\mathbb{C}" } });
     });
   }
   function loadNotes(d) {
@@ -387,6 +413,54 @@
         }) : Promise.resolve();
       done.then(function () { return typeset(slot); }).catch(function () {});   // without KaTeX the notes still show, as plain TeX
     });
+  }
+
+  /* ---------- flashcards: one card at a time, click to flip ---------- */
+  function flashcards(box) {
+    var all = Array.prototype.slice.call(box.querySelectorAll(".fc-card"));
+    var order = all.slice(), i = 0, pos = box.querySelector(".fc-pos");
+    function flip(c, open) {
+      c.querySelector(".fc-back").hidden = !open;
+      c.querySelector(".fc-hint").hidden = open;
+      c.classList.toggle("open", open);
+      c.setAttribute("aria-expanded", String(open));
+    }
+    function show() {
+      all.forEach(function (c) { c.hidden = true; flip(c, false); });
+      if (!order.length) { pos.textContent = "0 / 0"; return; }
+      order[i].hidden = false;
+      pos.textContent = (i + 1) + " / " + order.length;
+    }
+    function deck(name) {
+      order = all.filter(function (c) { return name === "All" || c.getAttribute("data-course") === name; });
+      i = 0; show();
+    }
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest("a")) return;
+      var d = t.closest(".fc-deck");
+      if (d) {
+        Array.prototype.forEach.call(box.querySelectorAll(".fc-deck"), function (b) { b.classList.toggle("on", b === d); b.setAttribute("aria-pressed", String(b === d)); });
+        return deck(d.getAttribute("data-deck"));
+      }
+      var g = t.closest("[data-go]");
+      if (g) { i = (i + Number(g.getAttribute("data-go")) + order.length) % order.length; return show(); }
+      if (t.closest("[data-shuffle]")) {
+        for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = order[k]; order[k] = order[j]; order[j] = x; }
+        i = 0; return show();
+      }
+      var c = t.closest(".fc-card");
+      if (c) flip(c, !c.classList.contains("open"));
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.target.closest(".fc-card") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        i = (i + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length; show();
+        order[i].focus();
+      }
+    });
+    show();
+    typeset(box).catch(function () {});
   }
 
   /* ---------- page ---------- */
@@ -453,6 +527,7 @@
         sum.focus({ preventScroll: true });
       });
     });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-fc]"), flashcards);
     Array.prototype.forEach.call(app.querySelectorAll(".reveal-btn"), function (b) {
       b.addEventListener("click", function () {
         var ans = b.nextElementSibling, open = ans.hidden;
