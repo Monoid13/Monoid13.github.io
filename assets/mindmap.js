@@ -16,6 +16,10 @@
   var THEME_KEY = "site-theme";
   var root = document.documentElement;
   var narrow = window.matchMedia("(max-width: 820px)");
+  var VIEW_KEY = "mindmap-view";
+  var listMode = (function () { try { return localStorage.getItem(VIEW_KEY) === "list"; } catch (e) { return false; } })();
+  root.classList.toggle("mm-outline", listMode);
+  function outline() { return narrow.matches || listMode; }   // phones always show the list
 
   /* ---------- theme (shared with the main site) ---------- */
   function stored() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
@@ -138,7 +142,7 @@
   top.innerHTML = '<a class="mm-back" href="../#/ia">&larr; Tripos resources</a><h1>' + esc(MAP.title) + " mindmap</h1>" +
     '<div class="mm-tools"><span class="mm-zoom"><button type="button" data-act="out" aria-label="Zoom out">&minus;</button> ' +
     '<button type="button" data-act="in" aria-label="Zoom in">+</button> <button type="button" data-act="fit">Fit</button></span>' +
-    '<button type="button" data-act="all">Expand all</button><button type="button" data-act="none">Collapse all</button>' +
+    '<button type="button" data-act="view"></button><button type="button" data-act="all">Expand all</button><button type="button" data-act="none">Collapse all</button>' +
     '<button type="button" data-act="theme" aria-label="Toggle dark mode" title="Toggle dark mode"></button></div>';
   var view = document.createElement("div"); view.className = "mm-view";
   var sizer = document.createElement("div"); sizer.className = "mm-sizer";
@@ -230,7 +234,7 @@
     fn();
     layout();
     var after = el.getBoundingClientRect();
-    if (narrow.matches) window.scrollBy(0, after.top - before.top);
+    if (outline()) window.scrollBy(0, after.top - before.top);
     else { view.scrollTop += after.top - before.top; view.scrollLeft += after.left - before.left; }
   }
   function toggle(id) {
@@ -241,7 +245,7 @@
     if (!cardEl[id]) return;
     setOpen(id, true); select(id); layout();
     var el = cardEl[id];
-    if (narrow.matches) el.scrollIntoView({ block: "start" });
+    if (outline()) el.scrollIntoView({ block: "start" });
     else {
       var r = el.getBoundingClientRect(), v = view.getBoundingClientRect();
       view.scrollLeft += r.left + r.width / 2 - (v.left + v.width / 2);
@@ -271,7 +275,7 @@
     });
   }
   function layout() {
-    if (narrow.matches) {
+    if (outline()) {
       svg.innerHTML = "";
       Array.prototype.forEach.call(stage.querySelectorAll(".mm-pill"), function (p) { p.style.minWidth = ""; });
       return;
@@ -299,6 +303,12 @@
   function fitScale() { return Math.max(0.3, Math.min(1, (view.clientWidth - 4) / stage.offsetWidth)); }
 
   /* ---------- toolbar ---------- */
+  var viewBtn = top.querySelector('[data-act="view"]');
+  function showView() {
+    viewBtn.textContent = listMode ? "Map view" : "List view";
+    viewBtn.title = listMode ? "Show the mindmap as a tree" : "Show the mindmap as a list, as on a phone";
+  }
+  showView();
   var themeBtn = top.querySelector('[data-act="theme"]');
   var SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
   var MOON = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -311,6 +321,15 @@
     else if (act === "out") zoomTo(scale - 0.1);
     else if (act === "fit") zoomTo(fitScale());
     else if (act === "all" || act === "none") { Object.keys(cardEl).forEach(function (id) { setOpen(id, act === "all"); }); select(null); layout(); }
+    else if (act === "view") {
+      listMode = !listMode;
+      try { localStorage.setItem(VIEW_KEY, listMode ? "list" : "map"); } catch (e) {}
+      root.classList.toggle("mm-outline", listMode);
+      showView();
+      if (outline()) { stage.style.transform = ""; window.scrollTo(0, 0); layout(); }
+      else { scale = 1; layout(); scale = fitScale(); layout(); view.scrollTop = 0; view.scrollLeft = 0; }
+      if (selected && cardEl[selected]) go(selected);
+    }
     else if (act === "theme") {
       var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       setTheme(t); try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
@@ -321,7 +340,7 @@
   // drag the background to pan (mouse only; touch scrolls natively)
   var drag = null;
   view.addEventListener("pointerdown", function (ev) {
-    if (ev.pointerType !== "mouse" || ev.button !== 0 || narrow.matches || ev.target.closest(".mm-card, button, a")) return;
+    if (ev.pointerType !== "mouse" || ev.button !== 0 || outline() || ev.target.closest(".mm-card, button, a")) return;
     drag = { x: ev.clientX, y: ev.clientY, l: view.scrollLeft, t: view.scrollTop };
     view.classList.add("panning");
   });
@@ -341,13 +360,13 @@
     Array.prototype.forEach.call(stage.querySelectorAll(".mm-card, .mm-pill"), function (el) { ro.observe(el); });
   }
   narrow.addEventListener && narrow.addEventListener("change", function () {
-    if (narrow.matches) { stage.style.transform = ""; } else { scale = fitScale(); }
+    if (outline()) { stage.style.transform = ""; } else { scale = fitScale(); }
     layout();
   });
 
-  scale = narrow.matches ? 1 : fitScale();
+  scale = outline() ? 1 : fitScale();
   layout();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!narrow.matches) scale = fitScale(); layout(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!outline()) scale = fitScale(); layout(); });
   var hash = decodeURIComponent(location.hash.slice(1));
   if (hash && cardEl[hash]) setTimeout(function () { go(hash); }, 50);
 })();
