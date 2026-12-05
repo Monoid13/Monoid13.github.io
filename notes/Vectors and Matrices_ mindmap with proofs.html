@@ -387,7 +387,7 @@ Write \(v_j=\sum_iM_{ij}e_i\) and use multilinearity: \([v_1,\dots,v_j,\dots,v_n
 ### mp | det(AB) = det A det B
 links: mult, sim
 @sum
-\(\det(AB)=\det A\,\det B\). Also \(\det M^{\mathsf T}=\det M\), and a block-triangular matrix has determinant equal to the product of the determinants of its diagonal blocks.
+\(\det(AB)=\det A\,\det B\) (Prop 3.6). Hence \(\det M^{-1}=1/\det M\) for invertible \(M\).
 @facts
 \(\det(A^k)=(\det A)^k\); \(\det(PAP^{-1})=\det A\); \(AB\) is invertible iff both \(A\) and \(B\) are.
 Example: \(\det\begin{pmatrix}1&2\\3&4\end{pmatrix}=-2\) and \(\det\begin{pmatrix}0&1\\1&0\end{pmatrix}=-1\); their product \(\begin{pmatrix}2&1\\4&3\end{pmatrix}\) has determinant \(6-4=2=(-2)(-1)\).
@@ -479,7 +479,7 @@ Example: \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\) has \(\chi(t)=(2-t)^2-1\), s
 The sum of the eigenvalues is \(\operatorname{tr}A\) and their product is \(\det A\) (counted with multiplicity).
 @proof
 \(Av=\lambda v\) has a non-zero solution iff \(A-\lambda I\) has a non-trivial kernel iff \(\det(A-\lambda I)=0\).
-\(M_\lambda\ge m_\lambda\) (Prop 4.2) is proved in §4.3.3 using similarity.
+\(M_\lambda\ge m_\lambda\) (Prop 4.2) is proved using similarity: see the Similarity card.
 
 ### indep | Distinct eigenvalues ⇒ independent eigenvectors
 links: diag
@@ -504,22 +504,16 @@ If \(Av_i=\lambda_iv_i\) and \(P=(v_1\ \cdots\ v_n)\), then \(AP=PD\), so \(P^{-
 **Necessary and sufficient.** \(\sum_\lambda M_\lambda=n\) and \(m_\lambda\le M_\lambda\). A basis of eigenvectors needs \(\sum_\lambda m_\lambda=n\), which forces \(m_\lambda=M_\lambda\) for every \(\lambda\).
 
 ### sim | Similarity and change of basis
-links: eig
+links: eig, cob, jordan
 @sum
-\(B=P^{-1}AP\). Similar matrices share the determinant, trace and characteristic polynomial. Under a change of basis, \(B=Q^{-1}AP\).
+\(A\) and \(B\) are similar if \(B=P^{-1}AP\) for some invertible \(P\). Similar matrices share the determinant, trace and characteristic polynomial (Prop 4.7).
 @facts
 Similar matrices represent the same map in different bases, so they share eigenvalues, determinant, trace and rank.
-Why \(m_\lambda\le M_\lambda\): extend a basis of \(E_\lambda\) (of dimension \(m\)) to a basis of \(\C^n\). In it the matrix has a \(\lambda I_m\) block, so \((t-\lambda)^m\) divides \(\chi\).
 @proof
-**Prop 4.12 (\(2\times2\)).** Let \(A\) be \(2\times2\) complex with eigenvalues \(\lambda_1,\lambda_2\).
-(i) \(\lambda_1\ne\lambda_2\): \(A\) is similar to \(\operatorname{diag}(\lambda_1,\lambda_2)\).
-(ii) \(\lambda_1=\lambda_2=\lambda\), \(m_\lambda=2\): \(A\) is similar to \(\lambda I\).
-(iii) \(\lambda_1=\lambda_2=\lambda\), \(m_\lambda=1\): \(A\) is similar to \(J_2(\lambda)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\).
-**Proof.** \(\chi_A\) has two roots over \(\C\), counted with multiplicity.
-(i) \(M_{\lambda_i}=m_{\lambda_i}=1\) for both, so by Prop 4.6 \(A\) is diagonalisable: \(P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2)\), with eigenvectors as the columns of \(P\).
-(ii) \(M_\lambda=m_\lambda=2\), so again \(A\) is diagonalisable, to \(\lambda I\).
-(iii) \(M_\lambda=2\ne m_\lambda=1\). Take an eigenvector \(v\) and extend it to a basis \(\{v,w\}\) of \(\C^2\). Write \(Aw=\alpha v+\beta w\); \(\alpha\ne0\), or \(w\) would be a second independent eigenvector. In this basis the map has matrix \(\begin{pmatrix}\lambda&\alpha\\0&\beta\end{pmatrix}\), which is similar to \(A\) and so has the same characteristic polynomial, forcing \(\beta=\lambda\). Put \(u=\alpha v\). Then \(Au=\lambda u\) and \(Aw=u+\lambda w\), so in the basis \(\{u,w\}\) the matrix is \(J_2(\lambda)\). \(\square\)
-**Theorem 4.13 (Jordan normal form in \(\C^n\)).** Every complex \(n\times n\) matrix is similar to a block-diagonal matrix of Jordan blocks \(J_p(\lambda)\) (\(\lambda\) on the diagonal, \(1\) on the superdiagonal, \(0\) elsewhere). The notes give it without proof. \(A\) is diagonalisable iff all the blocks are \(1\times1\).
+**Prop 4.7.** $$\begin{aligned}\chi_B(t)&=\det(P^{-1}AP-tI)\\&=\det\big(P^{-1}(A-tI)P\big)\\&=\det P^{-1}\,\chi_A(t)\,\det P=\chi_A(t).\end{aligned}$$
+\(\det B=\det P^{-1}\det A\det P=\det A\), and \(\operatorname{tr}B=\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A\). \(\square\)
+**\(m_\lambda\le M_\lambda\) (Prop 4.2).** Extend a basis \(v_1,\dots,v_m\) of \(E_\lambda\) to a basis of \(\C^n\), and let \(P\) have these vectors as its columns. Then \(P^{-1}AP=\begin{pmatrix}\lambda I_m&*\\O&C\end{pmatrix}\).
+By Prop 4.7 and the block determinant, \(\chi_A(t)=(\lambda-t)^m\chi_C(t)\), so \((t-\lambda)^m\) divides \(\chi_A\) and \(m_\lambda\le M_\lambda\). \(\square\)
 
 ### cob | Change of basis
 links: sim, diag
@@ -590,8 +584,15 @@ Every complex matrix is similar to a block-diagonal matrix of Jordan blocks \(J_
 Example: \(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\) has \(\chi(t)=(t-2)^2\) and \(A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\ne O\), so \(m_2=1\) and \(A\) is similar to \(J_2(2)\).
 Powers: \(J_2(\lambda)^n=\begin{pmatrix}\lambda^n&n\lambda^{n-1}\\0&\lambda^n\end{pmatrix}\).
 @proof
-For \(2\times2\) with \(\lambda_1=\lambda_2=\lambda\) and \(m_\lambda=1\) (Prop 4.12): \(\chi_A(t)=(t-\lambda)^2\), so \((A-\lambda I)^2=O\) by Cayley–Hamilton. Pick \(w\) with \((A-\lambda I)w\ne0\) and set \(v=(A-\lambda I)w\). Then \((A-\lambda I)v=0\), so \(Av=\lambda v\), and \(Aw=\lambda w+v\). So in the basis \(\{v,w\}\), \(A\) becomes \(J_2(\lambda)\).
-The general statement in \(\C^n\) (Theorem 4.13) is only stated here, not proved.
+**Prop 4.12 (\(2\times2\)).** Let \(A\) be \(2\times2\) complex with eigenvalues \(\lambda_1,\lambda_2\).
+(i) \(\lambda_1\ne\lambda_2\): \(A\) is similar to \(\operatorname{diag}(\lambda_1,\lambda_2)\).
+(ii) \(\lambda_1=\lambda_2=\lambda\), \(m_\lambda=2\): \(A\) is similar to \(\lambda I\).
+(iii) \(\lambda_1=\lambda_2=\lambda\), \(m_\lambda=1\): \(A\) is similar to \(J_2(\lambda)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\).
+**Proof.** \(\chi_A\) has two roots over \(\C\), counted with multiplicity.
+(i) \(M_{\lambda_i}=m_{\lambda_i}=1\) for both, so by Prop 4.6 \(A\) is diagonalisable: \(P^{-1}AP=\operatorname{diag}(\lambda_1,\lambda_2)\), with eigenvectors as the columns of \(P\).
+(ii) \(M_\lambda=m_\lambda=2\), so again \(A\) is diagonalisable, to \(\lambda I\).
+(iii) \(M_\lambda=2\ne m_\lambda=1\). Take an eigenvector \(v\) and extend it to a basis \(\{v,w\}\) of \(\C^2\). Write \(Aw=\alpha v+\beta w\); \(\alpha\ne0\), or \(w\) would be a second independent eigenvector. In this basis the map has matrix \(\begin{pmatrix}\lambda&\alpha\\0&\beta\end{pmatrix}\), which is similar to \(A\) and so has the same characteristic polynomial, forcing \(\beta=\lambda\). Put \(u=\alpha v\). Then \(Au=\lambda u\) and \(Aw=u+\lambda w\), so in the basis \(\{u,w\}\) the matrix is \(J_2(\lambda)\). \(\square\)
+**Theorem 4.13 (Jordan normal form in \(\C^n\)).** Every complex \(n\times n\) matrix is similar to a block-diagonal matrix of Jordan blocks \(J_p(\lambda)\) (\(\lambda\) on the diagonal, \(1\) on the superdiagonal, \(0\) elsewhere). The notes give it without proof. \(A\) is diagonalisable iff all the blocks are \(1\times1\).
 
 ### sym | Orthogonal transformations and rotations
 links: unit
