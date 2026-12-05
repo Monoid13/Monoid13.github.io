@@ -84,6 +84,7 @@ button { font: inherit; color: inherit; }
 
 /* phones and narrow windows: an outline instead of the tree */
 @media (max-width: 820px) {
+  .mm-tools [data-act="view"] { display: none; }
   body { display: block; height: auto; }
   .mm-top { position: sticky; top: 0; padding: 8px 12px; }
   .mm-top h1 { font-size: 24px; }
@@ -104,4 +105,24 @@ button { font: inherit; color: inherit; }
   .mm-body { padding: 4px 16px 20px; font-size: 15.5px; }
   .mm-sum { padding: 14px 14px; font-size: 15.5px; }
   .mm-proof { padding-left: 14px; }
+}
+
+/* list view on a wide screen: the same outline as on phones, centred */
+@media (min-width: 821px) {
+  html.mm-outline body { display: block; height: auto; }
+  html.mm-outline .mm-zoom { display: none; }
+  html.mm-outline .mm-view { overflow: visible; cursor: auto; }
+  html.mm-outline .mm-sizer { width: auto !important; height: auto !important; }
+  html.mm-outline .mm-stage { position: static; transform: none !important; display: block; padding: 8px 12px 40px; }
+  html.mm-outline .mm-edges,html.mm-outline .mm-hub { display: none; }
+  html.mm-outline .mm-side { display: block; }
+  html.mm-outline .mm-ch,html.mm-outline .mm-g,html.mm-outline .mm-left .mm-ch,html.mm-outline .mm-left .mm-g { display: block; }
+  html.mm-outline .mm-ch { margin: 18px 0 26px; }
+  html.mm-outline .mm-chapter { display: block; white-space: normal; font-size: 16px; margin-bottom: 10px; }
+  html.mm-outline .mm-g { margin: 0 0 14px; }
+  html.mm-outline .mm-group { display: inline-block; white-space: normal; border: 0; border-left: 3px solid var(--col); border-radius: 0; background: none; padding: 0 0 0 10px; margin: 6px 0 8px; color: var(--mute); }
+  html.mm-outline .mm-cards,html.mm-outline .mm-left .mm-cards { align-items: stretch; }
+  html.mm-outline .mm-card,html.mm-outline .mm-card.open { width: auto; }
+  html.mm-outline .mm-stage { max-width: 900px; margin: 0 auto; padding: 20px 28px 80px; }
+  html.mm-outline .mm-top { position: sticky; top: 0; }
 }
