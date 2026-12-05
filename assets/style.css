@@ -281,6 +281,36 @@ ol.numbered p { margin: 4px 0; }
 .reveal-btn:hover { border-color: var(--link); }
 .puzzle-a { margin-top: 12px; }
 
+/* Flashcards */
+.fc { max-width: 680px; }
+.fc-decks { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.fc-deck { font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.fc-deck:hover { border-color: var(--accent); }
+.fc-deck.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--link); }
+.fc-n { color: var(--muted); font-size: 12.5px; margin-left: 2px; }
+.fc-card { position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px;
+  padding: 34px 28px 30px; border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--soft); cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .12); transition: border-color .2s, box-shadow .2s; overflow-wrap: break-word; }
+.fc-card[hidden] { display: none; }
+.fc-card:hover, .fc-card:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 8px 26px rgba(0, 0, 0, .18), 0 0 0 1px var(--accent); }
+.fc-course { position: absolute; top: 10px; left: 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fc-front { font: 600 26px/1.25 "Cormorant Garamond", Georgia, serif; color: var(--accent); }
+.fc-card.open .fc-front { font-size: 21px; }
+.fc-back { font-size: 16px; line-height: 1.6; max-width: 100%; border-top: 1px solid var(--border); padding-top: 14px; }
+.fc-back .katex-display, .fc-back .katex { max-width: 100%; }
+.fc-back .katex-display { overflow-x: auto; overflow-y: hidden; }
+.fc-link { display: block; margin-top: 14px; font-size: 14px; }
+.fc-hint { font-size: 13px; color: var(--muted); }
+.fc-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.fc-btn { font: 400 14px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+.fc-btn:hover { border-color: var(--link); }
+.fc-pos { min-width: 64px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .fc-card { min-height: 200px; padding: 32px 16px 24px; }
+  .fc-front { font-size: 22px; }
+  .fc-back { font-size: 15px; }
+}
+
 /* Publications */
 .pub { margin-bottom: 18px; }
 

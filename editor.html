@@ -227,7 +227,7 @@
   const KEYS = { draft: "site-editor:draft", published: "site-editor:published", gh: "site-editor:github", token: "site-editor:token" };
 
   /* ---------------- editor configuration ---------------- */
-  const SECTION_KEYS = ["highlights", "about", "news", "tripos", "experience", "education", "projects", "publications", "skills", "puzzles", "contact"];
+  const SECTION_KEYS = ["highlights", "about", "news", "tripos", "experience", "education", "projects", "publications", "skills", "puzzles", "flashcards", "contact"];
   const TOP = {
     settings: { label: "Site settings", desc: "Tab title, accent color, theme, footer." },
     profile: { label: "Profile", desc: "Name, headline and photo at the top of the page." },
@@ -236,6 +236,7 @@
     sectionOrder: { label: "Sections: show or hide", desc: "Switch sections on or off. Their order comes from Pages." },
     highlights: { label: "Highlights", desc: "Big numbers under the header — results, grades, rankings." },
     puzzles: { label: "Puzzle corner", desc: "Brain teasers with a reveal-answer button." },
+    flashcards: { label: "Flashcards", desc: "Theorem cards: the front is a name, the back is the statement (maths in \\( \\) or $$ $$)." },
     about: { label: "About", desc: "Your introduction." },
     news: { label: "News", desc: "Short dated updates." },
     tripos: { label: "Tripos resources", desc: "Courses by Part (comma-separated) and notes. A note's file is an HTML fragment with \\( \\) and $$ $$ maths." },
@@ -282,7 +283,7 @@
     "news.items.date": "Any text, e.g. <code>Nov 2026</code>.",
     "news.items.image": "Optional picture shown under the text, e.g. <code>assets/img/photo.jpg</code>.",
     "news.items.imageAlt": "Short description of the picture, for screen readers.",
-    "pages.sections": "Comma-separated, in order. Names: <code>about, news, experience, projects, education, skills, custom, puzzles, publications, highlights, contact</code>.",
+    "pages.sections": "Comma-separated, in order. Names: <code>about, news, experience, projects, education, skills, custom, puzzles, flashcards, publications, highlights, contact</code>.",
     "pages.intro": "Optional line under the page title.",
     "profile.banner": "Optional wide image for the home page (e.g. <code>assets/banner.jpg</code>). Empty = animated price-path banner.",
     "profile.avatar": "Your photo, shown on the right of the home page. Upload it to your repo (e.g. <code>assets/photo.jpg</code>) and put the path here.",
@@ -297,7 +298,7 @@
   const SINGULAR = {
     links: "link", "news.items": "news item", "experience.items": "position", "education.items": "degree",
     "projects.items": "project", "publications.items": "publication", "skills.groups": "skill group", customSections: "custom section", pages: "page",
-    "highlights.items": "highlight", "puzzles.items": "puzzle"
+    "highlights.items": "highlight", "puzzles.items": "puzzle", "flashcards.items": "flashcard"
   };
   const TEMPLATES = {
     links: { label: "New link", url: "https://", icon: "auto" },
@@ -307,6 +308,7 @@
     "projects.items": { name: "", description: "", url: "", repo: "", image: "", tags: "", chart: "", chartLabel: "" },
     "highlights.items": { value: "", label: "" },
     "puzzles.items": { question: "", answer: "" },
+    "flashcards.items": { course: "", front: "", back: "", link: "" },
     "publications.items": { title: "", authors: "", venue: "", year: "", url: "", pdf: "", code: "" },
     "skills.groups": { name: "", list: "" },
     customSections: { show: true, title: "New section", text: "" },
