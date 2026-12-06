@@ -88,6 +88,7 @@ window.SITE = {
   "tripos": {
     "show": true,
     "title": "Tripos Resources",
+    "underConstruction": "Under construction.",
     "intro": "Notes and proofs from the Cambridge Mathematical Tripos. Click a course to open it.",
     "parts": [
       {

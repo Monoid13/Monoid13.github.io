@@ -132,6 +132,9 @@
       }).join("") + "</tbody></table>";
     },
     tripos: function (sec, site) {
+      if (sec.underConstruction) {                          // the whole section is hidden behind a badge
+        return '<div class="wip">' + WIP_LOGO + '<div class="wip-text"><div class="prose">' + md(sec.underConstruction) + "</div></div></div>";
+      }
       var notes = items(sec.notes);
       var parts = items(sec.parts).filter(function (p) { return p.name || p.courses; });
       if (!parts.length) return "";
