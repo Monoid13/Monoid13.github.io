@@ -13,7 +13,7 @@
   --soft: #eaf2f4;
   --card: #ffffff;
   --outline: rgba(0, 0, 0, .55);
-  --scene: url("bg-light.svg");
+  --scene: url("bg-light.svg?v=2");
   --footer-bg: #0b1f2e;
   --footer-text: #d6e2e8;
   color-scheme: light;
@@ -31,7 +31,7 @@
     --soft: #10242f;
     --card: #0c1e28;
     --outline: rgba(255, 255, 255, .55);
-    --scene: url("bg-dark.svg");
+    --scene: url("bg-dark.svg?v=2");
     --footer-bg: #050f15;
     color-scheme: dark;
   }
@@ -48,7 +48,7 @@
   --soft: #10242f;
   --card: #0c1e28;
   --outline: rgba(255, 255, 255, .55);
-  --scene: url("bg-dark.svg");
+  --scene: url("bg-dark.svg?v=2");
   --footer-bg: #050f15;
   color-scheme: dark;
 }
@@ -63,8 +63,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 #app { display: flex; flex-direction: column; flex: 1; }
-/* Background scene: golden sky, Chinese skyline and gold water (assets/bg-*.svg), fixed behind the page */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg) var(--scene) center bottom / cover no-repeat; }
+/* Background scene: golden sky, Chinese skyline and gold water (assets/bg-*.svg), with the sun (assets/sun.svg) pinned top right, fixed behind the page */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: url("sun.svg?v=1") right max(0px, 4vw - 60px) top 20px / clamp(220px, 28vw, 440px) no-repeat, var(--bg) var(--scene) center bottom / cover no-repeat; }
 main { flex: 1; width: 100%; }
 /* the content sits on a panel with a thin outline: black in light mode, white in dark mode */
 main.wrap {
