@@ -66,6 +66,15 @@ body {
 /* Background scene: golden sky, Chinese skyline and gold water (assets/bg-*.svg), fixed behind the page */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--bg) var(--scene) center bottom / cover no-repeat; }
 main { flex: 1; width: 100%; }
+/* IA page: the hexagram 屯 in the background on both sides of the panel (wide screens only) */
+.hx { position: fixed; top: 21vh; z-index: 0; width: clamp(90px, calc(50vw - 465px - 70px), 180px); transform: translateX(-50%); pointer-events: none; }
+.hx-l { left: calc(25vw - 232px); }
+.hx-r { left: calc(75vw + 232px); }
+.hexagram { display: block; width: 100%; height: auto; fill: var(--hx-line, #333); filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .35)); }
+.hexagram .hx-red { fill: #ff1f1f; }
+:root[data-theme="dark"] .hexagram { --hx-line: #e9dfc4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hexagram { --hx-line: #e9dfc4; } }
+@media (max-width: 1160px) { .hx { display: none; } }
 /* the content sits on a panel with a thin outline: black in light mode, white in dark mode */
 main.wrap {
   width: min(930px, calc(100% - 24px)); margin: 26px auto 0; padding: 6px 34px 34px; border-radius: 16px;
