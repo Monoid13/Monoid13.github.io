@@ -40,12 +40,13 @@ window.SITE = {
     {
       "title": "IA",
       "intro": "",
-      "sections": "tripos"
+      "sections": "theorems, tripos"
     }
   ],
   "sectionOrder": [
     "highlights",
     "tripos",
+    "theorems",
     "about",
     "experience",
     "projects",
@@ -84,6 +85,12 @@ window.SITE = {
     "title": "About",
     "text": "Hi! I'm Joe (Junhan) Wu, a first-year Mathematics student at King's College, University of Cambridge. I'm interested in probability, game theory and quantitative trading.\n\nThis term I took part in Optiver's Cambridge vs Oxford Trading Academy, where my team finished 7th of 62, and I won a Blotto tournament at a Wintermute industry workshop.",
     "more": "Away from maths, I play poker with the Cambridge Poker Society and table tennis for King's, and I enjoy cycling and running. I also play the violin, and have ABRSM Grade 8."
+  },
+  "theorems": {
+    "show": true,
+    "title": "Theorems and Definitions",
+    "intro": "Every definition and result from the Part IA courses, with proofs. Choose a course from the tabs under the sheet; click a proof cell to open it.",
+    "file": "notes/ia-theorems.json?v=1"
   },
   "tripos": {
     "show": true,

@@ -1,0 +1,1039 @@
+# Definition 1.1 (Binary Operation)
+A binary operation on a set \(X\) is a function \(\cdot : X\times X\to X\).
+
+# Definition 1.2 (Group)
+A group is a triple \((G,\cdot,e)\), where
+- \(G\) is a set,
+- \(\cdot\) is a binary operation on \(G\),
+- \(e\in G\),
+
+that satisfies the following four axioms:
+1. Closure. For all \(a,b\in G\), \(a\cdot b\in G\).
+2. Associativity. For all \(a,b,c\in G\), \((a\cdot b)\cdot c=a\cdot(b\cdot c)\).
+3. Identity. For all \(a\in G\), \(a\cdot e=a\).
+4. Inverse. For all \(a\in G\), there exists \(b\in G\) such that \(a\cdot b=e\).
+
+# Proposition 1.4
+Let \((G,\cdot,e)\) be a group, and \(a,b,b',e'\in G\).
+1. If \(a\cdot b=e\), then \(b\cdot a=e\). [Right inverses are left inverses.]
+2. \(e\cdot a=a\). [The right identity is also a left identity.]
+3. If \(a\cdot b=e=a\cdot b'\), then \(b=b'\). [Inverses are unique.]
+4. If \(a\cdot e'=a\) (for some \(a\)), then \(e'=e\). [The identity is unique.]
+---
+1. Using Definition 1.2,
+
+$$\begin{aligned}b&=b\cdot e && \text{by identity}\\&=b\cdot(a\cdot b) && \text{by assumption}\\&=(b\cdot a)\cdot b && \text{by associativity.}\end{aligned}$$
+By the inverse axiom, there is \(c\in G\) with \(b\cdot c=e\). Multiplying both sides on the right by \(c\),
+$$\begin{aligned}e=b\cdot c&=((b\cdot a)\cdot b)\cdot c\\&=(b\cdot a)\cdot(b\cdot c) && \text{by associativity}\\&=(b\cdot a)\cdot e && \text{by construction}\\&=b\cdot a && \text{by identity.}\end{aligned}$$
+2. By Definition 1.2 and part (1), there is \(b\in G\) with \(a\cdot b=e=b\cdot a\). Now
+
+$$\begin{aligned}e\cdot a&=(a\cdot b)\cdot a\\&=a\cdot(b\cdot a) && \text{by associativity}\\&=a\cdot e && \text{by construction}\\&=a && \text{by identity.}\end{aligned}$$
+3. We have
+
+$$\begin{aligned}b'&=e\cdot b' && \text{by part (2)}\\&=(b\cdot a)\cdot b' && \text{by part (1)}\\&=b\cdot(a\cdot b') && \text{by associativity}\\&=b\cdot e && \text{by assumption}\\&=b && \text{by identity.}\end{aligned}$$
+4. By the inverse axiom and part (1), there is \(b\in G\) with \(b\cdot a=e\). Multiplying \(a\cdot e'=a\) on the left by \(b\) gives
+
+$$\begin{aligned}b\cdot a&=b\cdot(a\cdot e')\\&=(b\cdot a)\cdot e' && \text{by associativity}\\&=e\cdot e' && \text{by construction}\\&=e' && \text{by part (2).}\end{aligned}$$
+Since \(b\cdot a=e\), we have \(e=e'\).
+
+# Corollary 1.5
+For \(a\) in a group \((G,\cdot,e)\), we have
+$$(a^{-1})^{-1}=a.$$
+
+# Proposition 1.6
+Let \((G,\cdot,e)\) be a group and \(a,b\in G\). Then
+$$(a\cdot b)^{-1}=b^{-1}\cdot a^{-1}.$$
+---
+We have
+$$(a\cdot b)\cdot(b^{-1}\cdot a^{-1})=(a\cdot(b\cdot b^{-1}))\cdot a^{-1}=(a\cdot e)\cdot a^{-1}=a\cdot a^{-1}=e.$$
+Since inverses are unique, the result follows.
+
+# Definition 1.7 (Abelian Group)
+If \((G,\cdot,e)\) is a group and \(a\cdot b=b\cdot a\) for all \(a,b\in G\), then the group is called abelian.
+
+# Definition 1.8 (Trivial Group)
+If \(G=\{e\}\) and \(e\cdot e=e\), then \((G,\cdot,e)\) is called the trivial group.
+
+# Definition 1.10 (Order of a Group)
+The order of a group \((G,\cdot,e)\) is the number of elements of \(G\), denoted \(|G|\). If \(|G|<\infty\), then \((G,\cdot,e)\) is finite.
+
+# Definition 1.12 (Bijection)
+Let \(X,Y\) be sets. A bijection is a map \(f : X\to Y\) that has an inverse \(g : Y\to X\), i.e.
+$$g\circ f=\mathrm{id}_X\quad\text{and}\quad f\circ g=\mathrm{id}_Y,$$
+so \(g(f(x))=x\) for all \(x\in X\), and \(f(g(y))=y\) for all \(y\in Y\).
+
+# Definition 1.13 (Permutation)
+A bijection \(X\to X\) is called a permutation.
+
+# Definition 1.14 (Symmetric Group)
+\(\operatorname{Sym}(X)\) is defined to be the set of permutations of a set \(X\). It is a group (Proposition 1.16).
+
+# Lemma 1.15 (Composition Is Associative)
+Consider maps of sets
+$$W\xrightarrow{\ f\ }X\xrightarrow{\ g\ }Y\xrightarrow{\ h\ }Z.$$
+Then \((h\circ g)\circ f=h\circ(g\circ f)\).
+---
+For any \(w\in W\),
+$$((h\circ g)\circ f)(w)=(h\circ g)(f(w))=h(g(f(w)))=h((g\circ f)(w))=(h\circ(g\circ f))(w).$$
+
+# Proposition 1.16
+For any set \(X\), \((\operatorname{Sym}(X),\circ,\mathrm{id}_X)\) is a group.
+---
+- Closure: the composition of two permutations is a permutation.
+- Associativity follows from Lemma 1.15.
+- The identity map is the identity element.
+- Inverses exist by the definition of a bijection.
+
+# Definition 1.17
+If \(X=\{1,\dots,n\}\), then we write \(S_n=\operatorname{Sym}(X)\).
+
+# Proposition 1.19
+The order of \(S_n\) is \(n!\).
+
+# Definition 1.20 (Subgroup)
+Let \(G\) be a group and \(H\subseteq G\). If
+1. \(e\in H\),
+2. \(a\cdot b\in H\) for all \(a,b\in H\),
+3. \(a^{-1}\in H\) for all \(a\in H\),
+
+then we say that \(H\) is a subgroup of \(G\), and write \(H\le G\).
+
+# Definition 1.22 (Proper Subgroup)
+Let \(G\) be a group. Then \(H\) is a proper subgroup of \(G\) if \(H\le G\), \(H\neq G\) and \(H\neq1_G\) (the trivial subgroup \(\{e\}\)).
+
+# Proposition 1.23
+If \(H\le\Z\), then \(H=n\Z\) for some \(n\in\Z_{\ge0}\).
+---
+If \(H=\{0\}\), then \(H=0\Z\).
+
+Otherwise, \(H\) contains a positive element [if \(x\in H\) and \(x<0\), then \(-x\in H\) and \(-x>0\)], so let \(n\) be the smallest positive element of \(H\). By induction, \(nk\in H\) for all \(k\in\Z^+\), and by closure under inverses, \(nk\in H\) for all \(k\in\Z\). Hence \(n\Z\le H\).
+
+It remains to prove that \(n\Z=H\). Suppose not, so there is \(x\in H\) with \(x\notin n\Z\). Dividing by \(n\) and taking remainders,
+$$x=nq+r$$
+for some \(q\in\Z\) and \(0<r<n\). But then \(r=x-nq\in H\), and \(0<r<n\), contradicting the choice of \(n\).
+
+# Proposition 1.24
+If \(H,K\le G\), then \(H\cap K\le G\). More generally, for any family of subgroups \(H_i\le G\),
+$$\bigcap_iH_i=\{a\in G : \forall i,\ a\in H_i\}\le G.$$
+
+# Definition 1.25 (Generated Subgroup and Generating Set)
+Let \(G\) be a group, and \(X\) a subset of \(G\). Then
+$$\langle X\rangle=\bigcap_{X\subseteq H\le G}H,$$
+the intersection of all subgroups of \(G\) that contain \(X\), is called the subgroup generated by \(X\). If \(G=\langle X\rangle\), we say \(X\) generates \(G\), or \(X\) is a generating set for \(G\).
+
+# Definition 1.26 (Isometry)
+For any \(X\subseteq\C\), an isometry of \(X\) is a bijection \(f : X\to X\) that preserves distance:
+$$|f(x)-f(y)|=|x-y|\quad\text{for all } x,y\in X.$$
+
+# Proposition 1.27 (Isometry Groups In \(\C\))
+Let \(X\subseteq\C\). The set \(\operatorname{Isom}(X)\) of isometries of \(X\) is a subgroup of \(\operatorname{Sym}(X)\). In particular, \(\operatorname{Isom}(X)\) is a group.
+---
+We check Definition 1.20. Let \(f,g\in\operatorname{Isom}(X)\) and \(x,y\in X\).
+- Clearly \(\mathrm{id}_X\in\operatorname{Isom}(X)\).
+- Since \(f\) and \(g\) are isometries, \(|f(g(x))-f(g(y))|=|g(x)-g(y)|=|x-y|\), so \(f\circ g\in\operatorname{Isom}(X)\).
+- Let \(x'=f^{-1}(x)\) and \(y'=f^{-1}(y)\). Since \(f\) is an isometry, \(|x'-y'|=|f(x')-f(y')|\), so
+
+$$|f^{-1}(x)-f^{-1}(y)|=|f(f^{-1}(x))-f(f^{-1}(y))|=|x-y|,$$
+and \(f^{-1}\in\operatorname{Isom}(X)\).
+
+# Definition 1.28 (Dihedral Groups)
+For \(n\ge3\), let \(X_n\subseteq\C\) be the regular \(n\)-gon with vertices \(\{e^{2\pi ik/n} : k=0,\dots,n-1\}\). The \(n\)th dihedral group is
+$$D_{2n}=\operatorname{Isom}(X_n).$$
+
+# Lemma 1.30 (Kite Lemma)
+Let \(x_1,x_2,y_1,y_2\in\C\). If
+$$|y_1-x_1|=|y_2-x_1|\quad\text{and}\quad|y_1-x_2|=|y_2-x_2|,$$
+then \(x_2-x_1\) is perpendicular to \(y_2-y_1\).
+---
+Let \(z\) be the point where the line through \(x_1,x_2\) meets the segment \(y_1y_2\). The triangles \(x_1x_2y_1\) and \(x_1x_2y_2\) are congruent (three equal sides), so by symmetry \(\angle x_1zy_1=\angle x_1zy_2\). But \(y_1,z,y_2\) lie on a straight line, so both angles are right angles, and \(y_1y_2\perp x_1x_2\).
+
+# Lemma 1.31 (3 Point Lemma)
+Let \(X\subseteq\C\) and \(f\in\operatorname{Isom}(X)\). If there are non-collinear points \(x_1,x_2,x_3\in X\) with \(f(x_i)=x_i\) for \(i=1,2,3\), then \(f=\mathrm{id}_X\).
+---
+Suppose, for contradiction, that \(f(y)\neq y\) for some \(y\in X\). Then for \(i=1,2,3\),
+$$\begin{aligned}|f(y)-x_i|&=|f(y)-f(x_i)| && \text{by hypothesis}\\&=|y-x_i| && \text{since } f\in\operatorname{Isom}(X).\end{aligned}$$
+Applying Lemma 1.30 with \(y_1=y\), \(y_2=f(y)\) gives \(x_2-x_1\perp f(y)-y\). Similarly, \(x_3-x_1\perp f(y)-y\). Since \(f(y)-y\neq0\), the points \(x_1,x_2,x_3\) are collinear, contradicting the hypothesis.
+
+# Theorem 1.32
+For \(n\ge3\), \(|D_{2n}|=2n\), and
+$$D_{2n}=\{e,r,\dots,r^{n-1},s,rs,\dots,r^{n-1}s\},$$
+where \(r(z)=e^{2\pi i/n}z\) is rotation and \(s(z)=\bar z\) is reflection. In particular, \(\{r,s\}\) generates \(D_{2n}\).
+---
+*Outline.*
+1. Show that \(r,s\in D_{2n}\).
+2. Show that \(D_{2n}=\{e,r,\dots,r^{n-1},s,rs,\dots,r^{n-1}s\}\), by proving both inclusions.
+3. Show that there are no repeated elements in this list.
+
+*Step 1: \(r,s\in D_{2n}\).* For any \(x,y\in\C\),
+$$|r(x)-r(y)|=|e^{2\pi i/n}x-e^{2\pi i/n}y|=|e^{2\pi i/n}||x-y|=|x-y|,$$
+so \(r\) is an isometry. Also \(r(e^{2\pi ik/n})=e^{2\pi i(k+1)/n}\), so \(r\) sends vertices of \(X_n\) to vertices, and hence preserves \(X_n\). Similarly,
+$$|s(x)-s(y)|=|\bar x-\bar y|=|\overline{x-y}|=|x-y|,$$
+so \(s\) is an isometry, and \(s(e^{2\pi ik/n})=e^{-2\pi ik/n}\), so \(s\) preserves \(X_n\).
+
+*Step 2.* Since \(r,s\in D_{2n}\) and \(D_{2n}\) is a group, \(\{e,r,\dots,r^{n-1},s,rs,\dots,r^{n-1}s\}\subseteq D_{2n}\). Conversely, let \(f\in D_{2n}\). We apply Lemma 1.31 with
+$$x=1,\qquad y=e^{2\pi i/n},\qquad z=e^{-2\pi i/n}.$$
+- Since \(f\in D_{2n}\), \(f(x)\) is a vertex of \(X_n\), so \(f(x)=e^{2\pi ik/n}\) for some \(k\in\{0,1,\dots,n-1\}\). Then \(r^{-k}\circ f(x)=1=x\).
+- Now \(r^{-k}\circ f\in D_{2n}\), so \(|r^{-k}\circ f(y)-x|=|r^{-k}\circ f(y)-r^{-k}\circ f(x)|=|y-x|\). The only vertices at this distance from \(x\) are \(y\) and \(z\), so \(r^{-k}\circ f(y)=y\) or \(z\). Similarly \(r^{-k}\circ f(z)=y\) or \(z\).
+
+So there are two cases.
+
+*Case 1:* \(r^{-k}\circ f(y)=y\) and \(r^{-k}\circ f(z)=z\). Then \(r^{-k}\circ f\) fixes the non-collinear points \(x,y,z\), so \(r^{-k}\circ f=\mathrm{id}_X\) by Lemma 1.31. Hence \(f=r^k\).
+
+*Case 2:* \(r^{-k}\circ f(y)=z\) and \(r^{-k}\circ f(z)=y\). Then
+$$r^{-k}\circ f(x)=x=s(x),\qquad r^{-k}\circ f(y)=z=s(y),\qquad r^{-k}\circ f(z)=y=s(z),$$
+so \(s^{-1}\circ r^{-k}\circ f\) fixes \(x,y,z\). As in Case 1, \(s^{-1}\circ r^{-k}\circ f=\mathrm{id}_X\), so \(f=r^ks\).
+
+*Step 3: no repeats.* If \(0\le k,l<n\) and \(r^k=r^l\), then \(e^{2\pi ik/n}=r^k(1)=r^l(1)=e^{2\pi il/n}\), so \(k=l\).
+
+If \(r^k=s\), then \(e^{2\pi ik/n}=r^k(1)=s(1)=1\), so \(k=0\) and \(s=\mathrm{id}_X\). But then \(z=s(y)=y\), a contradiction. So \(s\neq r^k\) for any \(k\).
+
+If \(r^k=r^ls\), then \(s=r^{k-l}\), contradicting the previous case.
+
+Finally, if \(r^ks=r^ls\) with \(0\le k,l<n\), then multiplying on the right by \(s^{-1}\) gives \(r^k=r^l\), so \(k=l\).
+
+# Lemma 1.33 (Dihedral Relation)
+For the rotation \(r\) and reflection \(s\) in \(D_{2n}\),
+$$sr=r^{-1}s.$$
+---
+By Lemma 1.31, it suffices to check that both sides agree on \(x=1\), \(y=e^{2\pi i/n}\) and \(z=e^{-2\pi i/n}\). Indeed,
+$$\begin{aligned}sr(z)&=\bar1=1=r^{-1}(y)=r^{-1}s(z),\\sr(y)&=\overline{e^{4\pi i/n}}=e^{-4\pi i/n}=r^{-1}(z)=r^{-1}s(y),\\sr(x)&=\overline{e^{2\pi i/n}}=e^{-2\pi i/n}=r^{-1}(x)=r^{-1}s(x).\end{aligned}$$
+
+# Definition 2.1 (Homomorphism)
+A map between groups \(\varphi : G\to H\) is called a homomorphism if
+$$\varphi(g\cdot g')=\varphi(g)\cdot\varphi(g')\quad\text{for all } g,g'\in G.$$
+
+# Lemma 2.3
+If \(\varphi : G\to H\) is a homomorphism, then
+1. \(\varphi(e_G)=e_H\);
+2. \(\varphi(g^{-1})=\varphi(g)^{-1}\) for all \(g\in G\).
+---
+1. We have \(\varphi(e_G)\cdot\varphi(e_G)=\varphi(e_G\cdot e_G)=\varphi(e_G)\). So \(\varphi(e_G)\), multiplied by a group element, gives itself; by Proposition 1.4 (4), \(\varphi(e_G)=e_H\).
+2. We have \(\varphi(g)\cdot\varphi(g^{-1})=\varphi(g\cdot g^{-1})=\varphi(e_G)=e_H\). By Proposition 1.4 (3), \(\varphi(g^{-1})=\varphi(g)^{-1}\).
+
+# Definition 2.4 (Isomorphism)
+If a homomorphism \(\varphi : G\to H\) is a bijection, then \(\varphi\) is an isomorphism, and we write \(G\cong H\). From the perspective of group theory, isomorphic groups are the same.
+
+# Lemma 2.6
+1. If \(\varphi : G\to H\) is an isomorphism, so is \(\varphi^{-1}\).
+2. If \(G\xrightarrow{\ \varphi\ }H\xrightarrow{\ \psi\ }K\) are homomorphisms, so is \(\psi\circ\varphi\).
+3. \(\cong\) is an equivalence relation.
+
+# Definition 2.7 (Image and Kernel)
+Let \(\varphi : G\to H\) be a homomorphism.
+1. The image of \(\varphi\) is \(\operatorname{im}\varphi=\{h\in H : \exists g\in G,\ h=\varphi(g)\}\).
+2. The kernel of \(\varphi\) is \(\ker\varphi=\{g\in G : \varphi(g)=e_H\}\).
+
+# Proposition 2.8
+If \(\varphi : G\to H\) is a homomorphism, then
+1. \(\operatorname{im}\varphi\le H\), and
+2. \(\ker\varphi\le G\).
+---
+1. By Lemma 2.3, \(e_H=\varphi(e_G)\in\operatorname{im}\varphi\). For \(\varphi(g_1),\varphi(g_2)\in\operatorname{im}\varphi\), we have \(\varphi(g_1)\cdot\varphi(g_2)=\varphi(g_1\cdot g_2)\in\operatorname{im}\varphi\). For \(g\in G\), \(\varphi(g)^{-1}=\varphi(g^{-1})\in\operatorname{im}\varphi\). Therefore \(\operatorname{im}\varphi\le H\).
+2. \(\varphi(e_G)=e_H\), so \(e_G\in\ker\varphi\). For \(g_1,g_2\in\ker\varphi\), \(\varphi(g_1\cdot g_2)=\varphi(g_1)\cdot\varphi(g_2)=e_H\cdot e_H=e_H\), so \(g_1\cdot g_2\in\ker\varphi\). For \(g\in\ker\varphi\), \(\varphi(g^{-1})=\varphi(g)^{-1}=e_H^{-1}=e_H\), so \(g^{-1}\in\ker\varphi\). Therefore \(\ker\varphi\le G\).
+
+# Proposition 2.9
+Let \(\varphi : G\to H\) be a homomorphism.
+1. \(\varphi\) is surjective if and only if \(\operatorname{im}\varphi=H\).
+2. \(\varphi\) is injective if and only if \(\ker\varphi=1_G\).
+---
+1. This is immediate from the definitions of surjectivity and image.
+2. If \(\varphi\) is injective, then \(\ker\varphi=\varphi^{-1}(e_H)\) has at most one element, and since \(e_G\in\ker\varphi\), we have \(\ker\varphi=\{e_G\}=1_G\).
+
+Conversely, suppose \(\ker\varphi=1_G\). If \(\varphi(g_1)=\varphi(g_2)\), then
+$$\varphi(g_1g_2^{-1})=\varphi(g_1)\varphi(g_2)^{-1}=e_H,$$
+so \(g_1g_2^{-1}\in\ker\varphi\). Thus \(g_1g_2^{-1}=e_G\), and \(g_1=g_2\). So \(\varphi\) is injective.
+
+# Proposition 2.10
+By Proposition 2.9, a homomorphism \(\varphi : G\to H\) is an isomorphism if and only if \(\operatorname{im}\varphi=H\) and \(\ker\varphi=1_G\).
+
+# Definition 2.11 (Cyclic Group)
+A group \(G\) is cyclic if there is an element \(g\in G\) such that
+$$G=\langle g\rangle=\{g^n : n\in\Z\}.$$
+Such an element \(g\) is called a generator of \(G\).
+
+# Theorem 2.13
+If \(G\) is cyclic, then either \(G\cong C_n\) for some \(n\in\Z^+\), or \(G\cong\Z\).
+---
+Let \(g\) be a generator of \(G\). Let \(S=\{k\in\Z^+ : g^k=e\}\), and
+$$n=\begin{cases}\min S & \text{if } S\neq\varnothing\\\infty & \text{if } S=\varnothing.\end{cases}$$
+
+*Case 1: \(n=\infty\).* Define \(\varphi : \Z\to G\), \(k\mapsto g^k\). Since \(\varphi(k+l)=g^{k+l}=g^kg^l=\varphi(k)\varphi(l)\), \(\varphi\) is a homomorphism. By the definition of a cyclic group, \(\varphi\) is surjective. For injectivity, suppose \(0\neq k\in\ker\varphi\). Since \(\ker\varphi\le\Z\), we may replace \(k\) by \(-k\) and assume \(k>0\). Then \(k\in S\), so \(S\neq\varnothing\), contradicting \(n=\infty\). So \(\ker\varphi=\{0\}\), \(\varphi\) is injective, and \(G\cong\Z\).
+
+*Case 2: \(n<\infty\).* Define \(\varphi : \Z_n\to G\), \(k\mapsto g^k\). Since \(k+l=qn+(k+_nl)\) for some \(q\in\Z\),
+$$\varphi(k)\varphi(l)=g^kg^l=g^{k+l}=g^{qn+(k+_nl)}=g^{k+_nl}=\varphi(k+_nl),$$
+so \(\varphi\) is a homomorphism. For surjectivity: every element of \(G\) is \(g^k\) for some \(k\in\Z\), and by the division algorithm \(k=qn+r\) with \(r\in\Z_n\), so \(g^k=(g^n)^qg^r=g^r=\varphi(r)\). For injectivity: if \(\varphi(k)=e\) for some \(k\in\Z_n\), then \(k\in S\) or \(k=0\). Since \(n=\min S\) and \(0\le k<n\), \(k\notin S\), so \(k=0\). Hence \(\ker\varphi=\{0\}\), and
+$$G\cong\Z_n\cong C_n.$$
+
+# Definition 2.14 (Order of an Element of a Group)
+For a group \(G\) and \(g\in G\), let \(\langle g\rangle=\{g^n : n\in\Z\}\le G\). Since \(\langle g\rangle\) is cyclic, \(\langle g\rangle\cong C_n\) for some \(n\in\Z^+\), or \(\langle g\rangle\cong\Z\) (write \(n=\infty\)). This \(n\) is called the order of \(g\), denoted \(o(g)\).
+
+# Lemma 2.15
+Let \(G\) be a group with elements \(a,b\in G\) satisfying
+1. \(a^n=e\) for some \(n\ge3\),
+2. \(b^2=e\),
+3. \(ab=ba^{-1}\).
+
+Then \(\varphi(r^k)=a^k\) and \(\varphi(r^ks)=a^kb\) define a homomorphism \(\varphi : D_{2n}\to G\) sending the generators \(r,s\) of \(D_{2n}\) to \(a,b\) respectively.
+---
+The relations give \(ba^l=a^{-l}b\) for all \(l\). Writing \(+_n\) for addition of exponents modulo \(n\), there are 4 cases to check:
+1. \(\varphi(r^k)\varphi(r^l)=a^ka^l=a^{k+l}=a^{k+_nl}=\varphi(r^{k+l})\);
+2. \(\varphi(r^k)\varphi(r^ls)=a^ka^lb=a^{k+l}b=\varphi(r^{k+l}s)\);
+3. \(\varphi(r^ks)\varphi(r^l)=a^kba^l=a^ka^{-l}b=a^{k-l}b=\varphi(r^{k-l}s)=\varphi(r^ksr^l)\);
+4. \(\varphi(r^ks)\varphi(r^ls)=a^kba^lb=a^ka^{-l}b^2=a^{k-l}=\varphi(r^{k-l})=\varphi(r^ksr^ls)\).
+
+# Proposition 2.16
+Suppose \(G\) has a generating set \(\{a,b\}\) satisfying
+1. \(a^n=e\) for some \(n\ge3\),
+2. \(b^2=e\),
+3. \(ab=ba^{-1}\),
+4. \(|G|=2n\).
+
+Then \(G\cong D_{2n}\).
+---
+By Lemma 2.15, there is a homomorphism \(\varphi : D_{2n}\to G\) with \(r\mapsto a\) and \(s\mapsto b\). Since \(a\) and \(b\) generate \(G\), \(\varphi\) is surjective. Since \(|D_{2n}|=|G|=2n\), \(\varphi\) is a bijection. Therefore \(\varphi\) is an isomorphism, and \(G\cong D_{2n}\).
+
+# Theorem 3.1 (Lagrange's Theorem, Weak Version)
+If \(H\le G\) and \(|G|<\infty\), then \(|H|\) divides \(|G|\).
+
+# Definition 3.2 (Left Cosets)
+Let \(H\le G\) and \(g\in G\). The corresponding left coset is
+$$gH:=\{gh : h\in H\}\subseteq G.$$
+The set of all left cosets of \(H\) in \(G\) is denoted
+$$G/H=\{gH : g\in G\}.$$
+
+# Lemma 3.3
+If \(H\le G\), the left cosets partition \(G\). That is,
+1. \(G=\bigcup_{gH\in G/H}gH\);
+2. if \(g_1H\cap g_2H\neq\varnothing\), then \(g_1H=g_2H\).
+---
+1. For any \(g\in G\), \(g\in gH\) since \(e\in H\). Thus \(G\subseteq\bigcup_{gH\in G/H}gH\). The reverse inclusion is clear.
+2. Suppose \(g_1H\cap g_2H\neq\varnothing\), and let \(k\) be in the intersection. Then \(k=g_1h_1=g_2h_2\) for some \(h_1,h_2\in H\), so \(g_1=g_2h_2h_1^{-1}\). Since \(H\) is a subgroup, \(h_2h_1^{-1}\in H\). So for any \(h\in H\),
+
+$$g_1h=g_2(h_2h_1^{-1}h)\in g_2H.$$
+Hence \(g_1H\subseteq g_2H\). By symmetry, \(g_2H\subseteq g_1H\), so \(g_1H=g_2H\).
+
+# Lemma 3.4
+Let \(H\le G\). Then for any \(g\in G\) there is a bijection \(H\to gH\). In particular, \(|gH|=|H|\).
+---
+The map \(H\to gH\), \(h\mapsto gh\), has inverse \(gH\to H\), \(gh\mapsto g^{-1}(gh)=h\). Hence it is a bijection.
+
+# Definition 3.5 (Index of a Subgroup)
+Let \(H\le G\). The index of \(H\) in \(G\) is
+$$[G:H]:=|G/H|.$$
+
+# Theorem 3.6 (Lagrange's Theorem)
+If \(H\le G\) and \(|G|<\infty\), then
+$$|G|=[G:H]\cdot|H|.$$
+---
+Since the left cosets partition \(G\) (Lemma 3.3), and each has size \(|H|\) (Lemma 3.4),
+$$|G|=\sum_{gH\in G/H}|gH|=\sum_{gH\in G/H}|H|=[G:H]\cdot|H|.$$
+
+# Corollary 3.7
+If \(|G|<\infty\) and \(g\in G\), then \(o(g)\) divides \(|G|\).
+---
+Recall that \(o(g)=|\langle g\rangle|\), and \(|\langle g\rangle|\) divides \(|G|\) by Lagrange's theorem.
+
+# Corollary 3.8
+If \(|G|<\infty\) and \(g\in G\), then \(g^{|G|}=e_G\).
+---
+By Corollary 3.7, \(|G|=k\,o(g)\) for some \(k\in\Z\), so
+$$g^{|G|}=g^{k\,o(g)}=(g^{o(g)})^k=e_G^k=e_G.$$
+
+# Corollary 3.9
+If \(|G|\) is prime, then \(G\) is cyclic, and any element \(g\neq e\) generates it.
+---
+Choose any \(g\neq e\). Then \(o(g)\) divides \(|G|\), so, since \(|G|\) is prime, \(o(g)=1\) or \(o(g)=|G|\). Since \(g\neq e\), \(o(g)=|G|\). Therefore \(G=\langle g\rangle\), so \(g\) generates \(G\), and \(G\) is cyclic.
+
+# Definition 3.10 (Euler Totient Function)
+The Euler totient function is
+$$\varphi(n)=|\{x\in\Z_n : \gcd(x,n)=1\}|.$$
+
+# Theorem 3.11 (Fermat-Euler Theorem)
+Let \(x,n\in\Z\). If \(\gcd(x,n)=1\), then
+$$x^{\varphi(n)}\equiv1\pmod n.$$
+---
+The units modulo \(n\) form a group \(\Z_n^*\) under multiplication, and \(x\in\Z_n^*\). By Corollary 3.8,
+$$x^{|\Z_n^*|}\equiv1\pmod n,$$
+and by definition, \(|\Z_n^*|=\varphi(n)\).
+
+# Definition 4.1 (Group Action)
+An action of a group \(G\) on a set \(X\) is a function
+$$G\times X\to X,\qquad(g,x)\mapsto gx,$$
+such that
+1. \(e_Gx=x\) for all \(x\in X\);
+2. \((g_1g_2)x=g_1(g_2x)\) for all \(g_1,g_2\in G\) and \(x\in X\).
+
+# Theorem 4.3
+An action of a group \(G\) on a set \(X\) is the same as a homomorphism \(\varphi : G\to\operatorname{Sym}(X)\).
+---
+Suppose \(G\curvearrowright X\). For \(g\in G\), consider \(t_g : X\to X\), \(x\mapsto gx\). Then
+$$t_{g^{-1}}(t_g(x))=t_{g^{-1}}(gx)=g^{-1}(gx)=(g^{-1}g)x=x.$$
+So \(t_{g^{-1}}\circ t_g=\mathrm{id}_X\), and similarly \(t_g\circ t_{g^{-1}}=\mathrm{id}_X\). Thus \(t_g\) is invertible, so \(t_g\in\operatorname{Sym}(X)\), and we can define \(\varphi : G\to\operatorname{Sym}(X)\) by \(g\mapsto t_g\).
+
+\(\varphi\) is a homomorphism: for any \(g,h\in G\) and \(x\in X\),
+$$t_g\circ t_h(x)=t_g(hx)=g(hx)=(g\cdot h)x=t_{g\cdot h}(x).$$
+Thus \(t_g\circ t_h=t_{g\cdot h}\), i.e. \(\varphi(g\cdot h)=\varphi(g)\circ\varphi(h)\).
+
+Conversely, given a homomorphism \(\varphi : G\to\operatorname{Sym}(X)\), define an action \(G\curvearrowright X\) by \(gx:=\varphi(g)(x)\). We check the two properties of an action.
+1. For any \(x\in X\), \(e_Gx=\varphi(e_G)(x)=\mathrm{id}_X(x)=x\).
+2. For any \(g_1,g_2\in G\) and \(x\in X\),
+
+$$(g_1g_2)x=\varphi(g_1g_2)(x)=(\varphi(g_1)\circ\varphi(g_2))(x)=\varphi(g_1)(\varphi(g_2)(x))=g_1(g_2x).$$
+
+# Theorem 4.4 (Cayley's Theorem)
+Every group \(G\) is isomorphic to a subgroup of some \(\operatorname{Sym}(X)\). Furthermore, if \(|G|<\infty\), we may choose \(X\) with \(|X|<\infty\).
+---
+Let \(X=G\), and consider the left regular action of \(G\) on itself. By the previous theorem, this corresponds to a homomorphism \(\varphi : G\to\operatorname{Sym}(X)\). Let \(H=\operatorname{im}\varphi\le\operatorname{Sym}(X)\); we may regard \(\varphi\) as a surjective homomorphism from \(G\) to \(H\).
+
+*Claim.* \(\ker\varphi=\{e\}\). Indeed, if \(g\in\ker\varphi\), then \(\varphi(g)=\mathrm{id}_X\), i.e. \(g\gamma=\gamma\) for all \(\gamma\in G\). In particular, \(ge=e\), so \(g=e\).
+
+Hence \(\varphi : G\to H\) is bijective, and thus an isomorphism. So \(G\cong H\le\operatorname{Sym}(X)\), as required. If \(|G|<\infty\), then \(|X|=|G|<\infty\).
+
+# Definition 4.5 (Orbits and Stabilisers)
+Let \(G\curvearrowright X\), and let \(x\in X\).
+1. The orbit of \(x\) is the set \(Gx=\{y\in X : \exists g\in G,\ y=gx\}\).
+2. The stabiliser of \(x\) is the set \(\operatorname{Stab}_G(x)=\{g\in G : gx=x\}\).
+
+# Definition 4.6 (Action Transitivity and Faithfulness)
+If \(Gx=X\) (for some, equivalently any, \(x\in X\)), we say that the action is transitive.
+
+If every \(g\in G\) with \(g\neq e\) moves some \(x\in X\) (i.e. \(gx\neq x\)), then \(G\curvearrowright X\) is faithful.
+
+# Proposition 4.7
+Suppose \(G\curvearrowright X\). Then
+1. for any \(x\in X\), \(\operatorname{Stab}_G(x)\le G\);
+2. the orbits \(\{Gy : y\in X\}\) form a partition of \(X\).
+---
+1. We check the subgroup criteria.
+  - If \(g,h\in\operatorname{Stab}_G(x)\), then \((g\cdot h)x=g(hx)=gx=x\), so \(g\cdot h\in\operatorname{Stab}_G(x)\).
+  - \(e_G\in\operatorname{Stab}_G(x)\), since \(e_Gx=x\).
+  - If \(g\in\operatorname{Stab}_G(x)\), then \(g^{-1}x=g^{-1}(gx)=(g^{-1}g)x=e_Gx=x\), so \(g^{-1}\in\operatorname{Stab}_G(x)\).
+2. Similarly to the proof of Lemma 3.3:
+  - \(x=ex\in Gx\), so the orbits cover \(X\).
+  - If \(Gx_1\cap Gx_2\neq\varnothing\), then there is \(y=g_1x_1=g_2x_2\) for some \(g_1,g_2\in G\). Hence \(x_1=g_1^{-1}(g_1x_1)=g_1^{-1}(g_2x_2)=(g_1^{-1}g_2)x_2\in Gx_2\), and any \(gx_1=g(g_1^{-1}g_2)x_2\in Gx_2\). So \(Gx_1\subseteq Gx_2\), and by symmetry \(Gx_1=Gx_2\).
+
+# Theorem 4.9 (Orbit-Stabiliser Theorem)
+Suppose \(G\) acts on a set \(X\). Then for any \(x\in X\), the formula
+$$g\operatorname{Stab}_G(x)\ \overset{\Phi}{\longmapsto}\ gx$$
+defines a well-defined bijection \(G/\operatorname{Stab}_G(x)\to Gx\).
+---
+Write \(S=\operatorname{Stab}_G(x)\), and define \(\Phi(gS)=gx\).
+- *\(\Phi\) is well-defined.* We need: if \(g_1S=g_2S\), then \(g_1x=g_2x\). Now \(g_1S=g_2S\) means \(g_1=g_2s\) for some \(s\in S\). Then \(g_1x=(g_2s)x=g_2(sx)=g_2x\), since \(sx=x\).
+- *\(\Phi\) is surjective.* For any \(gx\in Gx\), \(\Phi(gS)=gx\).
+- *\(\Phi\) is injective.* Suppose \(\Phi(g_1S)=\Phi(g_2S)\), i.e. \(g_1x=g_2x\). Let \(s=g_2^{-1}g_1\). Then
+
+$$sx=(g_2^{-1}g_1)x=g_2^{-1}(g_1x)=g_2^{-1}(g_2x)=(g_2^{-1}g_2)x=e_Gx=x.$$
+Thus \(s\in S\), so \(g_1=g_2(g_2^{-1}g_1)=g_2s\in g_2S\). Since cosets partition \(G\), \(g_1S=g_2S\).
+
+# Corollary 4.10
+If \(G\curvearrowright X\) and \(x\in X\), then
+$$|G|=|Gx|\,|\operatorname{Stab}_G(x)|.$$
+---
+By Theorem 4.9 and Lagrange's theorem,
+$$|Gx|=|G/\operatorname{Stab}_G(x)|=\frac{|G|}{|\operatorname{Stab}_G(x)|}.$$
+
+# Theorem 4.13 (Cauchy's Theorem)
+If \(|G|<\infty\) and \(p\) is a prime dividing \(|G|\), then there is \(g\in G\) with \(o(g)=p\).
+---
+Consider the set of \(p\)-tuples (entries not necessarily distinct)
+$$X=\{(g_1,\dots,g_p) : g_i\in G \text{ for all } i,\ g_1\cdot g_2\cdots g_p=e\}.$$
+Define an action of \(C_p=\{1,t,t^2,\dots,t^{p-1}\}\) on \(X\) by
+$$t^k(g_1,\dots,g_p)=(g_{k+1},\dots,g_p,g_1,\dots,g_k),$$
+a cyclic rotation of the \(p\)-tuple. Clearly \(t^kt^l(g_1,\dots,g_p)=t^{k+l}(g_1,\dots,g_p)\). We also need \((g_{k+1},\dots,g_p,g_1,\dots,g_k)\in X\). Suppose \((g_1,\dots,g_p)\in X\), and let \(a=g_1\cdots g_k\) and \(b=g_{k+1}\cdots g_p\). Then \(ab=e\), so \(b=a^{-1}\) and \(ba=e\), i.e.
+$$g_{k+1}\cdots g_p\cdot g_1\cdots g_k=ba=e.$$
+So the action is well-defined.
+
+Now we compute \(|X|\). For any choice of \(g_1,\dots,g_{p-1}\), there is a unique \(g_p\) with \(g_1g_2\cdots g_p=e\), since inverses are unique. Thus \(|X|=|G|^{p-1}\).
+
+The action of \(C_p\) partitions \(X\) into orbits, say \(X=C_px_1\cup C_px_2\cup\dots\cup C_px_k\). By orbit-stabiliser, \(|C_px_j|\) divides \(|C_p|=p\), so \(|C_px_j|=1\) or \(p\). Let \(l\) be the number of orbits of size 1; after renumbering, \(|C_px_j|=1\) for \(1\le j\le l\) and \(|C_px_j|=p\) for \(l+1\le j\le k\). Since the orbits partition \(X\),
+$$|G|^{p-1}=|X|=\sum_{j=1}^k|C_px_j|=\sum_{j=1}^l1+\sum_{j=l+1}^kp=l+p(k-l).$$
+Since \(p\) divides \(|G|^{p-1}\), it follows that \(p\) divides \(l\).
+
+Now \(x=(g_1,\dots,g_p)\) has an orbit of size 1 if and only if \(g_1=g_2=\dots=g_p\). In particular, \((e,e,\dots,e)\in X\) has an orbit of size 1, so \(l\ge1\). Since \(p\mid l\), \(l\ge p>1\), so there is another orbit of size 1, \((g,g,\dots,g)\in X\) with \(g\neq e\). The definition of \(X\) gives \(g^p=e\), so \(o(g)\mid p\), and hence \(o(g)=p\).
+
+# Definition 4.14 (Conjugation)
+Let \(G\) be a group and \(g\in G\). For any \(h\in G\), the element \(hgh^{-1}\in G\) is called the conjugate of \(g\) by \(h\).
+
+# Definition 4.16 (Conjugacy Class)
+The conjugacy class of an element \(g\in G\) is the set
+$$\operatorname{ccl}(g)=\{hgh^{-1} : h\in G\}.$$
+
+# Definition 4.18 (Centraliser)
+The centraliser of \(g\) is
+$$C_G(g)=\{h\in G : hgh^{-1}=g\},$$
+which is the stabiliser of \(g\) under the conjugation action.
+
+# Definition 4.19 (Centre)
+The centre of \(G\) is
+$$Z(G)=\{g\in G : hgh^{-1}=g\ \ \forall h\in G\}=\bigcap_{g\in G}C_G(g).$$
+This is exactly the set of elements that commute with every element of \(G\).
+
+# Definition 5.1 (Riemann Sphere)
+The Riemann sphere is the set
+$$\C_\infty:=\C\cup\{\infty\}.$$
+
+# Definition 5.2 (Möbius Transformation)
+Let \(a,b,c,d\in\C\) with \(ad-bc\neq0\). If \(c\neq0\), the corresponding Möbius transformation is the map \(\mu : \C_\infty\to\C_\infty\) defined by
+$$z\mapsto\begin{cases}\dfrac{az+b}{cz+d} & \text{if } z\in\C\setminus\{-d/c\}\\\infty & \text{if } z=-d/c\\a/c & \text{if } z=\infty.\end{cases}$$
+If \(c=0\), then \(\mu\) is defined by
+$$z\mapsto\begin{cases}\dfrac{az+b}d & \text{if } z\in\C\\\infty & \text{if } z=\infty.\end{cases}$$
+We usually just write \(\mu(z)=\dfrac{az+b}{cz+d}\), interpreting the cases \(z=-d/c\) and \(z=\infty\) appropriately.
+
+# Proposition 5.3
+If
+$$\mu_1(z)=\frac{a_1z+b_1}{c_1z+d_1},\qquad\mu_2(z)=\frac{a_2z+b_2}{c_2z+d_2},$$
+then
+$$\mu_1\circ\mu_2(z)=\frac{(a_1a_2+b_1c_2)z+(a_1b_2+b_1d_2)}{(c_1a_2+d_1c_2)z+(c_1b_2+d_1d_2)}.$$
+
+# Theorem 5.4 (Möbius Group)
+The set \(\mathcal M\) of Möbius transformations forms a group \((\mathcal M,\circ,\mathrm{id})\).
+---
+- Closure follows from Proposition 5.3, and composition of functions is associative.
+- The identity map \(\mathrm{id}(z)=\dfrac{1z+0}{0z+1}=z\) is a Möbius transformation with \(a=d=1\) and \(b=c=0\).
+- For \(\mu : z\mapsto\dfrac{az+b}{cz+d}\), let \(\nu : z\mapsto\dfrac{dz-b}{-cz+a}\). Then \(\nu\) is also a Möbius transformation, and \(\mu\circ\nu=\mathrm{id}=\nu\circ\mu\). Hence \(\nu\) is the inverse of \(\mu\).
+
+# Definition 5.5 (Fixed Point)
+Suppose \(f : X\to X\) is a permutation. Any \(x\in X\) with \(f(x)=x\) is called a fixed point of \(f\).
+
+# Lemma 5.6 (Three-Point Lemma For \(\mathcal M\))
+If \(\mu\in\mathcal M\) fixes three distinct points \(w_1,w_2,w_3\) of \(\C_\infty\), then \(\mu=\mathrm{id}\).
+---
+Let \(\mu(z)=\dfrac{az+b}{cz+d}\). A fixed point \(w_i\) satisfies \(w_i=\dfrac{aw_i+b}{cw_i+d}\).
+
+*Case 1.* One fixed point is \(\infty\); without loss of generality \(w_1=\infty\). Then \(c=0\), and \(w_2,w_3\) satisfy
+$$w_i=\frac{aw_i+b}d\iff(a-d)w_i+b=0.$$
+This linear equation has at least 2 roots, which is impossible unless \(a=d\) and \(b=0\). Then \(\mu=\mathrm{id}\).
+
+*Case 2.* None of the fixed points is \(\infty\). Then the three distinct complex numbers \(w_1,w_2,w_3\) satisfy
+$$cw_i^2+(d-a)w_i-b=0.$$
+This polynomial of degree at most 2 has at least 3 roots, which is impossible unless \(c=0\), \(a=d\) and \(b=0\). Then \(\mu=\mathrm{id}\).
+
+# Lemma 5.8 (Triple Transitivity)
+For any triples of distinct points \(z_1,z_2,z_3\in\C_\infty\) and \(w_1,w_2,w_3\in\C_\infty\), there is \(\mu\in\mathcal M\) such that \(\mu(z_i)=w_i\) for \(i=1,2,3\).
+---
+Instead of constructing \(\mu\) directly, we construct \(\alpha,\beta\in\mathcal M\) sending \(z_1,z_2,z_3\) and \(w_1,w_2,w_3\) respectively to \(0,1,\infty\), and let \(\mu=\beta^{-1}\circ\alpha\). Let
+$$\alpha(z)=\frac{z_2-z_3}{z_2-z_1}\cdot\frac{z-z_1}{z-z_3}$$
+[modified appropriately if one of \(z_1,z_2,z_3\) is \(\infty\)]. Then \(\alpha(z_1)=0\), \(\alpha(z_2)=1\) and \(\alpha(z_3)=\infty\). Similarly let
+$$\beta(z)=\frac{w_2-w_3}{w_2-w_1}\cdot\frac{z-w_1}{z-w_3},$$
+so that \(\beta(w_1)=0\), \(\beta(w_2)=1\) and \(\beta(w_3)=\infty\). Both \(\alpha\) and \(\beta\) are in \(\mathcal M\), and \(\mu=\beta^{-1}\circ\alpha\) satisfies \(\mu(z_i)=w_i\) for \(i=1,2,3\).
+
+# Definition 5.9 (Cross Ratio)
+Let \(z_1,z_2,z_3,z_4\in\C_\infty\) be distinct. Since \(\mathcal M\curvearrowright\C_\infty\) sharply triply transitively, there is a unique \(\alpha\in\mathcal M\) with
+$$\alpha(z_1)=0,\qquad\alpha(z_2)=1,\qquad\alpha(z_3)=\infty.$$
+The cross-ratio is defined as
+$$[z_1,z_2,z_3,z_4]:=\alpha(z_4).$$
+By the proof of Lemma 5.8, it can be computed as
+$$[z_1,z_2,z_3,z_4]=\frac{(z_4-z_1)(z_2-z_3)}{(z_4-z_3)(z_2-z_1)}.$$
+
+# Proposition 5.10
+\(\mathcal M\) is generated by the elements of the following 3 forms:
+1. \(\alpha_a : z\mapsto az\), where \(a\neq0\);
+2. \(\beta_b : z\mapsto z+b\), where \(b\in\C\);
+3. \(\gamma : z\mapsto1/z\).
+---
+Let \(\mu\in\mathcal M\) be arbitrary, and let \(z_1=\mu(0)\), \(z_2=\mu(1)\), \(z_3=\mu(\infty)\).
+
+*Step 1.* Construct \(\mu_1\) with \(\mu_1(z_3)=\infty\): either \(z_3=\infty\) and \(\mu_1=\mathrm{id}\), or \(\mu_1(z)=\dfrac1{z+b}\) with \(b=-z_3\), i.e. \(\mu_1=\gamma\circ\beta_b\). Let \(z_1'=\mu_1(z_1)\) and \(z_2'=\mu_1(z_2)\).
+
+*Step 2.* Let \(b'=-z_1'\) and \(\mu_2=\beta_{b'}\), i.e. \(\mu_2(z)=z+b'\). Then \(\mu_2(\infty)=\infty\) and \(\mu_2(z_1')=0\), so
+$$\mu_2\circ\mu_1(z_3)=\infty,\qquad\mu_2\circ\mu_1(z_1)=0.$$
+Let \(z_2''=\mu_2\circ\mu_1(z_2)\), which is neither \(0\) nor \(\infty\).
+
+*Step 3.* Let \(a=1/z_2''\) and \(\mu_3=\alpha_a\). By construction,
+$$\mu_3\circ\mu_2\circ\mu_1(z_1)=0,\qquad\mu_3\circ\mu_2\circ\mu_1(z_2)=1,\qquad\mu_3\circ\mu_2\circ\mu_1(z_3)=\infty.$$
+By the three-point lemma, \(\mu_3\circ\mu_2\circ\mu_1=\mu^{-1}\), so
+$$\mu=\mu_1^{-1}\circ\mu_2^{-1}\circ\mu_3^{-1},$$
+a composition of maps of the three forms (note \(\gamma^{-1}=\gamma\), \(\beta_b^{-1}=\beta_{-b}\), \(\alpha_a^{-1}=\alpha_{1/a}\)).
+
+# Definition 5.11 (Circle In \(\C_\infty\))
+A circle in \(\C_\infty\) is either
+- a Euclidean circle in \(\C\), or
+- \(l\cup\{\infty\}\), where \(l\) is a Euclidean straight line in \(\C\).
+
+# Theorem 5.12 (Circles and Möbius Transformations)
+Möbius transformations map circles to circles: if \(C\subseteq\C_\infty\) is a circle and \(\mu\in\mathcal M\), then \(\mu(C)\) is also a circle.
+---
+Recall that \(\mathcal M\) is generated by \(\alpha_a(z)=az\), \(\beta_b(z)=z+b\) and \(\gamma(z)=1/z\). So it suffices to show that each generator maps circles to circles. This is clear for \(\alpha_a\) and \(\beta_b\), so we need only consider \(\gamma\).
+
+If \(C=\{w : |w-c|=r\}\) is a Euclidean circle in \(\C\), then \(z\in\gamma(C)\) if and only if \(1/z\in C\), i.e.
+$$\begin{aligned}\Big|\frac1z-c\Big|=r&\iff\Big(\frac1z-c\Big)\Big(\frac1{\bar z}-\bar c\Big)=r^2\\&\iff\frac1{|z|^2}-\frac c{\bar z}-\frac{\bar c}z+|c|^2-r^2=0\\&\iff(|c|^2-r^2)|z|^2-cz-\bar c\bar z+1=0.\end{aligned}$$
+If \(|c|^2=r^2\), this is
+$$cz+\bar c\bar z=1\iff\frac z{\bar c}+\frac{\bar z}c=\frac1{|c|^2}\iff|z|^2=|z|^2-\frac z{\bar c}-\frac{\bar z}c+\frac1{|c|^2}=\Big|z-\frac1{\bar c}\Big|^2\iff|z|=\Big|z-\frac1{\bar c}\Big|,$$
+which is the equation of a line. Otherwise \(|c|^2\neq r^2\), and the equation becomes
+$$\begin{aligned}&|z|^2-\frac c{|c|^2-r^2}z-\frac{\bar c}{|c|^2-r^2}\bar z+\frac1{|c|^2-r^2}=0\\\iff&\Big|z-\frac{\bar c}{|c|^2-r^2}\Big|^2=\frac{|c|^2}{(|c|^2-r^2)^2}-\frac1{|c|^2-r^2}=\frac{r^2}{(|c|^2-r^2)^2},\end{aligned}$$
+which is the equation of a circle. The case where \(C\) is a line follows from a very similar calculation, and is left as an exercise.
+
+# Corollary 5.13
+Four distinct points \(z_1,z_2,z_3,z_4\in\C_\infty\) lie on a circle if and only if their cross-ratio \([z_1,z_2,z_3,z_4]\in\R_\infty\).
+---
+Let \(\alpha\in\mathcal M\) with \(\alpha(z_1)=0\), \(\alpha(z_2)=1\), \(\alpha(z_3)=\infty\), so \(\alpha(z_4)=[z_1,z_2,z_3,z_4]\).
+
+\([\Rightarrow]\) If \(z_1,\dots,z_4\) lie on a circle \(C\), then by the previous theorem, \(\alpha(C)\) is a circle containing \(0,1,\infty\). The only such circle is \(\R_\infty\), so \([z_1,z_2,z_3,z_4]\in\R_\infty\).
+
+\([\Leftarrow]\) If \(\alpha(z_4)\in\R_\infty\), then \(0,1,\infty,[z_1,z_2,z_3,z_4]\) lie on the circle \(\R_\infty\). By the previous theorem applied to \(\alpha^{-1}\), their preimages \(z_1,z_2,z_3,z_4\) also lie on a circle.
+
+# Definition 6.1 (Direct Product)
+If \(G,H\) are groups, their direct product is
+$$G\times H=\{(g,h) : g\in G,\ h\in H\},$$
+with the operation \((g_1,h_1)\cdot(g_2,h_2)=(g_1\cdot g_2,\ h_1\cdot h_2)\). Its identity is \((e_G,e_H)\), and \((g,h)^{-1}=(g^{-1},h^{-1})\).
+
+# Theorem 6.3 (Direct Product Theorem)
+If \(H_1,H_2\le G\) and
+1. \(H_1\cap H_2=\{e\}\),
+2. \(h_1h_2=h_2h_1\) for all \(h_1\in H_1\), \(h_2\in H_2\),
+3. \(G=H_1H_2\), i.e. every \(g\in G\) is \(g=h_1h_2\) for some \(h_1\in H_1\), \(h_2\in H_2\),
+
+then \(G\cong H_1\times H_2\).
+---
+Define \(\Phi : H_1\times H_2\to G\), \((h_1,h_2)\mapsto h_1h_2\). We show that \(\Phi\) is an isomorphism.
+
+*\(\Phi\) is a homomorphism.* For any \(h_1,h_1'\in H_1\) and \(h_2,h_2'\in H_2\),
+$$\begin{aligned}\Phi(h_1,h_2)\Phi(h_1',h_2')&=(h_1h_2)(h_1'h_2')\\&=h_1h_1'h_2h_2' && \text{by (2)}\\&=\Phi(h_1h_1',h_2h_2')=\Phi((h_1,h_2)(h_1',h_2')).\end{aligned}$$
+
+*\(\Phi\) is surjective.* This is immediate from (3).
+
+*\(\Phi\) is injective.* We show \(\ker\Phi=\{(e,e)\}\). Suppose \(\Phi(h_1,h_2)=e\). Then \(h_1h_2=e\), so \(h_2=h_1^{-1}\in H_1\). But \(h_2\in H_2\) too, so by (1), \(h_2=e\), and then \(h_1=e\). Thus \((h_1,h_2)=(e,e)\).
+
+# Lemma 6.4 (Groups of Order 4)
+If \(|G|=4\), then \(G\cong C_4\) or \(G\cong K_4\).
+---
+By Lagrange's theorem, every non-identity element of \(G\) has order 2 or 4. If some \(g\in G\) has \(o(g)=4\), then \(G=\langle g\rangle\cong C_4\).
+
+Otherwise, every non-identity element has order 2. Let \(a,b\in G\) be distinct non-identity elements, so \(o(a)=o(b)=2\), and let \(H_1=\langle a\rangle=\{e,a\}\) and \(H_2=\langle b\rangle=\{e,b\}\). Then \(H_1\cap H_2=\{e\}\), giving (1). The four products \(e,a,b,ab\) are distinct, so \(H_1H_2=G\), giving (3). Finally, \(o(ab)=2\), so \(abab=e\), and hence \(ab=a^{-1}b^{-1}=ba\), giving (2). By the direct product theorem, \(G\cong H_1\times H_2\cong C_2\times C_2\cong K_4\).
+# Theorem 6.5 (Chinese Remainder Theorem)
+If \(\gcd(m,n)=1\), then \(C_m\times C_n\cong C_{mn}\).
+---
+Let \(C_{mn}=\langle g\rangle\), and set
+$$H_1=\langle g^n\rangle,\qquad H_2=\langle g^m\rangle.$$
+We check the conditions of the direct product theorem 6.3.
+1. Note that
+$$g^k\in H_1\iff k=np+mnq\text{ for some }p,q\in\Z\iff n\mid k.$$
+Similarly, \(g^k\in H_2\iff m\mid k\). Therefore \(g^k\in H_1\cap H_2\) iff \(m\mid k\) and \(n\mid k\), i.e. (as \(\gcd(m,n)=1\)) iff \(mn\mid k\). Since \(o(g)=mn\), this happens iff \(g^k=e\). Thus \(H_1\cap H_2=\{e\}\).
+2. Since \(C_{mn}\) is abelian, this is immediate.
+3. Since \(o(g^n)=m\) and \(o(g^m)=n\), we have \(|H_1|=m\) and \(|H_2|=n\). By (1), the products \(h_1h_2\) are all distinct (if \(h_1h_2=h_1'h_2'\) then \(h_1'^{-1}h_1=h_2'h_2^{-1}\in H_1\cap H_2=\{e\}\)), so \(|H_1H_2|=mn\) and \(H_1H_2=C_{mn}\).
+
+Hence \(C_{mn}\cong H_1\times H_2\cong C_m\times C_n\).
+
+# Lemma 6.6 (Groups of Order 6)
+If \(|G|=6\), then \(G\cong C_6\) or \(G\cong D_6\).
+---
+By Cauchy's theorem 4.13, there exist \(r,s\in G\) with \(o(r)=3\) and \(o(s)=2\). Since \(|\langle r\rangle|=3\), we have \([G:\langle r\rangle]=2\), and \(s\notin\langle r\rangle\). Therefore
+$$s\langle r\rangle=G\setminus\langle r\rangle=\langle r\rangle s,$$
+since the other coset must be \(\langle r\rangle\). So \(sr=r^is\) for some \(i\in\{0,1,2\}\).
+- If \(i=0\), then \(sr=s\), so \(r=e\), a contradiction.
+- If \(i=1\), then \(sr=rs\). Then \(\langle r\rangle\) and \(\langle s\rangle\) satisfy the conditions of the direct product theorem 6.3, so
+$$G\cong\langle r\rangle\times\langle s\rangle\cong C_3\times C_2\cong C_6.$$
+- If \(i=2\), then \(sr=r^2s=r^{-1}s\). In this case \(G=\langle r,s\rangle\) with relations \(r^3=s^2=e\), \(sr=r^{-1}s\), which is the dihedral relation 1.33. Thus \(G\cong D_6\).
+
+# Definition 6.7 (Quaternion Group)
+Let
+$$Q_8=\left\{\begin{pmatrix}\pm1&0\\0&\pm1\end{pmatrix},\ \begin{pmatrix}\pm i&0\\0&\mp i\end{pmatrix},\ \begin{pmatrix}0&\pm1\\\mp1&0\end{pmatrix},\ \begin{pmatrix}0&\pm i\\\pm i&0\end{pmatrix}\right\}.$$
+It is easy to check that these form a group. We usually use Hamilton's notation:
+$$\begin{aligned}1&=\begin{pmatrix}1&0\\0&1\end{pmatrix}, & -1&=\begin{pmatrix}-1&0\\0&-1\end{pmatrix},\\ i&=\begin{pmatrix}i&0\\0&-i\end{pmatrix}, & -i&=\begin{pmatrix}-i&0\\0&i\end{pmatrix},\\ j&=\begin{pmatrix}0&1\\-1&0\end{pmatrix}, & -j&=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\\ k&=\begin{pmatrix}0&i\\i&0\end{pmatrix}, & -k&=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}.\end{aligned}$$
+So the elements of \(Q_8\) are \(\{\pm1,\pm i,\pm j,\pm k\}\), with relations
+- \(i^2=j^2=k^2=-1\),
+- \((-1)i=-i\), etc.,
+- \(ij=k\), \(jk=i\), \(ki=j\),
+- \(-1\) commutes with everything.
+
+We call this group the quaternion group.
+
+# Lemma 6.8 (Groups of Order 8)
+If \(|G|=8\), then \(G\) is isomorphic to one of \(C_8\), \(C_4\times C_2\), \(C_2\times C_2\times C_2\), \(D_8\) or \(Q_8\).
+---
+By Lagrange's theorem, the possible orders of elements of \(G\) are 1, 2, 4 and 8. We have the following cases.
+- If there is an element of order 8, then \(G\cong C_8\).
+- If every non-trivial element has order 2, then \(G\cong C_2\times C_2\times C_2\), by a similar argument to Lemma 6.4. Choose non-trivial \(a,b,c\in G\) with \(a\neq b\) and \(c\notin\{e,a,b,ab\}\). Using Theorem 6.3 twice,
+$$G\cong\langle a\rangle\times\langle b\rangle\times\langle c\rangle\cong C_2\times C_2\times C_2.$$
+[See Example Sheet 1, Q11 for related details.]
+- If there is an element of order 4 but none of order 8, let \(a\in G\) with \(o(a)=4\), and let \(b\in G\setminus\langle a\rangle\). By Lagrange's theorem \([G:\langle a\rangle]=2\), so
+$$b\langle a\rangle=G\setminus\langle a\rangle=\langle a\rangle b.$$
+In particular, \(ba=a^ib\) for some \(i\in\{0,1,2,3\}\).
+  - If \(i=0\), then \(ba=b\), so \(a=e\). Contradiction.
+  - If \(i=1\), then \(ba=ab\), so \(ba^j=a^jb\) for all \(j\), and \(G=\langle a,b\rangle\) is abelian. [Case A.]
+  - If \(i=2\), then \(ba=a^2b\), so \(bab^{-1}=a^2\). But \(o(bab^{-1})=o(a)=4\) by Example Sheet 2, Q1, whereas \(o(a^2)=2\). Contradiction.
+  - If \(i=3\), then \(ba=a^3b=a^{-1}b\), which looks like the dihedral relation. [Case B.]
+
+Next, if \(b^2\in b\langle a\rangle\), say \(b^2=ba^i\), then \(b=a^i\in\langle a\rangle\). Contradiction. Thus \(b^2\in\langle a\rangle\), and we have more cases:
+- \(b^2=e\). [Case I.]
+- If \(b^2=a\), then \(o(b)=8\). Contradiction.
+- \(b^2=a^2\). [Case II.]
+- If \(b^2=a^3=a^{-1}\), then \(o(b)=8\). Contradiction.
+
+There are now four subcases to consider.
+- [Case A, I.] \(G\) is abelian and \(\langle b\rangle\cong C_2\). Then \(\langle a\rangle\cap\langle b\rangle=\{e\}\), so by Theorem 6.3,
+$$G\cong\langle a\rangle\times\langle b\rangle\cong C_4\times C_2.$$
+- [Case A, II.] \(G\) is abelian and \(b^2=a^2\). Then
+$$(ab^{-1})^2=a^2b^{-2}=e\implies o(ab^{-1})=2,$$
+as \(ab^{-1}\notin\langle a\rangle\). Again \(G\cong\langle a\rangle\times\langle ab^{-1}\rangle\cong C_4\times C_2\) by Theorem 6.3.
+- [Case B, I.] We have \(o(a)=4\) and \(o(b)=2\), with \(ba=a^{-1}b\). These are exactly the relations for \(D_8\) (using Proposition 2.16), so \(G\cong D_8\).
+- [Case B, II.] We have \(b^2=a^2\) and \(o(a)=4\), with \(ba=a^{-1}b\). Let
+$$i=a,\qquad j=b,\qquad k=ab,\qquad -1=a^2=b^2.$$
+Then the elements of \(G\), namely \(\{e,a,a^2,a^3,b,ab,a^2b,a^3b\}\), are \(\{\pm1,\pm i,\pm j,\pm k\}\) in Hamilton's notation, and it is easy to check that the relations in \(G\) match those in \(Q_8\). This defines an isomorphism between \(G\) and \(Q_8\), so \(G\cong Q_8\).
+
+# Definition 7.1 (Normal Subgroup)
+\(H\le G\) is called a normal subgroup if \(ghg^{-1}\in H\) for all \(h\in H\), \(g\in G\). If so, we write \(H\lhd G\).
+
+# Lemma 7.3
+Suppose \(H\le G\). Then \(H\lhd G\) iff
+$$gH=Hg\quad\text{for all }g\in G.$$
+---
+\([\Rightarrow]\) Let \(h\in H\) and \(g\in G\). Since \(H\lhd G\), we have \(ghg^{-1}\in H\), so
+$$gh=(ghg^{-1})g\in Hg.$$
+Therefore \(gH\subseteq Hg\). Similarly, for any \(h'\in H\) we have \(g^{-1}h'g\in H\), so
+$$h'g=g(g^{-1}h'g)\in gH.$$
+Thus \(Hg\subseteq gH\), and so \(gH=Hg\).
+
+\([\Leftarrow]\) Suppose \(gH=Hg\) for all \(g\in G\). Let \(h\in H\). Then \(gh\in gH=Hg\), so there is \(h'\in H\) with \(gh=h'g\). Hence
+$$ghg^{-1}=h'\in H.$$
+Thus \(H\lhd G\).
+
+# Theorem 7.4 (Quotient Group Is a Group)
+If \(H\lhd G\), the set \(G/H\) of (left) cosets is a group with operation
+$$(g_1H)(g_2H)=(g_1g_2)H.$$
+---
+We check that the operation is well-defined and satisfies the group axioms.
+
+*Well-definedness.* Suppose \(g_1H=g_1'H\) and \(g_2H=g_2'H\); the latter is equivalent to \(Hg_2=Hg_2'\) since \(H\lhd G\). That is, there are \(h_1,h_2\in H\) such that
+$$g_1=g_1'h_1,\qquad g_2=h_2g_2'.$$
+Therefore
+$$g_1g_2=(g_1'h_1)(h_2g_2')=g_1'\underbrace{(h_1h_2)g_2'}_{\in Hg_2'=g_2'H}=g_1'g_2'h_3$$
+for some \(h_3\in H\), by Lemma 7.3. Thus \((g_1g_2)H=(g_1'g_2')H\), since cosets partition \(G\).
+
+*Group axioms.*
+- Closure. Immediate from the definition of the operation.
+- Associativity. Immediate from associativity in \(G\).
+- Identity. The identity is \(eH=H\).
+- Inverses. The inverse of \(gH\) is \(g^{-1}H\), since \((gH)(g^{-1}H)=(gg^{-1})H=eH\).
+
+Therefore \(G/H\) is a group.
+
+# Definition 7.5 (Quotient Group)
+If \(H\lhd G\), the group \(G/H\) provided by Theorem 7.4 is called the quotient of \(G\) by \(H\).
+
+# Theorem 7.7 (Isomorphism Theorem)
+If \(\varphi : G\to H\) is a homomorphism, then
+$$G/\ker\varphi\cong\operatorname{im}\varphi.$$
+---
+Since \(\ker\varphi\lhd G\), the quotient \(G/\ker\varphi\) is a group. Define
+$$\bar\varphi : G/\ker\varphi\to\operatorname{im}\varphi,\qquad g\ker\varphi\mapsto\varphi(g).$$
+We check that \(\bar\varphi\) is a well-defined isomorphism.
+
+*Well-definedness.* Suppose \(g_1\ker\varphi=g_2\ker\varphi\). Then \(g_1=g_2k\) for some \(k\in\ker\varphi\), so
+$$\bar\varphi(g_1\ker\varphi)=\varphi(g_1)=\varphi(g_2k)=\varphi(g_2)\varphi(k)=\varphi(g_2)e=\varphi(g_2)=\bar\varphi(g_2\ker\varphi).$$
+
+*Homomorphism.* For \(g_1,g_2\in G\),
+$$\bar\varphi\big((g_1\ker\varphi)(g_2\ker\varphi)\big)=\bar\varphi\big((g_1g_2)\ker\varphi\big)=\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)=\bar\varphi(g_1\ker\varphi)\,\bar\varphi(g_2\ker\varphi).$$
+
+*Injectivity.* Recall that a homomorphism is injective iff its kernel is trivial. If \(\bar\varphi(g\ker\varphi)=e\), then \(\varphi(g)=e\), so \(g\in\ker\varphi\), and hence \(g\ker\varphi=\ker\varphi\). That is, \(\ker\bar\varphi=\{\ker\varphi\}\), so \(\bar\varphi\) is injective.
+
+*Surjectivity.* A typical element of \(\operatorname{im}\varphi\) is \(\varphi(g)\) for some \(g\in G\), and \(\bar\varphi(g\ker\varphi)=\varphi(g)\). So \(\bar\varphi\) is surjective.
+
+# Definition 7.9 (Simple Group)
+A group \(G\) is simple if its only normal subgroups are \(1=\{e\}\) and \(G\) itself. Thus every homomorphism \(\varphi : G\to H\) from a simple group is either trivial or injective. [Since \(\ker\varphi\lhd G\), either \(\ker\varphi=1\) or \(\ker\varphi=G\).]
+
+# Definition 8.3 (Cycle)
+Any list of distinct elements \(a_1,a_2,\dots,a_k\in\{1,2,\dots,n\}\) defines a \(k\)-cycle
+$$\sigma=(a_1\ a_2\ \cdots\ a_k),$$
+which sends
+$$a_1\mapsto a_2,\quad a_2\mapsto a_3,\quad\dots,\quad a_{k-1}\mapsto a_k,\quad a_k\mapsto a_1,$$
+and leaves all other elements fixed.
+
+# Definition 8.6 (Disjoint Cycles)
+Cycles \((a_1\ \cdots\ a_k)\) and \((b_1\ \cdots\ b_m)\) are disjoint if the sets \(\{a_1,\dots,a_k\}\) and \(\{b_1,\dots,b_m\}\) are disjoint. Note that disjoint cycles commute.
+
+# Theorem 8.7 (Disjoint Cycles)
+Every \(\sigma\in S_n\) can be written as a product of disjoint cycles. This expression is unique up to
+1. shifting the elements within each cycle, and
+2. reordering the cycles.
+---
+The action of \(\langle\sigma\rangle\) on \(X=\{1,2,\dots,n\}\) partitions \(X\) into orbits. Let
+$$X=\langle\sigma\rangle i_1\cup\langle\sigma\rangle i_2\cup\dots\cup\langle\sigma\rangle i_k,$$
+and let \(n_j=|\langle\sigma\rangle i_j|\). Then
+$$\sigma=\big(i_1\ \sigma(i_1)\ \cdots\ \sigma^{n_1-1}(i_1)\big)\cdots\big(i_k\ \sigma(i_k)\ \cdots\ \sigma^{n_k-1}(i_k)\big),$$
+which proves existence of the decomposition. The only choices made are the representative of each orbit and the order of the orbits, which proves uniqueness up to the stated conditions.
+
+# Definition 8.9 (Cycle Type)
+If
+$$\sigma=\big(a^1_1\ \cdots\ a^1_{k_1}\big)\cdots\big(a^l_1\ \cdots\ a^l_{k_l}\big)$$
+is a product of disjoint cycles, then \(\sigma\) is called a \((k_1,\dots,k_l)\)-cycle. The (multi)set of numbers \(\{k_1,\dots,k_l\}\) is called the cycle type of \(\sigma\). We often omit singletons from the cycle type.
+
+# Definition 8.10 (Transposition)
+A transposition is a 2-cycle.
+
+# Theorem 8.11 (Transpositions Generate)
+The set of transpositions generates \(S_n\) for any finite \(n\).
+---
+We prove this by induction on \(n\).
+
+*Base case.* For \(n=2\), \(S_2=\{\mathrm{id},(1\ 2)\}\) is generated by the transposition \((1\ 2)\).
+
+*Inductive step.* Assume that \(S_{n-1}\) is generated by transpositions, and let \(\sigma\in S_n\).
+- If \(\sigma(n)=n\), then \(\sigma\in S_{n-1}\le S_n\), so by the inductive hypothesis \(\sigma\) is a product of transpositions.
+- Otherwise, let \(\tau=(n\ \sigma(n))\). Then \(\tau\sigma(n)=\tau(\sigma(n))=n\), so \(\tau\sigma\in S_{n-1}\le S_n\), and by the inductive hypothesis \(\tau\sigma\) is a product of transpositions. Since \(\sigma=\tau(\tau\sigma)\), so is \(\sigma\).
+
+# Definition 8.12 (Adjacent Transpositions)
+A transposition of the form \((i\ i{+}1)\) is called adjacent.
+
+# Lemma 8.13
+Any transposition \((i\ j)\) can be written as a product of an odd number of adjacent transpositions.
+---
+Assume \(j>i\). We induct on \(j-i\).
+
+*Base case.* If \(j-i=1\), then \((i\ j)=(i\ i{+}1)\) is already adjacent.
+
+*Inductive step.* Assume that \((i\ j{-}1)\) is a product of an odd number of adjacent transpositions. Then
+$$(i\ j)=(j{-}1\ j)\,(i\ j{-}1)\,(j{-}1\ j),$$
+so \((i\ j)\) is also a product of an odd number of adjacent transpositions.
+
+# Lemma 8.14
+If \(\tau_1,\dots,\tau_k\) are transpositions and
+$$\sigma=\tau_1\cdots\tau_k=e,$$
+then \(k\) is even.
+---
+By Lemma 8.13, replacing each \(\tau_i\) by an odd number of adjacent transpositions does not change the parity of \(k\), so we may assume that all \(\tau_i\) are adjacent.
+
+A pair \(\{i,j\}\subseteq\{1,\dots,n\}\) with \(i<j\) is an inversion of a permutation \(\sigma\) if \(\sigma(i)>\sigma(j)\).
+
+*Claim.* For any \(\sigma=\tau_1\cdots\tau_k\) (with \(\tau_i\) adjacent), the number of inversions of \(\sigma\) has the same parity as \(k\).
+
+*Proof of claim.* By induction on \(k\). If \(k=0\), then \(\sigma=e\) has 0 inversions. For the inductive step, write
+$$\sigma=\underbrace{\tau_1}_{\tau}\underbrace{\tau_2\cdots\tau_k}_{\sigma'}=\tau\sigma'.$$
+Since \(\tau\) is adjacent, \(\tau=(l\ l{+}1)\) for some \(l\). Consider which pairs are inversions of \(\sigma'\) but not of \(\sigma\), or vice versa. Since \(\tau\) only swaps \(l\) and \(l+1\), the only such pair is \(\{i,j\}\) with \(\sigma'(i)=l\) and \(\sigma'(j)=l+1\): any other pair is an inversion for both or for neither. For this pair,
+$$\sigma'(i)=l<l+1=\sigma'(j),\qquad\text{but}\qquad\sigma(i)=l+1>l=\sigma(j).$$
+So if \(i<j\), then \(\{i,j\}\) is an inversion for \(\sigma\) but not \(\sigma'\), while if \(j<i\), it is an inversion for \(\sigma'\) but not \(\sigma\). In either case
+$$\#\text{ inversions of }\sigma=\#\text{ inversions of }\sigma'\pm1,$$
+as required.
+
+By the claim, since \(\sigma=e\) has 0 inversions, \(k\) must be even.
+
+# Theorem 8.15 (Sign Homomorphism)
+The map
+$$\operatorname{sign} : S_n\to C_2=\{\pm1\},\qquad\tau_1\cdots\tau_k\mapsto(-1)^k,$$
+where the \(\tau_i\) are transpositions, is a well-defined homomorphism.
+---
+*Well-defined.* Suppose \(\tau_i,\tau_j'\) are transpositions with \(\tau_1\cdots\tau_k=\tau_1'\cdots\tau_l'\). Then
+$$\tau_1\cdots\tau_k\,(\tau_l'\cdots\tau_1')=e,$$
+so by Lemma 8.14, \(k+l\) is even. Therefore \(k\equiv l\pmod 2\), so \((-1)^k=(-1)^l\).
+
+*Homomorphism.* We have
+$$\operatorname{sign}(\tau_1\cdots\tau_k\,\tau_1'\cdots\tau_l')=(-1)^{k+l}=(-1)^k(-1)^l=\operatorname{sign}(\tau_1\cdots\tau_k)\operatorname{sign}(\tau_1'\cdots\tau_l').$$
+
+# Definition 8.16 (Parity of a Permutation)
+If \(\operatorname{sign}(\sigma)=1\), then \(\sigma\) is called an even permutation. Otherwise, it is called an odd permutation.
+
+# Definition 8.17 (Alternating Group)
+The subgroup
+$$A_n=\ker(\operatorname{sign})\lhd S_n$$
+is called the alternating group on \(n\) elements, i.e. the set of all even permutations in \(S_n\).
+
+# Theorem 8.20 (Conjugacy In \(S_n\))
+Two permutations \(\sigma_1,\sigma_2\in S_n\) are conjugate iff they have the same cycle type.
+---
+\([\Leftarrow]\) Suppose
+$$\sigma_1=\big(a^1_1\ \cdots\ a^1_{l_1}\big)\cdots\big(a^k_1\ \cdots\ a^k_{l_k}\big)$$
+is a product of disjoint cycles, including 1-cycles, so that every element of \(\{1,\dots,n\}\) appears exactly once. Then \(\sigma_1(a^i_j)=a^i_{j+1}\), with the lower index taken mod \(l_i\). Since the cycle types are the same, we can write
+$$\sigma_2=\big(b^1_1\ \cdots\ b^1_{l_1}\big)\cdots\big(b^k_1\ \cdots\ b^k_{l_k}\big).$$
+Now \(\tau(a^i_j)=b^i_j\) defines a permutation of \(\{1,2,\dots,n\}=\{a^i_j\}=\{b^i_j\}\), and
+$$\tau\sigma_1\tau^{-1}(b^i_j)=\tau\sigma_1(a^i_j)=\tau(a^i_{j+1})=b^i_{j+1}=\sigma_2(b^i_j).$$
+Therefore \(\sigma_2=\tau\sigma_1\tau^{-1}\).
+
+\([\Rightarrow]\) Suppose \(\sigma_2=\tau\sigma_1\tau^{-1}\). The above computation shows that, if \(\sigma_1\) is as above, then setting \(b^i_j=\tau(a^i_j)\) for all \(1\le i\le k\), \(1\le j\le l_i\), we get
+$$\sigma_2=\big(b^1_1\ \cdots\ b^1_{l_1}\big)\cdots\big(b^k_1\ \cdots\ b^k_{l_k}\big).$$
+Therefore \(\sigma_1\) and \(\sigma_2\) have the same cycle type.
+
+# Lemma 8.25 (Conjugacy Classes In \(A_n\))
+Let \(\gamma\in A_n\lhd S_n\).
+1. If some odd element of \(S_n\) commutes with \(\gamma\), then \(\operatorname{ccl}_{A_n}(\gamma)=\operatorname{ccl}_{S_n}(\gamma)\).
+2. Otherwise, if every element of \(S_n\) that commutes with \(\gamma\) is even, then \(\operatorname{ccl}_{S_n}(\gamma)\) splits into two:
+$$\operatorname{ccl}_{S_n}(\gamma)=\operatorname{ccl}_{A_n}(\gamma)\sqcup\operatorname{ccl}_{A_n}(\tau\gamma\tau^{-1}),$$
+where \(\tau\) is any transposition (or any odd permutation).
+---
+The orbit-stabiliser theorem 4.9 gives
+$$|S_n|=|\operatorname{ccl}_{S_n}(\gamma)|\cdot|C_{S_n}(\gamma)|,\qquad|A_n|=|\operatorname{ccl}_{A_n}(\gamma)|\cdot|C_{A_n}(\gamma)|.$$
+Since \(|S_n|=2|A_n|\), this gives
+$$|\operatorname{ccl}_{S_n}(\gamma)|=\frac{2|C_{A_n}(\gamma)|}{|C_{S_n}(\gamma)|}\cdot|\operatorname{ccl}_{A_n}(\gamma)|.\qquad(*)$$
+\(C_{A_n}(\gamma)\) consists of the even permutations commuting with \(\gamma\), and \(C_{S_n}(\gamma)\) of all permutations commuting with \(\gamma\). So \(C_{A_n}(\gamma)\) is the kernel of the sign homomorphism restricted to \(C_{S_n}(\gamma)\):
+$$C_{A_n}(\gamma)=\ker\big(\operatorname{sign}|_{C_{S_n}(\gamma)} : C_{S_n}(\gamma)\to C_2\big).$$
+The image of this restriction is a subgroup of \(C_2\), so has size 1 or 2, and by the isomorphism theorem 7.7,
+$$[C_{S_n}(\gamma):C_{A_n}(\gamma)]=1\text{ or }2.$$
+1. If an odd element of \(S_n\) commutes with \(\gamma\), it lies in \(C_{S_n}(\gamma)\) but not in \(C_{A_n}(\gamma)\), so the index is 2. By Lagrange's theorem 3.6, \(|C_{S_n}(\gamma)|=2|C_{A_n}(\gamma)|\), and \((*)\) becomes
+$$|\operatorname{ccl}_{S_n}(\gamma)|=\frac{2|C_{A_n}(\gamma)|}{2|C_{A_n}(\gamma)|}\cdot|\operatorname{ccl}_{A_n}(\gamma)|=|\operatorname{ccl}_{A_n}(\gamma)|.$$
+Since \(\operatorname{ccl}_{A_n}(\gamma)\subseteq\operatorname{ccl}_{S_n}(\gamma)\), they are equal.
+2. The hypothesis means that \(C_{S_n}(\gamma)=C_{A_n}(\gamma)\), so \((*)\) becomes
+$$|\operatorname{ccl}_{S_n}(\gamma)|=2|\operatorname{ccl}_{A_n}(\gamma)|.$$
+So \(\operatorname{ccl}_{A_n}(\gamma)\) is half as big as \(\operatorname{ccl}_{S_n}(\gamma)\). Now let \(\tau\in S_n\) be a transposition; then \(\tau\gamma\tau^{-1}\in\operatorname{ccl}_{S_n}(\gamma)\). Suppose for contradiction that \(\tau\gamma\tau^{-1}\in\operatorname{ccl}_{A_n}(\gamma)\), say \(\tau\gamma\tau^{-1}=\alpha\gamma\alpha^{-1}\) with \(\alpha\in A_n\). Rearranging,
+$$(\alpha^{-1}\tau)\gamma(\alpha^{-1}\tau)^{-1}=\gamma,$$
+so \(\alpha^{-1}\tau\) commutes with \(\gamma\). But \(\alpha^{-1}\tau\) is odd. Contradiction. Therefore \(\tau\gamma\tau^{-1}\notin\operatorname{ccl}_{A_n}(\gamma)\), so the two \(A_n\)-classes are disjoint. Since \(A_n\lhd S_n\), conjugation by \(\tau\) maps \(\operatorname{ccl}_{A_n}(\gamma)\) bijectively onto \(\operatorname{ccl}_{A_n}(\tau\gamma\tau^{-1})\), so each is half of \(\operatorname{ccl}_{S_n}(\gamma)\), and together they make up all of it.
+
+# Theorem 8.29
+\(A_5\) is simple.
+---
+Suppose \(N\lhd A_5\). By Example Sheet 3, Q5, \(N\) is a union of conjugacy classes of \(A_5\). These have sizes 1 (the identity), 20 (3-cycles), 15 (double transpositions) and 12, 12 (the 5-cycles, which split by Lemma 8.25). We list the possible sizes of unions containing \(e\), and check whether they divide 60 (Lagrange's theorem 3.6):
+$$\begin{array}{lll}1=1\ \checkmark & 1+20+12+12=45\ \times & 1+15+12+12=40\ \times\\ 1+20=21\ \times & 1+20+15+12=48\ \times & 1+12=13\ \times\\ 1+20+15=36\ \times & 1+20+15+12+12=60\ \checkmark & 1+12+12=25\ \times\\ 1+20+12=33\ \times & 1+15=16\ \times & 1+15+12=28\ \times\end{array}$$
+Therefore \(|N|\) is 1 or 60, so \(N=\{e\}\) or \(N=A_5\). Hence \(A_5\) is simple.
+
+# Lemma 9.1
+\(A\in M_n(\R)\) has an inverse iff \(\det A\neq0\).
+
+# Definition 9.2 (General Linear Group)
+Let \(GL_n(\R)=\{A\in M_n(\R) : \det A\neq0\}\). This is a group under matrix multiplication.
+
+# Lemma 9.3
+For \(A,B\in M_n(\R)\), \(\det(AB)=\det A\cdot\det B\).
+
+# Definition 9.4 (Special Linear Group)
+Let \(SL_n(\R)=\ker\det=\{A\in M_n(\R) : \det A=1\}\). This is a subgroup of \(GL_n(\R)\), called the special linear group.
+
+# Proposition 9.5 (Change of Basis)
+Let \(V\) be an \(n\)-dimensional vector space over \(\R\), and \(\alpha : V\to V\) a linear map. If \(A\in M_n(\R)\) represents \(\alpha\) in some basis, then the orbit
+$$GL_n(\R)\cdot A=\{PAP^{-1} : P\in GL_n(\R)\}$$
+consists of all matrices that represent \(\alpha\) in some basis.
+---
+A basis \(\{v_1,\dots,v_n\}\) for \(V\) defines an isomorphism of vector spaces
+$$\varphi : \R^n\to V,\qquad\begin{pmatrix}\lambda_1\\\vdots\\\lambda_n\end{pmatrix}\mapsto\sum_{i=1}^n\lambda_iv_i.$$
+That \(A\) represents \(\alpha\) in this basis means that the square
+$$\begin{array}{ccc}\R^n&\xrightarrow{\ \varphi\ }&V\\ {\scriptstyle A}\big\downarrow&&\big\downarrow{\scriptstyle\alpha}\\ \R^n&\xrightarrow{\ \varphi\ }&V\end{array}$$
+commutes, and so \(\alpha=\varphi A\varphi^{-1}\). Likewise, another basis \(\{u_1,\dots,u_n\}\) for \(V\) corresponds to another isomorphism \(\psi : \R^n\to V\), and a matrix \(B\) represents \(\alpha\) in these coordinates iff \(\alpha=\psi B\psi^{-1}\). Then
+$$\begin{aligned}B=\psi^{-1}\alpha\psi&=\psi^{-1}\varphi A\varphi^{-1}\psi\\&=(\psi^{-1}\varphi)A(\psi^{-1}\varphi)^{-1}\\&=PAP^{-1},\end{aligned}$$
+where \(P\) is the matrix of the isomorphism \(\psi^{-1}\varphi : \R^n\to\R^n\) in the standard basis; \(P\in GL_n(\R)\), since its inverse is the matrix of \(\varphi^{-1}\psi\). Thus every matrix representing \(\alpha\) lies in the orbit \(GL_n(\R)\cdot A\).
+
+Conversely, if \(B=PAP^{-1}\) for some \(P\in GL_n(\R)\), set \(\psi=\varphi P^{-1} : \R^n\to V\). This gives a basis \(\{u_i=\psi(e_i)\}\) for \(V\), and \(\psi B\psi^{-1}=\varphi P^{-1}PAP^{-1}P\varphi^{-1}=\varphi A\varphi^{-1}=\alpha\), so \(B\) represents \(\alpha\) in this basis.
+
+# Proposition 9.6 (Möbius Transformations From Matrices)
+Identify
+$$\C^\times=\left\{\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\in GL_2(\C) : \lambda\in\C^\times\right\}.$$
+Then \(\C^\times\lhd GL_2(\C)\), and
+$$GL_2(\C)/\C^\times\cong\mathcal M.$$
+---
+We construct a surjective homomorphism from \(GL_2(\C)\) onto \(\mathcal M\) with kernel \(\C^\times\); both statements then follow from the isomorphism theorem 7.7. Consider
+$$\Phi : GL_2(\C)\to\mathcal M,\qquad\begin{pmatrix}a&b\\c&d\end{pmatrix}\mapsto\Big(z\mapsto\frac{az+b}{cz+d}\Big).$$
+By our previous computation of composition in \(\mathcal M\), \(\Phi\) is a homomorphism. It is surjective, since for any Möbius transformation \(f(z)=\frac{az+b}{cz+d}\) with \(ad-bc\neq0\), the matrix \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) lies in \(GL_2(\C)\).
+
+By the three-point lemma 5.6, \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\ker\Phi\) iff its image fixes \(0\), \(1\) and \(\infty\), i.e. iff
+$$b=0,\qquad c=0,\qquad a=d.$$
+Thus \(\ker\Phi=\left\{\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix} : \lambda\in\C^\times\right\}\), which we have identified with \(\C^\times\). Therefore, by the isomorphism theorem 7.7, \(GL_2(\C)/\C^\times\cong\mathcal M\).
+
+# Definition 9.7 (Orthogonal Group)
+The \(n\)-dimensional orthogonal group is the subgroup of \(GL_n(\R)\) that preserves distance in \(\R^n\):
+$$O(n)=\{A\in GL_n(\R) : \|A\mathbf v\|=\|\mathbf v\|\ \forall\mathbf v\in\R^n\}.$$
+
+# Lemma 9.8 (Polarisation Identity)
+For any \(\mathbf u,\mathbf v\in\R^n\),
+$$2\,\mathbf u\cdot\mathbf v=\|\mathbf u\|^2+\|\mathbf v\|^2-\|\mathbf u-\mathbf v\|^2.$$
+---
+$$\begin{aligned}\|\mathbf u-\mathbf v\|^2&=(\mathbf u-\mathbf v)\cdot(\mathbf u-\mathbf v)\\&=\mathbf u\cdot\mathbf u-2\,\mathbf u\cdot\mathbf v+\mathbf v\cdot\mathbf v\\&=\|\mathbf u\|^2-2\,\mathbf u\cdot\mathbf v+\|\mathbf v\|^2.\end{aligned}$$
+
+# Lemma 9.9 (\(O(n)\) And the Dot Product)
+$$O(n)=\{A\in GL_n(\R) : (A\mathbf x)\cdot(A\mathbf y)=\mathbf x\cdot\mathbf y\ \forall\mathbf x,\mathbf y\in\R^n\}.$$
+---
+If \((A\mathbf x)\cdot(A\mathbf y)=\mathbf x\cdot\mathbf y\) for all \(\mathbf x,\mathbf y\), then for any \(\mathbf v\in\R^n\),
+$$\|A\mathbf v\|^2=(A\mathbf v)\cdot(A\mathbf v)=\mathbf v\cdot\mathbf v=\|\mathbf v\|^2,$$
+so \(\|A\mathbf v\|=\|\mathbf v\|\), and \(A\in O(n)\).
+
+Conversely, if \(A\in O(n)\), then for all \(\mathbf x,\mathbf y\in\R^n\), by Lemma 9.8,
+$$\begin{aligned}2(A\mathbf x)\cdot(A\mathbf y)&=\|A\mathbf x\|^2+\|A\mathbf y\|^2-\|A\mathbf x-A\mathbf y\|^2\\&=\|A\mathbf x\|^2+\|A\mathbf y\|^2-\|A(\mathbf x-\mathbf y)\|^2\\&=\|\mathbf x\|^2+\|\mathbf y\|^2-\|\mathbf x-\mathbf y\|^2\\&=2\,\mathbf x\cdot\mathbf y.\end{aligned}$$
+Hence \((A\mathbf x)\cdot(A\mathbf y)=\mathbf x\cdot\mathbf y\) for all \(\mathbf x,\mathbf y\in\R^n\).
+
+# Lemma 9.10 (Matrices In \(O(n)\))
+Let \(A\in M_n(\R)\). The following are equivalent:
+1. \(A\in O(n)\).
+2. The columns of \(A\) form an orthonormal basis of \(\R^n\).
+3. \(A^TA=I_n\).
+---
+Let \(\{\mathbf e_1,\dots,\mathbf e_n\}\) be the standard basis of \(\R^n\).
+
+\([(1)\Rightarrow(2)]\) The \(i\)th column of \(A\) is \(A\mathbf e_i\). By Lemma 9.9,
+$$(A\mathbf e_i)\cdot(A\mathbf e_j)=\mathbf e_i\cdot\mathbf e_j=\delta_{ij},$$
+so the columns of \(A\) form an orthonormal basis.
+
+\([(2)\Rightarrow(3)]\) As above, (2) means that \(A\mathbf e_i\cdot A\mathbf e_j=\delta_{ij}\). Since \(\mathbf u\cdot\mathbf v=\mathbf u^T\mathbf v\), this says
+$$(A\mathbf e_i)^T(A\mathbf e_j)=\mathbf e_i^TA^TA\mathbf e_j=\delta_{ij}.$$
+But \(\mathbf e_i^TM\mathbf e_j\) is the \((i,j)\)th entry of \(M\), so the \((i,j)\)th entry of \(A^TA\) is \(\delta_{ij}\) for all \(i,j\). Therefore \(A^TA=I_n\).
+
+\([(3)\Rightarrow(1)]\) For \(\mathbf u,\mathbf v\in\R^n\),
+$$(A\mathbf u)\cdot(A\mathbf v)=(A\mathbf u)^T(A\mathbf v)=\mathbf u^TA^TA\mathbf v=\mathbf u^TI_n\mathbf v=\mathbf u\cdot\mathbf v.$$
+In particular \(A\) is invertible (with inverse \(A^T\)), so \(A\in O(n)\) by Lemma 9.9.
+
+# Definition 9.11 (Special Orthogonal Group)
+The special orthogonal group is the subgroup
+$$SO(n)\coloneqq O(n)\cap SL_n(\R)=\{A\in O(n) : \det A=1\}.$$
+
+# Definition 9.12 (Reflection)
+Any \(\mathbf v\in\R^n\setminus\{\mathbf 0\}\) defines an orthogonal hyperplane
+$$\mathbf v^\perp=P_{\mathbf v}=\{\mathbf x\in\R^n : \mathbf x\cdot\mathbf v=0\}.$$
+The reflection in \(P_{\mathbf v}\) is defined to be
+$$S_{\mathbf v}(\mathbf x)=\mathbf x-\frac{2(\mathbf x\cdot\mathbf v)}{\|\mathbf v\|^2}\mathbf v.$$
+
+# Lemma 9.13 (Properties of a Reflection)
+1. \(S_{\mathbf v}^2=\mathrm{id}\).
+2. \(S_{\mathbf v}\in O(n)\).
+---
+Since \(S_{\mathbf v}=S_{\lambda\mathbf v}\) for \(\lambda\neq0\), we may assume \(\|\mathbf v\|=1\), so \(S_{\mathbf v}(\mathbf x)=\mathbf x-2(\mathbf x\cdot\mathbf v)\mathbf v\). This is linear in \(\mathbf x\), so we can think of \(S_{\mathbf v}\) as a matrix in \(M_n(\R)\). Now
+$$S_{\mathbf v}(\mathbf x)\cdot\mathbf v=(\mathbf x\cdot\mathbf v)-2(\mathbf x\cdot\mathbf v)(\mathbf v\cdot\mathbf v)=-(\mathbf x\cdot\mathbf v).$$
+So
+$$\begin{aligned}S_{\mathbf v}^2(\mathbf x)&=S_{\mathbf v}(\mathbf x)-2\big(S_{\mathbf v}(\mathbf x)\cdot\mathbf v\big)\mathbf v\\&=\mathbf x-2(\mathbf x\cdot\mathbf v)\mathbf v+2(\mathbf x\cdot\mathbf v)\mathbf v\\&=\mathbf x.\end{aligned}$$
+So \(S_{\mathbf v}^2=\mathrm{id}\). In particular \(S_{\mathbf v}\) is invertible with inverse \(S_{\mathbf v}\), so \(S_{\mathbf v}\in GL_n(\R)\). Finally, for any \(\mathbf x\in\R^n\),
+$$\begin{aligned}\|S_{\mathbf v}(\mathbf x)\|^2&=\big(\mathbf x-2(\mathbf x\cdot\mathbf v)\mathbf v\big)\cdot\big(\mathbf x-2(\mathbf x\cdot\mathbf v)\mathbf v\big)\\&=\mathbf x\cdot\mathbf x-4(\mathbf x\cdot\mathbf v)^2+4(\mathbf x\cdot\mathbf v)^2(\mathbf v\cdot\mathbf v)\\&=\|\mathbf x\|^2.\end{aligned}$$
+Hence \(S_{\mathbf v}\in O(n)\).
+
+# Theorem 9.14 (Reflections Generate \(O(n)\))
+Every \(A\in O(n)\) is a product of at most \(n\) reflections.
+---
+We induct on \(n\).
+
+*Base case.* For \(n=1\), \(O(1)=\{\pm1\}=\langle S_1\rangle\cong C_2\). The matrix \((-1)\) is the reflection in the origin, and \((1)\) is the empty product, so the result holds.
+
+*Inductive step.* Let \(\{\mathbf e_1,\dots,\mathbf e_n\}\) be the standard basis for \(\R^n\). If \(A\mathbf e_n\neq\mathbf e_n\), let \(\mathbf v=\mathbf e_n-A\mathbf e_n\). Since \(\|A\mathbf e_n\|=\|\mathbf e_n\|\), we get \(S_{\mathbf v}(A\mathbf e_n)=\mathbf e_n\). [If \(A\mathbf e_n=\mathbf e_n\), skip this step and apply the argument below to \(A\) itself, giving at most \(n-1\) reflections.]
+
+Since \(S_{\mathbf v}A\) is orthogonal, it preserves dot products by Lemma 9.9, so it sends vectors orthogonal to \(\mathbf e_n\) to vectors orthogonal to \(\mathbf e_n\). So \(S_{\mathbf v}A\) preserves \(P_{\mathbf e_n}=\R^{n-1}\times\{0\}\), and restricts to an element of \(O(n-1)\) there. By induction, there are \(\mathbf v_1,\dots,\mathbf v_{n-1}\in\R^{n-1}\) such that
+$$S_{\mathbf v}A=S_{\mathbf v_1}\cdots S_{\mathbf v_{n-1}}\quad\text{on }\R^{n-1}$$
+(with some factors possibly omitted). Both sides also fix \(\mathbf e_n\), so they agree on all of \(\R^n\). Therefore
+$$A=S_{\mathbf v}S_{\mathbf v_1}\cdots S_{\mathbf v_{n-1}}.$$
+
+# Lemma 9.15 (Elements Of \(O(2)\))
+Let \(A\in O(2)\).
+1. If \(A\notin SO(2)\), then \(A\) is a reflection.
+2. If \(A\in SO(2)\), then \(A\) is a rotation about \(O\).
+---
+Recall that \(\det S_{\mathbf v}=-1\), so \(\det(S_{\mathbf v_1}\cdots S_{\mathbf v_k})=(-1)^k\). By Theorem 9.14, we may write \(A\) as such a product with \(k\le2\).
+1. If \(A\notin SO(2)\), then \(k\) is odd, so \(k=1\), and \(A=S_{\mathbf v_1}\) is a reflection.
+2. If \(A\in SO(2)\), then \(k\) is even, so unless \(A=I\), we can write \(A=S_{\mathbf u}S_{\mathbf v}\) with \(\mathbf u,\mathbf v\in\R^2\) not parallel. [Here a rotation is an orthogonal transformation that fixes only the origin.] We claim \(A\) fixes only the origin. Indeed, for \(\mathbf x\neq\mathbf 0\), suppose
+$$S_{\mathbf u}S_{\mathbf v}(\mathbf x)=\mathbf x\iff S_{\mathbf v}\mathbf x=S_{\mathbf u}\mathbf x.$$
+If \(\mathbf x-S_{\mathbf v}\mathbf x\neq\mathbf 0\), then \(\mathbf v\) and \(\mathbf u\) are both parallel to \(\mathbf x-S_{\mathbf v}\mathbf x=\mathbf x-S_{\mathbf u}\mathbf x\), so \(\mathbf u\) is parallel to \(\mathbf v\). Contradiction. Otherwise \(\mathbf x\) is fixed by \(S_{\mathbf v}\) and hence by \(S_{\mathbf u}\), so the lines \(P_{\mathbf v}\) and \(P_{\mathbf u}\) in \(\R^2\) both contain \(\mathbf x\neq\mathbf 0\) and coincide, and again \(\mathbf u\) is parallel to \(\mathbf v\). Contradiction. Hence \(A\) fixes only the origin, and is a rotation about \(O\).
+
+# Lemma 9.16 (Elements Of \(SO(3)\))
+If \(A\in SO(3)\), then \(A\) is a rotation.
+---
+By Theorem 9.14, \(A\) is a product of at most 3 reflections. Since \(\det A=1\), the number is even, so either \(A=I\) or \(A=S_{\mathbf u}S_{\mathbf v}\) for some \(\mathbf u,\mathbf v\in\R^3\) not parallel. [We define a rotation of \(\R^3\) to be an orthogonal transformation that fixes exactly a line pointwise.] Since \(n=3\),
+$$P_{\mathbf u}\cap P_{\mathbf v}=l$$
+is a line through the origin. Since \(S_{\mathbf u}\) fixes \(P_{\mathbf u}\) pointwise and \(S_{\mathbf v}\) fixes \(P_{\mathbf v}\) pointwise, both fix \(l\) pointwise, and so does their composition \(A\).
+
+Also, \(S_{\mathbf u}S_{\mathbf v}\mathbf x=\mathbf x\Rightarrow S_{\mathbf u}\mathbf x=S_{\mathbf v}\mathbf x\), so, as in Lemma 9.15, either
+1. \(\mathbf x\in P_{\mathbf u}\cap P_{\mathbf v}=l\), or
+2. \(\mathbf u\) is parallel to \(\mathbf v\). Contradiction.
+
+Thus \(A\) fixes exactly the line \(l\) pointwise, and is therefore a rotation.
+
+# Definition 10.1
+A convex polyhedron \(X\subseteq\R^3\) is a Platonic solid if
+- every face of \(X\) is a regular \(n\)-gon for some \(n\),
+- \(G=\operatorname{Isom}(X)\) acts transitively on the faces, and
+- if \(x\in X\) is the midpoint of a face, then \(\operatorname{Stab}_G(x)\cong D_{2n}\).
+
+# Proposition 10.2
+There are, up to similarity, exactly five Platonic solids:
+- the tetrahedron, with 4 triangular faces and 4 vertices,
+- the cube, with 6 square faces and 8 vertices,
+- the octahedron, with 8 triangular faces and 6 vertices,
+- the dodecahedron, with 12 pentagonal faces and 20 vertices,
+- the icosahedron, with 20 triangular faces and 12 vertices.
+
+# Lemma 10.7 (Uniqueness Of \(A_n\))
+If \(H\le S_n\) and \([S_n:H]=2\), then \(H=A_n\).
+---
+Since \([S_n:H]=2\), \(H\lhd S_n\) and \(S_n/H\cong C_2\). So we have a surjective homomorphism
+$$\theta : S_n\to C_2=\{\pm1\}\quad\text{with}\quad\ker\theta=H.$$
+Since transpositions generate \(S_n\) and \(\theta\) is surjective, there is a transposition \(\tau_0\) with \(\theta(\tau_0)=-1\). All transpositions are conjugate (they have the same cycle type), so any transposition is \(\tau=\sigma\tau_0\sigma^{-1}\) for some \(\sigma\in S_n\). Thus, since \(C_2\) is abelian,
+$$\theta(\tau)=\theta(\sigma)\theta(\tau_0)\theta(\sigma)^{-1}=-1.$$
+Therefore \(\theta=\operatorname{sign}\), so \(H=\ker\theta=\ker\operatorname{sign}=A_n\).

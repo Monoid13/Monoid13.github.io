@@ -331,6 +331,82 @@ ol.numbered p { margin: 4px 0; }
   .wip-logo { width: 150px; height: 150px; }
 }
 
+/* Theorems spreadsheet (IA page): toolbar, formula bar, grid with sticky headers, sheet tabs */
+.xl { --xl-line: color-mix(in srgb, var(--text) 16%, transparent); --xl-head: color-mix(in srgb, var(--accent) 20%, var(--card));
+  position: relative; border: 1px solid var(--xl-line); border-radius: 10px; background: var(--card); overflow: hidden; font-size: 14.5px; line-height: 1.55;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .6); margin: 6px 0 10px; }
+.xl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--xl-line); background: var(--soft); }
+.xl-search { flex: 1 1 220px; min-width: 0; font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: var(--card);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.xl-kind { font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.xl-search:focus, .xl-kind:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.xl-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: auto; }
+.xl-btn { font: 400 13.5px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.xl-btn:hover:not(:disabled) { border-color: var(--accent); }
+.xl-btn:disabled { opacity: .5; cursor: default; }
+.xl-fbar { display: flex; align-items: center; min-height: 34px; border-bottom: 1px solid var(--xl-line); font-size: 13.5px; }
+.xl-ref { flex: none; width: 64px; align-self: stretch; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--xl-line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.xl-fx { flex: none; padding: 0 10px; font: italic 500 15px Georgia, serif; color: var(--accent); border-right: 1px solid var(--xl-line); align-self: stretch; display: flex; align-items: center; }
+.xl-sel { padding: 5px 12px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xl-grid { position: relative; overflow: auto; max-height: min(78vh, 900px); overscroll-behavior: contain; }
+.xl-grid:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.xl-table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.xl-c0 { width: 46px; } .xl-c1 { width: 17%; } .xl-c2 { width: 41%; }
+.xl-table th, .xl-table td { border-right: 1px solid var(--xl-line); border-bottom: 1px solid var(--xl-line); vertical-align: top; text-align: left; overflow-wrap: break-word; }
+.xl-table td { padding: 8px 10px; }
+.xl-letters th { position: sticky; top: 0; z-index: 3; height: 24px; padding: 0; text-align: center; vertical-align: middle; font-weight: 400; font-size: 12.5px; color: var(--muted); background: var(--soft); }
+.xl-head th { position: sticky; top: 24px; z-index: 3; padding: 7px 10px; font-weight: 500; color: var(--link); background: var(--xl-head);
+  border-bottom: 2px solid var(--accent); }
+.xl-table .xl-rn { position: sticky; left: 0; z-index: 1; width: 46px; padding: 8px 4px; text-align: center; font-weight: 400; font-size: 12.5px; color: var(--muted); background: var(--soft); font-variant-numeric: tabular-nums; }
+.xl-letters .xl-corner, .xl-head .xl-rn { left: 0; z-index: 4; }
+.xl-letters .xl-corner { background: var(--soft); }
+.xl-head .xl-rn { color: var(--muted); background: var(--soft); vertical-align: middle; }
+.xl-table tbody tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.xl-table tbody tr.sel td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.xl-table tbody tr.sel .xl-rn { color: var(--card); background: var(--accent); }
+.xl-table tr[hidden] { display: none; }
+.xl-k { display: block; font-weight: 500; color: var(--text); }
+.xl-k-definition, .xl-k-axiom { color: var(--water); }
+.xl-k-theorem { color: var(--accent); }
+.xl-nm { display: block; color: var(--muted); font-size: 13.5px; }
+.xl-sel .xl-k, .xl-sel .xl-nm { display: inline; }
+.xl-sel .xl-nm::before { content: " · "; }
+.xl-b p, .xl-proof p { margin: 0 0 8px; }
+.xl-b > :last-child, .xl-proof > :last-child { margin-bottom: 0; }
+.xl-b ul, .xl-b ol, .xl-proof ul, .xl-proof ol { margin: 4px 0 8px; padding-left: 22px; }
+.xl-b li, .xl-proof li { margin: 2px 0; }
+.xl-table strong { color: var(--link); }
+.xl .mx { overflow-x: auto; overflow-y: hidden; max-width: 100%; scrollbar-width: thin; }
+.xl .mx .katex { font-size: 1em; }
+.xl .katex-display { margin: 6px 0; }
+.xl .katex { font-size: 1.05em; }
+.xl-pf { font: 400 13px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+.xl-pf:hover, .xl-pf[aria-expanded="true"] { border-style: solid; border-color: var(--accent); }
+.xl-proof { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--accent); }
+.xl-none { color: var(--muted); }
+.xl-empty { color: var(--muted); padding: 14px 10px; }
+.xl-tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 8px; border-top: 1px solid var(--xl-line); background: var(--soft); scrollbar-width: thin; }
+.xl-tab { flex: none; font: 400 13.5px Roboto, Arial, sans-serif; color: var(--muted); background: transparent; border: 1px solid transparent; border-top: 0;
+  border-radius: 0 0 6px 6px; padding: 7px 14px 8px; cursor: pointer; white-space: nowrap; }
+.xl-tab:hover { color: var(--text); }
+.xl-tab.on { color: var(--link); background: var(--card); border-color: var(--xl-line); box-shadow: inset 0 2px 0 var(--accent); font-weight: 500; }
+.xl-tn { font-size: 12px; color: var(--muted); margin-left: 3px; font-variant-numeric: tabular-nums; }
+.xl.full { position: fixed; inset: 10px; z-index: 100; margin: 0; display: flex; flex-direction: column; }
+.xl.full .xl-grid { flex: 1; max-height: none; }
+.xl.full .xl-table { min-width: 900px; }
+html.xl-lock, html.xl-lock body { overflow: hidden; }
+html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }   /* else the panel, not the window, holds the full-screen sheet */
+@media (max-width: 640px) {
+  .xl { font-size: 14px; margin-left: -6px; margin-right: -6px; }
+  .xl-table { min-width: 640px; }
+  .xl-c0, .xl-table .xl-rn { width: 34px; }
+  .xl-c1 { width: 120px; } .xl-c2 { width: 260px; }
+  .xl-table td { padding: 7px 8px; }
+  .xl-grid { max-height: 72vh; }
+  .xl.full { inset: 0; border-radius: 0; }
+}
+
 /* Publications */
 .pub { margin-bottom: 18px; }
 

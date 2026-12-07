@@ -8,6 +8,7 @@ Personal website for Joe Wu, served by GitHub Pages from `main`.
 - Background: `assets/bg-dark.svg` and `assets/bg-light.svg` (golden sky, Chinese skyline, gold water with reflections), fixed behind the page. Content sits on a panel (`main.wrap`) with a thin white (dark) or black (light) outline. The site name appears only on the home page.
 - CV: `cv/cv.html` is the source of `assets/Joe_Wu_CV.pdf`. Print it to A4 with Chromium (`page.pdf`, `preferCSSPageSize`) and keep it to one page; then bump the `?v=` on `cvUrl` in `content.js`.
 - `notes/*.html`: Tripos notes, listed under `tripos.notes` in `content.js` with `course`, `title` and `file`. Add `"part": "definitions"` to show a note under the Definitions list instead of Part IA.
+- Theorems spreadsheet (IA page, `theorems` in `content.js`, `RENDER.theorems` and `sheet()` in `site.js`): rows come from `notes/ia-theorems.json`, built by `python3 tools/build_theorems.py` from `notes/ia-theorems/{vm,de,ns,gr}.txt`. Each item there is `# Theorem 1.1 (Name)`, the statement, then `---` and the proof; `- ` and `1. ` lists, `**bold**`, `\( \)` inline and one-line `$$ $$` maths. After rebuilding, bump the `?v=` on `file` in `content.js`.
 - Definitions lists (e.g. `notes/groups-definitions.html`) are `<div class="defs">` of `<details class="def"><summary>Name</summary><div class="def-body"><p>…</p></div></details>`, registered with `"inline": true` and a `"countLabel"` such as `"19 definitions"`.
 
 ## Every change

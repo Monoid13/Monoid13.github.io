@@ -14,7 +14,7 @@
     sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
   };
-  var DEFAULT_ORDER = ["about", "news", "tripos", "experience", "projects", "custom", "education", "publications", "skills", "puzzles", "flashcards", "contact"];
+  var DEFAULT_ORDER = ["about", "news", "tripos", "theorems", "experience", "projects", "custom", "education", "publications", "skills", "puzzles", "flashcards", "contact"];
   var THEME_KEY = "site-theme";
   var root = document.documentElement;
   var app = document.getElementById("app");
@@ -174,6 +174,23 @@
             '</summary><div class="course-body">' + body + "</div></details>";
         }).join("") + "</div>";
       }).join("");
+    },
+    theorems: function (sec) {                              // a spreadsheet of results, loaded from a JSON file
+      var f = safeUrl(sec.file);
+      if (!f) return "";
+      return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+        '<div class="xl" data-xl data-src="' + esc(f) + '">' +
+        '<div class="xl-tools"><input class="xl-search" type="search" placeholder="Search this sheet" aria-label="Search this sheet">' +
+        '<select class="xl-kind" aria-label="Show"><option value="">All rows</option></select>' +
+        '<span class="xl-count" aria-live="polite"></span>' +
+        '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
+        '<button type="button" class="xl-btn xl-full" aria-pressed="false">Full screen</button></div>' +
+        '<div class="xl-fbar"><span class="xl-ref">A1</span><span class="xl-fx">fx</span><span class="xl-sel"></span></div>' +
+        '<div class="xl-grid" tabindex="0"><table class="xl-table"><colgroup><col class="xl-c0"><col class="xl-c1"><col class="xl-c2"><col class="xl-c3"></colgroup>' +
+        '<thead><tr class="xl-letters"><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr>' +
+        '<tr class="xl-head"><th class="xl-rn">1</th><th>Theorem / Definition</th><th>Statement</th><th>Proof</th></tr></thead>' +
+        '<tbody><tr><td class="xl-rn"></td><td colspan="3" class="xl-empty">Loading…</td></tr></tbody></table></div>' +
+        '<div class="xl-tabs" role="tablist" aria-label="Sheets"></div></div>';
     },
     experience: function (sec) { return entries(sec.items, "role", "organization"); },
     education: function (sec) { return entries(sec.items, "degree", "institution"); },
@@ -435,6 +452,140 @@
     });
   }
 
+  /* ---------- theorems spreadsheet: one tab per course, proofs open in column C ---------- */
+  function sheet(box) {
+    var grid = box.querySelector(".xl-grid"), table = box.querySelector(".xl-table"), tabs = box.querySelector(".xl-tabs");
+    var search = box.querySelector(".xl-search"), kindSel = box.querySelector(".xl-kind"), count = box.querySelector(".xl-count");
+    var ref = box.querySelector(".xl-ref"), selView = box.querySelector(".xl-sel"), fullBtn = box.querySelector(".xl-full");
+    var allBtn = box.querySelector(".xl-open-all");
+    var data = null, cur = 0, bodies = [], texts = [];
+    function plain(h) { return unesc(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
+    function label(r) {
+      return '<span class="xl-k xl-k-' + esc(r.kind.toLowerCase()) + '">' + esc(r.kind + " " + r.num) + "</span>" +
+        (r.name ? '<span class="xl-nm">' + esc(r.name) + "</span>" : "");
+    }
+    function build(i) {
+      if (bodies[i]) return bodies[i];
+      var tb = document.createElement("tbody");
+      tb.innerHTML = data.sheets[i].rows.map(function (r, k) {
+        return '<tr data-k="' + k + '"><th class="xl-rn" scope="row">' + (k + 2) + "</th>" +
+          '<td class="xl-a">' + label(r) + "</td>" +
+          '<td class="xl-b">' + r.s + "</td>" +
+          '<td class="xl-c">' + (r.p ? '<button type="button" class="xl-pf" aria-expanded="false">Show proof</button><div class="xl-proof" hidden></div>'
+            : '<span class="xl-none">—</span>') + "</td></tr>";
+      }).join("") + '<tr class="xl-nomatch" hidden><th class="xl-rn"></th><td colspan="3" class="xl-empty">No rows match.</td></tr>';
+      texts[i] = data.sheets[i].rows.map(function (r) { return plain(r.kind + " " + r.num + " " + r.name + " " + r.s + " " + r.p); });
+      bodies[i] = tb;
+      typeset(tb).catch(function () {});
+      return tb;
+    }
+    function q() { return search.value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+    function hits(i) {
+      var words = q(), kind = kindSel.value, rows = data.sheets[i].rows;
+      return rows.map(function (r, k) {
+        if (kind && r.kind !== kind) return false;
+        if (!texts[i]) texts[i] = rows.map(function (r) { return plain(r.kind + " " + r.num + " " + r.name + " " + r.s + " " + r.p); });
+        return words.every(function (w) { return texts[i][k].indexOf(w) > -1; });
+      });
+    }
+    function filter() {
+      var tb = bodies[cur], h = hits(cur), n = 0;
+      Array.prototype.forEach.call(tb.querySelectorAll("tr[data-k]"), function (tr) {
+        var ok = h[Number(tr.getAttribute("data-k"))];
+        tr.hidden = !ok; if (ok) n++;
+      });
+      tb.querySelector(".xl-nomatch").hidden = n > 0;
+      var total = data.sheets[cur].rows.length;
+      count.textContent = n === total ? total + " rows" : n + " of " + total + " rows";
+      var filtering = q().length || kindSel.value;
+      Array.prototype.forEach.call(tabs.children, function (t, i) {
+        var m = filtering ? hits(i).filter(Boolean).length : data.sheets[i].rows.length;
+        t.querySelector(".xl-tn").textContent = m;
+      });
+    }
+    function show(i) {
+      cur = i;
+      var old = table.querySelector("tbody"), tb = build(i);
+      if (old !== tb) table.replaceChild(tb, old);
+      Array.prototype.forEach.call(tabs.children, function (t, j) { t.classList.toggle("on", j === i); t.setAttribute("aria-selected", String(j === i)); });
+      grid.scrollTop = 0; grid.scrollLeft = 0;
+      select(null);
+      filter();
+      syncAll();
+    }
+    function select(tr) {
+      Array.prototype.forEach.call(table.querySelectorAll("tr.sel"), function (x) { x.classList.remove("sel"); });
+      if (!tr) { ref.textContent = "A1"; selView.textContent = "Theorem / Definition"; return; }
+      tr.classList.add("sel");
+      var r = data.sheets[cur].rows[Number(tr.getAttribute("data-k"))];
+      ref.textContent = "A" + (Number(tr.getAttribute("data-k")) + 2);
+      selView.innerHTML = label(r);
+      typeset(selView).catch(function () {});
+    }
+    function proof(tr, open) {
+      var btn = tr.querySelector(".xl-pf");
+      if (!btn) return;
+      var div = btn.nextElementSibling;
+      if (open && !div.getAttribute("data-done")) {
+        div.setAttribute("data-done", "1");
+        div.innerHTML = data.sheets[cur].rows[Number(tr.getAttribute("data-k"))].p;
+        typeset(div).catch(function () {});
+      }
+      div.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Hide proof" : "Show proof";
+      tr.classList.toggle("open", open);
+    }
+    function syncAll() {
+      var btns = bodies[cur].querySelectorAll(".xl-pf"), openN = bodies[cur].querySelectorAll('.xl-pf[aria-expanded="true"]').length;
+      allBtn.textContent = btns.length && openN === btns.length ? "Close all proofs" : "Open all proofs";
+      allBtn.disabled = !btns.length;
+    }
+    function full(on) {
+      box.classList.toggle("full", on);
+      document.documentElement.classList.toggle("xl-lock", on);
+      fullBtn.setAttribute("aria-pressed", String(on));
+      fullBtn.textContent = on ? "Exit full screen" : "Full screen";
+    }
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      var tab = t.closest(".xl-tab");
+      if (tab) return show(Number(tab.getAttribute("data-i")));
+      if (!data) return;
+      var pf = t.closest(".xl-pf");
+      if (pf) { var tr = pf.closest("tr"); proof(tr, pf.getAttribute("aria-expanded") !== "true"); select(tr); return syncAll(); }
+      if (t === allBtn) {
+        var open = allBtn.textContent.indexOf("Open") === 0;
+        Array.prototype.forEach.call(bodies[cur].querySelectorAll("tr[data-k]"), function (tr) { if (!tr.hidden || !open) proof(tr, open); });
+        return syncAll();
+      }
+      if (t === fullBtn) return full(!box.classList.contains("full"));
+      var row = t.closest("tbody tr[data-k]");
+      if (row && !t.closest("a")) select(row);
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box.classList.contains("full")) full(false);
+    });
+    search.addEventListener("input", function () { if (data) filter(); });
+    kindSel.addEventListener("change", function () { if (data) filter(); });
+    fetch(box.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      data = d;
+      var kinds = [];
+      d.sheets.forEach(function (s) { s.rows.forEach(function (r) { if (kinds.indexOf(r.kind) < 0) kinds.push(r.kind); }); });
+      var order = ["Definition", "Axiom", "Theorem", "Proposition", "Lemma", "Corollary"];
+      kinds.sort(function (x, y) { return (order.indexOf(x) + 99) % 99 - (order.indexOf(y) + 99) % 99; });
+      kindSel.innerHTML = '<option value="">All rows</option>' + kinds.map(function (k) {
+        return '<option value="' + esc(k) + '">' + esc(k === "Theorem" ? "Theorems" : k + "s") + "</option>";
+      }).join("");
+      tabs.innerHTML = d.sheets.map(function (s, i) {
+        return '<button type="button" role="tab" class="xl-tab" data-i="' + i + '">' + esc(s.name) + ' <span class="xl-tn">' + s.rows.length + "</span></button>";
+      }).join("");
+      show(0);
+    }).catch(function () {
+      table.querySelector(".xl-empty").innerHTML = 'Could not load the sheet. <a href="' + esc(box.getAttribute("data-src")) + '">Open the data directly</a>.';
+    });
+  }
+
   /* ---------- flashcards: one card at a time, click to flip ---------- */
   function flashcards(box) {
     var all = Array.prototype.slice.call(box.querySelectorAll(".fc-card"));
@@ -548,6 +699,8 @@
       });
     });
     Array.prototype.forEach.call(app.querySelectorAll("[data-fc]"), flashcards);
+    document.documentElement.classList.remove("xl-lock");
+    Array.prototype.forEach.call(app.querySelectorAll("[data-xl]"), sheet);
     Array.prototype.forEach.call(app.querySelectorAll(".reveal-btn"), function (b) {
       b.addEventListener("click", function () {
         var ans = b.nextElementSibling, open = ans.hidden;
