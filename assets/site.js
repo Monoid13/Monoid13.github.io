@@ -114,6 +114,17 @@
   }
   var WIP_LOGO = '<svg class="wip-logo" viewBox="0 0 200 200" role="img" aria-label="Work in progress">  <defs>    <pattern id="wip-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">      <rect width="6" height="12" fill="var(--accent)"/>    </pattern>    <path id="wip-top" d="M34,100 A66,66 0 0 1 166,100"/>    <path id="wip-bottom" d="M18,100 A82,82 0 0 0 182,100"/>  </defs>  <circle cx="100" cy="100" r="95" fill="var(--soft)" stroke="var(--accent)" stroke-width="3"/>  <circle cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".8"/>  <text class="wip-arc"><textPath href="#wip-top" startOffset="50%" text-anchor="middle">WORK IN PROGRESS</textPath></text>  <text class="wip-arc wip-small"><textPath href="#wip-bottom" startOffset="50%" text-anchor="middle">CHECK BACK SOON</textPath></text>  <circle cx="24" cy="100" r="3" fill="var(--accent)"/><circle cx="176" cy="100" r="3" fill="var(--accent)"/>  <text class="wip-q" x="100" y="122" text-anchor="middle">?</text>  <rect x="64" y="130" width="72" height="14" rx="3" fill="url(#wip-stripes)" stroke="var(--accent)" stroke-width="1.5"/></svg>';
 
+  /* 屯 (Zhun), hexagram 3, drawn top line first; lines 1 and 5 from the bottom are solid and red */
+  var ZHUN = (function () {
+    var lines = [0, 1, 0, 0, 0, 1], h = "";
+    lines.forEach(function (solid, i) {
+      var y = i * 48;
+      h += solid ? '<rect class="hx-red" x="0" y="' + y + '" width="272" height="30" rx="4"/>'
+        : '<rect x="0" y="' + y + '" width="121" height="30" rx="4"/><rect x="151" y="' + y + '" width="121" height="30" rx="4"/>';
+    });
+    return '<svg class="hexagram" viewBox="0 0 272 270" role="img" aria-label="屯 (Zhun), hexagram 3">' + h + "</svg>";
+  })();
+
   var RENDER = {
     highlights: function (sec) {
       var l = items(sec.items).filter(function (h) { return h.value || h.label; });
@@ -665,6 +676,7 @@
         }).join("") +
         '<button class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">' + themeIcon() + "</button></nav>" +
       "</div></header>" +
+      (page.title === "IA" ? '<div class="hx hx-l" aria-hidden="true">' + ZHUN + '</div><div class="hx hx-r" aria-hidden="true">' + ZHUN + "</div>" : "") +
       '<main class="wrap">' +
         (isHome ? home(page, site)
                 : '<h1 class="page-title">' + esc(page.title) + "</h1>" + (page.intro ? '<p class="desc">' + inline(page.intro) + "</p>" : "") + sectionsFor(page, site, false)) +
