@@ -1,0 +1,640 @@
+# Theorem 1.1 (Fundamental Theorem of Algebra)
+A polynomial of degree \(n\) with coefficients in \(\C\) can be written as a product of \(n\) linear factors:
+$$\begin{aligned} p(z) &= c_nz^n+\dots+c_0 && \text{where } c_i\in\C,\ c_n\neq0\\ &= c_n(z-\alpha_1)(z-\alpha_2)\cdots(z-\alpha_n) && \text{where } \alpha_i\in\C.\end{aligned}$$
+Hence \(p(z)=0\) has at least one root in \(\C\), and \(n\) roots \(\alpha_i\) counted with multiplicity.
+
+# Theorem 1.2 (De Moivre's Theorem)
+For any \(\theta\in\R\), \(n\in\Z\), we have
+$$(\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta).$$
+---
+To prove this, we first need a lemma.
+
+**Lemma 1.3.** Let \(z_1=r_1(\cos\theta_1+i\sin\theta_1)\) and \(z_2=r_2(\cos\theta_2+i\sin\theta_2)\). Then
+$$z_1z_2=r_1r_2\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big).$$
+
+*Proof of the lemma.* Multiplying \(z_1\) and \(z_2\),
+$$z_1z_2=r_1r_2\big(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2+i(\cos\theta_1\sin\theta_2+\cos\theta_2\sin\theta_1)\big),$$
+and the compound angle formulae give the result.
+
+For \(n=0\), we have \(z^0=1\), which is true. For \(n\in\Z_{\ge0}\), we prove the theorem by induction.
+- *Base case.* The statement is true for \(n=0\).
+- *Inductive step.* Assume \((\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta)\). Then
+$$\begin{aligned}(\cos\theta+i\sin\theta)^{n+1}&=(\cos\theta+i\sin\theta)^n(\cos\theta+i\sin\theta)\\&=(\cos(n\theta)+i\sin(n\theta))(\cos\theta+i\sin\theta)\\&=\cos((n+1)\theta)+i\sin((n+1)\theta) && \text{by the lemma.}\end{aligned}$$
+
+For negative \(n\), write \(n=-m\) with \(m>0\). Then
+$$\begin{aligned}(\cos\theta+i\sin\theta)^n&=\big((\cos\theta+i\sin\theta)^m\big)^{-1}=(\cos(m\theta)+i\sin(m\theta))^{-1}\\&=\frac{\overline{\cos(m\theta)+i\sin(m\theta)}}{|\cos(m\theta)+i\sin(m\theta)|^2}=\cos(m\theta)-i\sin(m\theta)\\&=\cos(-m\theta)+i\sin(-m\theta)=\cos(n\theta)+i\sin(n\theta).\end{aligned}$$
+
+# Definition 1.8 (Multivalued Complex Logarithm)
+We write
+$$\operatorname{Log}(z)=\{\log z+2\pi n i : n\in\Z\}$$
+to represent the multivalued function.
+
+# Definition 2.1 (Vector Space Over Reals and Complex Numbers)
+A vector space \(V\) over \(\C\) or \(\R\) is a set of abstract vectors \(\{\mathbf v\}\) equipped with operations of
+- vector addition \(\oplus : V\times V\to V\), and
+- scalar multiplication \(\otimes : \R\times V\to V\) (or \(\C\times V\to V\)),
+
+that satisfy the following axioms.
+
+*Vector addition axioms*
+1. Commutativity: \(\mathbf u\oplus\mathbf v=\mathbf v\oplus\mathbf u\).
+2. Associativity: \((\mathbf u\oplus\mathbf v)\oplus\mathbf w=\mathbf u\oplus(\mathbf v\oplus\mathbf w)\).
+3. Additive identity: \(\exists\,\mathbf 0\in V\) such that \(\mathbf 0\oplus\mathbf v=\mathbf v\) for all \(\mathbf v\in V\).
+4. Additive inverse: \(\forall\mathbf v\in V,\ \exists(-\mathbf v)\in V\) such that \(\mathbf v\oplus(-\mathbf v)=\mathbf 0\).
+
+*Scalar multiplication axioms*
+1. \(\lambda\otimes(\mathbf u\oplus\mathbf v)=(\lambda\otimes\mathbf u)\oplus(\lambda\otimes\mathbf v)\).
+2. \((\lambda+\mu)\otimes\mathbf v=(\lambda\otimes\mathbf v)\oplus(\mu\otimes\mathbf v)\).
+3. \(\lambda\otimes(\mu\otimes\mathbf v)=(\lambda\mu)\otimes\mathbf v\).
+4. \(1\otimes\mathbf v=\mathbf v\).
+
+# Definition 2.15 (Spanning)
+For a vector space \(V\), we say a subset \(S=\{\mathbf u_1,\dots,\mathbf u_p\}\) is a spanning set for \(V\) if every \(\mathbf v\in V\) can be written as a linear combination of the vectors in \(S\).
+
+# Definition 2.16 (Linearly Independent)
+We say the set \(T=\{\mathbf v_1,\dots,\mathbf v_q\}\) is linearly independent if
+$$\sum_{i=1}^q\lambda_i\mathbf v_i=\mathbf 0\iff\lambda_i=0\ \text{ for } i=1,\dots,q.$$
+
+# Definition 2.17 (Basis)
+A set of vectors \(B=\{\mathbf u_1,\dots,\mathbf u_n\}\) in \(V\) is called a basis if it is spanning and linearly independent.
+
+# Definition 2.22 (Scalar Triple Product)
+Consider \(\mathbf a,\mathbf b,\mathbf c\in\R^3\). We call
+$$[\mathbf a,\mathbf b,\mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c)$$
+the scalar triple product of \(\mathbf a,\mathbf b,\mathbf c\).
+
+# Definition 2.24 (Vector Triple Product)
+Consider \(\mathbf a,\mathbf b,\mathbf c\in\R^3\). We call
+$$\mathbf a\times(\mathbf b\times\mathbf c)$$
+the vector triple product of \(\mathbf a,\mathbf b,\mathbf c\).
+
+# Proposition 2.25
+For \(\mathbf a,\mathbf b,\mathbf c\in\R^3\), we have
+$$\mathbf a\times(\mathbf b\times\mathbf c)=(\mathbf a\cdot\mathbf c)\mathbf b-(\mathbf a\cdot\mathbf b)\mathbf c.$$
+---
+Using index notation, the \(i\)th component of the left-hand side is
+$$\begin{aligned}(\mathbf a\times(\mathbf b\times\mathbf c))_i&=\varepsilon_{ijk}a_j(\mathbf b\times\mathbf c)_k=\varepsilon_{ijk}a_j\varepsilon_{kpq}b_pc_q\\&=(\varepsilon_{ijk}\varepsilon_{pqk})a_jb_pc_q\\&=(\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp})a_jb_pc_q && \text{contracting the deltas}\\&=a_jc_jb_i-a_jb_jc_i=(\mathbf a\cdot\mathbf c)b_i-(\mathbf a\cdot\mathbf b)c_i.\end{aligned}$$
+This is precisely the \(i\)th component of the right-hand side.
+
+# Proposition 2.26 (Parametric Form of a Line)
+Any point on a line through \(\mathbf a\) with direction \(\mathbf u\neq\mathbf 0\) has position vector \(\mathbf r\) given by
+$$\mathbf r=\mathbf a+\lambda\mathbf u\qquad(\lambda\in\R).$$
+This form is equivalent to
+$$\mathbf u\times(\mathbf r-\mathbf a)=\mathbf 0\iff\mathbf u\times\mathbf r=\mathbf b,$$
+where \(\mathbf b=\mathbf u\times\mathbf a\) is a constant vector.
+
+# Definition 2.30 (Kronecker Delta)
+The Kronecker delta \(\delta_{ij}\) is defined as
+$$\delta_{ij}=\begin{cases}1 & i=j\\ 0 & i\neq j.\end{cases}$$
+
+# Proposition 2.31 (Properties of Kronecker Delta)
+- It is symmetric: \(\delta_{ij}=\delta_{ji}\). Note that we can write \(\mathbf e_i\cdot\mathbf e_j=\delta_{ij}\).
+- For vectors \(\mathbf a,\mathbf b\), we can write \(\displaystyle\mathbf a\cdot\mathbf b=\sum_{i=1}^3a_ib_i=\sum_{i,j=1}^3\delta_{ij}a_ib_j\).
+
+# Definition 2.32 (Levi-Civita Epsilon)
+The Levi-Civita epsilon \(\varepsilon_{ijk}\) is defined as
+$$\varepsilon_{ijk}=\begin{cases}1 & (i,j,k) \text{ is an even permutation of } (1,2,3)\\ -1 & (i,j,k) \text{ is an odd permutation of } (1,2,3)\\ 0 & \text{if any two indices are equal.}\end{cases}$$
+That is,
+$$\varepsilon_{123}=\varepsilon_{231}=\varepsilon_{312}=1,\qquad\varepsilon_{321}=\varepsilon_{132}=\varepsilon_{213}=-1,$$
+and all other combinations are zero.
+
+# Proposition 2.33 (Properties of Levi-Civita Epsilon)
+- It is totally antisymmetric. We can write \(\displaystyle\mathbf e_i\times\mathbf e_j=\sum_{k=1}^3\varepsilon_{ijk}\mathbf e_k\).
+- For vectors \(\mathbf a,\mathbf b\), we can write \(\displaystyle\mathbf a\times\mathbf b=\sum_{i,j,k=1}^3\varepsilon_{ijk}a_ib_j\mathbf e_k\).
+
+# Definition 2.34 (Einstein Summation Convention)
+In index notation, an index that appears twice in an expression is normally summed. To simplify notation, we omit the summation sign for repeated indices and sum over them. This is called the Einstein summation convention. It follows these rules:
+- If an index appears only once in a term, it is a free index: it must appear in every term of the equation, and can take any value. [We are not summing over it.]
+- If an index appears twice in a term, it is a contracted index, and we sum over all its possible values. [We are summing over it.]
+- No index can appear more than twice in a term.
+
+# Proposition 2.36 (Important Identities Involving Delta and Epsilon)
+For indices \(i,j,k,p,q,r\) taking values \(1,2,3\), we have
+1. \(\varepsilon_{ijk}\varepsilon_{pqr}=\delta_{ip}\delta_{jq}\delta_{kr}-\delta_{jp}\delta_{iq}\delta_{kr}+\delta_{jp}\delta_{kq}\delta_{ir}-\delta_{kp}\delta_{jq}\delta_{ir}+\delta_{kp}\delta_{iq}\delta_{jr}-\delta_{ip}\delta_{kq}\delta_{jr}\),
+2. \(\varepsilon_{ijk}\varepsilon_{pqk}=\delta_{ip}\delta_{jq}-\delta_{iq}\delta_{jp}\),
+3. \(\varepsilon_{ijk}\varepsilon_{pjk}=2\delta_{ip}\),
+4. \(\varepsilon_{ijk}\varepsilon_{ijk}=6\).
+
+# Proposition 2.38
+For \(\mathbf a,\mathbf b,\mathbf c\in\R^3\),
+$$(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)=(\mathbf a\cdot\mathbf b)(\mathbf b\cdot\mathbf c)-(\mathbf a\cdot\mathbf c)|\mathbf b|^2.$$
+---
+By Proposition 2.36 (2),
+$$\begin{aligned}(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)&=\varepsilon_{ijk}a_jb_k\,\varepsilon_{ipq}b_pc_q=(\delta_{jp}\delta_{kq}-\delta_{jq}\delta_{kp})a_jb_kb_pc_q\\&=a_jb_jb_kc_k-a_jc_jb_kb_k=(\mathbf a\cdot\mathbf b)(\mathbf b\cdot\mathbf c)-(\mathbf a\cdot\mathbf c)|\mathbf b|^2.\end{aligned}$$
+
+# Proposition 2.44 (Properties of the Inner Product In \(\C^n\))
+1. Hermitianity: \(\langle\mathbf z,\mathbf w\rangle=\overline{\langle\mathbf w,\mathbf z\rangle}\).
+2. Linearity and anti-linearity: for all \(\mathbf z,\mathbf z',\mathbf w,\mathbf w'\in\C^n\) and \(\mu,\mu',\lambda,\lambda'\in\C\),
+  - \(\langle\mathbf z,\lambda\mathbf w+\lambda'\mathbf w'\rangle=\lambda\langle\mathbf z,\mathbf w\rangle+\lambda'\langle\mathbf z,\mathbf w'\rangle\),
+  - \(\langle\mu\mathbf z+\mu'\mathbf z',\mathbf w\rangle=\bar\mu\langle\mathbf z,\mathbf w\rangle+\bar\mu'\langle\mathbf z',\mathbf w\rangle\).
+3. Positive definiteness: \(\langle\mathbf z,\mathbf z\rangle=\sum_j|z_j|^2\ge0\), with equality if and only if \(\mathbf z=\mathbf 0\).
+
+# Definition 2.47 (Vector Space)
+A vector space \(V\) is a collection of vectors with two operations defined on them, vector addition and scalar multiplication, which satisfy the axioms in Definition 2.1.
+
+# Definition 2.48 (Span)
+The span of \(\{\mathbf v_1,\dots,\mathbf v_r\}\) is defined as
+$$\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_r\}=\Big\{\sum_{i=1}^r\lambda_i\mathbf v_i : \lambda_i\in\R\Big\}.$$
+
+# Definition 2.49 (Subspace)
+A subspace \(U\) of a vector space \(V\) is a subset of \(V\) that is also a vector space under the same operations of addition and scalar multiplication defined on \(V\).
+
+# Definition 2.50 (Linear Independence and Dependence)
+Consider a vector space \(V\) and vectors \(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_r\in V\), and a linear combination of these vectors:
+$$\lambda_1\mathbf v_1+\lambda_2\mathbf v_2+\dots+\lambda_r\mathbf v_r,\qquad\lambda_1,\dots,\lambda_r\in\R \text{ or } \C.$$
+If \(\lambda_1\mathbf v_1+\dots+\lambda_r\mathbf v_r=\mathbf 0\) implies \(\lambda_1=\lambda_2=\dots=\lambda_r=0\), then the vectors are linearly independent.
+
+If there exist \(\lambda_1,\dots,\lambda_r\), not all zero, such that \(\lambda_1\mathbf v_1+\dots+\lambda_r\mathbf v_r=\mathbf 0\), then the vectors are linearly dependent.
+
+# Definition 2.52 (Inner Product)
+An inner product on a vector space \(V\) is a function that assigns to each pair of vectors \(\mathbf v,\mathbf w\in V\) a scalar \(\langle\mathbf v,\mathbf w\rangle\in\R\) or \(\C\), satisfying
+1. Hermitianity: \(\langle\mathbf v,\mathbf w\rangle=\overline{\langle\mathbf w,\mathbf v\rangle}\).
+2. Linearity and anti-linearity: for all \(\mathbf v,\mathbf v',\mathbf w,\mathbf w'\in V\) and scalars \(\mu,\mu',\lambda,\lambda'\),
+  - \(\langle\mathbf v,\lambda\mathbf w+\lambda'\mathbf w'\rangle=\lambda\langle\mathbf v,\mathbf w\rangle+\lambda'\langle\mathbf v,\mathbf w'\rangle\),
+  - \(\langle\mu\mathbf v+\mu'\mathbf v',\mathbf w\rangle=\bar\mu\langle\mathbf v,\mathbf w\rangle+\bar\mu'\langle\mathbf v',\mathbf w\rangle\).
+3. Positive definiteness: \(\langle\mathbf v,\mathbf v\rangle\ge0\), with equality if and only if \(\mathbf v=\mathbf 0\).
+
+# Definition 2.53 (Orthogonality)
+We say that \(\mathbf v,\mathbf w\in V\) are orthogonal if \(\langle\mathbf v,\mathbf w\rangle=0\).
+
+# Proposition 2.54
+If vectors \(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_n\in V\) are non-zero and pairwise orthogonal, then they are linearly independent.
+---
+Suppose for contradiction that the vectors are linearly dependent. Then there exist scalars \(\alpha_1,\dots,\alpha_n\in\R\) or \(\C\), not all zero, such that \(\sum_i\alpha_i\mathbf v_i=\mathbf 0\). Then for each \(j\),
+$$\begin{aligned}0=\Big\langle\mathbf v_j,\sum_i\alpha_i\mathbf v_i\Big\rangle&=\sum_i\alpha_i\langle\mathbf v_j,\mathbf v_i\rangle && \text{by linearity}\\&=\alpha_j\langle\mathbf v_j,\mathbf v_j\rangle && \text{by orthogonality}\\&=\alpha_j|\mathbf v_j|^2.\end{aligned}$$
+By positive definiteness, \(|\mathbf v_j|^2>0\), so \(\alpha_j=0\). This holds for all \(j\), contradicting the assumption that not all \(\alpha_i\) are zero.
+
+# Definition 2.55 (Basis)
+A basis of a vector space \(V\) is a set of vectors \(B=\{\mathbf v_1,\mathbf v_2,\dots,\mathbf v_r\}\) in \(V\) such that
+1. \(B\) spans \(V\),
+2. the vectors in \(B\) are linearly independent.
+
+*Remark.* This implies that the coefficients \(\lambda_i\) in \(\lambda_1\mathbf v_1+\dots+\lambda_r\mathbf v_r\) are unique for any vector in \(V\). They are called the components of the vector with respect to the basis \(B\).
+
+# Theorem 2.56
+If \(\{\mathbf e_1,\dots,\mathbf e_n\}\) and \(\{\mathbf f_1,\dots,\mathbf f_m\}\) are bases for the same vector space \(V\), then \(n=m\). The number \(n\) is called the dimension of \(V\).
+
+# Proposition 2.57
+Let \(V\) be a vector space of dimension \(n\). Then
+1. if \(Y=\{\mathbf w_1,\dots,\mathbf w_m\}\) spans \(V\) and \(m>n\), we can remove vectors from \(Y\) to get a basis;
+2. if \(Z=\{\mathbf u_1,\dots,\mathbf u_k\}\) is a linearly independent set in \(V\) with \(k<n\), we can add vectors to \(Z\) to get a basis.
+
+# Definition 3.1 (Linear Map)
+For two vector spaces \(V\) and \(W\), a linear map is a function \(T : V\to W\) such that
+$$T(\lambda\mathbf x+\mu\mathbf y)=\lambda T(\mathbf x)+\mu T(\mathbf y)$$
+for all \(\mathbf x,\mathbf y\in V\) and all scalars \(\lambda,\mu\).
+
+# Definition 3.2
+Let \(T : V\to W\) be a linear map.
+- The image of \(\mathbf x\in V\) under \(T\) is the vector \(\mathbf x'=T(\mathbf x)\in W\). The image of \(T\) is the set \(\operatorname{Im}T=\{\mathbf x'\in W : \mathbf x'=T(\mathbf x) \text{ for some } \mathbf x\in V\}\). It is a subspace of \(W\).
+- If \(T(\mathbf x)=\mathbf 0\), then \(\mathbf x\) is in the kernel of \(T\). The kernel of \(T\) is the set \(\ker T=\{\mathbf x\in V : T(\mathbf x)=\mathbf 0\}\). It is a subspace of \(V\).
+- \(V\) is called the domain of \(T\) and \(W\) the codomain of \(T\).
+- The dimension of the image, \(\dim(\operatorname{Im}T)\), is called the rank of \(T\), denoted \(\operatorname{rank}(T)\).
+- The dimension of the kernel, \(\dim(\ker T)\), is called the nullity of \(T\), denoted \(\operatorname{null}(T)\).
+
+# Theorem 3.4 (Rank-Nullity Theorem)
+Let \(T : V\to W\) be a linear map, where \(V\) is finite-dimensional. Then
+$$\dim V=\operatorname{rank}T+\operatorname{null}T.$$
+---
+Let \(n=\dim V\) and \(m=\operatorname{null}T\). Since \(\dim(\ker T)\le\dim V\), we have \(m\le n\). There are two cases.
+1. \(m=n\). Then \(\ker T=V\), so \(T\) is the zero map. Thus \(\operatorname{Im}T=\{\mathbf 0\}\) and \(\operatorname{rank}T=0\). Therefore \(\dim V=n=0+n=\operatorname{rank}T+\operatorname{null}T\).
+2. \(m<n\). Let \(\{\mathbf e_1,\dots,\mathbf e_m\}\subseteq V\) be a basis of \(\ker T\), so \(T(\mathbf e_i)=\mathbf 0\) for all \(i\le m\). Extend it to a basis \(\{\mathbf e_1,\dots,\mathbf e_m,\mathbf e_{m+1},\dots,\mathbf e_n\}\) of \(V\). We show that \(\{T(\mathbf e_{m+1}),\dots,T(\mathbf e_n)\}\) is a basis of \(\operatorname{Im}T\).
+
+*Spanning.* Take \(\mathbf y\in\operatorname{Im}T\). Then \(\mathbf y=T(\mathbf x)\) for some \(\mathbf x\in V\), and we can write \(\mathbf x=\sum_{i=1}^n\alpha_i\mathbf e_i\). Thus
+$$\mathbf y=T\Big(\sum_{i=1}^n\alpha_i\mathbf e_i\Big)=\sum_{i=1}^n\alpha_iT(\mathbf e_i)=\sum_{i=m+1}^n\alpha_iT(\mathbf e_i),$$
+so \(\mathbf y\) is in the span of \(\{T(\mathbf e_{m+1}),\dots,T(\mathbf e_n)\}\).
+
+*Linear independence.* Suppose \(\sum_{i=m+1}^n\alpha_iT(\mathbf e_i)=\mathbf 0\) for some scalars \(\alpha_{m+1},\dots,\alpha_n\). By linearity,
+$$T(\mathbf x)=\mathbf 0,\qquad\text{where } \mathbf x=\sum_{i=m+1}^n\alpha_i\mathbf e_i.$$
+Thus \(\mathbf x\in\ker T\), and since \(\{\mathbf e_1,\dots,\mathbf e_m\}\) is a basis of \(\ker T\), we can write \(\mathbf x=\sum_{i=1}^m\beta_i\mathbf e_i\). But \(\{\mathbf e_1,\dots,\mathbf e_n\}\) is a basis of \(V\), so the representation of \(\mathbf x\) is unique. Thus \(\alpha_{m+1}=\dots=\alpha_n=0\).
+
+So \(\operatorname{rank}T=n-m\), and \(\dim V=\operatorname{rank}T+\operatorname{null}T\).
+
+# Proposition 3.6
+Let \(M\) be an \(m\times n\) matrix with columns \(\mathbf C_1,\dots,\mathbf C_n\) and rows \(\mathbf R_1,\dots,\mathbf R_m\). The image and kernel of the linear map \(T\) defined by \(M\) are
+$$\operatorname{Im}T=\operatorname{Im}M=\operatorname{span}\{\mathbf C_1,\dots,\mathbf C_n\}$$
+and
+$$\ker T=\ker M=\{\mathbf x\in\R^n : \mathbf R_i\cdot\mathbf x=0 \text{ for all } i=1,\dots,m\}.$$
+---
+The components are related by \(M_{ij}=(\mathbf C_j)_i=(\mathbf R_i)_j\). If \(\{\mathbf e_1,\dots,\mathbf e_n\}\) is the standard basis of \(\R^n\), then under \(T\),
+$$\mathbf e_i\mapsto T(\mathbf e_i)=M\mathbf e_i=\mathbf C_i.$$
+Since \(T\) is linear,
+$$\mathbf x=\sum_ix_i\mathbf e_i\ \mapsto\ T(\mathbf x)=\sum_ix_iT(\mathbf e_i)=\sum_ix_i\mathbf C_i.$$
+Thus \(\operatorname{Im}T=\operatorname{Im}M=\operatorname{span}\{\mathbf C_1,\dots,\mathbf C_n\}\), the span of the columns of \(M\).
+
+For the kernel, consider \(x_i'=M_{ij}x_j=(\mathbf R_i)_jx_j=\mathbf R_i\cdot\mathbf x\). If \(\mathbf x'=\mathbf 0\), then \(\mathbf R_i\cdot\mathbf x=0\) for all \(i\). Thus \(\ker T=\ker M\) is the set of vectors orthogonal to all the rows of \(M\).
+
+# Proposition 3.8 (Properties of Rotations and Reflections)
+- \(\operatorname{Rot}(\theta)\operatorname{Rot}(\varphi)=\operatorname{Rot}(\theta+\varphi)\)
+- \(\operatorname{Ref}(\theta)\operatorname{Ref}(\varphi)=\operatorname{Rot}(\theta-\varphi)\)
+- \(\operatorname{Rot}(\theta)\operatorname{Ref}(2\varphi)=\operatorname{Ref}(2\varphi+\theta)\)
+- \(\operatorname{Ref}(2\theta)\operatorname{Rot}(\varphi)=\operatorname{Ref}(2\theta-\varphi)\)
+
+# Definition 3.9 (Matrix)
+Consider a linear map \(T : V\to W\), with \(\dim V=n\) and \(\dim W=m\), and take bases \(\{\mathbf e_1,\dots,\mathbf e_n\}\) of \(V\) and \(\{\mathbf f_1,\dots,\mathbf f_m\}\) of \(W\). Then \(T\) can be represented by \(M\), an \(m\times n\) array with entries \(M_{ij}\in\R\) or \(\C\) (rows \(i=1,\dots,m\), columns \(j=1,\dots,n\)), such that
+$$T(\mathbf e_j)=\sum_{i=1}^mM_{ij}\mathbf f_i\qquad\text{for } j=1,\dots,n.$$
+For any \(\mathbf x\in V\) with \(\mathbf x'=T(\mathbf x)\), writing
+$$\mathbf x=\sum_{j=1}^nx_j\mathbf e_j,\qquad\mathbf x'=\sum_{i=1}^mx_i'\mathbf f_i,$$
+the components of the image are
+$$x_i'=\sum_{j=1}^nM_{ij}x_j.$$
+To summarise, given bases of \(V\) and \(W\),
+- \(V\) is identified with \(\R^n\) or \(\C^n\),
+- \(W\) is identified with \(\R^m\) or \(\C^m\),
+- the linear map \(T : V\to W\) is identified with the matrix \(M\) such that \(\mathbf x'=M\mathbf x\).
+
+# Proposition 3.11 (Matrix Properties)
+For any three matrices \(L,M,N\) such that the products below are defined, and for any scalars \(\lambda,\mu\),
+- \((\lambda M+\mu N)L=\lambda(ML)+\mu(NL)\),
+- \(L(\lambda M+\mu N)=\lambda(LM)+\mu(LN)\),
+- \(M(NL)=(MN)L\).
+
+# Proposition 3.12
+For two invertible matrices \(M\) and \(N\) of the same size,
+$$(MN)^{-1}=N^{-1}M^{-1}.$$
+---
+$$(N^{-1}M^{-1})(MN)=N^{-1}(M^{-1}M)N=N^{-1}IN=N^{-1}N=I.$$
+
+# Definition 3.14 (Transpose)
+Consider a matrix \(M\) of size \(m\times n\). The transpose of \(M\) is the matrix \(M^T\) of size \(n\times m\) with entries
+$$(M^T)_{ij}=M_{ji}.$$
+
+# Proposition 3.15 (Properties of the Transpose)
+1. \((M^T)^T=M\).
+2. If \(\mathbf x=\begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}\) is a column vector, then \(\mathbf x^T=\begin{pmatrix}x_1&\cdots&x_n\end{pmatrix}\) is a row vector.
+3. \((MN)^T=N^TM^T\).
+4. \((\alpha M+\beta N)^T=\alpha M^T+\beta N^T\).
+
+# Definition 3.16 (Symmetric and Antisymmetric Matrices)
+If \(M\) is a square matrix, then \(M\) is
+- symmetric if \(M^T=M\),
+- antisymmetric if \(M^T=-M\).
+
+# Definition 3.17 (Hermitian Conjugate)
+Consider a matrix \(M\) of size \(m\times n\) with complex entries. The Hermitian conjugate of \(M\) is the \(n\times m\) matrix
+$$M^\dagger=\overline{M}^{\,T},\qquad\text{with entries } (M^\dagger)_{ij}=\overline{M_{ji}},$$
+where \(\bar z\) denotes the complex conjugate of \(z\in\C\).
+
+# Proposition 3.18 (Properties of the Hermitian Conjugate)
+1. \((\alpha M+\beta N)^\dagger=\bar\alpha M^\dagger+\bar\beta N^\dagger\).
+2. \((MN)^\dagger=N^\dagger M^\dagger\).
+
+# Definition 3.19 (Hermitian and Anti-Hermitian Matrices)
+If \(M\) is square, then \(M\) is
+- Hermitian if \(M^\dagger=M\), i.e. \(M_{ij}=\overline{M_{ji}}\) for all \(i,j\),
+- anti-Hermitian (or skew-Hermitian) if \(M^\dagger=-M\), i.e. \(M_{ij}=-\overline{M_{ji}}\) for all \(i,j\).
+
+# Definition 3.20 (Trace)
+For an \(n\times n\) matrix \(M\), the trace is
+$$\operatorname{tr}(M)=M_{ii},$$
+i.e. the sum of the diagonal entries.
+
+# Proposition 3.21 (Properties of the Trace)
+1. \(\operatorname{tr}(\alpha M+\beta N)=\alpha\operatorname{tr}(M)+\beta\operatorname{tr}(N)\).
+2. \(\operatorname{tr}(MN)=\operatorname{tr}(NM)\).
+3. \(\operatorname{tr}(M^T)=\operatorname{tr}(M)\).
+4. \(\operatorname{tr}(I)=n\) for the \(n\times n\) identity matrix.
+
+# Definition 3.22 (Orthogonal Matrix)
+A real \(n\times n\) matrix \(U\) is orthogonal if and only if
+$$U^TU=UU^T=I,\qquad\text{or equivalently}\qquad U^T=U^{-1}.$$
+This means that the columns and rows of \(U\) are orthonormal vectors. Equivalently, \(U\) is orthogonal if and only if \(U\) preserves the dot product, i.e. for all \(\mathbf x,\mathbf y\in\R^n\),
+$$(U\mathbf x)\cdot(U\mathbf y)=\mathbf x\cdot\mathbf y,$$
+and in this case \(U\) preserves lengths and angles.
+
+# Definition 3.23 (Unitary Matrix)
+A complex \(n\times n\) matrix \(U\) is unitary if and only if
+$$U^\dagger U=UU^\dagger=I,\qquad\text{or equivalently}\qquad U^\dagger=U^{-1}.$$
+Equivalently, \(U\) is unitary if and only if it preserves the complex inner product, i.e. for all \(\mathbf x,\mathbf y\in\C^n\),
+$$(U\mathbf x)^\dagger(U\mathbf y)=\mathbf x^\dagger\mathbf y,$$
+and in this case \(U\) preserves lengths and angles.
+
+# Definition 3.25 (Permutation)
+A permutation of a set \(S\) is a bijection \(\rho : S\to S\).
+
+# Definition 3.26 (Fixed Point)
+A fixed point of a permutation \(\rho\in S_n\) is an element \(i\in\{1,\dots,n\}\) such that \(\rho(i)=i\). We normally omit fixed points when writing permutations.
+
+# Definition 3.27 (Disjoint Permutations)
+Two permutations are disjoint if the elements moved by one permutation are not moved by the other, i.e. no element is moved by both.
+
+# Definition 3.29 (Transposition)
+A transposition is a 2-cycle.
+
+# Proposition 3.30
+Any \(n\)-cycle can be written as a product of 2-cycles.
+---
+This is because we can write
+$$(1\ 2\ \cdots\ n)=(1\ 2)(2\ 3)\cdots(n-1\ \ n).$$
+
+# Definition 3.31 (Sign of Permutation)
+The sign of a permutation \(\rho\) is defined by
+$$\varepsilon(\rho)=(-1)^r,$$
+where \(r\) is the number of 2-cycles when \(\rho\) is written as a product of 2-cycles. If \(\varepsilon(\rho)=1\), then \(\rho\) is an even permutation, and if \(\varepsilon(\rho)=-1\), then \(\rho\) is an odd permutation.
+
+# Definition 3.32 (Levi-Civita Symbol)
+The Levi-Civita symbol in \(n\) dimensions is defined by
+$$\varepsilon_{i_1i_2\cdots i_n}=\begin{cases}+1 & \text{if } (i_1,i_2,\dots,i_n) \text{ is an even permutation of } (1,2,\dots,n)\\ -1 & \text{if } (i_1,i_2,\dots,i_n) \text{ is an odd permutation of } (1,2,\dots,n)\\ 0 & \text{if any two indices are equal.}\end{cases}$$
+It is totally antisymmetric.
+
+# Definition 3.33 (Alternating Form)
+For vectors \(\mathbf v_1,\dots,\mathbf v_n\) in \(\R^n\) or \(\C^n\), the rank \(n\) alternating form is defined by
+$$\begin{aligned}[\mathbf v_1,\dots,\mathbf v_n]&=\varepsilon_{j_1j_2\cdots j_n}(\mathbf v_1)_{j_1}(\mathbf v_2)_{j_2}\cdots(\mathbf v_n)_{j_n}\\&=\sum_{\rho\in S_n}\varepsilon(\rho)(\mathbf v_1)_{\rho(1)}(\mathbf v_2)_{\rho(2)}\cdots(\mathbf v_n)_{\rho(n)}.\end{aligned}$$
+
+# Proposition 3.34 (Properties of Alternating Forms)
+1. \([\mathbf v_1,\dots,\mathbf v_n]\) is multilinear in its arguments, i.e. \([\mathbf v_1,\dots,\alpha\mathbf v_i+\beta\mathbf u_i,\dots,\mathbf v_n]=\alpha[\mathbf v_1,\dots,\mathbf v_i,\dots,\mathbf v_n]+\beta[\mathbf v_1,\dots,\mathbf u_i,\dots,\mathbf v_n]\).
+2. It is totally antisymmetric: \([\mathbf v_1,\dots,\mathbf v_i,\dots,\mathbf v_j,\dots,\mathbf v_n]=-[\mathbf v_1,\dots,\mathbf v_j,\dots,\mathbf v_i,\dots,\mathbf v_n]\) for all \(i\neq j\). Equivalently, \([\mathbf v_{\rho(1)},\dots,\mathbf v_{\rho(n)}]=\varepsilon(\rho)[\mathbf v_1,\dots,\mathbf v_n]\) for any permutation \(\rho\).
+3. \([\mathbf e_1,\dots,\mathbf e_n]=1\).
+4. If \(\mathbf v_p=\mathbf v_q\) for some \(p\neq q\), then \([\mathbf v_1,\dots,\mathbf v_n]=0\). [Follows from (2).]
+5. If \(\mathbf v_p=\sum_{i\neq p}\lambda_i\mathbf v_i\) for some scalars \(\lambda_i\), then \([\mathbf v_1,\dots,\mathbf v_n]=0\). [Follows from (1) and (4).]
+
+*Remark.* Properties (1), (2) and (3) uniquely define the alternating form. Exchanging two vectors changes the sign of the alternating form, so if any two vectors are equal, the alternating form is zero.
+
+# Proposition 3.35
+$$[\mathbf v_1,\dots,\mathbf v_n]\neq0\iff\{\mathbf v_1,\dots,\mathbf v_n\} \text{ is linearly independent.}$$
+---
+\([\Rightarrow]\) If the vectors are linearly dependent, then one of them can be written as a linear combination of the others. By property (5), the alternating form is zero.
+
+\([\Leftarrow]\) If the vectors are linearly independent, then they span \(\R^n\) or \(\C^n\). In particular, for some matrix \(U\), we can write \(\mathbf e_j=U_{ij}\mathbf v_i\). Hence
+$$\begin{aligned}[\mathbf e_1,\dots,\mathbf e_n]&=U_{i_11}U_{i_22}\cdots U_{i_nn}[\mathbf v_{i_1},\dots,\mathbf v_{i_n}]\\&=U_{i_11}U_{i_22}\cdots U_{i_nn}\,\varepsilon_{i_1i_2\cdots i_n}[\mathbf v_1,\dots,\mathbf v_n].\end{aligned}$$
+Since \([\mathbf e_1,\dots,\mathbf e_n]=1\), we have \([\mathbf v_1,\dots,\mathbf v_n]\neq0\).
+
+# Definition 3.36 (Determinant)
+Consider an \(n\times n\) matrix \(M\) with columns \(\mathbf C_i=M\mathbf e_i\). The determinant of \(M\) is
+$$\begin{aligned}\det M&=[\mathbf C_1,\mathbf C_2,\dots,\mathbf C_n]=[M\mathbf e_1,M\mathbf e_2,\dots,M\mathbf e_n]\\&=\varepsilon_{i_1i_2\cdots i_n}M_{i_11}M_{i_22}\cdots M_{i_nn}\\&=\sum_{\rho\in S_n}\varepsilon(\rho)M_{\rho(1)1}M_{\rho(2)2}\cdots M_{\rho(n)n},\end{aligned}$$
+where \(\varepsilon(\rho)\) is the sign of the permutation \(\rho\in S_n\). We also write
+$$\det M=\begin{vmatrix}M_{11}&M_{12}&\cdots&M_{1n}\\M_{21}&M_{22}&\cdots&M_{2n}\\\vdots&\vdots&\ddots&\vdots\\M_{n1}&M_{n2}&\cdots&M_{nn}\end{vmatrix}.$$
+
+# Proposition 3.37 (Properties of the Determinant)
+1. The determinant is multilinear in the columns of the matrix. In particular, \(\det(\lambda M)=\lambda^n\det(M)\) for any scalar \(\lambda\) and any \(n\times n\) matrix \(M\).
+2. The determinant is totally antisymmetric in the columns of the matrix. In particular, exchanging two columns of \(M\) changes the sign of the determinant.
+3. \(\det(I)=1\) for the identity matrix of any size.
+4. If two rows or two columns of \(M\) are equal, then \(\det(M)=0\).
+5. If two rows or two columns of \(M\) are linearly dependent, then \(\det(M)=0\).
+6. \(\det(M)\neq0\) if and only if the columns of \(M\) are linearly independent. As a consequence, under a column operation \(\mathbf C_i\mapsto\mathbf C_i+\lambda\mathbf C_j\) with \(j\neq i\), the determinant is unchanged.
+7. \(\det(M)=\det(M^T)\). Hence all the properties above also hold for rows.
+8. For any two \(n\times n\) matrices \(M\) and \(N\), \(\det(MN)=\det(M)\det(N)\). In particular, if \(M\) is invertible, then \(\det(M^{-1})=(\det M)^{-1}\).
+9. If \(M\) is orthogonal, then \(\det(M)=\pm1\).
+10. If \(M\) is unitary, then \(|\det(M)|=1\).
+---
+For (5), suppose \(\mathbf C_i(M)+\lambda\mathbf C_j(M)=\mathbf 0\) for some \(i\neq j\) and scalar \(\lambda\). Define \(N\) by
+$$N_{rs}=\begin{cases}M_{rs} & \text{if } s\neq i\\ M_{rs}+\lambda M_{rj} & \text{if } s=i.\end{cases}$$
+Then
+$$\det(N)=\det(M)+\lambda\underbrace{\det(\text{matrix with column } i=\text{column } j)}_{=0}=\det(M).$$
+But the \(i\)th column of \(N\) is zero, so \(\det(N)=0=\det(M)\).
+
+For (7), take a single term \(M_{\rho(1)1}M_{\rho(2)2}\cdots M_{\rho(n)n}\) and any \(\sigma\in S_n\). Reordering the factors,
+$$M_{\rho(1)1}M_{\rho(2)2}\cdots M_{\rho(n)n}=M_{\rho(\sigma(1))\sigma(1)}M_{\rho(\sigma(2))\sigma(2)}\cdots M_{\rho(\sigma(n))\sigma(n)}.$$
+Take \(\sigma=\rho^{-1}\). Since \(\varepsilon(\rho)=\varepsilon(\sigma)\), we have
+$$\det M=\sum_{\sigma\in S_n}\varepsilon(\sigma)M_{1\sigma(1)}M_{2\sigma(2)}\cdots M_{n\sigma(n)}=\det(M^T).$$
+
+For (8), note that swapping columns an even/odd number of times introduces a factor of \(\pm1\). Hence
+$$\begin{aligned}\det(MN)&=\sum_\sigma\varepsilon(\sigma)(MN)_{\sigma(1)1}(MN)_{\sigma(2)2}\cdots(MN)_{\sigma(n)n}\\&=\sum_\sigma\varepsilon(\sigma)\sum_{k_1,\dots,k_n=1}^nM_{\sigma(1)k_1}N_{k_11}\cdots M_{\sigma(n)k_n}N_{k_nn}\\&=\sum_{k_1,\dots,k_n=1}^nN_{k_11}\cdots N_{k_nn}\underbrace{\Big[\sum_\sigma\varepsilon(\sigma)M_{\sigma(1)k_1}\cdots M_{\sigma(n)k_n}\Big]}_{S}.\end{aligned}$$
+If two indices \(k_p=k_q\) with \(p\neq q\), then \(S=0\) by property (4). So we only need the terms where \(k_1,\dots,k_n\) are distinct, i.e. \(k_i=\rho(i)\) for some permutation \(\rho\). Then
+$$S=\sum_\sigma\varepsilon(\sigma)M_{\sigma(1)\rho(1)}\cdots M_{\sigma(n)\rho(n)}=\varepsilon(\rho)\det(M).$$
+Therefore
+$$\det(MN)=\sum_\rho N_{\rho(1)1}\cdots N_{\rho(n)n}\,\varepsilon(\rho)\det(M)=\det(M)\det(N).$$
+
+For (9), if \(M\) is orthogonal, then \(M^TM=I\), so \(\det(M^T)\det(M)=\det(I)=1\), i.e. \(\det(M)^2=1\). Hence \(\det(M)=\pm1\).
+
+For (10), if \(M\) is unitary, then \(M^\dagger M=I\), so \(\det(M^\dagger)\det(M)=\overline{\det M}\det M=1\). Hence \(|\det(M)|=1\).
+
+# Definition 3.38 (Minor)
+For an \(n\times n\) matrix \(M\), delete row \(i\) and column \(j\) to obtain an \((n-1)\times(n-1)\) matrix. Its determinant is called the minor of the entry \(M_{ij}\), denoted \(M^{ij}\).
+
+# Definition 3.39 (Cofactor)
+For an \(n\times n\) matrix \(M\), the cofactor of the entry \(M_{ij}\) is
+$$\Delta_{ij}=(-1)^{i+j}M^{ij}.$$
+Consider the columns and rows of \(M\),
+$$\mathbf C_j=\sum_iM_{ij}\mathbf e_i,\qquad\mathbf R_i=\sum_jM_{ij}\mathbf e_j.$$
+Then the determinant of \(M\) can be written as (see the proof of Theorem 3.40)
+$$\det M=[\mathbf C_1,\dots,\mathbf C_n]=\sum_iM_{ij}\Delta_{ij}=\sum_jM_{ij}\Delta_{ij}.$$
+We have
+$$\Delta_{ij}=[\mathbf C_1,\dots,\mathbf C_{j-1},\mathbf e_i,\mathbf C_{j+1},\dots,\mathbf C_n]=[\mathbf R_1,\dots,\mathbf R_{i-1},\mathbf e_j,\mathbf R_{i+1},\dots,\mathbf R_n]$$
+$$=\begin{vmatrix}M_{11}&\cdots&M_{1(j-1)}&0&M_{1(j+1)}&\cdots&M_{1n}\\\vdots&&\vdots&\vdots&\vdots&&\vdots\\M_{(i-1)1}&\cdots&M_{(i-1)(j-1)}&0&M_{(i-1)(j+1)}&\cdots&M_{(i-1)n}\\0&\cdots&0&1&0&\cdots&0\\M_{(i+1)1}&\cdots&M_{(i+1)(j-1)}&0&M_{(i+1)(j+1)}&\cdots&M_{(i+1)n}\\\vdots&&\vdots&\vdots&\vdots&&\vdots\\M_{n1}&\cdots&M_{n(j-1)}&0&M_{n(j+1)}&\cdots&M_{nn}\end{vmatrix},$$
+i.e. the cofactor \(\Delta_{ij}\) is the determinant of the matrix obtained from \(M\) by replacing the entry \(M_{ij}\) with \(1\) and all other entries in row \(i\) and column \(j\) with \(0\).
+
+# Theorem 3.40 (Laplace Expansion Formula)
+Let \(M\) be an \(n\times n\) matrix. Then, for any fixed \(j\),
+$$\det M=\sum_{i=1}^nM_{ij}\Delta_{ij}.$$
+---
+*Notation.* We write \(\{1,\dots,\hat\jmath,\dots,n\}\) for the set of indices \(\{1,2,\dots,n\}\setminus\{j\}\).
+
+We have
+$$\begin{aligned}\det M&=\sum_{i_1,\dots,i_n=1}^n\varepsilon_{i_1\cdots i_n}M_{i_11}\cdots M_{i_nn}\\&=\sum_{i_j=1}^nM_{i_jj}\sum_{i_1,\dots,\widehat{i_j},\dots,i_n=1}^n\varepsilon_{i_1\cdots i_n}M_{i_11}\cdots\widehat{M_{i_jj}}\cdots M_{i_nn},\end{aligned}$$
+where a hat marks an omitted index or factor. Let \(\sigma\in S_n\) be the permutation that moves \(i_j\) to the \(j\)th position and leaves everything else in its natural order:
+$$\sigma=\begin{pmatrix}1&\cdots&j&j+1&\cdots&i_j-1&i_j&i_j+1&\cdots&n\\1&\cdots&i_j&j&\cdots&i_j-2&i_j-1&i_j+1&\cdots&n\end{pmatrix}.$$
+Assume \(i_j>j\) (the case \(i_j<j\) is similar). \(\sigma\) is a product of \(|j-i_j|\) transpositions, so \(\varepsilon(\sigma)=(-1)^{j-i_j}\). Now let \(\rho\in S_{n-1}\) be the permutation
+$$\rho=\begin{pmatrix}1&\cdots&\widehat{i_j}&\cdots&n\\i_1&\cdots&\widehat{i_j}&\cdots&i_n\end{pmatrix}.$$
+Then \(\rho\sigma\) reorders \((1,\dots,n)\) to \((i_1,\dots,i_n)\). Thus
+$$\varepsilon_{i_1\cdots i_n}=\varepsilon(\rho\sigma)=\varepsilon(\rho)\varepsilon(\sigma)=(-1)^{j-i_j}\varepsilon_{i_1\cdots\widehat{i_j}\cdots i_n}.$$
+Hence
+$$\begin{aligned}\det M&=\sum_{i_j=1}^nM_{i_jj}\sum_{i_1,\dots,\widehat{i_j},\dots,i_n=1}^n(-1)^{j-i_j}\varepsilon_{i_1\cdots\widehat{i_j}\cdots i_n}M_{i_11}\cdots\widehat{M_{i_jj}}\cdots M_{i_nn}\\&=\sum_{i_j=1}^nM_{i_jj}(-1)^{j-i_j}M^{i_jj}=\sum_{i_j=1}^nM_{i_jj}\Delta_{i_jj}=\sum_{i=1}^nM_{ij}\Delta_{ij}.\end{aligned}$$
+
+# Definition 3.41 (Adjugate Matrix)
+Reasoning as above, if \(\mathbf C_k=\sum_iM_{ik}\mathbf e_i\), then
+$$[\mathbf C_1,\dots,\mathbf C_{j-1},\mathbf C_k,\mathbf C_{j+1},\dots,\mathbf C_n]=\sum_iM_{ik}\Delta_{ij}=\begin{cases}\det M & \text{if } k=j\\0 & \text{if } k\neq j.\end{cases}$$
+Hence
+$$\sum_iM_{ik}\Delta_{ij}=(\det M)\delta_{jk},\qquad\sum_jM_{lj}\Delta_{ij}=(\det M)\delta_{li}.$$
+The adjugate of a matrix is defined to be
+$$\widetilde M=\operatorname{adj}(M)=\Delta^T,$$
+where \(\Delta\) is the matrix of cofactors \(\Delta_{ij}\).
+
+# Theorem 4.1 (Fundamental Theorem of Algebra)
+Let \(p(z)\) be a polynomial of degree \(m\ge1\),
+$$p(z)=\sum_{j=0}^mc_jz^j,$$
+where \(c_j\in\C\) and \(c_m\neq0\). Then \(p(z)=0\) has precisely \(m\) roots in \(\C\), counted with multiplicity.
+
+# Definition 4.2 (Multiplicity of a Root)
+A root \(z=\omega\) has multiplicity \(k\) if \((z-\omega)^k\) is a factor of \(p(z)\) but \((z-\omega)^{k+1}\) is not.
+
+# Definition 4.3 (Eigenvector and Eigenvalue)
+Let \(T : V\to V\) be a linear map on a real or complex vector space \(V\). A vector \(\mathbf v\in V\) with \(\mathbf v\neq\mathbf 0\) is an eigenvector of \(T\) if there exists a scalar \(\lambda\in\R\) (or \(\C\)) such that
+$$T(\mathbf v)=\lambda\mathbf v.$$
+The scalar \(\lambda\) is called the eigenvalue corresponding to the eigenvector \(\mathbf v\).
+
+If \(V=\R^n\) or \(\C^n\), and \(T\) is given by an \(n\times n\) matrix \(A\), then
+$$A\mathbf v=\lambda\mathbf v\iff(A-\lambda I)\mathbf v=\mathbf 0,$$
+and for a given \(\lambda\), this holds for some \(\mathbf v\neq\mathbf 0\) if and only if \(\det(A-\lambda I)=0\). This is called the characteristic equation of \(A\). The polynomial \(\chi_A(\lambda)=\det(A-\lambda I)\), of degree \(n\), is called the characteristic polynomial of \(A\).
+
+# Definition 4.5 (Eigenspace)
+For an eigenvalue \(\lambda\) of a matrix \(A\), we define its eigenspace as
+$$E_\lambda=\{\mathbf v : A\mathbf v=\lambda\mathbf v\}=\ker(A-\lambda I).$$
+
+# Definition 4.6 (Algebraic Multiplicity)
+The algebraic multiplicity \(M(\lambda)\) or \(M_\lambda\) of an eigenvalue \(\lambda\) is its multiplicity as a root of the characteristic polynomial \(\chi_A(\lambda)\).
+
+By the fundamental theorem of algebra, the algebraic multiplicities of all the eigenvalues of an \(n\times n\) matrix sum to \(n\).
+
+# Definition 4.7 (Geometric Multiplicity)
+The geometric multiplicity \(m(\lambda)\) or \(m_\lambda\) of an eigenvalue \(\lambda\) is the dimension of its eigenspace \(E_\lambda\), i.e. the maximum number of linearly independent eigenvectors with eigenvalue \(\lambda\).
+
+# Proposition 4.8
+Let \(A\) be an \(n\times n\) matrix, and \(\lambda\) an eigenvalue of \(A\). Then
+$$m_\lambda\le M_\lambda\le n.$$
+
+# Definition 4.9 (Defect)
+The defect of an eigenvalue \(\lambda\) is
+$$\Delta_\lambda=M_\lambda-m_\lambda.$$
+By Proposition 4.8, \(\Delta_\lambda\ge0\).
+
+# Proposition 4.11
+For an \(n\times n\) matrix \(A\) acting on \(V=\R^n\) or \(\C^n\), the following are equivalent.
+- There exists a basis \(\{\mathbf v_1,\dots,\mathbf v_n\}\) of \(V\) consisting of eigenvectors of \(A\), i.e. \(A\mathbf v_i=\lambda_i\mathbf v_i\) for some eigenvalues \(\lambda_i\).
+- \(A\) is diagonalisable, i.e. there exists an \(n\times n\) invertible matrix \(P\) such that \(P^{-1}AP=D\), where \(D\) is diagonal with the eigenvalues of \(A\) on the diagonal:
+
+$$D=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\lambda_n\end{pmatrix}.$$
+---
+For any matrix \(P\),
+- \(AP\) has columns \(A\mathbf C_i(P)\),
+- \(PD\) has columns \(\lambda_i\mathbf C_i(P)\),
+
+where \(\mathbf C_i(P)\) is the \(i\)th column of \(P\). This means that
+$$P^{-1}AP=D\iff AP=PD\iff A\mathbf v_i=\lambda_i\mathbf v_i\ \ \forall i=1,\dots,n,$$
+where \(\mathbf v_i=\mathbf C_i(P)\).
+
+\([\Rightarrow]\) Given a basis of eigenvectors, construct \(P\) with these eigenvectors as columns; then the above holds.
+
+\([\Leftarrow]\) Given \(P\) such that the above holds, the columns of \(P\) are eigenvectors of \(A\). Since \(P\) is invertible, its columns form a basis of \(V\).
+
+# Definition 4.12 (Diagonalisable Matrix)
+An \(n\times n\) matrix \(A\) is called diagonalisable if it satisfies the conditions of Proposition 4.11.
+
+# Theorem 4.13
+Suppose that an \(n\times n\) matrix \(A\) has distinct eigenvalues \(\lambda_1,\lambda_2,\dots,\lambda_r\). Then the corresponding eigenvectors \(\mathbf v_1,\mathbf v_2,\dots,\mathbf v_r\) are linearly independent.
+---
+We prove this by contradiction. Suppose that \(\{\mathbf v_1,\dots,\mathbf v_r\}\) is linearly dependent, so that
+$$\sum_{j=1}^r\alpha_j\mathbf v_j=\mathbf 0$$
+for some scalars \(\alpha_j\), not all zero. Take the minimal \(p\) for which there are \(\alpha_1,\dots,\alpha_p\neq0\) with (reordering if necessary)
+$$\sum_{j=1}^p\alpha_j\mathbf v_j=\mathbf 0.$$
+Applying \(A-\lambda_1I\) gives
+$$(A-\lambda_1I)\sum_{j=1}^p\alpha_j\mathbf v_j=\sum_{j=2}^p\alpha_j(\lambda_j-\lambda_1)\mathbf v_j=\mathbf 0,$$
+a linear combination of eigenvectors with \(p-1\) non-zero coefficients. This contradicts the minimality of \(p\).
+
+# Definition 4.14
+We say that two \(n\times n\) matrices \(A\) and \(B\) are similar if
+$$B=P^{-1}AP$$
+for some invertible matrix \(P\).
+
+# Proposition 4.15
+If \(A\) and \(B\) are similar, then
+1. \(\operatorname{tr}(A)=\operatorname{tr}(B)\),
+2. \(\det(A)=\det(B)\),
+3. \(\chi_A(t)=\chi_B(t)\).
+
+So similar matrices represent the same linear map with respect to different bases.
+
+# Theorem 4.16
+For a Hermitian matrix \(A\) of size \(n\times n\),
+1. every eigenvalue of \(A\) is real;
+2. eigenvectors \(\mathbf v,\mathbf w\) corresponding to distinct eigenvalues \(\lambda,\mu\) are orthogonal;
+3. if \(A\) is real symmetric, then for each eigenvalue \(\lambda\) we can choose a real eigenvector \(\mathbf v\), so that (2) becomes \(\mathbf v^T\mathbf w=0\).
+---
+1. Let \(\mathbf v\) be an eigenvector with eigenvalue \(\lambda\). Since \(A=A^\dagger\),
+$$\mathbf v^\dagger(A\mathbf v)=(A\mathbf v)^\dagger\mathbf v\iff\lambda\mathbf v^\dagger\mathbf v=\bar\lambda\mathbf v^\dagger\mathbf v.$$
+Since \(\mathbf v\neq\mathbf 0\), we have \(\lambda=\bar\lambda\), so \(\lambda\in\R\).
+2. Let \(\mathbf v,\mathbf w\) be eigenvectors with eigenvalues \(\lambda,\mu\). Then
+$$\mathbf v^\dagger(A\mathbf w)=(A\mathbf v)^\dagger\mathbf w\iff\mu\mathbf v^\dagger\mathbf w=\bar\lambda\mathbf v^\dagger\mathbf w=\lambda\mathbf v^\dagger\mathbf w\quad(\lambda \text{ real}).$$
+Since \(\lambda\neq\mu\), we have \(\mathbf v^\dagger\mathbf w=0\).
+3. We have \(A\mathbf v=\lambda\mathbf v\) with \(\mathbf v\in\C^n\), where \(A\) and \(\lambda\) are real. Write \(\mathbf v=\mathbf u+i\mathbf u'\) with \(\mathbf u,\mathbf u'\in\R^n\). Then
+$$A\mathbf u=\lambda\mathbf u,\qquad A\mathbf u'=\lambda\mathbf u'.$$
+Since \(\mathbf v\neq\mathbf 0\), at least one of \(\mathbf u,\mathbf u'\) is non-zero, and we can choose it as a real eigenvector.
+
+# Theorem 4.17
+Let \(A\) be a Hermitian matrix of size \(n\times n\). Then \(A\) is diagonalisable. More specifically, equivalently:
+1. there exists a basis of eigenvectors \(\mathbf u_1,\dots,\mathbf u_n\in\C^n\) with \(A\mathbf u_i=\lambda_i\mathbf u_i\) for eigenvalues \(\lambda_i\);
+2. there exists an \(n\times n\) invertible matrix \(P\), whose columns are these eigenvectors, such that
+
+$$P^{-1}AP=D=\begin{pmatrix}\lambda_1&0&\cdots&0\\0&\lambda_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\lambda_n\end{pmatrix}.$$
+
+# Proposition 4.18
+Let \(T : V\to W\) be a linear map with matrix \(A\) with respect to bases \(\{\mathbf e_i\}\) of \(V\) and \(\{\mathbf f_j\}\) of \(W\), and matrix \(B\) with respect to new bases \(\{\mathbf e_i'\}\) and \(\{\mathbf f_j'\}\), where \(\mathbf e_i'=\sum_kP_{ki}\mathbf e_k\) and \(\mathbf f_j'=\sum_lQ_{lj}\mathbf f_l\). Then
+$$B=Q^{-1}AP.$$
+This is the change of basis formula for matrices representing linear maps. \(P\) and \(Q\) are called the change of basis matrices.
+---
+We have
+$$T(\mathbf e_i')=T\Big(\sum_kP_{ki}\mathbf e_k\Big)=\sum_kP_{ki}T(\mathbf e_k)=\sum_{k,j}\mathbf f_jA_{jk}P_{ki},$$
+and also
+$$\begin{aligned}T(\mathbf e_i')&=\sum_j\mathbf f_j'B_{ji}=\sum_{j,l}\mathbf f_lQ_{lj}B_{ji}\\&=\sum_{k,j}\mathbf f_jQ_{jk}B_{ki} && \text{(relabelling indices).}\end{aligned}$$
+Comparing coefficients of \(\mathbf f_j\), we have, in summation notation, \(A_{jk}P_{ki}=Q_{jk}B_{ki}\). Therefore
+$$AP=QB\iff B=Q^{-1}AP.$$
+
+# Theorem 4.20 (Cayley-Hamilton Theorem)
+Let \(A\) be an \(n\times n\) matrix with
+$$\chi_A(t)=\det(A-tI)=\sum_{r=0}^nc_rt^r.$$
+Then
+$$\chi_A(A)=\sum_{r=0}^nc_rA^r=0.$$
+---
+1. *\(2\times2\) matrices.* For a general \(2\times2\) matrix,
+$$A=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}\implies\chi_A(t)=t^2-(A_{11}+A_{22})t+(A_{11}A_{22}-A_{12}A_{21}),$$
+and checking by direct substitution gives the result.
+2. *Diagonalisable matrices.* Let \(A\) have eigenvalues \(\lambda_i\) and let \(P\) be invertible with \(P^{-1}AP=D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\). Powers of \(D\) are easy to compute: \(D^r=\operatorname{diag}(\lambda_1^r,\dots,\lambda_n^r)\). Thus
+$$\chi_A(D)=\sum_{r=0}^nc_rD^r=\begin{pmatrix}\chi_A(\lambda_1)&0&\cdots&0\\0&\chi_A(\lambda_2)&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&\chi_A(\lambda_n)\end{pmatrix}=0.$$
+But \(A=PDP^{-1}\), so \(A^r=(PDP^{-1})^r=PD^rP^{-1}\). Therefore
+$$\chi_A(A)=\sum_{r=0}^nc_rA^r=\sum_{r=0}^nc_rPD^rP^{-1}=P\Big(\sum_{r=0}^nc_rD^r\Big)P^{-1}=P\,0\,P^{-1}=0.$$
+3. *General case [non-examinable].* Let \(M:=A-tI\), so \(\chi_A(t)=\det M\). The adjugate \(\widetilde M\) satisfies \(\widetilde MM=\det(M)I\). Its entries are polynomials in \(t\) of degree at most \(n-1\), so we can write
+$$\widetilde M=\sum_{r=0}^{n-1}B_rt^r$$
+for constant matrices \(B_r\). Then
+$$\begin{aligned}\widetilde MM&=\sum_{r=0}^{n-1}B_rt^r(A-tI)\\&=B_0A+(B_1A-B_0)t+\dots+(B_{n-1}A-B_{n-2})t^{n-1}-B_{n-1}t^n.\end{aligned}$$
+Comparing coefficients of each power of \(t\) with \(\det(M)I=\sum_rc_rt^rI\),
+$$c_0I=B_0A,\quad c_1I=B_1A-B_0,\quad\dots,\quad c_{n-1}I=B_{n-1}A-B_{n-2},\quad c_nI=-B_{n-1}.$$
+Multiplying the equation for \(c_r\) on the right by \(A^r\),
+$$c_0I=B_0A,\quad c_1A=B_1A^2-B_0A,\quad\dots,\quad c_{n-1}A^{n-1}=B_{n-1}A^n-B_{n-2}A^{n-1},\quad c_nA^n=-B_{n-1}A^n.$$
+Adding these equations, the right-hand side telescopes to zero, giving
+$$\sum_{r=0}^nc_rA^r=0.$$
+
+# Definition 4.21
+A quadratic form is a function \(\mathcal F : \R^n\to\R\) defined by
+$$\mathcal F(\mathbf x)=\mathbf x^TA\mathbf x=x_iA_{ij}x_j,$$
+where \(A\) is a real symmetric \(n\times n\) matrix.
+
+# Definition 4.24 (Quadric)
+A quadric in \(\R^n\) is a hypersurface defined by
+$$Q(\mathbf x)=\mathbf x^TA\mathbf x+2\mathbf b^T\mathbf x+c=0$$
+for some \(n\times n\) real symmetric matrix \(A\), \(\mathbf b\in\R^n\) and \(c\in\R\).
+
+# Definition 4.25 (Conic)
+Quadrics in \(\R^2\) are curves called conics.
+
+# Definition 4.27 (Eccentricity)
+The eccentricity \(e\) is a non-negative parameter. The eccentricity and scale \(a\) of a conic section satisfy
+- the foci of the conic are \((\pm ae,0)\);
+- the directrices are the vertical lines \(x=\pm a/e\).
+
+# Proposition 4.29
+Any \(2\times2\) complex matrix \(A\) is similar to one of the following:
+1. \(B=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}\) with \(\lambda_1\neq\lambda_2\), where \(\chi_A(t)=(t-\lambda_1)(t-\lambda_2)\);
+2. \(B=\begin{pmatrix}\lambda&0\\0&\lambda\end{pmatrix}\), where \(\chi_A(t)=(t-\lambda)^2\);
+3. \(B=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\), where \(\chi_A(t)=(t-\lambda)^2\).
+---
+\(\chi_A(t)\) has 2 roots in \(\C\), counted with multiplicity. We have the following cases.
+1. For distinct roots (eigenvalues) \(\lambda_1,\lambda_2\), we have \(M_{\lambda_1}=m_{\lambda_1}=1=m_{\lambda_2}=M_{\lambda_2}\). So eigenvectors \(\mathbf v_1,\mathbf v_2\) form a basis, and \(B=P^{-1}AP\) is diagonal, with the eigenvectors as the columns of \(P\).
+2. For a repeated root \(\lambda_1=\lambda_2=\lambda\) with \(M_\lambda=m_\lambda=2\), the same argument applies and \(B\) is diagonal.
+3. For a repeated root \(\lambda_1=\lambda_2=\lambda\) with \(M_\lambda=2\) and \(m_\lambda=1\), let \(\mathbf v\) be an eigenvector for \(\lambda\) and extend it to a basis \(\{\mathbf v,\mathbf w\}\), where \(\mathbf w\) is any vector linearly independent of \(\mathbf v\). Then \(A\mathbf v=\lambda\mathbf v\) and \(A\mathbf w=\alpha\mathbf v+\beta\mathbf w\), so the matrix of the map with respect to \(\{\mathbf v,\mathbf w\}\) is
+
+$$B=\begin{pmatrix}\lambda&\alpha\\0&\beta\end{pmatrix}.$$
+We must have \(\beta=\lambda\), otherwise we are back in case (1). Also \(\alpha\neq0\), otherwise we are back in case (2). Now define \(\mathbf u=\alpha\mathbf v\). With respect to the basis \(\{\mathbf u,\mathbf w\}\), the matrix of the map is
+$$B=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},$$
+with \(B=P^{-1}AP\), where the columns of \(P\) are \(\mathbf u,\mathbf w\).
+
+# Theorem 4.30 (General Jordan Normal Form)
+Any \(n\times n\) complex matrix \(A\) is similar to a matrix \(B\) with block form
+$$B=\begin{pmatrix}J_{n_1}(\lambda_1)&&&\\&J_{n_2}(\lambda_2)&&\\&&\ddots&\\&&&J_{n_r}(\lambda_r)\end{pmatrix},$$
+where each Jordan block is a \(p\times p\) matrix of the form
+$$J_p(\lambda)=\begin{pmatrix}\lambda&1&0&\cdots&0&0\\0&\lambda&1&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&\lambda&1\\0&0&0&\cdots&0&\lambda\end{pmatrix},$$
+with \(n_1+n_2+\dots+n_r=n\), and \(\lambda_1,\lambda_2,\dots,\lambda_r\) are the eigenvalues of \(A\) and \(B\) (which agree because the matrices are similar).
+
+The same eigenvalue may appear in several Jordan blocks. \(A\) is diagonalisable if and only if all its Jordan blocks are of size \(1\times1\).
+
+# Definition 4.31 (Orthogonal Group)
+The set of orthogonal \(n\times n\) matrices \(R\) is a group, denoted \(O(n)\) and called the orthogonal group.
+
+# Definition 4.32 (Special Orthogonal Group)
+The subgroup of \(O(n)\) formed by orthogonal matrices with determinant \(1\) is called the special orthogonal group, denoted \(SO(n)\).
+
+# Definition 4.33 (Minkowski Metric and Minkowski Space)
+The inner product defined for all \(\mathbf x,\mathbf y\in\R^2\) by
+$$\langle\mathbf x,\mathbf y\rangle=\mathbf x^TJ\mathbf y,\qquad J=\begin{pmatrix}1&0\\0&-1\end{pmatrix},$$
+is called the Minkowski metric. \(\R^2\) equipped with the Minkowski metric is called Minkowski space.
+
+# Definition 4.34 (Lorentz Group)
+The Lorentz group is the subgroup of the group of matrices preserving the Minkowski metric (\(M^TJM=J\)) consisting of those with \(\det M=1\) and \(M_{00}>0\).
