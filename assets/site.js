@@ -196,7 +196,7 @@
         '<span class="xl-count" aria-live="polite"></span>' +
         '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
         '<button type="button" class="xl-btn xl-full" aria-pressed="false">Full screen</button></div>' +
-        '<div class="xl-fbar"><span class="xl-ref">A1</span><span class="xl-fx">fx</span><span class="xl-sel"></span></div>' +
+        '<div class="xl-fbar"><span class="xl-ref">A1</span><span class="xl-fx">fx</span><span class="xl-sel"></span><span class="xl-hx">' + ZHUN + "</span></div>" +
         '<div class="xl-grid" tabindex="0"><table class="xl-table"><colgroup><col class="xl-c0"><col class="xl-c1"><col class="xl-c2"><col class="xl-c3"></colgroup>' +
         '<thead><tr class="xl-letters"><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr>' +
         '<tr class="xl-head"><th class="xl-rn">1</th><th>Theorem / Definition</th><th>Statement</th><th>Proof</th></tr></thead>' +
@@ -676,8 +676,8 @@
         }).join("") +
         '<button class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">' + themeIcon() + "</button></nav>" +
       "</div></header>" +
-      (page.title === "IA" ? '<div class="hx hx-l" aria-hidden="true">' + ZHUN + '</div><div class="hx hx-r" aria-hidden="true">' + ZHUN + "</div>" : "") +
       '<main class="wrap">' +
+        (page.title === "IA" ? '<div class="hx-panel">' + ZHUN + "</div>" : "") +
         (isHome ? home(page, site)
                 : '<h1 class="page-title">' + esc(page.title) + "</h1>" + (page.intro ? '<p class="desc">' + inline(page.intro) + "</p>" : "") + sectionsFor(page, site, false)) +
       "</main>" +
