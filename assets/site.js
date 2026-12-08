@@ -196,10 +196,10 @@
         '<span class="xl-count" aria-live="polite"></span>' +
         '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
         '<button type="button" class="xl-btn xl-full" aria-pressed="false">Full screen</button></div>' +
-        '<div class="xl-fbar"><span class="xl-ref">A1</span><span class="xl-fx">fx</span><span class="xl-sel"></span><span class="xl-hx">' + ZHUN + "</span></div>" +
+        '<div class="xl-fbar"><span class="xl-fx">fx</span><span class="xl-sel"></span><span class="xl-hx">' + ZHUN + "</span></div>" +
         '<div class="xl-grid" tabindex="0"><table class="xl-table"><colgroup><col class="xl-c0"><col class="xl-c1"><col class="xl-c2"><col class="xl-c3"></colgroup>' +
         '<thead><tr class="xl-letters"><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th></tr>' +
-        '<tr class="xl-head"><th class="xl-rn">1</th><th>Theorem / Definition</th><th>Statement</th><th>Proof</th></tr></thead>' +
+        '<tr class="xl-head"><th class="xl-rn"></th><th>Theorem / Definition</th><th>Statement</th><th>Proof</th></tr></thead>' +
         '<tbody><tr><td class="xl-rn"></td><td colspan="3" class="xl-empty">Loading…</td></tr></tbody></table></div>' +
         '<div class="xl-tabs" role="tablist" aria-label="Sheets"></div></div>';
     },
@@ -467,7 +467,7 @@
   function sheet(box) {
     var grid = box.querySelector(".xl-grid"), table = box.querySelector(".xl-table"), tabs = box.querySelector(".xl-tabs");
     var search = box.querySelector(".xl-search"), kindSel = box.querySelector(".xl-kind"), count = box.querySelector(".xl-count");
-    var ref = box.querySelector(".xl-ref"), selView = box.querySelector(".xl-sel"), fullBtn = box.querySelector(".xl-full");
+    var selView = box.querySelector(".xl-sel"), fullBtn = box.querySelector(".xl-full");
     var allBtn = box.querySelector(".xl-open-all");
     var data = null, cur = 0, bodies = [], texts = [];
     function plain(h) { return unesc(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
@@ -479,7 +479,7 @@
       if (bodies[i]) return bodies[i];
       var tb = document.createElement("tbody");
       tb.innerHTML = data.sheets[i].rows.map(function (r, k) {
-        return '<tr data-k="' + k + '"><th class="xl-rn" scope="row">' + (k + 2) + "</th>" +
+        return '<tr data-k="' + k + '"><th class="xl-rn" scope="row">' + (k + 1) + "</th>" +
           '<td class="xl-a">' + label(r) + "</td>" +
           '<td class="xl-b">' + r.s + "</td>" +
           '<td class="xl-c">' + (r.p ? '<button type="button" class="xl-pf" aria-expanded="false">Show proof</button><div class="xl-proof" hidden></div>'
@@ -526,10 +526,9 @@
     }
     function select(tr) {
       Array.prototype.forEach.call(table.querySelectorAll("tr.sel"), function (x) { x.classList.remove("sel"); });
-      if (!tr) { ref.textContent = "A1"; selView.textContent = "Theorem / Definition"; return; }
+      if (!tr) { selView.textContent = "Theorem / Definition"; return; }
       tr.classList.add("sel");
       var r = data.sheets[cur].rows[Number(tr.getAttribute("data-k"))];
-      ref.textContent = "A" + (Number(tr.getAttribute("data-k")) + 2);
       selView.innerHTML = label(r);
       typeset(selView).catch(function () {});
     }
