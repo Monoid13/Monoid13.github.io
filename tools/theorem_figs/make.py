@@ -9,7 +9,6 @@ def fig(fn):
     return fn
 
 pi, sin, cos, exp, sqrt, log = math.pi, math.sin, math.cos, math.exp, math.sqrt, math.log
-sinh, cosh = math.sinh, math.cosh
 
 def normal(x, m=0, s=1):
     return exp(-(x - m) ** 2 / (2 * s * s)) / (s * sqrt(2 * pi))
@@ -903,134 +902,6 @@ def an_exp_log():
 
 
 # ---------------- Vectors and Matrices ----------------
-def P3(x, y, z):
-    return (x - 0.5 * y * 0.7, z - 0.5 * y * 0.5)
-
-@fig
-def vm_roots():
-    F = Fig((-1.5, 1.5), (-1.3, 1.3), 240, 210, (8, 8, 8, 8), "Sixth roots of unity on the unit circle")
-    F.axes("Re", "Im", 0, 0, x0=-1.5, y0=-1.3)
-    F.param(lambda t: (cos(t), sin(t)), 0, 2 * pi, "c2")
-    pts = [(cos(2 * pi * k / 6), sin(2 * pi * k / 6)) for k in range(6)]
-    F.pts(pts, "f", close=True)
-    F.pts(pts, "c", close=True)
-    for x, y in pts:
-        F.dot(x, y, "dt")
-    F.text(1.08, 0.12, "1", "start")
-    F.text(0.55, 0.98, "ω", "start")
-    F.text(-0.6, 1.0, "ω²", "end")
-    F.param(lambda t: (0.3 * cos(t), 0.3 * sin(t)), 0, pi / 3, "m")
-    F.text(0.36, 0.14, "2π/6", "start", "t s")
-    return F
-
-@fig
-def vm_projection():
-    F = Fig((-0.3, 3.4), (-0.4, 2.1), 280, 180, (6, 6, 6, 6), "Projection of a onto b: |a| cos θ")
-    a = (2.0, 1.7)
-    F.line(0, 0, 3.4, 0, "m")
-    F.arrow(0, 0, 3.0, 0, "c2")
-    F.arrow(0, 0, *a, "c")
-    F.line(a[0], a[1], a[0], 0, "d")
-    F.line(0, -0.18, a[0], -0.18, "c3")
-    F.text(3.05, 0.15, "b", "start")
-    F.text(0.9, 1.0, "a", "end")
-    F.text(0.55, 0.15, "θ", "start")
-    F.text(a[0] / 2, -0.36, "a · b̂ = |a| cos θ", "middle", "t s")
-    F.rect(a[0] - 0.12, 0, a[0], 0.12, "m")
-    return F
-
-@fig
-def vm_cross():
-    F = Fig((-0.8, 3.2), (-0.6, 2.4), 280, 200, (6, 6, 6, 6), "a × b ⟂ a, b with length the parallelogram area")
-    a, b = (2.0, 0.0), (0.9, 0.75)
-    s = (a[0] + b[0], a[1] + b[1])
-    F.pts([(0, 0), a, s, b], "f", close=True)
-    F.arrow(0, 0, *a, "c")
-    F.arrow(0, 0, *b, "c2")
-    F.line(*a, *s, "d")
-    F.line(*b, *s, "d")
-    F.arrow(0, 0, 0, 2.2, "c3")
-    F.text(a[0] + 0.1, a[1] - 0.2, "a", "start")
-    F.text(b[0] - 0.08, b[1] + 0.05, "b", "end")
-    F.text(0.12, 2.15, "a × b", "start")
-    F.text(1.4, 0.3, "area |a||b| sin θ", "middle", "t s")
-    return F
-
-@fig
-def vm_triple():
-    F = Fig((-1.0, 2.8), (-1.0, 2.2), 280, 200, (6, 6, 6, 6), "Parallelepiped volume [a, b, c] = a · (b × c)")
-    A, B, C = (2, 0, 0), (0.4, -1.4, 0), (0.4, 0, 1.4)
-    def add(*v):
-        return tuple(sum(c) for c in zip(*v)) if v else (0, 0, 0)
-    O = (0, 0, 0)
-    V = {k: add(*[(A, B, C)[i] for i in range(3) if k >> i & 1]) for k in range(8)}
-    edges = [(u, v) for u in range(8) for v in range(8) if u < v and bin(u ^ v).count("1") == 1]
-    F.pts([P3(*V[1]), P3(*V[3]), P3(*V[7]), P3(*V[5])], "f", close=True)
-    for u, v in edges:
-        cls = "d" if 0 in (u, v) and False else "m"
-        F.line(*P3(*V[u]), *P3(*V[v]), cls)
-    F.arrow(*P3(*O), *P3(*A), "c")
-    F.arrow(*P3(*O), *P3(*B), "c2")
-    F.arrow(*P3(*O), *P3(*C), "c3")
-    F.text(*P3(1.0, 0, -0.25), "a", "middle")
-    F.text(*P3(0.05, -1.55, 0), "b", "end")
-    F.text(*P3(0.1, 0, 1.0), "c", "end")
-    return F
-
-@fig
-def vm_rotation():
-    F = Fig((-1.4, 1.6), (-0.4, 1.4), 260, 170, (6, 6, 6, 6), "Rotation by θ and reflection in a line")
-    F.axes("x", "y", 0, 0, x0=-1.4, y0=-0.4)
-    t = 0.35
-    F.arrow(0, 0, cos(t), sin(t), "c")
-    F.arrow(0, 0, cos(t + 0.8), sin(t + 0.8), "c2")
-    F.param(lambda u: (0.45 * cos(u), 0.45 * sin(u)), t, t + 0.8, "m")
-    F.text(0.3 + 0.12, 0.42, "θ", "start")
-    F.text(cos(t) + 0.05, sin(t), "x", "start")
-    F.text(cos(t + 0.8) - 0.05, sin(t + 0.8) + 0.06, "Rx", "end")
-    m = 2.0
-    F.line(0, 0, -1.4 * cos(m) * -1, 0, "a") if False else None
-    F.line(0, 0, 1.3 * cos(m), 1.3 * sin(m), "d")
-    p = (cos(m + 0.5) * 0.8, sin(m + 0.5) * 0.8)
-    q = (cos(m - 0.5) * 0.8, sin(m - 0.5) * 0.8)
-    F.dot(*p, "o")
-    F.dot(*q, "dt")
-    F.line(*p, *q, "m")
-    F.text(p[0] - 0.08, p[1], "y", "end")
-    F.text(q[0] - 0.08, q[1] + 0.08, "Hy", "end")
-    F.text(1.3 * cos(m) - 0.05, 1.3 * sin(m) - 0.05, "mirror", "end", "t s")
-    return F
-
-@fig
-def vm_det():
-    F = Fig((-0.3, 3.2), (-0.3, 2.2), 260, 170, (6, 6, 6, 6), "det A is the signed area of the image of the unit square")
-    F.axes("x", "y", 0, 0, x0=-0.3, y0=-0.3)
-    F.rect(0, 0, 1, 1, "fb")
-    c1, c2 = (2.0, 0.5), (0.7, 1.5)
-    F.pts([(0, 0), c1, (c1[0] + c2[0], c1[1] + c2[1]), c2], "f", close=True)
-    F.arrow(0, 0, *c1, "c")
-    F.arrow(0, 0, *c2, "c")
-    F.text(0.5, 0.5, "1", "middle", "t s")
-    F.text(c1[0] + 0.05, c1[1] - 0.2, "Ae₁", "start")
-    F.text(c2[0] - 0.05, c2[1] + 0.05, "Ae₂", "end")
-    F.text(1.75, 1.15, "|det A|", "middle", "t s")
-    return F
-
-@fig
-def vm_planes():
-    F = Fig((-2.2, 2.4), (-1.6, 1.8), 280, 200, (6, 6, 6, 6), "Three planes meeting in a point (unique solution)")
-    def plane(c, u, v, cls):
-        F.pts([P3(*[c[i] + s * u[i] + t * v[i] for i in range(3)]) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))], cls, close=True)
-    plane((0, 0, 0), (1.5, 0, 0), (0, 1.5, 0), "fb")
-    plane((0, 0, 0), (1.5, 0, 0), (0, 0, 1.2), "f")
-    plane((0, 0, 0), (0, 1.5, 0), (0, 0, 1.2), "f")
-    F.line(*P3(-1.5, 0, 0), *P3(1.5, 0, 0), "m")
-    F.line(*P3(0, -1.5, 0), *P3(0, 1.5, 0), "m")
-    F.line(*P3(0, 0, -1.2), *P3(0, 0, 1.2), "m")
-    F.dot(0, 0, "dt c3", 3.5)
-    F.text(0.12, -0.25, "x", "start")
-    return F
-
 @fig
 def vm_gram_schmidt():
     F = Fig((-0.3, 2.8), (-0.4, 1.9), 280, 180, (6, 6, 6, 6), "Gram–Schmidt: subtract the projection, then normalise")
@@ -1049,62 +920,6 @@ def vm_gram_schmidt():
     F.rect(0, 0, 0.13, 0.13, "m")
     return F
 
-@fig
-def vm_principal_axes():
-    F = Fig((-1.6, 1.6), (-1.3, 1.3), 260, 210, (8, 8, 8, 8), "Ellipse 3/2 x² − xy + 3/2 y² = 1 on its principal axes")
-    F.axes("x₁", "x₂", 0, 0, x0=-1.6, y0=-1.3)
-    r = 1 / sqrt(2)
-    F.line(-1.25, -1.25, 1.25, 1.25, "d")
-    F.line(-1.25, 1.25, 1.25, -1.25, "d")
-    a, b = 1.0, r
-    F.param(lambda t: (a * cos(t) * r - b * sin(t) * r, a * cos(t) * r + b * sin(t) * r), 0, 2 * pi, "f", close=True)
-    F.param(lambda t: (a * cos(t) * r - b * sin(t) * r, a * cos(t) * r + b * sin(t) * r), 0, 2 * pi, "c")
-    F.arrow(0, 0, 0.5, 0.5, "c2")
-    F.arrow(0, 0, -0.5, 0.5, "c2")
-    F.text(1.25, 1.12, "u₁ (λ=1)", "end", "t s")
-    F.text(-1.25, 1.12, "u₂ (λ=2)", "start", "t s")
-    return F
-
-@fig
-def vm_focus_directrix():
-    e, a = 0.6, 1.0
-    b = a * sqrt(1 - e * e)
-    F = Fig((-1.3, 2.1), (-1.0, 1.1), 290, 180, (6, 6, 6, 6), "Focus–directrix: PF = e · PD")
-    F.param(lambda t: (a * cos(t), b * sin(t)), 0, 2 * pi, "c")
-    F.line(a / e, -1.0, a / e, 1.05, "c3")
-    F.text(a / e + 0.05, 0.9, "x = a/e", "start", "t s")
-    F.line(-1.3, 0, 2.1, 0, "m")
-    f = (a * e, 0)
-    F.dot(*f, "dt")
-    F.text(f[0], -0.2, "focus", "middle", "t s")
-    t = 1.2
-    p = (a * cos(t), b * sin(t))
-    F.dot(*p, "dt")
-    F.line(*p, *f, "c2")
-    F.line(*p, a / e, p[1], "d")
-    F.text(p[0] - 0.05, p[1] + 0.08, "P", "end")
-    F.text(0.55, 0.4, "PF", "start", "t s")
-    F.text(1.2, p[1] + 0.08, "PD", "middle", "t s")
-    return F
-
-@fig
-def vm_lorentz():
-    F = Fig((-2, 2), (-2, 2), 240, 240, (8, 8, 8, 8), "Lorentz boosts move points along hyperbolae x₀² − x₁² = k")
-    F.axes("x₁", "x₀", 0, 0, x0=-2, y0=-2)
-    F.line(-2, -2, 2, 2, "d")
-    F.line(-2, 2, 2, -2, "d")
-    lim = math.acosh(2 / 1.0)
-    for k in (1.0,):
-        F.param(lambda u: (sinh(u), cosh(u)), -1.4, 1.4, "c")
-        F.param(lambda u: (sinh(u), -cosh(u)), -1.4, 1.4, "c")
-        F.param(lambda u: (cosh(u), sinh(u)), -1.4, 1.4, "c2")
-        F.param(lambda u: (-cosh(u), sinh(u)), -1.4, 1.4, "c2")
-    F.dot(0, 1, "dt")
-    F.dot(sinh(0.7), cosh(0.7), "dt c3")
-    F.text(0.12, 0.82, "e₀", "start")
-    F.text(sinh(0.7) + 0.1, cosh(0.7), "M(θ)e₀", "start", "t s")
-    F.text(1.9, 1.75, "light cone", "end", "t s")
-    return F
 
 
 os.makedirs(OUT, exist_ok=True)
