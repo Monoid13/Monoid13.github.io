@@ -354,7 +354,6 @@ ol.numbered p { margin: 4px 0; }
 .xl-btn:hover:not(:disabled) { border-color: var(--accent); }
 .xl-btn:disabled { opacity: .5; cursor: default; }
 .xl-fbar { display: flex; align-items: center; min-height: 34px; border-bottom: 1px solid var(--xl-line); font-size: 13.5px; }
-.xl-ref { flex: none; width: 64px; align-self: stretch; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--xl-line); color: var(--muted); font-variant-numeric: tabular-nums; }
 .xl-fx { flex: none; padding: 0 10px; font: italic 500 15px Georgia, serif; color: var(--accent); border-right: 1px solid var(--xl-line); align-self: stretch; display: flex; align-items: center; }
 .xl-sel { padding: 5px 12px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .xl-grid { position: relative; overflow: auto; max-height: min(78vh, 900px); overscroll-behavior: contain; }
