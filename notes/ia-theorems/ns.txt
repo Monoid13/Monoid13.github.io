@@ -1,34 +1,11 @@
 # Definition 1.1 (Statement)
 A statement is a sentence that is either true or false.
 
-# Definition 1.2 (Proof)
-A proof is a sequence of true statements, without logical gaps, that establishes some conclusion.
-
 # Definition 1.3 (Algebraic Number)
 A real number is algebraic if it is a root of some non-zero polynomial with integer coefficients, e.g. \(\sqrt2\).
 
 # Definition 1.4 (Transcendental Number)
 A real number that is not algebraic is transcendental, e.g. \(\pi\). [The existence of transcendental numbers was only shown as late as 1844.]
-
-# Definition 2.1 (Set)
-A set is a collection of mathematical objects. Examples include \(\R\), \(\N\), \(\{1,5,9\}\) and \((-2,3]\).
-
-# Definition 2.2 (Empty Set)
-There is only one set with no elements, called the empty set \(\varnothing\).
-
-# Definition 2.3 (Set Inclusion, Equality, Subset and Proper Subset)
-We write \(x\in A\) if \(x\) is an element of \(A\), and \(x\notin A\) if not.
-
-Two sets are equal if they have the same elements, i.e. \(A=B\) if and only if \(\forall x,\ x\in A\iff x\in B\).
-
-A set \(B\) is a subset of \(A\), written \(B\subseteq A\) or \(B\subset A\), if every element of \(B\) is an element of \(A\). \(B\) is a proper subset of \(A\) if \(B\subseteq A\) and \(B\neq A\); this is also written \(B\subsetneq A\).
-
-# Definition 2.4 (Set Operations)
-If \(A\) and \(B\) are sets, then
-- their union is \(A\cup B=\{x : x\in A \text{ or } x\in B\}\);
-- their intersection is \(A\cap B=\{x : x\in A \text{ and } x\in B\}\);
-- \(A\) and \(B\) are disjoint if \(A\cap B=\varnothing\);
-- their difference is \(A\setminus B=\{x\in A : x\notin B\}\).
 
 # Proposition 2.5
 Some properties of intersections and unions:
@@ -40,37 +17,6 @@ Some properties of intersections and unions:
 If \(A,B,C\) are sets, then
 $$A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C),\qquad A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C).$$
 
-# Definition 2.7 (Cartesian Product)
-Given sets \(A\) and \(B\), their Cartesian product is
-$$A\times B=\{(a,b) : a\in A\wedge b\in B\},$$
-the set of ordered pairs \((a,b)\) with \(a\in A\) and \(b\in B\).
-
-# Definition 2.8 (Power Set)
-For any set \(X\), the power set \(\mathcal P(X)\) is the set of all subsets of \(X\), i.e.
-$$\mathcal P(X)=\{Y : Y\subseteq X\}.$$
-For example, if \(X=\{1,2\}\), then \(\mathcal P(X)=\{\varnothing,\{1\},\{2\},\{1,2\}\}\).
-
-# Definition 2.9 (Size of a Set)
-Given \(n\in\Z_{\ge0}\), we say a set \(A\) has size \(n\) if we can write \(A=\{a_1,a_2,\dots,a_n\}\) with the elements \(a_i\) distinct.
-
-# Definition 2.10 (Finite and Infinite Set)
-We say \(A\) is finite if there is \(n\in\Z_{\ge0}\) such that \(A\) has size \(n\), and infinite otherwise.
-
-# Definition 2.11 (Function)
-Given sets \(A\) and \(B\), a function \(f\) from \(A\) to \(B\) is a rule that assigns to every \(x\in A\) a unique element \(f(x)\in B\).
-
-More formally, a function from \(A\) to \(B\) is a subset \(f\subseteq A\times B\) such that for every \(x\in A\) there is exactly one \(y\in B\) with \((x,y)\in f\). We usually write \(f : A\to B\) and \(f(x)=y\) or \(x\mapsto y\).
-
-# Definition 2.13 (Domain, Range, Image, Preimage)
-For \(f : A\to B\), we say that \(A\) is the domain of \(f\) and \(B\) is the range (or codomain).
-
-If \(x\in A\) and \(f(x)=y\), then \(y\) is called the image of \(x\), and \(x\) is called a preimage of \(y\).
-
-If \(X\subseteq A\), then the image of \(X\) under \(f\) is
-$$f(X)=\{f(x) : x\in X\}=\{b\in B : \exists x\in X,\ f(x)=b\}.$$
-If \(Y\subseteq B\), then the preimage of \(Y\) under \(f\) is
-$$f^{-1}(Y)=\{a\in A : \exists y\in Y,\ f(a)=y\}.$$
-
 # Definition 2.15 (Injection, Surjection, Bijection)
 We say \(f : A\to B\) is injective if for all \(a,a'\in A\), \(a\neq a'\Rightarrow f(a)\neq f(a')\). Equivalently (by the contrapositive), \(f(a)=f(a')\Rightarrow a=a'\).
 
@@ -80,9 +26,6 @@ We say \(f : A\to B\) is bijective if it is both injective and surjective.
 
 # Definition 2.16 (Permutation)
 A permutation of \(A\) is a bijection \(f : A\to A\).
-
-# Definition 2.17 (Identity Function)
-For any set \(X\), the function \(\mathrm{id}_X : X\to X\), \(x\mapsto x\), is the identity function.
 
 # Definition 2.19 (Indicator Function)
 Given a set \(X\) and \(A\subseteq X\), the indicator function (or characteristic function) of \(A\) is
@@ -96,9 +39,6 @@ $$\mathbb 1_A : X\to\{0,1\},\qquad x\mapsto\begin{cases}1 & \text{if } x\in A\\0
 ---
 [For property (4).] We have
 $$\begin{aligned}\mathbb 1_{A\cup B}&=1-\mathbb 1_{X\setminus(A\cup B)}=1-\mathbb 1_{A^\complement\cap B^\complement}=1-\mathbb 1_{A^\complement}\mathbb 1_{B^\complement}\\&=1-(1-\mathbb 1_A)(1-\mathbb 1_B)=\mathbb 1_A+\mathbb 1_B-\mathbb 1_{A\cap B}.\end{aligned}$$
-
-# Definition 2.21 (Function Composition)
-Given \(f : A\to B\) and \(g : B\to C\), the composition is \(g\circ f : A\to C\), \(a\mapsto g(f(a))\).
 
 # Proposition 2.22 (Properties of Composition)
 - In general, \(\circ\) is not commutative.
@@ -115,7 +55,7 @@ $$(h\circ(g\circ f))(x)=h((g\circ f)(x))=h(g(f(x)))\quad\text{and}\quad((h\circ 
 We say \(f : A\to B\) is invertible if there is \(g : B\to A\) such that \(g\circ f=\mathrm{id}_A\) and \(f\circ g=\mathrm{id}_B\).
 
 # Proposition 2.25
-\(f : A\to B\) is invertible if and only if \(f\) is bijective. We write \(f^{-1} : B\to A\) for the inverse of \(f\).
+\(f : A\to B\) is invertible if and only if \(f\) is bijective.
 ---
 1. First consider when there is a map \(g : B\to A\) with \(g\circ f=\mathrm{id}_A\).
 
@@ -170,36 +110,16 @@ E.g. in Example 2.27 (1), \(X/R=\{[0],[1],\dots,[9]\}\), which has size 10.
 # Definition 2.36
 The map \(q : X\to X/R\), \(x\mapsto[x]\), is the quotient map or projection map.
 
-# Definition 2.38 (Binary Operation)
-A binary operation \(*\) on a set \(A\) is a function \(* : A\times A\to A\).
-
-# Definition 2.40 (Commutativity, Associativity and Distributivity of Binary Operations)
-We say a binary operation \(*\) on \(A\) is
-- commutative if \(\forall x,y\in A,\ x*y=y*x\), e.g. set intersection is commutative;
-- associative if \(\forall x,y,z\in A,\ x*(y*z)=(x*y)*z\);
-- distributive over another binary operation \(\odot\) if for all \(x,y,z\in A\), \(x*(y\odot z)=(x*y)\odot(x*z)\) and \((y\odot z)*x=(y*x)\odot(z*x)\), e.g. \(\times\) is distributive over \(+\) on \(\R\).
-
 # Axiom 3.1 (Peano Axioms)
 1. \(\forall n\in\N,\ S(n)\neq1\). [1 is not the successor of anything.]
 2. \(\forall m,n\in\N,\ S(m)=S(n)\Rightarrow m=n\).
 3. If \(A\subseteq\N\) is such that \(1\in A\) and \(n\in A\Rightarrow S(n)\in A\), then \(A=\N\).
 
-# Proposition 3.5
-SPI \(\iff\) WPI. (The strong and weak principles of induction are equivalent.)
----
-First we show that SPI implies WPI. Suppose:
-1. SPI: if \(P(1)\) holds, and \(\forall n\in\N,\ P(1)\wedge P(2)\wedge\dots\wedge P(n)\Rightarrow P(n+1)\), then \(P(n)\) holds for all \(n\in\N\);
-2. the assumption of WPI: \(P(1)\) holds, and \(\forall n\in\N,\ P(n)\Rightarrow P(n+1)\).
-
-By (2), \(P(1)\) holds, and \(P(1)\wedge\dots\wedge P(n)\) implies \(P(n)\), hence \(P(n+1)\). So the hypotheses of (1) hold, and by (1), \(P(n)\) holds for all \(n\in\N\). So WPI holds.
-
-Conversely, to see that WPI implies SPI, define a new predicate \(Q(n)\): "\(P(k)\) holds for all \(k\le n\)". Under the hypotheses of SPI, \(Q(1)\) holds and \(Q(n)\Rightarrow Q(n+1)\), so WPI shows that \(Q(n)\) holds for all \(n\in\N\), which implies that \(P(n)\) holds for all \(n\in\N\).
-
 # Axiom 3.6 (Well-Ordering Principle)
 Any non-empty subset of \(\N\) has a least element. That is, if \(P(n)\) holds for \(n\in A\subseteq\N\) with \(A\neq\varnothing\), then there is a least element \(m\in A\) such that \(P(m)\) holds.
 
 # Theorem 3.7
-SPI \(\Rightarrow\) WOP.
+SPI \(\Rightarrow\) WOP. Here SPI, the strong principle of induction, says: if \(P(1)\) holds, and \(P(1)\wedge\dots\wedge P(n)\Rightarrow P(n+1)\) for all \(n\in\N\), then \(P(n)\) holds for all \(n\in\N\). WOP is the well-ordering principle, Axiom 3.6.
 ---
 Suppose \(P(n)\) holds for \(n\in A\subseteq\N\) with \(A\neq\varnothing\), and suppose, for contradiction, that there is no least \(n\in\N\) such that \(P(n)\) holds. Let \(Q(n)=\neg P(n)\).
 
@@ -208,47 +128,6 @@ Suppose \(P(n)\) holds for \(n\in A\subseteq\N\) with \(A\neq\varnothing\), and 
 Now, given \(n\in\N\), suppose \(Q(k)\) is true for all \(k<n\). Then \(P(k)\) is false for all \(k<n\), so \(P(n)\) must also be false (otherwise \(n\) would be the least element). Hence \(Q(n)\) holds.
 
 By SPI, \(Q(n)\) holds for all \(n\in\N\), so \(P(n)\) is false for all \(n\in\N\), contradicting the assumption that \(P(n)\) holds for some \(n\).
-
-# Proposition 3.9
-A set of size \(n\) has exactly \(2^n\) subsets.
----
-By induction on \(n\).
-
-*Base case.* This is true for \(n=0\), since the empty set has exactly one subset, itself.
-
-*Inductive step.* Suppose the result holds for some \(n\). Let \(A\) be a set of size \(n+1\). Pick an element \(a\in A\), and let \(B=A\setminus\{a\}\). Then \(B\) has size \(n\), so by the inductive hypothesis \(B\) has exactly \(2^n\) subsets. Every subset of \(A\) is obtained from a unique subset of \(B\) by either including or excluding \(a\). This gives \(2\times2^n=2^{n+1}\) subsets of \(A\).
-
-Hence, by induction, the result holds for all \(n\).
-
-# Definition 3.10 (Binomial Coefficient)
-Given \(n\in\Z_{\ge0}\) and \(0\le k\le n\), we write \(\binom nk\) for the number of subsets of size \(k\) of an \(n\)-element set. \(\binom nk\) is called a binomial coefficient.
-
-# Proposition 3.12
-$$\binom nk=\frac{n!}{k!\,(n-k)!}.$$
----
-Given a set of size \(n\), there are \(n(n-1)\cdots(n-k+1)\) ways to pick \(k\) elements in order, one by one. But each subset of size \(k\) is picked in \(k!\) ways by this method. Hence the number of subsets of size \(k\) of \(\{1,2,\dots,n\}\) is
-$$\binom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}=\frac{n!}{k!\,(n-k)!}.$$
-
-# Theorem 3.13 (Binomial Theorem)
-For all \(a,b\in\R\) and \(n\in\N\),
-$$(a+b)^n=\binom n0a^n+\binom n1a^{n-1}b+\binom n2a^{n-2}b^2+\dots+\binom n{n-1}ab^{n-1}+\binom nnb^n.$$
----
-When we expand \((a+b)^n=(a+b)(a+b)\cdots(a+b)\), we obtain terms of the form \(a^{n-k}b^k\) with \(0\le k\le n\), and the number of terms of the form \(a^{n-k}b^k\) is \(\binom nk\), since we must choose the \(k\) brackets from which to pick \(b\). Hence
-$$(a+b)^n=\sum_{k=0}^n\binom nka^{n-k}b^k.$$
-
-# Theorem 3.16 (Inclusion-Exclusion Principle)
-Let \(S_1,S_2,\dots,S_n\) be finite sets. Then
-$$\begin{aligned}|S_1\cup S_2\cup\dots\cup S_n|&=\sum_{i=1}^n|S_i|-\sum_{1\le i<j\le n}|S_i\cap S_j|+\sum_{1\le i<j<k\le n}|S_i\cap S_j\cap S_k|\\&\quad-\dots+(-1)^{n+1}|S_1\cap S_2\cap\dots\cap S_n|.\end{aligned}$$
-Equivalently,
-$$\Big|\bigcup_{i=1}^nS_i\Big|=\sum_{r=1}^n(-1)^{r+1}\sum_{\substack{A\subseteq\{1,2,\dots,n\}\\|A|=r}}\Big|\bigcap_{i\in A}S_i\Big|.$$
----
-Let \(x\in S_1\cup S_2\cup\dots\cup S_n\), and say \(x\) lies in exactly \(k\ge1\) of the sets \(S_i\). We want \(x\) to be counted exactly once on the right-hand side. For \(A\subseteq\{1,2,\dots,n\}\),
-$$\#\Big\{A : |A|=r\ \wedge\ x\in\bigcap_{i\in A}S_i\Big\}=\begin{cases}\binom kr & \text{for } r\le k\\0 & \text{for } r>k.\end{cases}$$
-Thus the number of times \(x\) is counted on the right-hand side is
-$$\begin{aligned}k-\binom k2+\binom k3-\binom k4+\dots+(-1)^{k+1}\binom kk&=1-\Big(1-k+\binom k2-\binom k3+\dots+(-1)^k\binom kk\Big)\\&=1-(1-1)^k=1\quad\text{for } k\ge1.\end{aligned}$$
-
-# Definition 4.1 (Prime and Composite Numbers)
-A natural number \(n\ge2\) is prime if its only factors are \(\pm1\) and \(\pm n\). If \(n\ge2\) is not prime, it is called composite.
 
 # Proposition 4.2
 Every natural number \(n>1\) can be written as a product of primes.
@@ -259,28 +138,10 @@ By strong induction on \(n\).
 
 *Inductive step.* Let \(n>2\) and suppose the claim holds for all natural numbers \(2\le k\le n-1\). If \(n\) is prime, we are done. Otherwise \(n\) is composite, so \(n=ab\) for some \(a,b\in\N\) with \(1<a,b<n\). By the inductive hypothesis, both \(a\) and \(b\) are products of primes, so \(n\) is too.
 
-# Theorem 4.3
-There are infinitely many prime numbers.
----
-**Proof 1.** Suppose there are finitely many primes, say \(p_1,\dots,p_k\). Let \(N=p_1p_2\cdots p_k+1\). Then \(p_1\nmid N\), as otherwise \(p_1\) would divide 1. Likewise, none of \(p_2,\dots,p_k\) divides \(N\). So \(N\) has a prime factor (possibly \(N\) itself) not in the list \(p_1,\dots,p_k\), a contradiction.
-
-**Proof 2.** Suppose \(p_1,p_2,\dots,p_k\) are all the primes. Every natural number is a product of primes, \(p_1^{j_1}p_2^{j_2}\cdots p_k^{j_k}\) with \(j_i\ge0\), which we can rewrite as
-$$p_1^{j_1}p_2^{j_2}\cdots p_k^{j_k}=m^2\times p_1^{i_1}p_2^{i_2}\cdots p_k^{i_k},$$
-where \(i_r\in\{0,1\}\) for all \(1\le r\le k\) and \(m\) is a natural number.
-
-Let \(N\in\N\). For a number at most \(N\) written in this form, we must have \(m\le\sqrt N\), so there are at most \(2^k\sqrt N\) such numbers. If \(N>2^k\sqrt N\), i.e. \(N>4^k\), some number at most \(N\) is not of this form, so it has a prime factor not in the list \(p_1,\dots,p_k\), a contradiction.
-
 # Proposition 4.4 (Euclid's Lemma)
 If \(p\) is a prime and \(p\mid ab\), then \(p\mid a\) or \(p\mid b\).
 ---
 Suppose \(p\mid ab\) but \(p\nmid a\). We show that \(p\mid b\). Since \(p\) is prime and \(p\nmid a\), \(\gcd(p,a)=1\). By Bézout's identity, there are \(x,y\in\Z\) with \(px+ay=1\). Multiplying by \(b\), \(p(xb)+(ab)y=b\). Since \(p\mid ab\) and \(p\mid pxb\), we have \(p\mid b\).
-
-# Definition 4.5 (Highest Common Factor)
-Given \(a,b\in\N\), a natural number \(c\) is the highest common factor (or greatest common divisor) of \(a\) and \(b\) if
-1. \(c\mid a\) and \(c\mid b\);
-2. for any \(d\in\N\) with \(d\mid a\) and \(d\mid b\), we have \(d\mid c\).
-
-We write \(c=\operatorname{hcf}(a,b)\) or \(c=\gcd(a,b)\).
 
 # Proposition 4.7 (Division Algorithm)
 Given \(n,k\in\N\), we can write \(n=qk+r\) with \(q,r\in\Z\) and \(0\le r\le k-1\). [\(q\) and \(r\) are the quotient and remainder.] Moreover, \(q\) and \(r\) are unique.
@@ -304,7 +165,7 @@ Write the steps of the algorithm as \(a=q_1b+r_1\), \(b=q_2r_1+r_2\), …, \(r_{
 1. \(r_n\mid r_{n-1}\), as \(r_{n-1}=q_{n+1}r_n\). Back-substituting, \(r_n\mid r_{n-2}\), and continuing inductively, \(r_n\) divides both \(a\) and \(b\).
 2. Let \(d\mid a\) and \(d\mid b\). Then \(d\mid r_1\), as \(r_1=a-q_1b\). Continuing, \(d\mid r_2\), and inductively \(d\mid r_n\).
 
-So \(r_n\) satisfies both conditions of Definition 4.5.
+So \(r_n\) satisfies both conditions defining \(\gcd(a,b)\): it divides \(a\) and \(b\), and every common divisor of \(a\) and \(b\) divides it.
 
 # Theorem 4.11 (Bézout's Theorem)
 Given \(a,b\in\N\), there exist \(x,y\in\Z\) such that \(\gcd(a,b)=ax+by\), i.e. the highest common factor of \(a\) and \(b\) is an integer linear combination of \(a\) and \(b\).
@@ -313,7 +174,7 @@ Given \(a,b\in\N\), there exist \(x,y\in\Z\) such that \(\gcd(a,b)=ax+by\), i.e.
 $$r_n=xr_i+yr_{i-1},$$
 where we adopt the conventions \(r_0=b\) and \(r_{-1}=a\). In particular, \(r_n=xb+ya\) for some \(x,y\in\Z\).
 
-**Proof 2.** Let \(h\) be the least positive integer of the form \(h=ax+by\) with \(x,y\in\Z\). We show that \(h=\gcd(a,b)\) by checking the two conditions of Definition 4.5.
+**Proof 2.** Let \(h\) be the least positive integer of the form \(h=ax+by\) with \(x,y\in\Z\). We show that \(h=\gcd(a,b)\) by checking that \(h\) divides \(a\) and \(b\), and that every common divisor of \(a\) and \(b\) divides \(h\).
 
 For (2): if \(d\mid a\) and \(d\mid b\), then \(d\mid ax+by\) for all \(x,y\in\Z\); in particular \(d\mid h\).
 
@@ -343,16 +204,8 @@ Existence follows from Proposition 4.2. We prove uniqueness by strong induction 
 
 Since \(p_1\mid n=q_1\cdots q_l\), by Proposition 4.4, \(p_1\mid q_j\) for some \(j\). Since \(q_j\) is prime, \(p_1=q_j\); without loss of generality \(j=1\). Cancelling \(p_1=q_1\), we get \(p_2\cdots p_k=q_2\cdots q_l\), a natural number less than \(n\). By the inductive hypothesis, \(k-1=l-1\) and, after reordering, \(p_i=q_i\) for all \(2\le i\le k\). So the result holds for \(n\).
 
-# Definition 4.16 (Integers Modulo \(n\))
-Let \(n\ge2\) be a natural number. The integers modulo \(n\), denoted \(\Z_n\) or \(\Z/n\Z\), are the integers with two integers regarded as the same if they differ by a multiple of \(n\). More precisely, \(a,b\in\Z\) are congruent modulo \(n\), written \(a\equiv b\pmod n\), if \(n\mid(a-b)\).
-
 # Definition 4.19 (Inverse and Unit Modulo \(n\))
 Given \(a,b\in\Z\), we say that \(b\) is an inverse of \(a\) modulo \(n\) if \(ab\equiv1\pmod n\). We say that \(a\) is invertible modulo \(n\), or a unit modulo \(n\), if such a \(b\) exists.
-
-# Proposition 4.21
-Let \(p\) be prime. Then every \(a\not\equiv0\pmod p\) is a unit modulo \(p\).
----
-We have \(\gcd(a,p)=1\). By Bézout's theorem (Theorem 4.11), there are \(x,y\in\Z\) with \(ax+py=1\). Thus \(ax\equiv1\pmod p\), so \(x\) is an inverse of \(a\) modulo \(p\).
 
 # Proposition 4.22
 Let \(n\ge2\). Then \(a\) is a unit modulo \(n\) if and only if \(\gcd(a,n)=1\).
@@ -423,17 +276,10 @@ Since \(p\equiv1\pmod4\), \(p=4k+1\) for some \(k\in\N\), so \(\frac{p-1}2=2k\) 
 $$1\equiv z^{p-1}\equiv z^{4k+2}\equiv(z^2)^{2k+1}\equiv(-1)^{2k+1}\equiv-1\pmod p,$$
 a contradiction since \(p>2\).
 
-# Proposition 4.38 (Fermat's Criterion [Non-Examinable])
-When \(a=2\), Fermat's little theorem (Theorem 4.31) reads
-$$2^p\equiv2\pmod p.$$
-So if \(2^p\bmod p=2\), there is a good chance that \(p\) is prime; if not, then \(p\) is certainly composite. A composite \(p\) which nevertheless satisfies \(2^p\equiv2\pmod p\) is called a pseudoprime.
-
 # Proposition 5.1
 There is no rational \(x\) with \(x^2=2\).
 ---
-**Proof 1.** Suppose \(x^2=2\), and without loss of generality \(x>0\). If \(x\) is rational, write \(x=a/b\) with \(a,b\in\Z^+\). Then \(a^2/b^2=2\), so \(a^2=2b^2\). But the exponent of 2 in the prime factorisation of \(a^2\) is even, while in \(2b^2\) it is odd, contradicting the fundamental theorem of arithmetic.
-
-**Proof 2.** Suppose \(x^2=2\) with \(x=a/b\), \(a,b\in\Z^+\). For any \(c,d\in\Z\), \(cx+d\) is of the form \(e/b\) for some \(e\in\Z\). Thus if \(cx+d>0\), then \(cx+d\ge1/b\). But \(0<x-1<1\), as \(1<x<2\), so for \(n\) sufficiently large,
+Suppose \(x^2=2\) with \(x=a/b\), \(a,b\in\Z^+\). For any \(c,d\in\Z\), \(cx+d\) is of the form \(e/b\) for some \(e\in\Z\). Thus if \(cx+d>0\), then \(cx+d\ge1/b\). But \(0<x-1<1\), as \(1<x<2\), so for \(n\) sufficiently large,
 $$0<(x-1)^n<\frac1b.$$
 And for any \(n\in\N\), \((x-1)^n\) is of the form \(cx+d\) for some \(c,d\in\Z\) [replace \(x^2\) by 2 repeatedly]. Thus \(0<cx+d<1/b\), a contradiction.
 
@@ -446,11 +292,8 @@ The real numbers \(\R\) are a set with elements \(0\neq1\), equipped with operat
 5. For all \(a,b,c\in\R\), if \(a<b\) then \(a+c<b+c\); and if \(a<b\) and \(0<c\) then \(ac<bc\).
 6. Every non-empty set \(S\) of reals that is bounded above has a least upper bound in \(\R\). [This is the least upper bound axiom.]
 
-# Definition 5.3 (Bounded Above)
-A set \(S\subseteq\R\) is bounded above if there is some \(x\in\R\) such that \(y\le x\) for all \(y\in S\). Such an \(x\) is called an upper bound of \(S\).
-
 # Definition 5.4 (Least Upper Bound)
-An upper bound \(x\) of a set \(S\subseteq\R\) is a least upper bound if \(x\le x'\) for every upper bound \(x'\) of \(S\). We write \(\sup S\) for the least upper bound of \(S\).
+A set \(S\subseteq\R\) is bounded above if there is \(x\) with \(y\le x\) for all \(y\in S\); such an \(x\) is an upper bound of \(S\). An upper bound \(x\) of \(S\) is a least upper bound if \(x\le x'\) for every upper bound \(x'\) of \(S\). We write \(\sup S\) for the least upper bound of \(S\).
 
 # Proposition 5.6 (Axiom of Archimedes)
 \(\N\) is not bounded above in \(\R\).
@@ -484,9 +327,6 @@ provided \(t\) is small enough (e.g. \(t<\frac{c^2-2}4\)). Then every \(x\ge c-t
 
 Hence \(c^2=2\).
 
-# Definition 5.12 (Irrational Number)
-A real number that is not rational is called irrational.
-
 # Proposition 5.14
 The rationals are dense in \(\R\). That is, for all \(a,b\in\R\) with \(a<b\), there is \(q\in\Q\) with \(a<q<b\).
 ---
@@ -495,9 +335,6 @@ Without loss of generality \(a\ge0\). By Corollary 5.7, there is \(n\in\N\) with
 By the Well-Ordering Principle 3.6, \(T\) has a least element \(m\). Let \(c=\frac{m-1}n\). Since \(m-1\notin T\), we have \(c<b\).
 
 If \(c\le a\), then \(\frac mn=c+\frac1n<a+(b-a)=b\), contradicting \(m\in T\). Hence \(a<c<b\), and \(c\in\Q\) as required.
-
-# Definition 5.15 (Sequence)
-A sequence is an enumerated collection of objects, in which repetitions are allowed and order matters. We write \(a_1,a_2,a_3,\dots\) or \((a_n)_{n=1}^\infty\).
 
 # Definition 5.16 (Limit of a Sequence)
 We say that the sequence \(a_1,a_2,a_3,\dots\) tends to the limit \(l\in\R\) as \(n\to\infty\) if
