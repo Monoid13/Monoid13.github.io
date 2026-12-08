@@ -481,7 +481,7 @@
     applyView();
     if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", applyView); else if (narrow.addListener) narrow.addListener(applyView); }
     var data = null, cur = 0, bodies = [], texts = [];
-    function plain(h) { return unesc(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
+    function plain(h) { return unesc(String(h || "").replace(/<figure[\s\S]*?<\/figure>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
     function label(r) {
       return '<span class="xl-k xl-k-' + esc(r.kind.toLowerCase()) + '">' + esc(r.kind + " " + r.num) + "</span>" +
         (r.name ? '<span class="xl-nm">' + esc(r.name) + "</span>" : "");

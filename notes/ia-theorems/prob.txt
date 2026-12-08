@@ -1,0 +1,931 @@
+# Definition 1.1 (Probability Space)
+Let \(\Omega\) be a set and \(\mathcal F\) a collection of subsets of \(\Omega\). \(\mathcal F\) is a **\(\sigma\)-algebra** if
+- \(\Omega\in\mathcal F\);
+- \(A\in\mathcal F\Rightarrow A^c\in\mathcal F\) (closed under complements);
+- if \((A_n)_{n\in\N}\) are in \(\mathcal F\), then \(\bigcup_nA_n\in\mathcal F\) (closed under countable unions).
+
+A function \(\mathbb P:\mathcal F\to[0,1]\) is a **probability measure** if
+- \(\mathbb P(\Omega)=1\);
+- (countable additivity) for any countable disjoint collection \((A_n)\) in \(\mathcal F\), \(\mathbb P\big(\bigcup_nA_n\big)=\sum_n\mathbb P(A_n)\).
+
+Then \((\Omega,\mathcal F,\mathbb P)\) is a **probability space**, and \(\mathbb P(A)\) is the probability of the event \(A\).
+
+# Definition 1.2 (Outcomes and Events)
+In a probability space \((\Omega,\mathcal F,\mathbb P)\), the elements of \(\Omega\) are **outcomes** and the elements of \(\mathcal F\) are **events**. We talk about probabilities of events, not outcomes. When \(\Omega\) is countable, we take \(\mathcal F=\mathcal P(\Omega)\).
+
+# Proposition 1.3 (Properties of Probability Measures)
+For any \(A,B\in\mathcal F\):
+- \(\mathbb P(A^c)=1-\mathbb P(A)\);
+- \(\mathbb P(\varnothing)=0\);
+- \(\mathbb P(A)\le\mathbb P(B)\) if \(A\subseteq B\);
+- \(\mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cap B)\).
+---
+Each follows from additivity over disjoint sets: \(1=\mathbb P(A)+\mathbb P(A^c)\); \(\varnothing=\Omega^c\); \(\mathbb P(B)=\mathbb P(A)+\mathbb P(B\setminus A)\ge\mathbb P(A)\); and \(\mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B\setminus A)\) with \(\mathbb P(B)=\mathbb P(B\setminus A)+\mathbb P(A\cap B)\). \(\blacksquare\)
+
+# Section 1.2 (Combinatorial Analysis)
+1. A set \(\Omega\) of size \(n\) can be partitioned into disjoint subsets \(\Omega_1,\dots,\Omega_k\) of sizes \(n_1,\dots,n_k\) (\(\sum n_i=n\)) in
+$$\binom n{n_1}\binom{n-n_1}{n_2}\cdots\binom{n-n_1-\dots-n_{k-1}}{n_k}=\frac{n!}{n_1!\,n_2!\cdots n_k!}=\binom n{n_1,n_2,\dots,n_k}$$
+ways (the multinomial coefficient).
+2. A strictly increasing \(f:\{1,\dots,k\}\to\{1,\dots,n\}\) is determined by its range, so there are \(\binom nk\) of them. Increasing (non-decreasing) \(f\) correspond bijectively to strictly increasing maps into \(\{1,\dots,n+k-1\}\) via \(f(i)\mapsto f(i)+i-1\), so there are \(\binom{n+k-1}k\) of them.
+
+# Theorem 1.5 (Stirling's Formula)
+As \(n\to\infty\),
+$$n!\sim n^ne^{-n}\sqrt{2\pi n},$$
+where \(a_n\sim b_n\) means \(a_n/b_n\to1\).
+---
+[Non-examinable.] For twice differentiable \(f\) and \(a<b\), integrating by parts twice gives
+$$\int_a^bf(x)\,dx=\frac{f(a)+f(b)}2(b-a)-\frac12\int_a^b(x-a)(b-x)f''(x)\,dx.$$
+Take \(f=\log\), \(a=k\), \(b=k+1\), and sum over \(k=1,\dots,n-1\):
+$$\int_1^n\log x\,dx=\frac{\log(n-1)!+\log n!}2+\sum_{k=1}^{n-1}a_k,\qquad a_k=\frac12\int_0^1\frac{x(1-x)}{(x+k)^2}\,dx.$$
+So \(n\log n-n+1=\log n!-\frac{\log n}2+\sum_{k=1}^{n-1}a_k\), i.e.
+$$n!=n^ne^{-n}\sqrt n\exp\Big(1-\sum_{k=1}^{n-1}a_k\Big).$$
+Since \(a_k\le\frac1{2k^2}\int_0^1x(1-x)\,dx=\frac1{12k^2}\), \(\sum a_k\) converges. Let \(A=\exp\big(1-\sum_{k=1}^\infty a_k\big)\); then \(n!=An^ne^{-n}\sqrt n\exp\big(\sum_{k\ge n}a_k\big)\), so \(\dfrac{n!}{n^ne^{-n}\sqrt n}\to A\).
+
+It remains to show \(A=\sqrt{2\pi}\). From \(n!\sim An^ne^{-n}\sqrt n\),
+$$2^{-2n}\binom{2n}n=2^{-2n}\frac{(2n)!}{(n!)^2}\sim\frac{\sqrt2}{A\sqrt n}.$$
+Let \(I_n=\int_0^{\pi/2}\cos^n\theta\,d\theta\), so \(I_0=\frac\pi2\), \(I_1=1\) and, by parts, \(I_n=\frac{n-1}nI_{n-2}\). Then
+$$I_{2n}=\frac{(2n-1)(2n-3)\cdots1}{(2n)(2n-2)\cdots2}\cdot\frac\pi2=\frac\pi2\,2^{-2n}\binom{2n}n,\qquad I_{2n+1}=\frac{2n\cdots2}{(2n+1)\cdots3}=\frac1{2n+1}\Big(2^{-2n}\binom{2n}n\Big)^{-1}.$$
+\(I_n\) is decreasing in \(n\), so
+$$1\le\frac{I_{2n}}{I_{2n+1}}\le\frac{I_{2n-1}}{I_{2n+1}}=\frac{2n+1}{2n}\to1.$$
+Hence \(\big(2^{-2n}\binom{2n}n\big)^2\sim\frac2{\pi(2n+1)}\sim\frac1{\pi n}\), so \(2^{-2n}\binom{2n}n\sim\frac1{\sqrt{\pi n}}\), which forces \(A=\sqrt{2\pi}\). \(\blacksquare\)
+
+# Proposition 1.6
+\(\log(n!)\sim n\log n\) as \(n\to\infty\).
+---
+Let \(l_n=\log n!=\log2+\dots+\log n\). Since \(\log\lfloor x\rfloor\le\log x\le\log\lfloor x+1\rfloor\), integrating from \(1\) to \(n\),
+$$l_{n-1}=\sum_{k=1}^{n-1}\log k\le\int_1^n\log x\,dx=n\log n-n+1\le\sum_{k=2}^n\log k=l_n.$$
+So \(n\log n-n+1\le l_n\le(n+1)\log(n+1)-(n+1)+1\). Dividing by \(n\log n\), \(\frac{l_n}{n\log n}\to1\). \(\blacksquare\)
+
+# Proposition 2.1 (Countable Subadditivity)
+For any events \((A_n)_{n\in\N}\) in \(\mathcal F\),
+$$\mathbb P\Big(\bigcup_nA_n\Big)\le\sum_n\mathbb P(A_n).$$
+---
+Let \(B_1=A_1\) and \(B_n=A_n\setminus(A_1\cup\dots\cup A_{n-1})\). The \(B_n\) are disjoint, \(\bigcup_nB_n=\bigcup_nA_n\) and \(B_n\subseteq A_n\), so
+$$\mathbb P\Big(\bigcup_nA_n\Big)=\mathbb P\Big(\bigcup_nB_n\Big)=\sum_n\mathbb P(B_n)\le\sum_n\mathbb P(A_n).\ \blacksquare$$
+
+# Proposition 2.2 (Continuity of Probability Measures 1)
+If \((A_n)\) is increasing (\(A_n\subseteq A_{n+1}\)), then \(\mathbb P(A_n)\) is increasing and
+$$\mathbb P(A_n)\to\mathbb P\Big(\bigcup_nA_n\Big).$$
+---
+Let \(B_1=A_1\) and \(B_n=A_n\setminus A_{n-1}\). The \(B_n\) are disjoint and \(\bigcup_{k=1}^nB_k=A_n\), so
+$$\mathbb P(A_n)=\sum_{k=1}^n\mathbb P(B_k)\to\sum_{k=1}^\infty\mathbb P(B_k)=\mathbb P\Big(\bigcup_kB_k\Big)=\mathbb P\Big(\bigcup_nA_n\Big).\ \blacksquare$$
+
+# Proposition 2.3 (Continuity of Probability Measures 2)
+If \((A_n)\) is decreasing (\(A_n\supseteq A_{n+1}\)), then \(\mathbb P(A_n)\) is decreasing and
+$$\mathbb P(A_n)\to\mathbb P\Big(\bigcap_nA_n\Big).$$
+---
+\((A_n^c)\) is increasing, so by Proposition 2.2, \(1-\mathbb P(A_n)=\mathbb P(A_n^c)\to\mathbb P\big(\bigcup_nA_n^c\big)=1-\mathbb P\big(\bigcap_nA_n\big)\). \(\blacksquare\)
+
+# Proposition 2.4 (Inclusion-Exclusion Formula)
+For \(A,B\in\mathcal F\), \(\mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cap B)\). In general, for \(A_1,\dots,A_n\in\mathcal F\),
+$$\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)=\sum_{k=1}^n(-1)^{k+1}\sum_{1\le i_1<\dots<i_k\le n}\mathbb P(A_{i_1}\cap\dots\cap A_{i_k}).$$
+For the uniform measure on a finite \(\Omega\), this gives the inclusion-exclusion principle for \(\big|\bigcup_iA_i\big|\).
+
+*Examples.* The number of surjections \(\{1,\dots,n\}\to\{1,\dots,m\}\) is \(m^n-\sum_{k=1}^m(-1)^{k+1}\binom mk(m-k)^n\). The probability that a random permutation of \(\{1,\dots,n\}\) is a derangement (has no fixed point) is \(\sum_{k=0}^n\frac{(-1)^k}{k!}\to e^{-1}\).
+---
+By induction on \(n\), with \(n=2\) the base case. Write \(B_i=A_i\cap A_n\). Then
+$$\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)=\mathbb P\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\mathbb P(A_n)-\mathbb P\Big(\bigcup_{i=1}^{n-1}B_i\Big).$$
+Apply the induction hypothesis to both unions of \(n-1\) events, noting \(B_{i_1}\cap\dots\cap B_{i_k}=A_{i_1}\cap\dots\cap A_{i_k}\cap A_n\); collecting terms gives the formula. \(\blacksquare\)
+
+# Lemma 2.5 (Bonferroni Inequalities)
+\(\mathbb P(A\cup B)\le\mathbb P(A)+\mathbb P(B)\). For events \(A_1,\dots,A_n\) and \(r\le n\), the truncated inclusion-exclusion sum
+$$S_r=\sum_{k=1}^r(-1)^{k+1}\sum_{1\le i_1<\dots<i_k\le n}\mathbb P(A_{i_1}\cap\dots\cap A_{i_k})$$
+satisfies \(\mathbb P\big(\bigcup_{i=1}^nA_i\big)\le S_r\) if \(r\) is odd and \(\ge S_r\) if \(r\) is even.
+---
+By induction on \(n\); the case \(n=2\) is clear. Let \(r\) be odd and \(B_i=A_i\cap A_n\). As in Proposition 2.4,
+$$\mathbb P\Big(\bigcup_{i=1}^nA_i\Big)=\mathbb P\Big(\bigcup_{i=1}^{n-1}A_i\Big)+\mathbb P(A_n)-\mathbb P\Big(\bigcup_{i=1}^{n-1}B_i\Big).$$
+By the induction hypothesis, the first term is at most its truncation at \(r\) (odd), and the last union is at least its truncation at \(r-1\) (even). Substituting gives \(\le S_r\). The even case is similar. \(\blacksquare\)
+
+# Definition 2.8 (Independence of Events)
+Events \(A,B\in\mathcal F\) are **independent**, written \(A\perp B\), if
+$$\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B).$$
+Events \((A_n)_{n\in\N}\) are **mutually independent** if for every finite \(I\subseteq\N\), \(\mathbb P\big(\bigcap_{i\in I}A_i\big)=\prod_{i\in I}\mathbb P(A_i)\). Pairwise independence does not imply mutual independence.
+
+# Proposition 2.10
+If \(A\perp B\), then \(A\perp B^c\).
+---
+$$\mathbb P(A\cap B^c)=\mathbb P(A)-\mathbb P(A\cap B)=\mathbb P(A)-\mathbb P(A)\mathbb P(B)=\mathbb P(A)\big(1-\mathbb P(B)\big)=\mathbb P(A)\mathbb P(B^c).\ \blacksquare$$
+
+# Definition 2.11 (Conditional Probability)
+For \(A,B\in\mathcal F\) with \(\mathbb P(B)>0\), the conditional probability of \(A\) given \(B\) is
+$$\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.$$
+If \(A\perp B\), then \(\mathbb P(A\mid B)=\mathbb P(A)\).
+
+# Proposition 2.12 (Countable Additivity for Conditional Probability)
+If \((A_n)\) are disjoint events and \(\mathbb P(B)>0\), then
+$$\mathbb P\Big(\bigcup_nA_n\Bigm|B\Big)=\sum_n\mathbb P(A_n\mid B).$$
+---
+$$\mathbb P\Big(\bigcup_nA_n\Bigm|B\Big)=\frac{\mathbb P\big(\bigcup_n(A_n\cap B)\big)}{\mathbb P(B)}=\frac{\sum_n\mathbb P(A_n\cap B)}{\mathbb P(B)}=\sum_n\mathbb P(A_n\mid B),$$
+by countable additivity, as the \(A_n\cap B\) are disjoint. \(\blacksquare\)
+
+# Proposition 2.13 (Law of Total Probability)
+If \((B_n)\) are disjoint events with \(\bigcup_nB_n=\Omega\) and \(\mathbb P(B_n)>0\) for all \(n\), then for any \(A\in\mathcal F\),
+$$\mathbb P(A)=\sum_n\mathbb P(A\mid B_n)\mathbb P(B_n).$$
+!fig pr-partition
+---
+$$\mathbb P(A)=\mathbb P\Big(\bigcup_n(A\cap B_n)\Big)=\sum_n\mathbb P(A\cap B_n)=\sum_n\mathbb P(A\mid B_n)\mathbb P(B_n).\ \blacksquare$$
+
+# Proposition 2.14 (Bayes' Formula)
+If \((B_n)\) are disjoint events with \(\bigcup_nB_n=\Omega\) and \(\mathbb P(B_n)>0\), then for any \(A\) with \(\mathbb P(A)>0\),
+$$\mathbb P(B_k\mid A)=\frac{\mathbb P(A\mid B_k)\mathbb P(B_k)}{\sum_n\mathbb P(A\mid B_n)\mathbb P(B_n)}.$$
+*Example.* A condition affecting \(0.1\%\) of people, with a test that is positive for \(98\%\) of those affected and \(1\%\) of those not: \(\mathbb P(\text{affected}\mid\text{positive})=\frac{0.98\times0.001}{0.98\times0.001+0.01\times0.999}\approx0.09\).
+---
+\(\mathbb P(B_k\mid A)=\frac{\mathbb P(B_k\cap A)}{\mathbb P(A)}\), with \(\mathbb P(B_k\cap A)=\mathbb P(A\mid B_k)\mathbb P(B_k)\) and \(\mathbb P(A)\) given by the law of total probability (Proposition 2.13). \(\blacksquare\)
+
+# Definition 2.18 (Discrete Probability Distribution)
+If \(\Omega=\{\omega_1,\omega_2,\dots\}\) is countable and \(\mathcal F=\mathcal P(\Omega)\), then \(\mathbb P\) is determined by \(p_i=\mathbb P(\{\omega_i\})\), since \(\mathbb P(A)=\sum_{\omega_i\in A}p_i\). We call \((p_i)_i\) a discrete probability distribution.
+
+# Proposition 2.19 (Properties of Discrete Probability Distributions)
+A discrete probability distribution \((p_i)_i\) satisfies
+1. \(p_i\ge0\) for all \(i\);
+2. \(\sum_ip_i=1\).
+
+# Definition 2.20 (Bernoulli Distribution)
+\(\operatorname{Ber}(p)\), \(p\in[0,1]\), models one biased coin toss: \(\Omega=\{0,1\}\), \(p_0=1-p\), \(p_1=p\).
+
+# Definition 2.21 (Binomial Distribution)
+\(\operatorname{Bin}(n,p)\) models the number of successes in \(n\) independent \(\operatorname{Ber}(p)\) trials: \(\Omega=\{0,1,\dots,n\}\) and
+$$p_k=\binom nkp^k(1-p)^{n-k},\qquad k=0,\dots,n.$$
+!fig pr-binomial
+
+# Definition 2.22 (Multinomial Distribution)
+\(M(n;p_1,\dots,p_k)\), with \(p_1+\dots+p_k=1\), models \(n\) independent trials each with \(k\) outcomes of probabilities \(p_1,\dots,p_k\) (e.g. \(n\) balls thrown into \(k\) boxes): \(\Omega=\{(n_1,\dots,n_k)\in\Z_{\ge0}^k:\sum_in_i=n\}\) and
+$$p_{n_1,\dots,n_k}=\binom n{n_1,\dots,n_k}p_1^{n_1}\cdots p_k^{n_k}.$$
+
+# Definition 2.23 (Geometric Distribution)
+\(\operatorname{Geo}(p)\) models the number of \(\operatorname{Ber}(p)\) trials up to and including the first success: \(\Omega=\N\) and
+$$p_k=(1-p)^{k-1}p,\qquad\sum_kp_k=\frac p{1-(1-p)}=1.$$
+
+# Definition 2.24 (Poisson Distribution)
+\(\operatorname{Poi}(\lambda)\), \(\lambda>0\), models the number of events in a fixed interval when events occur independently at constant rate: \(\Omega=\Z_{\ge0}\) and
+$$p_k=e^{-\lambda}\frac{\lambda^k}{k!},\qquad\sum_kp_k=e^{-\lambda}e^\lambda=1.$$
+It is the limit of \(\operatorname{Bin}(N,\lambda/N)\) as \(N\to\infty\).
+!fig pr-poisson
+---
+Split \([0,1]\) into \(N\) intervals, each containing an arrival with probability \(p=\lambda/N\). Then
+$$\mathbb P(k\text{ arrivals})=\binom Nk\Big(\frac\lambda N\Big)^k\Big(1-\frac\lambda N\Big)^{N-k}=\frac{\lambda^k}{k!}\cdot\frac{N(N-1)\cdots(N-k+1)}{N^k}\Big(1-\frac\lambda N\Big)^{N-k}\to\frac{\lambda^ke^{-\lambda}}{k!}.\ \blacksquare$$
+
+# Definition 3.1 (Random Variable)
+A random variable on \((\Omega,\mathcal F,\mathbb P)\) is a function \(X:\Omega\to\R\) such that \(\{X\le x\}=\{\omega\in\Omega:X(\omega)\le x\}\in\mathcal F\) for all \(x\in\R\). For \(A\subseteq\R\) we write \(\{X\in A\}=\{\omega:X(\omega)\in A\}\).
+
+# Definition 3.2 (Indicator)
+The indicator of \(A\in\mathcal F\) is the random variable
+$$\mathbb 1_A(\omega)=\begin{cases}1&\omega\in A\\0&\omega\in A^c.\end{cases}$$
+
+# Definition 3.3 (Probability Distribution Function)
+The (cumulative) distribution function of a random variable \(X\) is \(F_X:\R\to[0,1]\), \(F_X(x)=\mathbb P(X\le x)\).
+
+# Definition 3.4 (Multidimensional Random Variable)
+\(X=(X_1,\dots,X_n):\Omega\to\R^n\) is a random variable in \(\R^n\) if \(\{X_1\le x_1,\dots,X_n\le x_n\}\in\mathcal F\) for all \(x_1,\dots,x_n\in\R\); equivalently, each \(X_i\) is a random variable.
+
+# Definition 3.5 (Discrete Random Variable)
+A random variable \(X\) is discrete if it takes values in a countable set \(S\). Its probability mass function (distribution) is \((p_x)_{x\in S}\), \(p_x=\mathbb P(X=x)\), and \(\mathbb P(X\in A)=\sum_{x\in A}p_x\) for \(A\subseteq S\).
+
+# Definition 3.6 (Independence)
+Discrete random variables \(X_1,\dots,X_n\) with values in \(S_1,\dots,S_n\) are independent if for all \(x_i\in S_i\),
+$$\mathbb P(X_1=x_1,\dots,X_n=x_n)=\mathbb P(X_1=x_1)\cdots\mathbb P(X_n=x_n).$$
+*Example.* For \(N\) independent tosses of a \(p\)-coin, \(\Omega=\{0,1\}^N\), the results \(X_k(\omega)=\omega_k\) are independent \(\operatorname{Ber}(p)\) random variables, since \(\mathbb P(X_1=x_1,\dots,X_N=x_N)=\prod_kp^{x_k}(1-p)^{1-x_k}=\prod_k\mathbb P(X_k=x_k)\).
+
+# Definition 3.8 (Expectation for Non-Negative Discrete Random Variables)
+For countable \(\Omega\) and a discrete random variable \(X\ge0\),
+$$\mathbb E[X]=\sum_{\omega\in\Omega}\mathbb P(\{\omega\})X(\omega)=\sum_{x\in\Omega_X}x\,\mathbb P(X=x),$$
+where \(\Omega_X=X(\Omega)\): the average of the values of \(X\), weighted by their probabilities.
+
+*Examples.* \(X\sim\operatorname{Bin}(N,p)\): \(\mathbb E[X]=\sum_kk\binom Nkp^k(1-p)^{N-k}=Np\sum_{k=0}^{N-1}\binom{N-1}kp^k(1-p)^{N-1-k}=Np\). \(X\sim\operatorname{Poi}(\lambda)\): \(\mathbb E[X]=e^{-\lambda}\lambda\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}=\lambda\).
+---
+Group the outcomes by the value of \(X\), \(\Omega=\bigcup_{x\in\Omega_X}\{X=x\}\):
+$$\sum_\omega X(\omega)\mathbb P(\{\omega\})=\sum_{x\in\Omega_X}\sum_{\omega\in\{X=x\}}x\,\mathbb P(\{\omega\})=\sum_{x\in\Omega_X}x\,\mathbb P(X=x).\ \blacksquare$$
+
+# Definition 3.11 (Expectation for General Discrete Random Variables)
+Let \(X^+=\max(X,0)\) and \(X^-=\max(-X,0)\), so \(X=X^+-X^-\) and \(|X|=X^++X^-\). If at least one of \(\mathbb E[X^+]\), \(\mathbb E[X^-]\) is finite, define
+$$\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-];$$
+otherwise \(\mathbb E[X]\) is undefined.
+
+# Definition 3.12 (Integrable Random Variable)
+A random variable \(X\) is integrable if \(\mathbb E[|X|]<\infty\).
+
+# Proposition 3.13
+If \(\mathbb E[X]\) is well-defined, then \(\mathbb E[X]=\sum_{x\in\Omega_X}x\,\mathbb P(X=x)\).
+---
+Apply Definition 3.8 to \(X^+\) and \(X^-\): \(\mathbb E[X^+]=\sum_{x>0}x\,\mathbb P(X=x)\) and \(\mathbb E[X^-]=\sum_{x<0}(-x)\mathbb P(X=x)\), and subtract. \(\blacksquare\)
+
+# Proposition 3.14 (Properties of Expectation)
+1. If \(X\ge0\), then \(\mathbb E[X]\ge0\).
+2. If \(X\ge0\) and \(\mathbb E[X]=0\), then \(\mathbb P(X=0)=1\).
+3. For \(c\in\R\), \(\mathbb E[cX]=c\,\mathbb E[X]\) and \(\mathbb E[c+X]=c+\mathbb E[X]\).
+4. \(\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]\).
+5. For \(c_1,\dots,c_n\in\R\) and integrable \(X_1,\dots,X_n\), \(\mathbb E\big[\sum_kc_kX_k\big]=\sum_kc_k\mathbb E[X_k]\).
+6. For non-negative \(X_1,X_2,\dots\), \(\mathbb E\big[\sum_{k=1}^\infty X_k\big]=\sum_{k=1}^\infty\mathbb E[X_k]\).
+
+In particular \(\mathbb E[\mathbb 1_A]=\sum_{\omega\in A}\mathbb P(\{\omega\})=\mathbb P(A)\).
+---
+Take \(\Omega\) countable. (1)–(5) follow from \(\mathbb E[X]=\sum_\omega X(\omega)\mathbb P(\{\omega\})\) and linearity of sums; for (2), each term \(X(\omega)\mathbb P(\{\omega\})\ge0\) must vanish. For (6),
+$$\mathbb E\Big[\sum_nX_n\Big]=\sum_{\omega\in\Omega}\Big(\sum_nX_n(\omega)\Big)\mathbb P(\{\omega\})=\sum_n\sum_{\omega\in\Omega}X_n(\omega)\mathbb P(\{\omega\})=\sum_n\mathbb E[X_n],$$
+where the order of summation may be swapped because all terms are non-negative. \(\blacksquare\)
+
+# Proposition 3.16
+For \(g:\R\to\R\), \(g(X)(\omega)=g(X(\omega))\) is a random variable and
+$$\mathbb E[g(X)]=\sum_{x\in\Omega_X}g(x)\,\mathbb P(X=x).$$
+---
+Let \(Y=g(X)\), so \(\{Y=y\}=\{X\in g^{-1}(\{y\})\}\). Then
+$$\mathbb E[Y]=\sum_yy\,\mathbb P\big(X\in g^{-1}(\{y\})\big)=\sum_y\sum_{x\in g^{-1}(\{y\})}g(x)\mathbb P(X=x)=\sum_{x\in\Omega_X}g(x)\mathbb P(X=x).\ \blacksquare$$
+
+# Proposition 3.17
+If \(X\) takes values in \(\Z_{\ge0}\), then
+$$\mathbb E[X]=\sum_{k=1}^\infty\mathbb P(X\ge k)=\sum_{k=0}^\infty\mathbb P(X>k).$$
+---
+For \(x\in\Z_{\ge0}\), \(x=\sum_{k=1}^\infty\mathbb 1(x\ge k)=\sum_{k=0}^\infty\mathbb 1(x>k)\). Apply this to \(X(\omega)\), take expectations and use Proposition 3.14 (6) and \(\mathbb E[\mathbb 1_A]=\mathbb P(A)\). \(\blacksquare\)
+
+*Inclusion-exclusion again.* \(\mathbb 1(A_1\cup\dots\cup A_n)=1-\prod_i\big(1-\mathbb 1(A_i)\big)=\sum_i\mathbb 1(A_i)-\sum_{i<j}\mathbb 1(A_i)\mathbb 1(A_j)+\dots+(-1)^{n-1}\mathbb 1(A_1)\cdots\mathbb 1(A_n)\), and taking expectations gives Proposition 2.4.
+
+# Definition 3.18 (Moment)
+For \(r\in\N\), \(\mathbb E[X^r]\) is the \(r\)-th moment of \(X\), when it is well-defined.
+
+# Definition 3.19 (Variance)
+The variance of \(X\) is
+$$\operatorname{Var}(X)=\mathbb E\big[(X-\mathbb E[X])^2\big].$$
+It measures how concentrated \(X\) is around its mean.
+
+# Definition 3.20 (Standard Deviation)
+The standard deviation of \(X\) is \(\sqrt{\operatorname{Var}(X)}\).
+
+# Proposition 3.21 (Properties of Variance)
+1. \(\operatorname{Var}(X)\ge0\).
+2. If \(\operatorname{Var}(X)=0\), then \(\mathbb P(X=\mathbb E[X])=1\).
+3. For \(c\in\R\), \(\operatorname{Var}(cX)=c^2\operatorname{Var}(X)\) and \(\operatorname{Var}(c+X)=\operatorname{Var}(X)\).
+4. \(\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2\).
+5. \(\operatorname{Var}(X)=\min_{c\in\R}\mathbb E[(X-c)^2]\), attained at \(c=\mathbb E[X]\).
+
+*Examples.* \(\operatorname{Bin}(n,p)\): \(\mathbb E[X(X-1)]=n(n-1)p^2\), so \(\operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p)\). \(\operatorname{Poi}(\lambda)\): \(\mathbb E[X(X-1)]=\lambda^2\), so \(\operatorname{Var}(X)=\lambda\).
+---
+(1)–(3) follow from Proposition 3.14. For (4),
+$$\operatorname{Var}(X)=\mathbb E\big[X^2-2X\mathbb E[X]+(\mathbb E[X])^2\big]=\mathbb E[X^2]-(\mathbb E[X])^2.$$
+For (5), \(f(c)=\mathbb E[(X-c)^2]=\mathbb E[X^2]-2c\,\mathbb E[X]+c^2\) has \(f'(c)=2c-2\mathbb E[X]\) and \(f''=2>0\), so its minimum is at \(c=\mathbb E[X]\), where \(f=\operatorname{Var}(X)\). \(\blacksquare\)
+
+# Definition 3.23 (Covariance)
+The covariance of \(X\) and \(Y\) is
+$$\operatorname{Cov}(X,Y)=\mathbb E\big[(X-\mathbb E[X])(Y-\mathbb E[Y])\big],$$
+a measure of the dependence between \(X\) and \(Y\).
+
+# Proposition 3.24 (Properties of Covariance)
+1. \(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\).
+2. \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\).
+3. \(\operatorname{Cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\).
+4. For \(c\in\R\), \(\operatorname{Cov}(cX,Y)=c\operatorname{Cov}(X,Y)\) and \(\operatorname{Cov}(c+X,Y)=\operatorname{Cov}(X,Y)\).
+5. \(\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)\).
+6. \(\operatorname{Cov}(c,X)=0\) for constant \(c\).
+7. \(\operatorname{Cov}(X+Y,Z)=\operatorname{Cov}(X,Z)+\operatorname{Cov}(Y,Z)\). More generally, \(\operatorname{Cov}\big(\sum_ic_iX_i,\sum_jd_jY_j\big)=\sum_{i,j}c_id_j\operatorname{Cov}(X_i,Y_j)\), and in particular
+$$\operatorname{Var}\Big(\sum_{i=1}^nX_i\Big)=\sum_{i=1}^n\operatorname{Var}(X_i)+\sum_{i\ne j}\operatorname{Cov}(X_i,X_j).$$
+---
+(3): \(\mathbb E\big[XY-X\mathbb E[Y]-Y\mathbb E[X]+\mathbb E[X]\mathbb E[Y]\big]=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\).
+
+(5): \(\operatorname{Var}(X+Y)=\mathbb E\big[\big((X-\mathbb E X)+(Y-\mathbb E Y)\big)^2\big]=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)\).
+
+The rest follow directly from the definition and linearity of expectation. \(\blacksquare\)
+
+# Proposition 3.25
+If \(X_1,X_2,X_3\) are independent, then \(X_1\) and \(X_2\) are independent.
+---
+$$\mathbb P(X_1=x_1,X_2=x_2)=\sum_{x_3}\mathbb P(X_1=x_1,X_2=x_2,X_3=x_3)=\mathbb P(X_1=x_1)\mathbb P(X_2=x_2)\underbrace{\sum_{x_3}\mathbb P(X_3=x_3)}_{=1}.\ \blacksquare$$
+
+# Lemma 3.26
+If \(X\) and \(Y\) are independent and \(f,g:\R\to\R_{\ge0}\), then
+$$\mathbb E[f(X)g(Y)]=\mathbb E[f(X)]\,\mathbb E[g(Y)].$$
+---
+Applying Proposition 3.16 to \(Z=(X,Y)\) and \(h(x,y)=f(x)g(y)\),
+$$\mathbb E[f(X)g(Y)]=\sum_{x,y}f(x)g(y)\mathbb P(X=x)\mathbb P(Y=y)=\Big(\sum_xf(x)\mathbb P(X=x)\Big)\Big(\sum_yg(y)\mathbb P(Y=y)\Big).\ \blacksquare$$
+
+# Lemma 3.27
+If \(X\) and \(Y\) are independent (and integrable), then \(\operatorname{Cov}(X,Y)=0\). The converse is false.
+
+*Example.* Let \(X_1,X_2,X_3\sim\operatorname{Ber}(\frac12)\) be independent, \(Y_i=2X_i-1\) and \(Z_i=Y_iX_3\) (\(i=1,2\)). Then \(\operatorname{Cov}(Z_1,Z_2)=\mathbb E[Y_1Y_2]\mathbb E[X_3^2]=0\), but \(\mathbb P(Z_1=0,Z_2=0)=\mathbb P(X_3=0)=\frac12\ne\frac14=\mathbb P(Z_1=0)\mathbb P(Z_2=0)\).
+---
+By the argument of Lemma 3.26 (applied to \(X^\pm\), \(Y^\pm\)), \(\mathbb E[XY]=\mathbb E[X]\mathbb E[Y]\), so \(\operatorname{Cov}(X,Y)=0\) by Proposition 3.24 (3). \(\blacksquare\)
+
+# Corollary 3.29
+If \(X_1,\dots,X_n\) are independent, then
+$$\operatorname{Var}\Big(\sum_{i=1}^nX_i\Big)=\sum_{i=1}^n\operatorname{Var}(X_i).$$
+E.g. \(S_n=X_1+\dots+X_n\sim\operatorname{Bin}(n,p)\) with \(X_i\sim\operatorname{Ber}(p)\) gives \(\operatorname{Var}(S_n)=np(1-p)\).
+---
+By Proposition 3.24 (7) and Lemma 3.27, all the covariance terms vanish. \(\blacksquare\)
+
+# Proposition 3.31 (Markov's Inequality)
+If \(X\ge0\) and \(a>0\), then
+$$\mathbb P(X\ge a)\le\frac{\mathbb E[X]}a.$$
+!fig pr-markov
+---
+\(X\ge a\,\mathbb 1(X\ge a)\). Taking expectations, \(\mathbb E[X]\ge a\,\mathbb P(X\ge a)\). \(\blacksquare\)
+
+# Proposition 3.32 (Chebyshev's Inequality)
+For any random variable \(X\) and \(a>0\),
+$$\mathbb P\big(|X-\mathbb E[X]|\ge a\big)\le\frac{\operatorname{Var}(X)}{a^2}.$$
+---
+$$\mathbb P\big(|X-\mathbb E X|\ge a\big)=\mathbb P\big(|X-\mathbb E X|^2\ge a^2\big)\le\frac{\mathbb E[(X-\mathbb E X)^2]}{a^2}$$
+by Markov's inequality. \(\blacksquare\)
+
+# Proposition 3.33 (Cauchy-Schwarz Inequality)
+For random variables \(X,Y\),
+$$\mathbb E[|XY|]\le\sqrt{\mathbb E[X^2]\,\mathbb E[Y^2]},$$
+with equality (for \(X,Y\ge0\)) iff \(\mathbb P(X=t^*Y)=1\) for some constant \(t^*\).
+---
+Assume \(\mathbb E[X^2],\mathbb E[Y^2]<\infty\) (else there is nothing to prove); then \(|XY|\le\frac12(X^2+Y^2)\) gives \(\mathbb E|XY|<\infty\). If \(\mathbb E[Y^2]=0\) the result is trivial, so assume \(\mathbb E[Y^2]>0\). Replacing \(X,Y\) by \(|X|,|Y|\), assume \(X,Y\ge0\). For \(t\in\R\),
+$$0\le f(t)=\mathbb E[(X-tY)^2]=\mathbb E[X^2]-2t\,\mathbb E[XY]+t^2\mathbb E[Y^2].$$
+This is minimised at \(t^*=\frac{\mathbb E[XY]}{\mathbb E[Y^2]}\), where \(f(t^*)=\mathbb E[X^2]-\frac{(\mathbb E[XY])^2}{\mathbb E[Y^2]}\ge0\). Equality holds iff \(\mathbb E[(X-t^*Y)^2]=0\), i.e. \(\mathbb P(X=t^*Y)=1\). \(\blacksquare\)
+
+# Definition 3.34 (Convex Function)
+\(f:\R\to\R\) is convex if for all \(x,y\in\R\) and \(t\in[0,1]\),
+$$f\big(tx+(1-t)y\big)\le tf(x)+(1-t)f(y).$$
+!fig pr-convex
+
+# Proposition 3.35 (Jensen's Inequality)
+If \(f:\R\to\R\) is convex, then
+$$f(\mathbb E[X])\le\mathbb E[f(X)].$$
+If moreover \(f\) lies strictly above its supporting line at \(m=\mathbb E[X]\) (except at \(m\)), equality holds iff \(\mathbb P(X=m)=1\).
+---
+**Claim.** For every \(m\in\R\) there are \(a,b\) with \(f(x)\ge ax+b\) for all \(x\) and \(f(m)=am+b\) (a supporting line).
+
+For \(x<m<y\), write \(m=tx+(1-t)y\) with \(t\in(0,1)\), so \(t(m-x)=(1-t)(y-m)\). Convexity gives \(t\big(f(m)-f(x)\big)\le(1-t)\big(f(y)-f(m)\big)\), hence
+$$\frac{f(m)-f(x)}{m-x}\le\frac{f(y)-f(m)}{y-m}.$$
+Let \(a=\sup_{x<m}\frac{f(m)-f(x)}{m-x}\). Then \(\frac{f(m)-f(x)}{m-x}\le a\le\frac{f(y)-f(m)}{y-m}\) for all \(x<m<y\), so \(f(z)\ge a(z-m)+f(m)\) for all \(z\); take \(b=f(m)-am\).
+
+Now let \(m=\mathbb E[X]\). Then \(f(X)\ge aX+b\), so \(\mathbb E[f(X)]\ge am+b=f(m)\).
+
+For equality, \(\mathbb E[f(X)-(aX+b)]=0\) with \(f(X)-(aX+b)\ge0\) forces \(\mathbb P\big(f(X)=aX+b\big)=1\), which under the extra condition means \(\mathbb P(X=m)=1\). \(\blacksquare\)
+
+# Proposition 3.36 (AM-GM Inequality)
+For \(x_1,\dots,x_n>0\),
+$$\frac1n\sum_{k=1}^nx_k\ge\Big(\prod_{k=1}^nx_k\Big)^{1/n}.$$
+---
+For convex \(f\), let \(\mathbb P(X=x_i)=\frac1n\). Jensen gives \(\frac1n\sum_kf(x_k)=\mathbb E[f(X)]\ge f(\mathbb E X)=f\big(\frac1n\sum_kx_k\big)\). Take \(f(x)=-\log x\), which is convex on \((0,\infty)\):
+$$-\frac1n\sum_k\log x_k\ge-\log\Big(\frac1n\sum_kx_k\Big),$$
+and exponentiate. \(\blacksquare\)
+
+# Definition 3.37 (Joint Distribution and Marginal Distribution)
+The joint distribution of discrete \(X_1,\dots,X_n\) is \(\mathbb P(X_1=x_1,\dots,X_n=x_n)\) for all \(x_1,\dots,x_n\). The marginal distribution of \(X_1\) is
+$$\mathbb P(X_1=x_1)=\sum_{x_2,\dots,x_n}\mathbb P(X_1=x_1,X_2=x_2,\dots,X_n=x_n).$$
+
+# Definition 3.38 (Conditional Distribution)
+The conditional distribution of \(X\) given \(Y=y\) is
+$$\mathbb P(X=x\mid Y=y)=\frac{\mathbb P(X=x,Y=y)}{\mathbb P(Y=y)},$$
+and \(\mathbb P(X=x)=\sum_y\mathbb P(X=x\mid Y=y)\mathbb P(Y=y)\).
+
+**Sums.** If \(X\perp Y\), the distribution of \(X+Y\) is the convolution
+$$\mathbb P(X+Y=z)=\sum_y\mathbb P(X=z-y)\mathbb P(Y=y).$$
+E.g. \(X\sim\operatorname{Poi}(\lambda)\), \(Y\sim\operatorname{Poi}(\mu)\) independent: \(\mathbb P(X+Y=n)=\frac{e^{-(\lambda+\mu)}}{n!}\sum_k\binom nk\lambda^{n-k}\mu^k=e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^n}{n!}\), so \(X+Y\sim\operatorname{Poi}(\lambda+\mu)\).
+
+# Definition 3.40 (Conditional Expectation)
+For a discrete \(X\) and \(B\in\mathcal F\) with \(\mathbb P(B)>0\),
+$$\mathbb E[X\mid B]=\frac{\mathbb E[X\mathbb 1(B)]}{\mathbb P(B)}.$$
+
+# Proposition 3.41 (Law of Total Expectation)
+If \((\Omega_n)\) is a partition of \(\Omega\) with \(\mathbb P(\Omega_n)>0\) for all \(n\), then
+$$\mathbb E[X]=\sum_n\mathbb E[X\mid\Omega_n]\,\mathbb P(\Omega_n).$$
+In particular \(\mathbb E[X\mid Y=y]=\sum_xx\,\mathbb P(X=x\mid Y=y)\).
+---
+$$\mathbb E[X]=\sum_n\sum_{\omega\in\Omega_n}X(\omega)\mathbb P(\{\omega\})=\sum_n\mathbb E[X\mathbb 1(\Omega_n)]=\sum_n\mathbb E[X\mid\Omega_n]\mathbb P(\Omega_n).\ \blacksquare$$
+
+# Definition 3.42 (Conditional Expectation Given a Random Variable)
+For discrete \(X,Y\), let \(g(y)=\mathbb E[X\mid Y=y]\). The conditional expectation of \(X\) given \(Y\) is the random variable
+$$\mathbb E[X\mid Y]=\sum_y\mathbb E[X\mid Y=y]\,\mathbb 1(Y=y)=g(Y),$$
+so \(\mathbb E[X\mid Y](\omega)=\mathbb E[X\mid Y=y]\) when \(Y(\omega)=y\).
+
+*Example.* For \(n\) tosses of a \(p\)-coin, \(X_i=\mathbb 1(i\text{-th toss is H})\) and \(Y_n=X_1+\dots+X_n\):
+$$\mathbb E[X_1\mid Y_n=y]=\frac{\mathbb P(X_1=1,Y_n=y)}{\mathbb P(Y_n=y)}=\frac{p\binom{n-1}{y-1}p^{y-1}(1-p)^{n-y}}{\binom nyp^y(1-p)^{n-y}}=\frac yn,$$
+so \(\mathbb E[X_1\mid Y_n]=Y_n/n\).
+
+# Proposition 3.44
+For discrete \(X,Y\) and \(c\in\R\):
+1. \(\mathbb E[cX\mid Y]=c\,\mathbb E[X\mid Y]\);
+2. \(\mathbb E[c+X\mid Y]=c+\mathbb E[X\mid Y]\); in particular \(\mathbb E[c\mid Y]=c\);
+3. \(\mathbb E\big[\sum_{i=1}^nX_i\bigm|Y\big]=\sum_{i=1}^n\mathbb E[X_i\mid Y]\).
+---
+Each holds for \(\mathbb E[\,\cdot\mid Y=y]\) for every \(y\), by linearity of expectation (Definition 3.40), and hence for \(\mathbb E[\,\cdot\mid Y]=\sum_y\mathbb E[\,\cdot\mid Y=y]\mathbb 1(Y=y)\). \(\blacksquare\)
+
+# Proposition 3.45 (Tower Property)
+For discrete \(X,Y\),
+$$\mathbb E\big[\mathbb E[X\mid Y]\big]=\mathbb E[X].$$
+---
+\(\mathbb E\big[\sum_y\mathbb E[X\mid Y=y]\mathbb 1(Y=y)\big]=\sum_y\mathbb E[X\mid Y=y]\mathbb P(Y=y)=\mathbb E[X]\) by the law of total expectation. \(\blacksquare\)
+
+# Proposition 3.46
+If \(X\) and \(Y\) are independent, then \(\mathbb E[X\mid Y]=\mathbb E[X]\).
+---
+$$\mathbb E[X\mid Y]=\sum_y\mathbb 1(Y=y)\sum_xx\,\mathbb P(X=x\mid Y=y)=\sum_y\mathbb 1(Y=y)\sum_xx\,\mathbb P(X=x)=\mathbb E[X]\sum_y\mathbb 1(Y=y)=\mathbb E[X].\ \blacksquare$$
+
+# Proposition 3.47
+If \(Y\) and \(Z\) are independent, then for any \(X\), \(\mathbb E\big[\mathbb E[X\mid Y]\bigm|Z\big]=\mathbb E[X]\).
+---
+Let \(g(y)=\mathbb E[X\mid Y=y]\). Then \(g(Y)\) is independent of \(Z\):
+$$\mathbb P(g(Y)=w,Z=z)=\sum_{y\in g^{-1}(\{w\})}\mathbb P(Y=y)\mathbb P(Z=z)=\mathbb P(g(Y)=w)\mathbb P(Z=z).$$
+So \(\mathbb E[g(Y)\mid Z]=\mathbb E[g(Y)]\) by Proposition 3.46, and \(\mathbb E[g(Y)]=\mathbb E[X]\) by the tower property. \(\blacksquare\)
+
+# Proposition 3.48
+For random variables \(X,Y\) and \(h:\R\to\R\),
+$$\mathbb E[h(Y)X\mid Y]=h(Y)\,\mathbb E[X\mid Y].$$
+---
+$$\mathbb E[h(Y)X\mid Y]=\sum_y\mathbb 1(Y=y)\mathbb E[h(Y)X\mid Y=y]=\sum_yh(y)\mathbb 1(Y=y)\mathbb E[X\mid Y=y]=h(Y)\mathbb E[X\mid Y].\ \blacksquare$$
+
+# Corollary 3.49
+1. \(\mathbb E\big[\mathbb E[X\mid Y]\bigm|Y\big]=\mathbb E[X\mid Y]\).
+2. \(\mathbb E[X\mid X]=X\).
+
+*Example.* With \(Y_n=X_1+\dots+X_n\) as in Definition 3.42, by symmetry \(Y_n=\mathbb E[Y_n\mid Y_n]=\sum_i\mathbb E[X_i\mid Y_n]=n\,\mathbb E[X_1\mid Y_n]\), so again \(\mathbb E[X_1\mid Y_n]=Y_n/n\).
+---
+Both are Proposition 3.48 with \(X=1\): (1) with \(h=g\), where \(\mathbb E[X\mid Y]=g(Y)\); (2) with \(Y=X\) and \(h(x)=x\). \(\blacksquare\)
+
+# Definition 3.51 (Random Process / Stochastic Process)
+A random (stochastic) process is a sequence of random variables \((X_n)_{n\in\N}\).
+
+# Definition 3.52 (Random Walk)
+A random walk is a process \(X_n=x+Y_1+\dots+Y_n\), where \(x\) is a constant and the steps \(Y_n\) are independent and identically distributed (i.i.d.).
+
+# Definition 3.53 (Simple Random Walk)
+A simple random walk has \(\mathbb P(Y_i=1)=p=1-\mathbb P(Y_i=-1)\). If \(p=q=\frac12\), it is a simple symmetric random walk.
+!fig pr-walk
+
+# Example 3.54 (Gambler's Ruin)
+A gambler starts with \(£x\) and each step wins \(£1\) with probability \(p\) or loses \(£1\) with probability \(q=1-p\), stopping at \(0\) or \(a\). Write \(\mathbb P_x\), \(\mathbb E_x\) for probabilities and expectations given \(X_0=x\).
+- The probability \(h(x)=\mathbb P_x(\text{reach }a\text{ before }0)\) is
+$$h(x)=\frac xa\ \ (p=q),\qquad h(x)=\frac{(q/p)^x-1}{(q/p)^a-1}\ \ (p\ne q).$$
+- The expected time to absorption \(k(x)=\mathbb E_x[T]\), \(T=\min\{n:X_n\in\{0,a\}\}\), is
+$$k(x)=x(a-x)\ \ (p=q),\qquad k(x)=\frac x{q-p}-\frac a{q-p}\cdot\frac{(q/p)^x-1}{(q/p)^a-1}\ \ (p\ne q).$$
+---
+Conditioning on the first step, \(h(x)=p\,h(x+1)+q\,h(x-1)\), with \(h(0)=0\), \(h(a)=1\).
+- If \(p=q\), the increments \(h(x+1)-h(x)=c\) are constant, so \(h(x)=cx\), and \(h(a)=1\) gives \(c=\frac1a\).
+- If \(p\ne q\), trying \(\lambda^x\) gives \(\lambda=1\) or \(\frac qp\), so \(h(x)=A+B(q/p)^x\); the boundary conditions fix \(A\), \(B\).
+
+Similarly, by the law of total expectation, \(k(x)=p\,k(x+1)+q\,k(x-1)+1\), with \(k(0)=k(a)=0\).
+- If \(p=q\), \(Ax^2\) is a particular solution with \(A=-1\), so \(k(x)=-x^2+Bx+C=x(a-x)\).
+- If \(p\ne q\), \(Cx\) is a particular solution with \(C=\frac1{q-p}\), so \(k(x)=A+\frac x{q-p}+B(q/p)^x\); apply the boundary conditions. \(\blacksquare\)
+
+# Definition 3.55 (Probability Mass Function)
+The probability mass function of a discrete \(X\) is \(p_r=\mathbb P(X=r)\).
+
+# Definition 3.56 (Probability Generating Function)
+For \(X\) taking values in \(\Z_{\ge0}\), the probability generating function (PGF) is
+$$p(z)=\mathbb E[z^X]=\sum_{r=0}^\infty p_rz^r,\qquad|z|\le1.$$
+It converges absolutely for \(|z|\le1\), as \(p_r\ge0\) and \(\sum p_r=1\).
+
+*Examples.* \(\operatorname{Bin}(n,p)\): \((1-p+pz)^n\). \(\operatorname{Geo}(p)\): \(\frac{pz}{1-(1-p)z}\). \(\operatorname{Poi}(\lambda)\): \(e^{\lambda(z-1)}\). If \(X_1,\dots,X_n\) are independent, \(\mathbb E[z^{X_1+\dots+X_n}]=\prod_i\mathbb E[z^{X_i}]\); so sums of independent \(\operatorname{Bin}(n,p)\) and \(\operatorname{Bin}(m,p)\) are \(\operatorname{Bin}(n+m,p)\), and of \(\operatorname{Poi}(\lambda)\) and \(\operatorname{Poi}(\mu)\) are \(\operatorname{Poi}(\lambda+\mu)\).
+
+# Theorem 3.57
+The PGF of \(X\) uniquely determines the distribution of \(X\).
+---
+Suppose \(\sum_rp_rz^r=\sum_rq_rz^r\) for \(|z|\le1\). Letting \(z\to0\) gives \(p_0=q_0\). If \(p_r=q_r\) for \(r\le n\), then \(\sum_{r>n}p_rz^r=\sum_{r>n}q_rz^r\); dividing by \(z^{n+1}\) and letting \(z\to0\) gives \(p_{n+1}=q_{n+1}\). \(\blacksquare\)
+
+# Theorem 3.63
+If \(p(z)\) is the PGF of \(X\), then
+$$\lim_{z\to1^-}p'(z)=p'(1^-)=\mathbb E[X].$$
+---
+**If \(\mathbb E[X]<\infty\).** For \(0<z<1\), \(p'(z)=\sum_{r\ge1}rp_rz^{r-1}\le\sum_rrp_r=\mathbb E[X]\), and \(p'\) is increasing, so \(\lim_{z\to1^-}p'(z)\le\mathbb E[X]\). Given \(\varepsilon>0\), pick \(N\) with \(\sum_{r=1}^Nrp_r\ge\mathbb E[X]-\varepsilon\). Then
+$$\lim_{z\to1^-}p'(z)\ge\lim_{z\to1^-}\sum_{r=1}^Nrp_rz^{r-1}=\sum_{r=1}^Nrp_r\ge\mathbb E[X]-\varepsilon.$$
+**If \(\mathbb E[X]=\infty\).** For every \(M\) there is \(N\) with \(\sum_{r=1}^Nrp_r\ge M\), and the same argument gives \(\lim_{z\to1^-}p'(z)\ge M\). \(\blacksquare\)
+
+# Theorem 3.64
+If \(p(z)\) is the PGF of \(X\), then
+- \(p''(1^-)=\mathbb E[X(X-1)]\);
+- \(p^{(k)}(1^-)=\mathbb E[X(X-1)\cdots(X-k+1)]\) for all \(k\ge0\);
+- \(\operatorname{Var}(X)=p''(1^-)+p'(1^-)-\big(p'(1^-)\big)^2\);
+- \(\mathbb P(X=n)=\dfrac1{n!}\dfrac{d^n}{dz^n}p(z)\Big|_{z=0}\).
+---
+The first two follow as in Theorem 3.63, since \(p^{(k)}(z)=\sum_rr(r-1)\cdots(r-k+1)p_rz^{r-k}\). Then \(\operatorname{Var}(X)=\mathbb E[X(X-1)]+\mathbb E[X]-(\mathbb E[X])^2\). The last is the coefficient of \(z^n\) in the power series. \(\blacksquare\)
+
+# Lemma 3.65
+Let \(X_1,X_2,\dots\) be i.i.d. and \(N\) an independent random variable in \(\Z_{\ge0}\), with PGFs \(p(z)=\mathbb E[z^{X_1}]\) and \(q(z)=\mathbb E[z^N]\). Then \(S_N=X_1+\dots+X_N\) has PGF
+$$r(z)=\mathbb E[z^{S_N}]=q\big(p(z)\big).$$
+Hence \(\mathbb E[S_N]=\mathbb E[N]\,\mathbb E[X_1]\) and \(\operatorname{Var}(S_N)=\mathbb E[N]\operatorname{Var}(X_1)+\operatorname{Var}(N)(\mathbb E[X_1])^2\).
+---
+**Proof 1.**
+$$r(z)=\sum_{n\ge0}\mathbb E\big[z^{X_1+\dots+X_n}\mathbb 1(N=n)\big]=\sum_n\mathbb E[z^{X_1}]^n\,\mathbb P(N=n)=\sum_np(z)^n\mathbb P(N=n)=q(p(z)),$$
+using independence.
+
+**Proof 2.** \(\mathbb E[z^{S_N}\mid N=n]=\mathbb E[z^{S_n}]=p(z)^n\), so \(\mathbb E[z^{S_N}\mid N]=p(z)^N\), and by the tower property \(r(z)=\mathbb E[p(z)^N]=q(p(z))\).
+
+Then \(\mathbb E[S_N]=r'(1^-)=q'(p(1))p'(1^-)=\mathbb E[N]\mathbb E[X_1]\), and the variance follows from \(r''(1^-)\) by Theorem 3.64. \(\blacksquare\)
+
+# Theorem 3.66
+For a branching process with \(X_0=1\), in which each individual independently has a number of offspring distributed as \(X_1\),
+$$\mathbb E[X_n]=(\mathbb E[X_1])^n.$$
+!fig pr-branching
+---
+Write \(X_{n+1}=Y_{1,n}+\dots+Y_{X_n,n}\), where \(Y_{k,n}\) is the number of offspring of the \(k\)-th individual of generation \(n\), i.i.d. like \(X_1\). By induction: \(\mathbb E[X_{n+1}\mid X_n=m]=\mathbb E[Y_{1,n}+\dots+Y_{m,n}]=m\,\mathbb E[X_1]\), so \(\mathbb E[X_{n+1}\mid X_n]=X_n\mathbb E[X_1]\), and by the tower property \(\mathbb E[X_{n+1}]=\mathbb E[X_n]\mathbb E[X_1]=(\mathbb E[X_1])^{n+1}\). \(\blacksquare\)
+
+# Theorem 3.67
+Let \(G(z)=\mathbb E[z^{X_1}]\) and \(G_n(z)=\mathbb E[z^{X_n}]\). Then
+$$G_{n+1}(z)=G\big(G_n(z)\big)=G_n\big(G(z)\big)=\underbrace{G\circ G\circ\dots\circ G}_{n+1}(z).$$
+---
+\(\mathbb E\big[z^{Y_{1,n}+\dots+Y_{X_n,n}}\bigm|X_n=m\big]=\mathbb E[z^{Y_{1,n}}]\cdots\mathbb E[z^{Y_{m,n}}]=G(z)^m\), so by the tower property
+$$G_{n+1}(z)=\mathbb E\big[G(z)^{X_n}\big]=G_n\big(G(z)\big),$$
+and induction gives the rest. \(\blacksquare\)
+
+# Proposition 3.68
+Let \(q_n=\mathbb P(X_n=0)\) and \(q=\mathbb P(X_n=0\text{ for some }n)\), the extinction probability. Then \(q_n\uparrow q\), and
+$$q_{n+1}=G(q_n),\qquad q=G(q).$$
+---
+\(\{X_n=0\}\subseteq\{X_{n+1}=0\}\), so \(q_n\uparrow q\) by continuity of probability (Proposition 2.2). Then \(q_{n+1}=G_{n+1}(0)=G(G_n(0))=G(q_n)\), and letting \(n\to\infty\), \(q=G(q)\) by continuity of \(G\).
+
+*Proof 2.* Given \(X_1=m\), the \(m\) children start independent copies \(X^{(1)},\dots,X^{(m)}\) of the process, so \(q_{n+1}=\sum_m\mathbb P(X_n^{(1)}=\dots=X_n^{(m)}=0)\,\mathbb P(X_1=m)=\sum_mq_n^m\,\mathbb P(X_1=m)=G(q_n)\). \(\blacksquare\)
+
+# Theorem 3.69
+If \(\mathbb P(X_1=1)<1\), the extinction probability \(q\) is the smallest non-negative solution of \(G(x)=x\), and
+$$q<1\iff\mathbb E[X_1]>1.$$
+!fig pr-extinction
+---
+Let \(t\) be the smallest non-negative root of \(G(x)=x\). By Proposition 3.68, \(q\) is a root, so \(t\le q\). Conversely \(q_0=0\le t\), and if \(q_n\le t\) then \(q_{n+1}=G(q_n)\le G(t)=t\), as \(G\) is increasing on \([0,1]\). So \(q=\lim q_n\le t\), and \(q=t\).
+
+If \(g_0+g_1=1\) (where \(g_k=\mathbb P(X_1=k)\)), then \(G(z)=g_0+g_1z\) with \(g_1=\mathbb E[X_1]<1\), and the only root is \(1\), so \(q=1\). Otherwise \(G''(z)=\sum_kk(k-1)g_kz^{k-2}>0\) on \((0,1)\), so \(G\) is strictly convex. Then \(G(x)-x\) has at most two roots in \([0,1]\), one of them \(1\).
+- If \(G'(1)=\mathbb E[X_1]\le1\), then \(G'(x)<1\) on \([0,1)\), so \(G(x)-x\) is strictly decreasing there and \(G(x)>x\) for \(x<1\): \(q=1\).
+- If \(\mathbb E[X_1]>1\), then \(G(x)<x\) just below \(1\), while \(G(0)=g_0\ge0\), so there is a root in \([0,1)\): \(q<1\). \(\blacksquare\)
+
+# Proposition 4.1 (Properties of Probability Distribution Functions)
+The distribution function \(F\) of a random variable \(X\) satisfies:
+1. \(F\) is increasing: \(F(x)\le F(y)\) for \(x\le y\).
+2. \(\mathbb P(a<X\le b)=F(b)-F(a)\) for \(a<b\).
+3. \(F\) is right-continuous, \(F(x^+)=F(x)\), and has left limits \(F(x^-)=\lim_{y\to x^-}F(y)\le F(x)\).
+4. \(F(x^-)=\mathbb P(X<x)\).
+5. \(F(-\infty)=0\) and \(F(\infty)=1\).
+!fig pr-cdf
+---
+(2): \(\mathbb P(a<X\le b)=\mathbb P(X\le b)-\mathbb P(X\le b,X\le a)=F(b)-F(a)\), as \(a<b\).
+
+(3): Let \(x_n\downarrow x\) and \(A_n=\{x<X\le x_n\}\), so \(\mathbb P(A_n)=F(x_n)-F(x)\). The \(A_n\) are decreasing with \(\bigcap_nA_n=\varnothing\), so \(\mathbb P(A_n)\to0\) by continuity of probability (Proposition 2.3). Left limits exist because \(F\) is increasing.
+
+(4): \(B_n=\{X\le x-\frac1n\}\) increases to \(\{X<x\}\), so \(F(x-\frac1n)=\mathbb P(B_n)\to\mathbb P(X<x)\) by Proposition 2.2.
+
+(5) follows similarly from continuity of probability. \(\blacksquare\)
+
+# Definition 4.2 (Continuous Random Variable)
+A random variable \(X\) is continuous if its distribution function \(F\) is continuous; equivalently \(F(x^-)=F(x)\), i.e. \(\mathbb P(X=x)=0\), for all \(x\). In this course we assume further that \(F\) is differentiable (absolutely continuous random variables).
+
+# Definition 4.3 (Probability Density Function)
+If \(X\) is continuous with differentiable distribution function \(F\), its probability density function is \(f(x)=F'(x)\).
+
+# Proposition 4.4 (Properties of Probability Density Functions)
+1. \(f(x)\ge0\) for all \(x\).
+2. \(\int_{-\infty}^\infty f(x)\,dx=1\).
+3. \(F(x)=\int_{-\infty}^xf(t)\,dt\), and more generally \(\mathbb P(X\in A)=\int_Af(x)\,dx\).
+
+For small \(\Delta x\), \(\mathbb P(x<X\le x+\Delta x)=\int_x^{x+\Delta x}f(t)\,dt\approx f(x)\Delta x\).
+
+# Definition 4.5 (Uniform Distribution)
+\(X\sim U[a,b]\) has density
+$$f(x)=\begin{cases}\frac1{b-a}&x\in[a,b]\\0&\text{otherwise,}\end{cases}$$
+so \(\mathbb P(X\le x)=\frac{x-a}{b-a}\) for \(x\in[a,b]\), and \(\mathbb E[X]=\frac{a+b}2\).
+
+# Definition 4.6 (Exponential Distribution)
+\(X\sim\operatorname{Exp}(\lambda)\), \(\lambda>0\), has density
+$$f(x)=\begin{cases}\lambda e^{-\lambda x}&x\ge0\\0&\text{otherwise,}\end{cases}$$
+so \(\mathbb P(X\le x)=1-e^{-\lambda x}\), \(\mathbb P(X\ge x)=e^{-\lambda x}\), and \(\mathbb E[X]=\int_0^\infty e^{-\lambda x}\,dx=\frac1\lambda\).
+
+It is the continuous analogue of the geometric distribution: if \(T\sim\operatorname{Exp}(\lambda)\) and \(T_n=\lfloor nT\rfloor\), then \(T_n+1\sim\operatorname{Geo}(1-e^{-\lambda/n})\), and \(T_n/n\to T\) in distribution.
+!fig pr-densities
+
+# Proposition 4.7 (Memoryless Property of the Exponential Distribution)
+If \(T\sim\operatorname{Exp}(\lambda)\) and \(s,t\ge0\), then
+$$\mathbb P(T\ge s+t\mid T\ge s)=\mathbb P(T\ge t).$$
+---
+$$\mathbb P(T\ge s+t\mid T\ge s)=\frac{\mathbb P(T\ge s+t)}{\mathbb P(T\ge s)}=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=\mathbb P(T\ge t).\ \blacksquare$$
+
+# Theorem 4.8
+A positive random variable \(T\), not identically \(0\) or \(\infty\), has an exponential distribution iff it has the memoryless property.
+---
+(\(\Rightarrow\)) is Proposition 4.7.
+
+(\(\Leftarrow\)) Let \(g(t)=\mathbb P(T\ge t)\). Memorylessness gives \(g(s+t)=g(s)g(t)\), so \(g(mt)=g(t)^m\) for \(m\in\N\). Define \(\lambda\) by \(g(1)=e^{-\lambda}\), i.e. \(\lambda=-\log\mathbb P(T\ge1)\); then \(g(m)=e^{-\lambda m}\). For \(m,n\in\N\), \(g(m/n)^n=g(m)=e^{-\lambda m}\), so \(g(r)=e^{-\lambda r}\) for all \(r\in\mathbb Q_+\). For real \(t>0\), take rationals \(s<t<r\) with \(r-s\le\varepsilon\). Since \(g\) is decreasing, \(e^{-\lambda r}\le g(t)\le e^{-\lambda s}\), and letting \(\varepsilon\to0\) gives \(g(t)=e^{-\lambda t}\). \(\blacksquare\)
+
+# Definition 4.9 (Expectation of a Continuous Random Variable)
+For a continuous \(X\ge0\) with density \(f\), \(\mathbb E[X]=\int_0^\infty xf(x)\,dx\), and for \(g\ge0\), \(\mathbb E[g(X)]=\int_{-\infty}^\infty g(x)f(x)\,dx\). In general, if \(\mathbb E[X^+]<\infty\) or \(\mathbb E[X^-]<\infty\),
+$$\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]=\int_{-\infty}^\infty xf(x)\,dx.$$
+Expectation is linear: \(\mathbb E\big[\sum_ia_iX_i\big]=\sum_ia_i\mathbb E[X_i]\).
+
+# Lemma 4.10
+If \(X\ge0\) is continuous, then
+$$\mathbb E[X]=\int_0^\infty\mathbb P(X\ge x)\,dx.$$
+---
+$$\mathbb E[X]=\int_0^\infty\Big(\int_0^xdt\Big)f(x)\,dx=\int_0^\infty\Big(\int_t^\infty f(x)\,dx\Big)dt=\int_0^\infty\big(1-F(t)\big)\,dt=\int_0^\infty\mathbb P(X\ge t)\,dt.\ \blacksquare$$
+
+# Lemma 4.11
+If \(X\ge0\) is continuous, then for every outcome \(\omega\), \(X(\omega)=\int_0^\infty\mathbb 1(X(\omega)\ge x)\,dx\), and so
+$$\mathbb E[X]=\mathbb E\Big[\int_0^\infty\mathbb 1(X\ge x)\,dx\Big]=\int_0^\infty\mathbb P(X\ge x)\,dx.$$
+
+# Definition 4.12 (Variance of a Continuous Random Variable)
+For a continuous \(X\) with \(\mathbb E[X^2]<\infty\),
+$$\operatorname{Var}(X)=\mathbb E\big[(X-\mathbb E[X])^2\big]=\mathbb E[X^2]-(\mathbb E[X])^2.$$
+
+# Definition 4.14 (Normal Distribution)
+\(X\sim N(\mu,\sigma^2)\), with \(\mu\in\R\) and \(\sigma>0\), has density
+$$f(x)=\frac1{\sqrt{2\pi\sigma^2}}\exp\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big).$$
+!fig pr-normal
+---
+*This is a density.* With \(u=\frac{x-\mu}\sigma\), \(I=\int f=2\int_0^\infty\frac1{\sqrt{2\pi}}e^{-u^2/2}\,du\). Then, in polar coordinates \(u=r\cos\theta\), \(v=r\sin\theta\),
+$$I^2=\frac2\pi\int_0^\infty\!\!\int_0^\infty e^{-(u^2+v^2)/2}\,du\,dv=\frac2\pi\int_0^{\pi/2}\!\!\int_0^\infty re^{-r^2/2}\,dr\,d\theta=\big[-e^{-r^2/2}\big]_0^\infty=1,$$
+and \(I>0\), so \(I=1\). \(\blacksquare\)
+
+# Proposition 4.15
+If \(X\sim N(\mu,\sigma^2)\), then \(\mathbb E[X]=\mu\) and \(\operatorname{Var}(X)=\sigma^2\).
+---
+With \(u=x-\mu\),
+$$\mathbb E[X]=\int_{-\infty}^\infty\frac u{\sqrt{2\pi\sigma^2}}e^{-u^2/2\sigma^2}\,du+\mu\int_{-\infty}^\infty f(x)\,dx=0+\mu,$$
+since the first integrand is odd. With \(u=\frac{x-\mu}\sigma\),
+$$\operatorname{Var}(X)=\int_{-\infty}^\infty\sigma^2u^2\frac1{\sqrt{2\pi}}e^{-u^2/2}\,du=\sigma^2,$$
+integrating by parts. \(\blacksquare\)
+
+# Theorem 4.16
+If \(X\) has density \(f\) and \(g\) is strictly monotone with \(g^{-1}\) differentiable, then \(g(X)\) has density
+$$f\big(g^{-1}(x)\big)\,\big|(g^{-1})'(x)\big|.$$
+---
+If \(g\) is strictly increasing, \(\mathbb P(g(X)\le x)=\mathbb P(X\le g^{-1}(x))=F(g^{-1}(x))\); differentiate to get \(f(g^{-1}(x))(g^{-1})'(x)\). If \(g\) is strictly decreasing, \(\mathbb P(g(X)\le x)=\mathbb P(X\ge g^{-1}(x))=1-F(g^{-1}(x))\), with derivative \(-f(g^{-1}(x))(g^{-1})'(x)\), and here \((g^{-1})'<0\). \(\blacksquare\)
+
+# Proposition 4.17 (Linear Transformations of Normal Distributions)
+If \(X\sim N(\mu,\sigma^2)\) and \(a\ne0\), then
+$$aX+b\sim N\big(a\mu+b,(a\sigma)^2\big).$$
+In particular \(Z=\frac{X-\mu}\sigma\sim N(0,1)\). With \(\Phi(x)=\mathbb P(Z\le x)\), \(\Phi(x)+\Phi(-x)=1\), and e.g. \(\mathbb P(|X-\mu|<2\sigma)=2\Phi(2)-1>0.95\).
+---
+Let \(g(x)=ax+b\), so \(g^{-1}(y)=\frac{y-b}a\) and \((g^{-1})'=\frac1a\). By Theorem 4.16,
+$$f_Y(y)=\frac1{\sqrt{2\pi\sigma^2}}\exp\Big(-\frac{(\frac{y-b}a-\mu)^2}{2\sigma^2}\Big)\frac1{|a|}=\frac1{\sqrt{2\pi a^2\sigma^2}}\exp\Big(-\frac{(y-(a\mu+b))^2}{2a^2\sigma^2}\Big).\ \blacksquare$$
+
+# Definition 4.19 (Median)
+The median of a continuous \(X\) with density \(f\) is the \(m\) with
+$$\mathbb P(X\le m)=\mathbb P(X\ge m)=\tfrac12,\quad\text{i.e.}\quad\int_{-\infty}^mf(x)\,dx=\int_m^\infty f(x)\,dx=\tfrac12.$$
+E.g. the median of \(N(\mu,\sigma^2)\) is \(\mu\).
+
+# Definition 4.21 (Multivariate Density Function)
+A random vector \(\mathbf X=(X_1,\dots,X_n)^{\mathsf T}\) has density \(f:\R^n\to\R_{\ge0}\) if for all \(x_1,\dots,x_n\),
+$$F(x_1,\dots,x_n)=\mathbb P(X_1\le x_1,\dots,X_n\le x_n)=\int_{-\infty}^{x_1}\!\!\cdots\int_{-\infty}^{x_n}f(y_1,\dots,y_n)\,dy_n\cdots dy_1.$$
+Then \(f=\dfrac{\partial^nF}{\partial x_1\cdots\partial x_n}\), and \(\mathbb P(\mathbf X\in B)=\int_Bf\) for \(B\subseteq\R^n\).
+
+# Definition 4.22 (Independence of Continuous Random Variables)
+Continuous \(X_1,\dots,X_n\) are independent if for all \(x_1,\dots,x_n\),
+$$\mathbb P(X_1\le x_1,\dots,X_n\le x_n)=\mathbb P(X_1\le x_1)\cdots\mathbb P(X_n\le x_n).$$
+
+# Theorem 4.23
+Let \(\mathbf X=(X_1,\dots,X_n)\) have density \(f\).
+1. If \(X_1,\dots,X_n\) are independent with densities \(f_1,\dots,f_n\), then \(f(x_1,\dots,x_n)=f_1(x_1)\cdots f_n(x_n)\).
+2. Conversely, if \(f(x_1,\dots,x_n)=f_1(x_1)\cdots f_n(x_n)\) for non-negative \(f_i\), then \(X_1,\dots,X_n\) are independent, with densities proportional to \(f_1,\dots,f_n\).
+---
+(1)
+$$\mathbb P(X_1\le x_1,\dots,X_n\le x_n)=\prod_i\int_{-\infty}^{x_i}f_i(y_i)\,dy_i=\int_{-\infty}^{x_1}\!\!\cdots\int_{-\infty}^{x_n}f_1(y_1)\cdots f_n(y_n)\,dy_n\cdots dy_1.$$
+(2) \(\mathbb P(X_1\le x_1,\dots,X_n\le x_n)=\prod_i\int_{-\infty}^{x_i}f_i\), and \(\prod_i\int_{-\infty}^\infty f_i=1\), so
+$$\mathbb P(X_1\le x_1,\dots,X_n\le x_n)=\prod_{i=1}^n\frac{\int_{-\infty}^{x_i}f_i(y)\,dy}{\int_{-\infty}^\infty f_i(y)\,dy}.$$
+Letting all but one \(x_j\to\infty\) identifies each factor as \(\mathbb P(X_i\le x_i)\). \(\blacksquare\)
+
+# Definition 4.24 (Marginal Density Function)
+If \(\mathbf X=(X_1,\dots,X_n)\) has density \(f\), the marginal density of \(X_1\) is
+$$f_{X_1}(x)=\int_{-\infty}^\infty\!\!\cdots\int_{-\infty}^\infty f(x,x_2,\dots,x_n)\,dx_n\cdots dx_2.$$
+**Sums.** If \(X\perp Y\) have densities \(f_X\), \(f_Y\), then \(X+Y\) has the convolution density
+$$f_{X+Y}(z)=\int_{-\infty}^\infty f_X(x)f_Y(z-x)\,dx.$$
+---
+\(\mathbb P(X_1\le x)=\mathbb P(X_1\le x,X_2,\dots,X_n\in\R)=\int_{-\infty}^x\Big(\int\cdots\int f\,dx_n\cdots dx_2\Big)dx_1\).
+
+For the sum,
+$$\mathbb P(X+Y\le z)=\iint_{x+y\le z}f_X(x)f_Y(y)\,dx\,dy=\int_{-\infty}^\infty f_X(x)\int_{-\infty}^zf_Y(y-x)\,dy\,dx=\int_{-\infty}^z\int_{-\infty}^\infty f_X(x)f_Y(y-x)\,dx\,dy.\ \blacksquare$$
+
+# Definition 4.25 (Conditional Density Function)
+If \(X,Y\) have joint density \(f_{X,Y}\) and marginal densities \(f_X\), \(f_Y\), the conditional density of \(X\) given \(Y=y\) is
+$$f_{X\mid Y}(x\mid y)=\frac{f_{X,Y}(x,y)}{f_Y(y)}\qquad(f_Y(y)>0).$$
+
+# Proposition 4.26 (Law of Total Probability for Continuous Random Variables)
+$$f_X(x)=\int_{-\infty}^\infty f_{X,Y}(x,y)\,dy=\int_{-\infty}^\infty f_{X\mid Y}(x\mid y)f_Y(y)\,dy.$$
+
+# Definition 4.27 (Conditional Expectation of a Continuous Random Variable)
+\(\mathbb E[X\mid Y]=g(Y)\), where \(g(y)=\int_{-\infty}^\infty x\,f_{X\mid Y}(x\mid y)\,dx\).
+
+# Theorem 4.28
+Let \(\mathbf X\) take values in \(D\subseteq\R^n\) with density \(f_{\mathbf X}\), and let \(g:D\to g(D)\) be a bijection with continuous derivative and \(\det g'(\mathbf x)\ne0\) on \(D\). Then \(\mathbf Y=g(\mathbf X)\) has density
+$$f_{\mathbf Y}(\mathbf y)=f_{\mathbf X}\big(g^{-1}(\mathbf y)\big)\,|J|,\qquad J=\det\Big(\frac{\partial x_i}{\partial y_j}\Big)_{i,j=1}^n,$$
+the Jacobian determinant of \(g^{-1}\).
+
+*Example.* If \(X,Y\sim N(0,1)\) are independent and \(X=R\cos\Theta\), \(Y=R\sin\Theta\), then \(|J|=r\) and
+$$f_{R,\Theta}(r,\theta)=\frac1{2\pi}e^{-r^2/2}\cdot r\qquad(r\ge0,\ \theta\in[0,2\pi]),$$
+so \(\Theta\sim U[0,2\pi]\) and \(R\) (density \(re^{-r^2/2}\)) are independent, by Theorem 4.23 (2).
+
+# Definition 4.30 (Order Statistics)
+Let \(X_1,\dots,X_n\) be i.i.d. with distribution function \(F\) and density \(f\), and order them as \(X_{(1)}\le\dots\le X_{(n)}\). Then \(Y_i=X_{(i)}\) are the order statistics, with
+$$f_{Y_1}(x)=n\big(1-F(x)\big)^{n-1}f(x),\qquad f_{Y_n}(x)=nF(x)^{n-1}f(x),$$
+$$f_{Y_1,\dots,Y_n}(x_1,\dots,x_n)=\begin{cases}n!\,f(x_1)\cdots f(x_n)&x_1<x_2<\dots<x_n\\0&\text{otherwise.}\end{cases}$$
+**Exponentials.** If \(X_i\sim\operatorname{Exp}(\lambda_i)\) are independent, then \(\min_iX_i\sim\operatorname{Exp}\big(\sum_i\lambda_i\big)\). If \(X_1,\dots,X_n\) are i.i.d. \(\operatorname{Exp}(\lambda)\), the spacings \(Z_1=Y_1\), \(Z_i=Y_i-Y_{i-1}\) are independent with \(Z_i\sim\operatorname{Exp}\big((n-i+1)\lambda\big)\).
+---
+\(\mathbb P(Y_1\le x)=1-\mathbb P(X_1>x,\dots,X_n>x)=1-(1-F(x))^n\) and \(\mathbb P(Y_n\le x)=F(x)^n\); differentiate. For the joint density, with \(x_1<\dots<x_n\),
+$$\mathbb P(Y_1\le x_1,\dots,Y_n\le x_n)=n!\,\mathbb P(X_1\le x_1,\dots,X_n\le x_n,\ X_1\le\dots\le X_n)=n!\int_{-\infty}^{x_1}\int_{u_1}^{x_2}\!\!\cdots\int_{u_{n-1}}^{x_n}f(u_1)\cdots f(u_n)\,du_n\cdots du_1,$$
+and apply \(\frac{\partial^n}{\partial x_1\cdots\partial x_n}\).
+
+**Exponentials.** \(\mathbb P(\min_iX_i>z)=\prod_ie^{-\lambda_iz}\). For the spacings, \(\mathbf Z=\mathbf A\mathbf Y\) with \(\mathbf A\) lower bidiagonal (\(1\) on the diagonal, \(-1\) below), \(\det\mathbf A=1\), and \(y_j=\sum_{i\le j}z_i\), so \(\sum_jy_j=\sum_i(n-i+1)z_i\) and
+$$f_{\mathbf Z}(\mathbf z)=n!\,\lambda^ne^{-\lambda\sum_jy_j}=\prod_{i=1}^n(n-i+1)\lambda e^{-(n-i+1)\lambda z_i},$$
+which factorises. \(\blacksquare\)
+
+# Definition 4.31 (Moment Generating Function)
+The moment generating function (MGF) of \(X\) with density \(f\) is
+$$m(\theta)=\mathbb E[e^{\theta X}]=\int_{-\infty}^\infty e^{\theta x}f(x)\,dx,$$
+wherever this is finite. Note \(m(0)=1\).
+
+# Theorem 4.32
+The MGF determines the distribution of \(X\) uniquely, provided it is finite on an open interval of \(\theta\). (This is needed: the Cauchy density \(\frac1{\pi(1+x^2)}\) has \(m(\theta)=\infty\) for \(\theta\ne0\), so \(X,2X,3X,\dots\) share an MGF but not a distribution.)
+
+# Theorem 4.33
+If the MGF is finite on an open interval containing \(0\), then
+$$m^{(r)}(0)=\frac{d^rm}{d\theta^r}\Big|_{\theta=0}=\mathbb E[X^r].$$
+
+# Example 4.34 (Gamma Distribution)
+For \(n\in\N\) and \(\lambda>0\), \(X\sim\Gamma(n,\lambda)\) has density
+$$f(x)=\frac{\lambda^nx^{n-1}e^{-\lambda x}}{(n-1)!}\quad(x>0),\qquad m(\theta)=\Big(\frac\lambda{\lambda-\theta}\Big)^n\quad(\theta<\lambda).$$
+\(\Gamma(1,\lambda)=\operatorname{Exp}(\lambda)\). More generally, \(\Gamma(\alpha,\lambda)\) has density \(\frac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}\), where \(\Gamma(\alpha)=\int_0^\infty e^{-x}x^{\alpha-1}\,dx\).
+!fig pr-gamma
+---
+*Density.* Integrating by parts, \(I_n=\int_0^\infty\frac{\lambda^nx^{n-1}e^{-\lambda x}}{(n-1)!}dx=\Big[-e^{-\lambda x}\frac{\lambda^{n-1}x^{n-1}}{(n-1)!}\Big]_0^\infty+\int_0^\infty\frac{\lambda^{n-1}x^{n-2}e^{-\lambda x}}{(n-2)!}\lambda\,dx=I_{n-1}=\dots=I_1=1\).
+
+*MGF.* \(m(\theta)=\frac{\lambda^n}{(\lambda-\theta)^n}\int_0^\infty\frac{(\lambda-\theta)^nx^{n-1}e^{-(\lambda-\theta)x}}{(n-1)!}dx\), and the integral is that of the \(\Gamma(n,\lambda-\theta)\) density, \(=1\). \(\blacksquare\)
+
+# Proposition 4.35
+If \(X_1,\dots,X_n\) are independent, then
+$$\mathbb E\big[e^{\theta(X_1+\dots+X_n)}\big]=\prod_{i=1}^n\mathbb E[e^{\theta X_i}].$$
+Consequences (by Theorem 4.32):
+- \(\Gamma(n,\lambda)+\Gamma(m,\lambda)\sim\Gamma(n+m,\lambda)\) for independent summands; in particular the sum of \(n\) i.i.d. \(\operatorname{Exp}(\lambda)\) is \(\Gamma(n,\lambda)\).
+- \(N(\mu,\sigma^2)\) has MGF \(\exp\big(\mu\theta+\frac12\sigma^2\theta^2\big)\), so independent \(N(\mu,\sigma^2)+N(\nu,\tau^2)\sim N(\mu+\nu,\sigma^2+\tau^2)\).
+---
+The product rule is Lemma 3.26 for \(e^{\theta X_i}\ge0\). For the normal MGF, complete the square:
+$$\theta x-\frac{(x-\mu)^2}{2\sigma^2}=-\frac{\big(x-(\mu+\theta\sigma^2)\big)^2}{2\sigma^2}+\mu\theta+\frac{\theta^2\sigma^2}2,$$
+and the remaining integral is that of the \(N(\mu+\theta\sigma^2,\sigma^2)\) density. \(\blacksquare\)
+
+# Definition 4.36 (Multivariate Moment Generating Function)
+For \(\mathbf X=(X_1,\dots,X_n)^{\mathsf T}\) and \(\boldsymbol\theta=(\theta_1,\dots,\theta_n)^{\mathsf T}\),
+$$m(\boldsymbol\theta)=\mathbb E\big[e^{\boldsymbol\theta^{\mathsf T}\mathbf X}\big]=\mathbb E\big[e^{\sum_i\theta_iX_i}\big].$$
+
+# Theorem 4.37
+If the MGF of \(\mathbf X\) is finite on an open set of \(\boldsymbol\theta\), it determines the distribution of \(\mathbf X\), and
+$$\frac{\partial^rm}{\partial\theta_i^r}\Big|_{\boldsymbol\theta=\mathbf 0}=\mathbb E[X_i^r],\qquad\frac{\partial^{r+s}m}{\partial\theta_i^r\partial\theta_j^s}\Big|_{\boldsymbol\theta=\mathbf 0}=\mathbb E[X_i^rX_j^s].$$
+
+# Proposition 4.38
+\(X_1,\dots,X_n\) are independent iff
+$$m(\boldsymbol\theta)=\mathbb E\big[e^{\boldsymbol\theta^{\mathsf T}\mathbf X}\big]=\prod_{i=1}^n\mathbb E[e^{\theta_iX_i}].$$
+---
+(\(\Rightarrow\)) by independence (Lemma 3.26). (\(\Leftarrow\)) The product is the MGF of a vector with independent components having the same marginals, so by uniqueness (Theorem 4.37) \(\mathbf X\) has that distribution. \(\blacksquare\)
+
+# Definition 4.39 (Gaussian Random Variable)
+\(X\) is Gaussian (normal) in \(\R\) if \(X=\mu+\sigma Z\) with \(Z\sim N(0,1)\), \(\mu\in\R\), \(\sigma\ge0\). If \(\sigma>0\) it has the \(N(\mu,\sigma^2)\) density.
+
+# Definition 4.40 (Gaussian Vector)
+\(\mathbf X=(X_1,\dots,X_n)^{\mathsf T}\) is a Gaussian vector if \(\mathbf u^{\mathsf T}\mathbf X=\sum_iu_iX_i\) is Gaussian in \(\R\) for every \(\mathbf u\in\R^n\).
+
+# Proposition 4.41
+If \(\mathbf X\) is a Gaussian vector in \(\R^n\), \(\mathbf A\) is \(m\times n\) and \(\mathbf b\in\R^m\), then \(\mathbf A\mathbf X+\mathbf b\) is a Gaussian vector.
+---
+For \(\mathbf u\in\R^m\), let \(\mathbf v=\mathbf A^{\mathsf T}\mathbf u\). Then \(\mathbf u^{\mathsf T}(\mathbf A\mathbf X+\mathbf b)=\mathbf v^{\mathsf T}\mathbf X+\mathbf u^{\mathsf T}\mathbf b\): a Gaussian random variable plus a constant, which is Gaussian. \(\blacksquare\)
+
+# Definition 4.42
+For a random vector \(\mathbf X\), the mean is \(\boldsymbol\mu=\mathbb E[\mathbf X]=(\mathbb E[X_1],\dots,\mathbb E[X_n])^{\mathsf T}\) and the covariance matrix is
+$$\mathbf V=\operatorname{Var}(\mathbf X)=\mathbb E\big[(\mathbf X-\boldsymbol\mu)(\mathbf X-\boldsymbol\mu)^{\mathsf T}\big],\qquad V_{ij}=\operatorname{Cov}(X_i,X_j),$$
+a symmetric matrix. Then \(\mathbb E[\mathbf u^{\mathsf T}\mathbf X]=\mathbf u^{\mathsf T}\boldsymbol\mu\) and \(\operatorname{Var}(\mathbf u^{\mathsf T}\mathbf X)=\sum_{i,j}u_iu_j\operatorname{Cov}(X_i,X_j)=\mathbf u^{\mathsf T}\mathbf V\mathbf u\).
+
+# Proposition 4.43
+\(\mathbf V\) is non-negative definite: \(\mathbf u^{\mathsf T}\mathbf V\mathbf u\ge0\) for all \(\mathbf u\). For a Gaussian vector, \(\boldsymbol\lambda^{\mathsf T}\mathbf X\sim N(\boldsymbol\lambda^{\mathsf T}\boldsymbol\mu,\boldsymbol\lambda^{\mathsf T}\mathbf V\boldsymbol\lambda)\), so
+$$m(\boldsymbol\lambda)=\mathbb E\big[e^{\boldsymbol\lambda^{\mathsf T}\mathbf X}\big]=\exp\big(\boldsymbol\lambda^{\mathsf T}\boldsymbol\mu+\tfrac12\boldsymbol\lambda^{\mathsf T}\mathbf V\boldsymbol\lambda\big),$$
+and the distribution of a Gaussian vector is determined by \(\boldsymbol\mu\) and \(\mathbf V\); we write \(\mathbf X\sim N(\boldsymbol\mu,\mathbf V)\).
+---
+\(\mathbf u^{\mathsf T}\mathbf V\mathbf u=\operatorname{Var}(\mathbf u^{\mathsf T}\mathbf X)\ge0\). \(\blacksquare\)
+
+# Lemma 4.44
+If \(Z_1,\dots,Z_n\) are i.i.d. \(N(0,1)\), then \(\mathbf Z=(Z_1,\dots,Z_n)^{\mathsf T}\) is a Gaussian vector, \(\mathbf Z\sim N(\mathbf 0,\mathbf I_n)\).
+---
+For \(\mathbf u\in\R^n\),
+$$\mathbb E\big[e^{\lambda\mathbf u^{\mathsf T}\mathbf Z}\big]=\prod_i\mathbb E[e^{\lambda u_iZ_i}]=\exp\Big(\frac{\lambda^2}2\sum_iu_i^2\Big)=\exp\Big(\frac{\lambda^2}2|\mathbf u|^2\Big),$$
+so \(\mathbf u^{\mathsf T}\mathbf Z\sim N(0,|\mathbf u|^2)\). \(\blacksquare\)
+
+# Definition 4.45
+Let \(\mathbf V\) be non-negative definite, \(\mathbf V=\mathbf U^{\mathsf T}\mathbf D\mathbf U\) with \(\mathbf U\) orthogonal and \(\mathbf D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\), \(\lambda_i\ge0\). The square root of \(\mathbf V\) is
+$$\boldsymbol\sigma=\mathbf U^{\mathsf T}\sqrt{\mathbf D}\,\mathbf U,\qquad\sqrt{\mathbf D}=\operatorname{diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n}),$$
+so that \(\boldsymbol\sigma\) is symmetric and \(\boldsymbol\sigma^2=\mathbf V\).
+
+# Lemma 4.46
+Let \(\boldsymbol\mu\in\R^n\), \(\mathbf V\) non-negative definite with square root \(\boldsymbol\sigma\), and \(\mathbf Z\sim N(\mathbf 0,\mathbf I_n)\). Then \(\mathbf X=\boldsymbol\mu+\boldsymbol\sigma\mathbf Z\sim N(\boldsymbol\mu,\mathbf V)\).
+
+If \(\mathbf V\) is positive definite, \(\mathbf X\) has density
+$$f_{\mathbf X}(\mathbf x)=\frac1{\sqrt{(2\pi)^n\det\mathbf V}}\exp\Big(-\frac12(\mathbf x-\boldsymbol\mu)^{\mathsf T}\mathbf V^{-1}(\mathbf x-\boldsymbol\mu)\Big).$$
+If some \(\lambda_i=0\), then after an orthogonal change of basis \(\mathbf V=\begin{pmatrix}\mathbf U&\mathbf 0\\\mathbf 0&\mathbf 0\end{pmatrix}\) with \(\mathbf U\) positive definite \(m\times m\), and \(\mathbf X=\begin{pmatrix}\mathbf Y\\\boldsymbol\nu\end{pmatrix}\) with \(\mathbf Y\sim N(\boldsymbol\lambda,\mathbf U)\) having the density above (in \(\R^m\)) and \(\boldsymbol\nu\) constant.
+!fig pr-bivariate
+---
+\(\mathbf X\) is Gaussian by Proposition 4.41, with \(\mathbb E[\mathbf X]=\boldsymbol\mu\) and
+$$\operatorname{Var}(\mathbf X)=\mathbb E\big[(\boldsymbol\sigma\mathbf Z)(\boldsymbol\sigma\mathbf Z)^{\mathsf T}\big]=\boldsymbol\sigma\,\mathbb E[\mathbf Z\mathbf Z^{\mathsf T}]\,\boldsymbol\sigma^{\mathsf T}=\boldsymbol\sigma\mathbf I_n\boldsymbol\sigma=\mathbf V.$$
+**Density.** \(\mathbf x=\boldsymbol\mu+\boldsymbol\sigma\mathbf z\) gives \(\mathbf z=\boldsymbol\sigma^{-1}(\mathbf x-\boldsymbol\mu)\), so by Theorem 4.28
+$$f_{\mathbf X}(\mathbf x)=f_{\mathbf Z}\big(\boldsymbol\sigma^{-1}(\mathbf x-\boldsymbol\mu)\big)|\det\boldsymbol\sigma^{-1}|=\frac1{(2\pi)^{n/2}\det\boldsymbol\sigma}\exp\Big(-\frac12(\mathbf x-\boldsymbol\mu)^{\mathsf T}(\boldsymbol\sigma^{-1})^{\mathsf T}\boldsymbol\sigma^{-1}(\mathbf x-\boldsymbol\mu)\Big),$$
+with \((\boldsymbol\sigma^{-1})^{\mathsf T}\boldsymbol\sigma^{-1}=\mathbf V^{-1}\) and \(\det\boldsymbol\sigma=\sqrt{\det\mathbf V}\). \(\blacksquare\)
+
+# Proposition 4.47
+If \(\mathbf X\) is a Gaussian vector with independent components, then \(\mathbf V\) is diagonal.
+---
+\(V_{ij}=\operatorname{Cov}(X_i,X_j)=0\) for \(i\ne j\) by Lemma 3.27. \(\blacksquare\)
+
+# Proposition 4.48
+If \(\mathbf X\) is a Gaussian vector and \(\mathbf V=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\) is positive definite, then \(X_1,\dots,X_n\) are independent, with \(X_i\sim N(\mu_i,\lambda_i)\). So for a Gaussian vector, the components are independent iff they are pairwise uncorrelated.
+---
+**Proof 1.** The density factorises,
+$$f_{\mathbf X}(\mathbf x)=\frac1{\sqrt{(2\pi)^n\det\mathbf V}}\exp\Big(-\sum_{i=1}^n\frac{(x_i-\mu_i)^2}{2\lambda_i}\Big),$$
+so the \(X_i\) are independent by Theorem 4.23 (2).
+
+**Proof 2.** \(m(\boldsymbol\theta)=\exp\big(\boldsymbol\theta^{\mathsf T}\boldsymbol\mu+\frac12\boldsymbol\theta^{\mathsf T}\mathbf V\boldsymbol\theta\big)=\prod_i\exp\big(\theta_i\mu_i+\frac12\theta_i^2\lambda_i\big)\) factorises, so the \(X_i\) are independent by Proposition 4.38. \(\blacksquare\)
+
+# Definition 4.49
+For a Gaussian vector \(\mathbf X=(X_1,X_2)\) in \(\R^2\), let \(\mu_k=\mathbb E[X_k]\), \(\sigma_k^2=\operatorname{Var}(X_k)\) and
+$$\rho=\operatorname{Corr}(X_1,X_2)=\frac{\operatorname{Cov}(X_1,X_2)}{\sqrt{\operatorname{Var}(X_1)\operatorname{Var}(X_2)}}.$$
+\(\mathbf X\) is a bivariate Gaussian vector with parameters \(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho\), and covariance matrix \(\mathbf V=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\\rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}\).
+
+# Proposition 4.50
+\(\rho\in[-1,1]\).
+---
+By the Cauchy-Schwarz inequality applied to \(X_1-\mu_1\) and \(X_2-\mu_2\), \(|\operatorname{Cov}(X_1,X_2)|\le\sigma_1\sigma_2\). \(\blacksquare\)
+
+# Proposition 4.51
+For \(\sigma_1,\sigma_2>0\) and \(\rho\in[-1,1]\), \(\mathbf V=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\\rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}\) is non-negative definite. Moreover, for a bivariate Gaussian vector,
+$$\mathbb E[X_2\mid X_1]=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(X_1-\mu_1).$$
+---
+For \(\mathbf u=(u_1,u_2)^{\mathsf T}\),
+$$\mathbf u^{\mathsf T}\mathbf V\mathbf u=(1-\rho)(\sigma_1^2u_1^2+\sigma_2^2u_2^2)+\rho(\sigma_1u_1+\sigma_2u_2)^2=(1+\rho)(\sigma_1^2u_1^2+\sigma_2^2u_2^2)-\rho(\sigma_1u_1-\sigma_2u_2)^2.$$
+If \(\rho\in[0,1]\) the first form is \(\ge0\); if \(\rho\in[-1,0]\) the second is.
+
+For the conditional expectation, let \(Y=X_2-aX_1\). Then \((X_1,Y)\) is Gaussian (a linear image of \(\mathbf X\)), and \(\operatorname{Cov}(X_1,Y)=\operatorname{Cov}(X_1,X_2)-a\operatorname{Var}(X_1)=0\) for \(a=\frac{\operatorname{Cov}(X_1,X_2)}{\operatorname{Var}(X_1)}=\rho\frac{\sigma_2}{\sigma_1}\). So \(X_1\perp Y\) by Proposition 4.48, and
+$$\mathbb E[X_2\mid X_1]=\mathbb E[Y\mid X_1]+aX_1=\mathbb E[Y]+aX_1=\mu_2-a\mu_1+aX_1.\ \blacksquare$$
+
+# Definition 5.1 (Convergence in Probability)
+\(X_n\to X\) in probability, written \(X_n\xrightarrow{\mathbb P}X\), if for every \(\varepsilon>0\),
+$$\mathbb P(|X_n-X|>\varepsilon)\to0\quad\text{as }n\to\infty.$$
+
+# Theorem 5.2 (Weak Law of Large Numbers)
+Let \(X_1,X_2,\dots\) be i.i.d. with mean \(\mu\), and \(S_n=X_1+\dots+X_n\). Then \(\frac{S_n}n\xrightarrow{\mathbb P}\mu\): for every \(\varepsilon>0\),
+$$\mathbb P\Big(\Big|\frac{S_n}n-\mu\Big|>\varepsilon\Big)\to0.$$
+!fig pr-lln
+---
+Assume \(\sigma^2=\operatorname{Var}(X_1)<\infty\). By Chebyshev's inequality and \(\operatorname{Var}(S_n)=n\sigma^2\) (Corollary 3.29),
+$$\mathbb P\Big(\Big|\frac{S_n}n-\mu\Big|>\varepsilon\Big)=\mathbb P(|S_n-n\mu|>n\varepsilon)\le\frac{\operatorname{Var}(S_n)}{n^2\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}\to0.\ \blacksquare$$
+
+# Definition 5.3 (Convergence Almost Surely)
+\(X_n\to X\) almost surely (with probability 1) if
+$$\mathbb P\Big(\lim_{n\to\infty}X_n=X\Big)=1,$$
+i.e. \(\mathbb P(\forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0:|X_n-X|\le\varepsilon)=1\). The quantifiers are now inside \(\mathbb P\): almost every \(\omega\) eventually stays close to \(X(\omega)\), whereas convergence in probability only asks that, for each large \(n\), few \(\omega\) are far away.
+
+# Proposition 5.4
+If \(X_n\to0\) almost surely, then \(X_n\xrightarrow{\mathbb P}0\). (The converse fails in general.)
+---
+Fix \(\varepsilon>0\) and let \(A_n=\bigcap_{m\ge n}\{|X_m|\le\varepsilon\}\). Then \(\mathbb P(|X_n|\le\varepsilon)\ge\mathbb P(A_n)\), and \(A_n\) is increasing, so
+$$\mathbb P(A_n)\to\mathbb P\Big(\bigcup_n\bigcap_{m\ge n}\{|X_m|\le\varepsilon\}\Big)=\mathbb P(|X_m|\le\varepsilon\text{ for all large }m)=1.\ \blacksquare$$
+
+# Theorem 5.5 (Strong Law of Large Numbers)
+Let \(X_1,X_2,\dots\) be i.i.d. with mean \(\mu\), and \(S_n=X_1+\dots+X_n\). Then
+$$\frac{S_n}n\to\mu\quad\text{almost surely.}$$
+---
+[Non-examinable; we assume \(\mathbb E[X_1^4]<\infty\).] Let \(Y_i=X_i-\mu\), so \(\mathbb E[Y_i]=0\) and \(\mathbb E[Y_1^4]\le2^4(\mathbb E[X_1^4]+\mu^4)<\infty\); redefine \(S_n=\sum_{i\le n}Y_i\). It suffices to show \(\mathbb E\big[\sum_n(S_n/n)^4\big]<\infty\): then \(\sum_n(S_n/n)^4<\infty\) with probability 1, so \(S_n/n\to0\) almost surely. Now
+$$\mathbb E[S_n^4]=\mathbb E\Big[\sum_iY_i^4+6\sum_{i<j}Y_i^2Y_j^2+R\Big],$$
+where \(R\) is a sum of terms \(Y_i^3Y_j\), \(Y_i^2Y_jY_k\), \(Y_iY_jY_kY_l\) with distinct indices, so \(\mathbb E[R]=0\) by independence. Since \(\mathbb E[Y_i^2Y_j^2]=(\mathbb E[Y_1^2])^2\le\mathbb E[Y_1^4]\),
+$$\mathbb E[S_n^4]\le n\,\mathbb E[Y_1^4]+3n(n-1)\,\mathbb E[Y_1^4]\le3n^2\,\mathbb E[Y_1^4],\qquad\text{so}\qquad\sum_n\frac{\mathbb E[S_n^4]}{n^4}\le\sum_n\frac{3\mathbb E[Y_1^4]}{n^2}<\infty.\ \blacksquare$$
+
+# Definition 5.6 (Convergence in Distribution)
+\(X_n\to X\) in distribution, written \(X_n\xrightarrow{(d)}X\), if
+$$F_{X_n}(x)=\mathbb P(X_n\le x)\to F_X(x)=\mathbb P(X\le x)$$
+at every \(x\) where \(F_X\) is continuous.
+
+# Proposition 5.7
+If \(X_n\xrightarrow{\mathbb P}X\), then \(X_n\xrightarrow{(d)}X\).
+---
+Let \(x\) be a continuity point of \(F_X\) and \(\varepsilon>0\). Since
+$$\{X\le x-\varepsilon\}\subseteq\{X_n\le x\}\cup\{|X_n-X|>\varepsilon\},\qquad\{X_n\le x\}\subseteq\{X\le x+\varepsilon\}\cup\{|X_n-X|>\varepsilon\},$$
+and \(\mathbb P(|X_n-X|>\varepsilon)\to0\),
+$$F_X(x-\varepsilon)\le\liminf_nF_{X_n}(x)\le\limsup_nF_{X_n}(x)\le F_X(x+\varepsilon).$$
+Let \(\varepsilon\to0\) and use continuity of \(F_X\) at \(x\). \(\blacksquare\)
+
+# Theorem 5.8 (Central Limit Theorem)
+Let \(X_1,X_2,\dots\) be i.i.d. with mean \(\mu\) and variance \(\sigma^2<\infty\), and \(S_n=X_1+\dots+X_n\). Then
+$$\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{(d)}Z\sim N(0,1),\quad\text{i.e.}\quad\mathbb P\Big(\frac{S_n-n\mu}{\sigma\sqrt n}\le x\Big)\to\Phi(x)=\int_{-\infty}^x\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt\ \ \forall x.$$
+!fig pr-clt
+---
+Replacing \(X_i\) by \(\frac{X_i-\mu}\sigma\), assume \(\mu=0\), \(\sigma=1\); we need \(\frac{S_n}{\sqrt n}\xrightarrow{(d)}Z\). Assume further that \(\mathbb E[e^{\delta X_1}]+\mathbb E[e^{-\delta X_1}]<\infty\) for some \(\delta>0\), and let \(m(\theta)=\mathbb E[e^{\theta X_1}]\). By the continuity property (Theorem 5.9) it suffices to show
+$$\mathbb E\big[e^{\theta S_n/\sqrt n}\big]=m\Big(\frac\theta{\sqrt n}\Big)^n\to e^{\theta^2/2}=\mathbb E[e^{\theta Z}]\quad\forall\theta.$$
+Expanding, \(m(\theta)=1+\frac{\theta^2}2+\mathbb E\big[\sum_{k\ge3}\frac{(\theta X_1)^k}{k!}\big]\).
+
+**Claim.** \(\Big|\mathbb E\big[\sum_{k\ge3}\frac{(\theta X_1)^k}{k!}\big]\Big|=o(\theta^2)\) as \(\theta\to0\).
+
+For \(|\theta|<\frac\delta2\),
+$$\Big|\mathbb E\Big[\sum_{k\ge3}\frac{(\theta X_1)^k}{k!}\Big]\Big|\le\mathbb E\Big[|\theta X_1|^3\sum_{k\ge0}\frac{|\theta X_1|^k}{(k+3)!}\Big]\le\mathbb E\big[|\theta X_1|^3e^{|\theta X_1|}\big]\le\mathbb E\big[|\theta X_1|^3e^{\frac\delta2|X_1|}\big].$$
+Since \(\frac{|\frac\delta2X_1|^3}{3!}\le e^{\frac\delta2|X_1|}\), \(|\theta X_1|^3\le C|\theta|^3e^{\frac\delta2|X_1|}\) with \(C=3!\,(2/\delta)^3\). So the bound is at most
+$$C|\theta|^3\,\mathbb E\big[e^{\delta|X_1|}\big]\le C|\theta|^3\big(\mathbb E[e^{\delta X_1}]+\mathbb E[e^{-\delta X_1}]\big)=C'|\theta|^3=o(\theta^2).$$
+Hence \(m\big(\frac\theta{\sqrt n}\big)=1+\frac{\theta^2}{2n}+o\big(\frac1n\big)\), and so \(m\big(\frac\theta{\sqrt n}\big)^n\to e^{\theta^2/2}\). \(\blacksquare\)
+
+# Theorem 5.9 (Continuity Property for MGFs)
+Let \(m_n(\theta)=\mathbb E[e^{\theta X_n}]\) and \(m(\theta)=\mathbb E[e^{\theta X}]\), with \(m(\theta)<\infty\) for some \(\theta\ne0\). If \(m_n(\theta)\to m(\theta)\) for all \(\theta\in\R\), then \(X_n\xrightarrow{(d)}X\). (Proof beyond the course.)
+
+# Corollary 5.10
+For i.i.d. \(X_i\) with mean \(\mu\) and variance \(\sigma^2\), \(S_n\approx N(n\mu,n\sigma^2)\) for large \(n\). E.g. \(\operatorname{Bin}(n,p)\approx N(np,np(1-p))\) and \(\operatorname{Poi}(n)\approx N(n,n)\); while \(\operatorname{Bin}(n,\lambda/n)\to\operatorname{Poi}(\lambda)\).
+
+*Sampling.* To estimate a proportion \(p\) by \(\hat p_N=S_N/N\) to within \(\pm0.04\) with probability \(\ge0.99\): \(|\hat p_N-p|\approx\sqrt{p(1-p)/N}\,|Z|\) and \(\mathbb P(|Z|\ge2.58)=0.01\), so we need \(\frac{\sqrt N\cdot0.04}{\sqrt{p(1-p)}}\ge2.58\). Since \(\sqrt{p(1-p)}\le\frac12\), \(N=1041\) suffices.
+
+# Example 5.12 (Simulation of Random Variables)
+Given \(U\sim U[0,1]\) and a distribution function \(F\):
+- If \(F\) is one-to-one, \(X=F^{-1}(U)\) has \(\mathbb P(X\le x)=\mathbb P(U\le F(x))=F(x)\).
+- In general, the generalised inverse \(G(u)=\inf\{x:u\le F(x)\}\) satisfies \(G(u)\le x\iff u\le F(x)\), so \(X=G(U)\) has distribution function \(F\).
+- **Box-Muller.** For \(U,V\sim U[0,1]\) independent, \(X=\sqrt{-2\log V}\cos(2\pi U)\) and \(Y=\sqrt{-2\log V}\sin(2\pi U)\) are independent \(N(0,1)\).
+- **Rejection sampling.** To sample uniformly from \(A\subseteq[0,1]^d\), draw i.i.d. uniform points \(\mathbf U_1,\mathbf U_2,\dots\) in \([0,1]^d\) and take the first one in \(A\).
+!fig pr-inverse
+---
+**Generalised inverse.** (\(\Leftarrow\)) is the definition. (\(\Rightarrow\)) There are \(x_n\downarrow G(u)\) with \(u\le F(x_n)\); by right-continuity \(u\le F(G(u))\), so \(G(u)\le x\) gives \(u\le F(G(u))\le F(x)\).
+
+**Box-Muller.** \(\Theta=2\pi U\sim U[0,2\pi]\) and \(R=\sqrt{-2\log V}\) has \(\mathbb P(R\ge r)=\mathbb P(V\le e^{-r^2/2})=e^{-r^2/2}\), the distribution in Theorem 4.28's example; reverse that transformation.
+
+**Rejection.** With \(N=\min\{n:\mathbf U_n\in A\}\) and \(\mathbf X=\mathbf U_N\), for \(B\subseteq[0,1]^d\),
+$$\mathbb P(\mathbf X\in B)=\sum_{n\ge1}\mathbb P(\mathbf U_n\in B\cap A)\,\mathbb P(\mathbf U_1\notin A)^{n-1}=\sum_{n\ge1}|B\cap A|(1-|A|)^{n-1}=\frac{|B\cap A|}{|A|}.\ \blacksquare$$

@@ -391,6 +391,27 @@ ol.numbered p { margin: 4px 0; }
 .xl-pf { font: 400 13px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
   border-radius: 4px; padding: 3px 10px; cursor: pointer; }
 .xl-pf:hover, .xl-pf[aria-expanded="true"] { border-style: solid; border-color: var(--accent); }
+.xl-fig { margin: 8px 0 10px; max-width: 360px; }
+.xl-fig svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--text); }
+.xl-fig figcaption { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.xl-fig path, .xl-fig line, .xl-fig circle, .xl-fig rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.xl-fig .a { stroke: currentColor; stroke-opacity: .55; stroke-width: 1; }
+.xl-fig .c { stroke: var(--accent); stroke-width: 2; }
+.xl-fig .c2 { stroke: var(--water); stroke-width: 1.8; }
+.xl-fig .c3 { stroke: var(--red); stroke-width: 1.8; }
+.xl-fig .m { stroke: currentColor; stroke-opacity: .35; stroke-width: 1; }
+.xl-fig .d { stroke: currentColor; stroke-opacity: .5; stroke-width: 1; stroke-dasharray: 4 3; }
+.xl-fig .f { fill: var(--accent); fill-opacity: .22; stroke: none; }
+.xl-fig .fb { fill: var(--water); fill-opacity: .18; stroke: var(--water); stroke-opacity: .5; stroke-width: .8; }
+.xl-fig .h { stroke: none; }
+.xl-fig .a.h, .xl-fig .m.h, .xl-fig .d.h { fill: currentColor; fill-opacity: .55; }
+.xl-fig .c.h { fill: var(--accent); } .xl-fig .c2.h { fill: var(--water); } .xl-fig .c3.h { fill: var(--red); }
+.xl-fig .dt { fill: currentColor; stroke: none; }
+.xl-fig .dt.c { fill: var(--accent); } .xl-fig .dt.c2 { fill: var(--water); } .xl-fig .dt.c3 { fill: var(--red); } .xl-fig .dt.m { fill-opacity: .35; }
+.xl-fig .o { fill: var(--card); stroke: currentColor; stroke-width: 1.2; }
+.xl-fig text { fill: currentColor; stroke: none; font: italic 13px Georgia, "Times New Roman", serif; }
+.xl-fig text.s { font-size: 11px; font-style: normal; font-family: Roboto, Arial, sans-serif; fill-opacity: .8; }
+.xl-fig .sb { font-size: 9px; }
 .xl-proof { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--accent); }
 .xl-none { color: var(--muted); }
 .xl-empty { color: var(--muted); padding: 14px 10px; }

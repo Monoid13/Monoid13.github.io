@@ -1,3 +1,8 @@
+# Section 1.2 (Properties of Complex Numbers)
+For \(z=x+iy\): \(\bar z=x-iy\), \(\operatorname{Re}z=\frac{z+\bar z}2\), \(\operatorname{Im}z=\frac{z-\bar z}{2i}\), \(|z|^2=z\bar z=x^2+y^2\), and \(z^{-1}=\frac{x-iy}{x^2+y^2}\) for \(z\ne0\). The polar form is \(z=r(\cos\theta+i\sin\theta)\) with principal argument \(\arg z\in(-\pi,\pi]\).
+- \((\C,+,\cdot)\) is a field; \(\overline{\bar z}=z\), \(\overline{z_1+z_2}=\bar z_1+\bar z_2\), \(\overline{z_1z_2}=\bar z_1\bar z_2\).
+- \(|z_1z_2|=|z_1||z_2|\), \(|z_1+z_2|\le|z_1|+|z_2|\) and \(|z_1-z_2|\ge\big||z_1|-|z_2|\big|\).
+
 # Theorem 1.1 (Fundamental Theorem of Algebra)
 A polynomial of degree \(n\) with coefficients in \(\C\) can be written as a product of \(n\) linear factors:
 $$\begin{aligned} p(z) &= c_nz^n+\dots+c_0 && \text{where } c_i\in\C,\ c_n\neq0\\ &= c_n(z-\alpha_1)(z-\alpha_2)\cdots(z-\alpha_n) && \text{where } \alpha_i\in\C.\end{aligned}$$
@@ -24,10 +29,47 @@ $$\begin{aligned}(\cos\theta+i\sin\theta)^{n+1}&=(\cos\theta+i\sin\theta)^n(\cos
 For negative \(n\), write \(n=-m\) with \(m>0\). Then
 $$\begin{aligned}(\cos\theta+i\sin\theta)^n&=\big((\cos\theta+i\sin\theta)^m\big)^{-1}=(\cos(m\theta)+i\sin(m\theta))^{-1}\\&=\frac{\overline{\cos(m\theta)+i\sin(m\theta)}}{|\cos(m\theta)+i\sin(m\theta)|^2}=\cos(m\theta)-i\sin(m\theta)\\&=\cos(-m\theta)+i\sin(-m\theta)=\cos(n\theta)+i\sin(n\theta).\end{aligned}$$
 
+# Lemma 1.3
+If \(z_1=r_1(\cos\theta_1+i\sin\theta_1)\) and \(z_2=r_2(\cos\theta_2+i\sin\theta_2)\), then \(z_1z_2=r_1r_2\big(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\big)\): moduli multiply and arguments add.
+---
+Expand the product and use the compound angle formulae for \(\cos(\theta_1+\theta_2)\) and \(\sin(\theta_1+\theta_2)\). \(\blacksquare\)
+
+# Definition 1.4 (Complex Exponential)
+For \(z\in\C\),
+$$\exp z=e^z=\sum_{n=0}^\infty\frac{z^n}{n!},$$
+which converges for all \(z\). Then \(e^ze^w=e^{z+w}\), \(e^0=1\), \((e^z)^n=e^{nz}\) for \(n\in\Z\), and \(e^z\) is the usual exponential for real \(z\).
+
+# Definition 1.5 (Complex Trigonometric Functions)
+$$\cos z=\tfrac12(e^{iz}+e^{-iz})=\sum_{n\ge0}(-1)^n\frac{z^{2n}}{(2n)!},\qquad\sin z=\tfrac1{2i}(e^{iz}-e^{-iz})=\sum_{n\ge0}(-1)^n\frac{z^{2n+1}}{(2n+1)!}.$$
+So \(e^{iz}=\cos z+i\sin z\) for all \(z\in\C\), \(e^{i\pi}=-1\), and \(z=re^{i\theta}\); de Moivre follows from \((e^{i\theta})^n=e^{in\theta}\).
+
+# Lemma 1.6
+\(e^z=1\iff z=2\pi ni\) for some \(n\in\Z\).
+---
+Write \(z=x+iy\), so \(e^z=e^x(\cos y+i\sin y)\). (\(\Rightarrow\)) The imaginary part gives \(\sin y=0\), so \(y=n\pi\); the real part \(e^x\cos y=1>0\) forces \(\cos y=1\), so \(y=2n\pi\), and then \(e^x=1\), \(x=0\). (\(\Leftarrow\)) \(e^{2\pi ni}=\cos2\pi n+i\sin2\pi n=1\). \(\blacksquare\)
+
+# Section 1.6 (Roots of Unity)
+If \(z=re^{i\theta}\) and \(z^N=1\), then \(r^N=1\) so \(r=1\), and \(N\theta=2\pi n\). So the \(N\)-th roots of unity are
+$$z=e^{2\pi in/N}=\omega^n,\quad n=0,1,\dots,N-1,\qquad\omega=e^{2\pi i/N},$$
+the vertices of a regular \(N\)-gon on the unit circle; for \(N>1\) they sum to \(0\).
+!fig vm-roots
+
+# Definition 1.7 (Complex Logarithm)
+For \(z\ne0\), \(w=\log z\) means \(e^w=z\). For \(z=re^{i\theta}\),
+$$\log z=\ln r+i\theta,$$
+which is multivalued (\(\theta\) is defined up to \(2\pi n\)); the principal value takes \(\theta=\arg z\in(-\pi,\pi]\). E.g. \(\log i=i(\frac\pi2+2\pi n)\).
+
 # Definition 1.8 (Multivalued Complex Logarithm)
 We write
 $$\operatorname{Log}(z)=\{\log z+2\pi n i : n\in\Z\}$$
 to represent the multivalued function.
+
+# Section 1.7.2 (Complex Powers)
+For \(z\ne0\) and \(\alpha\in\C\), \(z^\alpha=e^{\alpha\log z}\). Different branches of \(\log\) change \(z^\alpha\) by factors \(e^{2\pi in\alpha}\), so \(z^\alpha\) is multivalued unless \(\alpha\in\Z\). E.g. \(i^i=e^{i\log i}=e^{-\pi/2-2\pi n}\), all real.
+
+# Section 1.8 (Lines and Circles in the Complex Plane)
+- **Line** through \(z_0\) in direction \(w\): \(z=z_0+\lambda w\) (\(\lambda\in\R\)), equivalently \(\bar wz-w\bar z=\bar wz_0-w\bar z_0\).
+- **Circle** with centre \(c\) and radius \(\rho\): \(z=c+\rho e^{i\theta}\), equivalently \(|z-c|=\rho\), i.e. \(|z|^2-\bar cz-c\bar z=\rho^2-|c|^2\).
 
 # Definition 2.1 (Vector Space Over Reals and Complex Numbers)
 A vector space \(V\) over \(\C\) or \(\R\) is a set of abstract vectors \(\{\mathbf v\}\) equipped with operations of
@@ -48,6 +90,58 @@ that satisfy the following axioms.
 3. \(\lambda\otimes(\mu\otimes\mathbf v)=(\lambda\mu)\otimes\mathbf v\).
 4. \(1\otimes\mathbf v=\mathbf v\).
 
+# Definition 2.3 (Unit Vector)
+A unit vector has length \(1\), written \(\hat{\mathbf v}=\mathbf v/|\mathbf v|\).
+
+# Definition 2.4 (Linear Combination)
+\(\alpha\mathbf a+\beta\mathbf b\) (\(\alpha,\beta\) scalars) is a linear combination of \(\mathbf a,\mathbf b\). The set of all of them is \(\operatorname{span}\{\mathbf a,\mathbf b\}\), and likewise for more vectors.
+
+# Definition 2.5 (Parallel)
+\(\mathbf a\parallel\mathbf b\) if \(\mathbf a=\lambda\mathbf b\) or \(\mathbf b=\lambda\mathbf a\) for some \(\lambda\in\R\) (\(\lambda=0\) allowed, so \(\mathbf 0\parallel\mathbf v\)). If \(\mathbf a\nparallel\mathbf b\), \(\operatorname{span}\{\mathbf a,\mathbf b\}\) is the plane through \(O\), \(A\), \(B\).
+
+# Definition 2.6 (Scalar Product)
+For \(\mathbf a,\mathbf b\in\R^n\) at angle \(\theta\),
+$$\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta.$$
+In an orthonormal basis, \(\mathbf a\cdot\mathbf b=a_1b_1+a_2b_2+a_3b_3\), so \(|\mathbf a|^2=a_1^2+a_2^2+a_3^2\).
+
+# Proposition 2.7 (Properties of the Scalar Product)
+\(\mathbf a\cdot\mathbf b=\mathbf b\cdot\mathbf a\); \(\mathbf a\cdot\mathbf a=|\mathbf a|^2\ge0\) with equality iff \(\mathbf a=\mathbf 0\); \((\lambda\mathbf a)\cdot\mathbf b=\lambda(\mathbf a\cdot\mathbf b)=\mathbf a\cdot(\lambda\mathbf b)\); \(\mathbf a\cdot(\mathbf b+\mathbf c)=\mathbf a\cdot\mathbf b+\mathbf a\cdot\mathbf c\).
+
+# Definition 2.8 (Perpendicularity)
+\(\mathbf a\perp\mathbf b\) if \(\mathbf a\cdot\mathbf b=0\) (zero vectors allowed). The projection of \(\mathbf b\) onto \(\mathbf a\) is \((\hat{\mathbf a}\cdot\mathbf b)\hat{\mathbf a}=|\mathbf b|\cos\theta\,\hat{\mathbf a}\).
+!fig vm-projection
+
+# Proposition 2.9
+For \(\mathbf x,\mathbf y\in\R^3\) at angle \(\theta\in[0,\pi]\), the component formula gives \(\mathbf x\cdot\mathbf y=|\mathbf x||\mathbf y|\cos\theta\).
+---
+By the cosine rule, \(|\mathbf x-\mathbf y|^2=|\mathbf x|^2+|\mathbf y|^2-2|\mathbf x||\mathbf y|\cos\theta\). Expanding, \(|\mathbf x-\mathbf y|^2=(\mathbf x-\mathbf y)\cdot(\mathbf x-\mathbf y)=|\mathbf x|^2+|\mathbf y|^2-2\mathbf x\cdot\mathbf y\). Compare. \(\blacksquare\)
+
+# Definition 2.10 (Real Inner Product)
+An inner product on a real vector space \(V\) is a map \(\langle\cdot,\cdot\rangle:V\times V\to\R\) that is
+1. linear in the first argument: \(\langle\alpha\mathbf x+\beta\mathbf y,\mathbf z\rangle=\alpha\langle\mathbf x,\mathbf z\rangle+\beta\langle\mathbf y,\mathbf z\rangle\);
+2. symmetric: \(\langle\mathbf x,\mathbf y\rangle=\langle\mathbf y,\mathbf x\rangle\);
+3. positive definite: \(\langle\mathbf x,\mathbf x\rangle>0\) for \(\mathbf x\ne\mathbf 0\).
+
+# Definition 2.11 (Norm)
+The norm from an inner product is \(\|\mathbf x\|=\sqrt{\langle\mathbf x,\mathbf x\rangle}\).
+
+# Theorem 2.12 (Cauchy-Schwarz Inequality)
+For \(\mathbf x,\mathbf y\in\R^n\),
+$$|\mathbf x\cdot\mathbf y|\le|\mathbf x||\mathbf y|,$$
+with equality iff \(\mathbf x\parallel\mathbf y\). It holds for any real inner product, and makes \(\cos\theta=\frac{\mathbf x\cdot\mathbf y}{|\mathbf x||\mathbf y|}\in[-1,1]\) well defined.
+---
+For all \(\lambda\in\R\),
+$$0\le|\mathbf x-\lambda\mathbf y|^2=\lambda^2|\mathbf y|^2-2\lambda\,\mathbf x\cdot\mathbf y+|\mathbf x|^2.$$
+A quadratic in \(\lambda\) that is never negative has discriminant \(\le0\): \(4(\mathbf x\cdot\mathbf y)^2-4|\mathbf x|^2|\mathbf y|^2\le0\). \(\blacksquare\)
+
+# Corollary 2.13 (Triangle Inequality)
+For \(\mathbf x,\mathbf y\in\R^n\), \(|\mathbf x+\mathbf y|\le|\mathbf x|+|\mathbf y|\).
+---
+\(|\mathbf x+\mathbf y|^2=|\mathbf x|^2+|\mathbf y|^2+2\mathbf x\cdot\mathbf y\le|\mathbf x|^2+|\mathbf y|^2+2|\mathbf x||\mathbf y|=(|\mathbf x|+|\mathbf y|)^2\) by Cauchy-Schwarz. \(\blacksquare\)
+
+# Definition 2.14 (Orthonormal)
+Vectors are orthonormal if they are mutually orthogonal unit vectors: \(\mathbf e_i\cdot\mathbf e_j=\delta_{ij}\). The standard basis \(\mathbf e_1,\mathbf e_2,\mathbf e_3\) (also \(\hat{\mathbf i},\hat{\mathbf j},\hat{\mathbf k}\)) of \(\R^3\) is orthonormal.
+
 # Definition 2.15 (Spanning)
 For a vector space \(V\), we say a subset \(S=\{\mathbf u_1,\dots,\mathbf u_p\}\) is a spanning set for \(V\) if every \(\mathbf v\in V\) can be written as a linear combination of the vectors in \(S\).
 
@@ -58,10 +152,36 @@ $$\sum_{i=1}^q\lambda_i\mathbf v_i=\mathbf 0\iff\lambda_i=0\ \text{ for } i=1,\d
 # Definition 2.17 (Basis)
 A set of vectors \(B=\{\mathbf u_1,\dots,\mathbf u_n\}\) in \(V\) is called a basis if it is spanning and linearly independent.
 
+# Definition 2.18 (Vector Product)
+For \(\mathbf a,\mathbf b\in\R^3\) at angle \(\theta\),
+$$\mathbf a\times\mathbf b=|\mathbf a||\mathbf b|\sin\theta\,\hat{\mathbf n},$$
+where \(\hat{\mathbf n}\) is the unit vector perpendicular to both with \((\mathbf a,\mathbf b,\hat{\mathbf n})\) right-handed (\(\mathbf a\times\mathbf b=\mathbf 0\) if \(\mathbf a\parallel\mathbf b\)). In components,
+$$\mathbf a\times\mathbf b=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)=\begin{vmatrix}\mathbf e_1&\mathbf e_2&\mathbf e_3\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix},$$
+with \(\mathbf e_1\times\mathbf e_2=\mathbf e_3\), \(\mathbf e_2\times\mathbf e_3=\mathbf e_1\), \(\mathbf e_3\times\mathbf e_1=\mathbf e_2\).
+!fig vm-cross
+
+# Proposition 2.19 (Properties of the Vector Product)
+For \(\mathbf a,\mathbf b,\mathbf c\in\R^3\):
+1. \(\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a\), so \(\mathbf a\times\mathbf a=\mathbf 0\);
+2. \(\mathbf a\times\mathbf b=\mathbf 0\iff\mathbf a\parallel\mathbf b\);
+3. \((\lambda\mathbf a)\times\mathbf b=\lambda(\mathbf a\times\mathbf b)=\mathbf a\times(\lambda\mathbf b)\) and \(\mathbf a\times(\mathbf b+\mathbf c)=\mathbf a\times\mathbf b+\mathbf a\times\mathbf c\);
+4. \(\mathbf a\cdot(\mathbf a\times\mathbf b)=\mathbf b\cdot(\mathbf a\times\mathbf b)=0\).
+
+# Proposition 2.20 (Geometric Interpretation of the Vector Product)
+\(|\mathbf a\times\mathbf b|\) is the area of the parallelogram spanned by \(\mathbf a,\mathbf b\); the triangle \(OAB\) has area \(\frac12|\mathbf a\times\mathbf b|\).
+
+# Proposition 2.21
+If \(\mathbf x\perp\mathbf a\), then \(\mathbf a\times\mathbf x\) is \(\mathbf x\) scaled by \(|\mathbf a|\) and rotated by \(\frac\pi2\) about \(\mathbf a\), in the plane orthogonal to \(\mathbf a\).
+
 # Definition 2.22 (Scalar Triple Product)
 Consider \(\mathbf a,\mathbf b,\mathbf c\in\R^3\). We call
 $$[\mathbf a,\mathbf b,\mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c)$$
 the scalar triple product of \(\mathbf a,\mathbf b,\mathbf c\).
+
+# Proposition 2.23 (Scalar Triple Product Symmetries)
+$$[\mathbf a,\mathbf b,\mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c)=\mathbf b\cdot(\mathbf c\times\mathbf a)=\mathbf c\cdot(\mathbf a\times\mathbf b)=-\mathbf a\cdot(\mathbf c\times\mathbf b)=-\mathbf b\cdot(\mathbf a\times\mathbf c)=-\mathbf c\cdot(\mathbf b\times\mathbf a).$$
+It is the signed volume of the parallelepiped spanned by \(\mathbf a,\mathbf b,\mathbf c\): positive iff they are right-handed, and zero iff they are coplanar.
+!fig vm-triple
 
 # Definition 2.24 (Vector Triple Product)
 Consider \(\mathbf a,\mathbf b,\mathbf c\in\R^3\). We call
@@ -82,6 +202,29 @@ $$\mathbf r=\mathbf a+\lambda\mathbf u\qquad(\lambda\in\R).$$
 This form is equivalent to
 $$\mathbf u\times(\mathbf r-\mathbf a)=\mathbf 0\iff\mathbf u\times\mathbf r=\mathbf b,$$
 where \(\mathbf b=\mathbf u\times\mathbf a\) is a constant vector.
+
+# Proposition 2.27 (Parametric Form of a Plane)
+A plane through \(\mathbf a\) with directions \(\mathbf u\nparallel\mathbf v\) is \(\mathbf r=\mathbf a+\lambda\mathbf u+\mu\mathbf v\). With normal \(\mathbf n=\mathbf u\times\mathbf v\), equivalently
+$$(\mathbf r-\mathbf a)\cdot\mathbf n=0\iff\mathbf r\cdot\mathbf n=k,$$
+and \(\frac k{|\mathbf n|}\) is the perpendicular distance from \(O\). Through three points: \((\mathbf r-\mathbf a)\cdot[(\mathbf b-\mathbf a)\times(\mathbf c-\mathbf a)]=0\).
+
+# Example 2.28 (Intersection of a Line and a Plane)
+The line \(\mathbf u\times\mathbf r=\mathbf u\times\mathbf a\) meets the plane \(\mathbf n\cdot\mathbf r=\mathbf n\cdot\mathbf b\), if \(\mathbf u\cdot\mathbf n\ne0\), at
+$$\mathbf r=\frac{(\mathbf b\cdot\mathbf n)\mathbf u-(\mathbf a\times\mathbf u)\times\mathbf n}{\mathbf u\cdot\mathbf n}.$$
+If \(\mathbf u\cdot\mathbf n=0\), the line is parallel to the plane (no intersection) or lies in it.
+---
+Cross \(\mathbf r\times\mathbf u=\mathbf a\times\mathbf u\) with \(\mathbf n\) and use the triple product identity: \((\mathbf r\times\mathbf u)\times\mathbf n=(\mathbf r\cdot\mathbf n)\mathbf u-(\mathbf u\cdot\mathbf n)\mathbf r=(\mathbf b\cdot\mathbf n)\mathbf u-(\mathbf u\cdot\mathbf n)\mathbf r\). Rearrange. \(\blacksquare\)
+
+# Example 2.29 (Shortest Distance Between Two Lines)
+The lines \(\mathbf u_1\times(\mathbf r-\mathbf a_1)=\mathbf 0\) and \(\mathbf u_2\times(\mathbf r-\mathbf a_2)=\mathbf 0\) are closest along the common perpendicular \(\mathbf u_1\times\mathbf u_2\), at distance
+$$s=\Big|(\mathbf a_1-\mathbf a_2)\cdot\frac{\mathbf u_1\times\mathbf u_2}{|\mathbf u_1\times\mathbf u_2|}\Big|.$$
+
+# Section 2.6.3 (Spheres and Vector Equations)
+A sphere with centre \(\mathbf a\) and radius \(r>0\) is \(\{\mathbf x:|\mathbf x-\mathbf a|=r\}\) (a hypersphere in \(\R^n\)).
+
+To solve \(\mathbf r+\mathbf a\times(\mathbf b\times\mathbf r)=\mathbf c\): expand to \(\mathbf r+(\mathbf a\cdot\mathbf r)\mathbf b-(\mathbf a\cdot\mathbf b)\mathbf r=\mathbf c\), and dot with \(\mathbf a\) to get \(\mathbf a\cdot\mathbf r=\mathbf a\cdot\mathbf c\). Then \((1-\mathbf a\cdot\mathbf b)\mathbf r=\mathbf c-(\mathbf a\cdot\mathbf c)\mathbf b\).
+- If \(\mathbf a\cdot\mathbf b\ne1\), the unique solution is \(\mathbf r=\frac{\mathbf c-(\mathbf a\cdot\mathbf c)\mathbf b}{1-\mathbf a\cdot\mathbf b}\).
+- If \(\mathbf a\cdot\mathbf b=1\): no solution if \(\mathbf c\ne(\mathbf a\cdot\mathbf c)\mathbf b\); otherwise the whole plane \(\mathbf a\cdot\mathbf r=\mathbf a\cdot\mathbf c\).
 
 # Definition 2.30 (Kronecker Delta)
 The Kronecker delta \(\delta_{ij}\) is defined as
@@ -115,6 +258,12 @@ For indices \(i,j,k,p,q,r\) taking values \(1,2,3\), we have
 3. \(\varepsilon_{ijk}\varepsilon_{pjk}=2\delta_{ip}\),
 4. \(\varepsilon_{ijk}\varepsilon_{ijk}=6\).
 
+# Section 2.7.3 (Spherical Trigonometry)
+For \(A,B,C\) on the unit sphere with position vectors \(\mathbf a,\mathbf b,\mathbf c\), the arc length \(\delta(A,B)\) satisfies \(\cos\delta(A,B)=\mathbf a\cdot\mathbf b\) and \(\sin\delta(A,B)=|\mathbf a\times\mathbf b|\). The angle \(\alpha\) of the spherical triangle at \(A\) is the angle between the planes \(OAB\) and \(OAC\), so by Proposition 2.38
+$$\cos\alpha=\frac{(\mathbf a\times\mathbf b)\cdot(\mathbf a\times\mathbf c)}{|\mathbf a\times\mathbf b||\mathbf a\times\mathbf c|}=\frac{\mathbf b\cdot\mathbf c-(\mathbf a\cdot\mathbf b)(\mathbf a\cdot\mathbf c)}{|\mathbf a\times\mathbf b||\mathbf a\times\mathbf c|},$$
+which is the spherical cosine rule
+$$\cos\alpha\,\sin\delta(A,B)\sin\delta(A,C)=\cos\delta(B,C)-\cos\delta(A,B)\cos\delta(A,C).$$
+
 # Proposition 2.38
 For \(\mathbf a,\mathbf b,\mathbf c\in\R^3\),
 $$(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)=(\mathbf a\cdot\mathbf b)(\mathbf b\cdot\mathbf c)-(\mathbf a\cdot\mathbf c)|\mathbf b|^2.$$
@@ -122,12 +271,36 @@ $$(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)=(\mathbf a\cdot\math
 By Proposition 2.36 (2),
 $$\begin{aligned}(\mathbf a\times\mathbf b)\cdot(\mathbf b\times\mathbf c)&=\varepsilon_{ijk}a_jb_k\,\varepsilon_{ipq}b_pc_q=(\delta_{jp}\delta_{kq}-\delta_{jq}\delta_{kp})a_jb_kb_pc_q\\&=a_jb_jb_kc_k-a_jc_jb_kb_k=(\mathbf a\cdot\mathbf b)(\mathbf b\cdot\mathbf c)-(\mathbf a\cdot\mathbf c)|\mathbf b|^2.\end{aligned}$$
 
+# Definition 2.39 (Vectors in \(\R^n\))
+In \(\R^n\), \(\mathbf a+\mathbf b=(a_1+b_1,\dots,a_n+b_n)\) and \(\lambda\mathbf a=(\lambda a_1,\dots,\lambda a_n)\), and \(\mathbf x=\sum_ix_i\mathbf e_i\) in the standard basis.
+
+# Definition 2.40 (Dot Product in \(\R^n\))
+\(\mathbf a\cdot\mathbf b=\sum_{i=1}^na_ib_i=\mathbf a^T\mathbf b=\delta_{ij}a_ib_j\).
+
+# Proposition 2.41
+\(\mathbf e_i\cdot\mathbf e_j=\delta_{ij}\), so the components of \(\mathbf x\) are \(x_i=\mathbf x\cdot\mathbf e_i\). In \(\R^2\) there is a second product, \([\mathbf a,\mathbf b]=\varepsilon_{ij}a_ib_j=a_1b_2-a_2b_1\), the signed area of the parallelogram spanned by \(\mathbf a,\mathbf b\) (compare \([\mathbf a,\mathbf b,\mathbf c]\) in \(\R^3\)).
+
+# Definition 2.42 (Vectors in \(\C^n\))
+\(\C^n\) has componentwise addition and scalar multiplication. With real scalars it is a real vector space of dimension \(2n\) (basis \(\mathbf e_j,\ i\mathbf e_j\)); with complex scalars it is a complex vector space of dimension \(n\) (basis \(\mathbf e_j\)).
+
+# Definition 2.43 (Inner Product in \(\C^n\))
+$$\langle\mathbf z,\mathbf w\rangle=\sum_{i=1}^n\bar z_iw_i.$$
+The conjugate makes \(\langle\mathbf z,\mathbf z\rangle\) real and non-negative.
+
 # Proposition 2.44 (Properties of the Inner Product In \(\C^n\))
 1. Hermitianity: \(\langle\mathbf z,\mathbf w\rangle=\overline{\langle\mathbf w,\mathbf z\rangle}\).
 2. Linearity and anti-linearity: for all \(\mathbf z,\mathbf z',\mathbf w,\mathbf w'\in\C^n\) and \(\mu,\mu',\lambda,\lambda'\in\C\),
   - \(\langle\mathbf z,\lambda\mathbf w+\lambda'\mathbf w'\rangle=\lambda\langle\mathbf z,\mathbf w\rangle+\lambda'\langle\mathbf z,\mathbf w'\rangle\),
   - \(\langle\mu\mathbf z+\mu'\mathbf z',\mathbf w\rangle=\bar\mu\langle\mathbf z,\mathbf w\rangle+\bar\mu'\langle\mathbf z',\mathbf w\rangle\).
 3. Positive definiteness: \(\langle\mathbf z,\mathbf z\rangle=\sum_j|z_j|^2\ge0\), with equality if and only if \(\mathbf z=\mathbf 0\).
+
+# Definition 2.45 (Norm in \(\C^n\))
+\(|\mathbf z|^2=\langle\mathbf z,\mathbf z\rangle=\sum_i|z_i|^2\).
+
+# Definition 2.46 (Orthogonality in \(\C^n\))
+\(\mathbf z,\mathbf w\in\C^n\) are orthogonal if \(\langle\mathbf z,\mathbf w\rangle=0\); the standard basis has \(\langle\mathbf e_i,\mathbf e_j\rangle=\delta_{ij}\). For \(n=1\), with \(z=a_1+ia_2\) and \(w=b_1+ib_2\),
+$$\bar zw=\mathbf a\cdot\mathbf b+i[\mathbf a,\mathbf b],$$
+recovering both products on \(\R^2\).
 
 # Definition 2.47 (Vector Space)
 A vector space \(V\) is a collection of vectors with two operations defined on them, vector addition and scalar multiplication, which satisfy the axioms in Definition 2.1.
@@ -224,6 +397,19 @@ Thus \(\operatorname{Im}T=\operatorname{Im}M=\operatorname{span}\{\mathbf C_1,\d
 
 For the kernel, consider \(x_i'=M_{ij}x_j=(\mathbf R_i)_jx_j=\mathbf R_i\cdot\mathbf x\). If \(\mathbf x'=\mathbf 0\), then \(\mathbf R_i\cdot\mathbf x=0\) for all \(i\). Thus \(\ker T=\ker M\) is the set of vectors orthogonal to all the rows of \(M\).
 
+# Section 3.3 (Geometric Examples of Linear Maps)
+**In \(\R^2\).**
+$$\operatorname{Rot}(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\ (\det=1),\qquad\operatorname{Ref}(\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\ (\det=-1),$$
+a rotation by \(\theta\) and a reflection in the line at angle \(\frac\theta2\) to the \(x\)-axis.
+
+**In \(\R^3\).**
+- Rotation by \(\theta\) about the unit vector \(\mathbf n\): split \(\mathbf x=\mathbf x_\parallel+\mathbf x_\perp\) with \(\mathbf x_\parallel=(\mathbf n\cdot\mathbf x)\mathbf n\); \(\mathbf x_\parallel\) is fixed and \(\mathbf x_\perp\mapsto\cos\theta\,\mathbf x_\perp+\sin\theta\,\mathbf n\times\mathbf x_\perp\). So
+$$\mathbf x'=\cos\theta\,\mathbf x+(1-\cos\theta)(\mathbf n\cdot\mathbf x)\mathbf n+\sin\theta\,\mathbf n\times\mathbf x,\qquad R_{ij}=\cos\theta\,\delta_{ij}+(1-\cos\theta)n_in_j-\sin\theta\,\varepsilon_{ijk}n_k.$$
+- Reflection in the plane through \(O\) with unit normal \(\mathbf n\): \(\mathbf x'=\mathbf x-2(\mathbf n\cdot\mathbf x)\mathbf n\), \(H_{ij}=\delta_{ij}-2n_in_j\).
+- Dilation by \(\lambda\): \(D_{ij}=\lambda\delta_{ij}\).
+- Shear (unit \(\mathbf a\perp\mathbf b\)): \(\mathbf x'=\mathbf x+\lambda(\mathbf x\cdot\mathbf a)\mathbf b\), \(S_{ij}=\delta_{ij}+\lambda b_ia_j\).
+!fig vm-rotation
+
 # Proposition 3.8 (Properties of Rotations and Reflections)
 - \(\operatorname{Rot}(\theta)\operatorname{Rot}(\varphi)=\operatorname{Rot}(\theta+\varphi)\)
 - \(\operatorname{Ref}(\theta)\operatorname{Ref}(\varphi)=\operatorname{Rot}(\theta-\varphi)\)
@@ -242,11 +428,19 @@ To summarise, given bases of \(V\) and \(W\),
 - \(W\) is identified with \(\R^m\) or \(\C^m\),
 - the linear map \(T : V\to W\) is identified with the matrix \(M\) such that \(\mathbf x'=M\mathbf x\).
 
+# Section 3.4.2 (Matrix Multiplication)
+If \(T:V\to W\) has matrix \(M\) (\(m\times n\)) and \(S:U\to V\) has matrix \(N\) (\(n\times l\)), then \(T\circ S\) has matrix \(L=MN\) (\(m\times l\)), with
+$$L_{ik}=M_{ij}N_{jk}=\mathbf R_i(M)\cdot\mathbf C_k(N).$$
+The number of columns of \(M\) must equal the number of rows of \(N\).
+
 # Proposition 3.11 (Matrix Properties)
 For any three matrices \(L,M,N\) such that the products below are defined, and for any scalars \(\lambda,\mu\),
 - \((\lambda M+\mu N)L=\lambda(ML)+\mu(NL)\),
 - \(L(\lambda M+\mu N)=\lambda(LM)+\mu(LN)\),
 - \(M(NL)=(MN)L\).
+
+# Section 3.4.3 (Matrix Inverses)
+For \(N\) of size \(m\times n\), \(L\) is a left inverse if \(LN=I_n\) and \(M\) a right inverse if \(NM=I_m\). For square \(N\), \(L=L(NM)=(LN)M=M\), so they coincide: \(N\) is invertible (non-singular) with inverse \(N^{-1}\). E.g. \(\operatorname{Rot}(\theta,\mathbf n)^{-1}=\operatorname{Rot}(-\theta,\mathbf n)\), \(S(\lambda)^{-1}=S(-\lambda)\) and \(H^{-1}=H\) (Example 3.13).
 
 # Proposition 3.12
 For two invertible matrices \(M\) and \(N\) of the same size,
@@ -294,6 +488,11 @@ i.e. the sum of the diagonal entries.
 3. \(\operatorname{tr}(M^T)=\operatorname{tr}(M)\).
 4. \(\operatorname{tr}(I)=n\) for the \(n\times n\) identity matrix.
 
+# Section 3.4.6 (Decomposition of Square Matrices)
+Any real square \(M\) splits as
+$$M=\underbrace{T}_{\text{symmetric traceless}}+\underbrace{\tfrac{\operatorname{tr}M}nI}_{\text{isotropic}}+\underbrace{A}_{\text{antisymmetric}},\qquad S=\tfrac12(M+M^T),\ A=\tfrac12(M-M^T),\ T=S-\tfrac{\operatorname{tr}S}nI,$$
+using \(\operatorname{tr}S=\operatorname{tr}M\) and \(\operatorname{tr}A=0\).
+
 # Definition 3.22 (Orthogonal Matrix)
 A real \(n\times n\) matrix \(U\) is orthogonal if and only if
 $$U^TU=UU^T=I,\qquad\text{or equivalently}\qquad U^T=U^{-1}.$$
@@ -307,6 +506,14 @@ $$U^\dagger U=UU^\dagger=I,\qquad\text{or equivalently}\qquad U^\dagger=U^{-1}.$
 Equivalently, \(U\) is unitary if and only if it preserves the complex inner product, i.e. for all \(\mathbf x,\mathbf y\in\C^n\),
 $$(U\mathbf x)^\dagger(U\mathbf y)=\mathbf x^\dagger\mathbf y,$$
 and in this case \(U\) preserves lengths and angles.
+
+# Section 3.5.1 (Determinants in \(\R^2\) and \(\R^3\))
+**\(2\times2\).** With \(\tilde M=\begin{pmatrix}M_{22}&-M_{12}\\-M_{21}&M_{11}\end{pmatrix}\), \(\tilde MM=(\det M)I\) where \(\det M=M_{11}M_{22}-M_{12}M_{21}=[M\mathbf e_1,M\mathbf e_2]\). So \(M^{-1}=\frac1{\det M}\tilde M\) when \(\det M\ne0\).
+
+**\(3\times3\).** \(M\) scales volumes by
+$$\det M=[M\mathbf e_1,M\mathbf e_2,M\mathbf e_3]=[\mathbf C_1,\mathbf C_2,\mathbf C_3]=\varepsilon_{ijk}M_{i1}M_{j2}M_{k3}.$$
+Taking the rows of \(\tilde M\) to be \(\mathbf C_2\times\mathbf C_3\), \(\mathbf C_3\times\mathbf C_1\), \(\mathbf C_1\times\mathbf C_2\) gives \(\tilde MM=(\det M)I\). So \(\det M\ne0\iff\) the columns are linearly independent \(\iff\operatorname{rank}M=3\).
+!fig vm-det
 
 # Definition 3.25 (Permutation)
 A permutation of a set \(S\) is a bijection \(\rho : S\to S\).
@@ -439,6 +646,30 @@ The adjugate of a matrix is defined to be
 $$\widetilde M=\operatorname{adj}(M)=\Delta^T,$$
 where \(\Delta\) is the matrix of cofactors \(\Delta_{ij}\).
 
+# Section 3.6 (Systems of Linear Equations)
+For \(A\mathbf x=\mathbf b\) with \(A\) square (\(n\times n\)):
+1. If \(\det A\ne0\), there is a unique solution \(\mathbf x=A^{-1}\mathbf b\) (\(\ker A=\{\mathbf 0\}\), \(\operatorname{Im}A=\R^n\)).
+2. If \(\det A=0\) and \(\mathbf b\notin\operatorname{Im}A\), there is no solution.
+3. If \(\det A=0\) and \(\mathbf b\in\operatorname{Im}A\), the solutions are \(\mathbf x=\mathbf x_0+\mathbf u\), with \(\mathbf x_0\) a particular solution and \(\mathbf u=\sum_{i=1}^k\lambda_i\mathbf u_i\in\ker A\) (\(\{\mathbf u_i\}\) a basis of \(\ker A\), \(k=\operatorname{null}A\)).
+
+For \(2\times2\), Cramer: \(x_1=\frac{b_1A_{22}-b_2A_{12}}{\det A}\), \(x_2=\frac{b_2A_{11}-b_1A_{21}}{\det A}\).
+
+*Example 3.43.* \(A=\begin{pmatrix}1&x&1\\1&1&x\\x&1&1\end{pmatrix}\), \(\det A=(x-1)^2(x+2)\). For \(x\ne1,-2\), \(A^{-1}=\Delta^T/\det A\) gives a unique point. For \(x=1\), \(\operatorname{Im}A=\operatorname{span}\{(1,1,1)\}\), so \(\mathbf b=(1,y,1)\) needs \(y=1\), and then \(\mathbf x=(1,0,0)+\lambda(-1,1,0)+\mu(-1,0,1)\).
+
+# Section 3.6.3 (Geometric Interpretation of Linear Systems in \(\R^3\))
+Row \(i\) of \(A\mathbf u=\mathbf b\) is the plane \(\mathbf R_i\cdot\mathbf u=b_i\) with normal \(\mathbf R_i\).
+- **Homogeneous** (\(\mathbf b=\mathbf 0\)), planes through \(O\): rank 3 gives only \(\mathbf 0\); rank 2 gives a line through \(O\) (normals span a plane); rank 1 gives a plane (all three planes coincide).
+- **General**: rank 3 (\(\det A\ne0\)) gives one point for every \(\mathbf b\). If rank \(<3\), either there is no solution, or the solutions form a line (rank 2) or a plane (rank 1).
+!fig vm-planes
+
+# Section 3.6.5 (Gaussian Elimination)
+For \(m\) equations in \(n\) unknowns, swap rows so \(A_{11}\ne0\) and subtract multiples of row 1 to clear \(x_1\) below it; repeat on the remaining rows. This reaches row echelon form \(M\mathbf x=\mathbf d\): an upper-triangular \(r\times r\) block with non-zero pivots \(M_{11},\dots,M_{rr}\), then zero rows, where \(r=\operatorname{rank}A\).
+1. If \(r=n\le m\) and \(d_{r+1}=\dots=d_m=0\): unique solution, by back-substitution from \(x_n\).
+2. If some \(d_i\ne0\) for \(i>r\): no solution.
+3. If \(r<n\) and \(d_{r+1}=\dots=d_m=0\): \(x_{r+1},\dots,x_n\) are free, giving infinitely many solutions.
+
+For \(m=n\), \(\det A=\pm\det M\), and if \(r=n\) then \(\det A=\pm M_{11}\cdots M_{nn}\ne0\).
+
 # Theorem 4.1 (Fundamental Theorem of Algebra)
 Let \(p(z)\) be a polynomial of degree \(m\ge1\),
 $$p(z)=\sum_{j=0}^mc_jz^j,$$
@@ -510,6 +741,12 @@ Applying \(A-\lambda_1I\) gives
 $$(A-\lambda_1I)\sum_{j=1}^p\alpha_j\mathbf v_j=\sum_{j=2}^p\alpha_j(\lambda_j-\lambda_1)\mathbf v_j=\mathbf 0,$$
 a linear combination of eigenvectors with \(p-1\) non-zero coefficients. This contradicts the minimality of \(p\).
 
+# Section 4.3.2 (Criteria for Diagonalisability)
+1. (Sufficient, not necessary.) An \(n\times n\) matrix with \(n\) distinct eigenvalues is diagonalisable: its \(n\) eigenvectors are linearly independent (Theorem 4.13), so form a basis.
+2. (Necessary and sufficient.) \(A\) is diagonalisable iff \(M_\lambda=m_\lambda\) for every eigenvalue \(\lambda\). Then the union \(B_{\lambda_1}\cup\dots\cup B_{\lambda_r}\) of bases of the eigenspaces is linearly independent with \(\sum m_{\lambda_i}=\sum M_{\lambda_i}=n\) elements, a basis of eigenvectors.
+
+If \(A=PDP^{-1}\) with \(D=\operatorname{diag}(\lambda_i)\), then \(\operatorname{tr}A=\sum\lambda_i\), \(\det A=\prod\lambda_i\) and \(\chi_A(t)=\prod(\lambda_i-t)\).
+
 # Definition 4.14
 We say that two \(n\times n\) matrices \(A\) and \(B\) are similar if
 $$B=P^{-1}AP$$
@@ -539,6 +776,20 @@ Since \(\lambda\neq\mu\), we have \(\mathbf v^\dagger\mathbf w=0\).
 $$A\mathbf u=\lambda\mathbf u,\qquad A\mathbf u'=\lambda\mathbf u'.$$
 Since \(\mathbf v\neq\mathbf 0\), at least one of \(\mathbf u,\mathbf u'\) is non-zero, and we can choose it as a real eigenvector.
 
+# Section 4.3.5 (Gram-Schmidt Orthogonalisation)
+Given linearly independent \(\mathbf w_1,\dots,\mathbf w_r\in\C^n\), produce orthonormal \(\mathbf u_1,\dots,\mathbf u_r\) with the same span:
+1. \(\mathbf u_1=\frac{\mathbf w_1}{|\mathbf w_1|}\), and replace each later vector by \(\mathbf w_j'=\mathbf w_j-(\mathbf u_1^\dagger\mathbf w_j)\mathbf u_1\) (\(j\ge2\)), so \(\mathbf u_1^\dagger\mathbf w_j'=0\).
+2. \(\mathbf u_2=\frac{\mathbf w_2'}{|\mathbf w_2'|}\), and \(\mathbf w_j''=\mathbf w_j'-(\mathbf u_2^\dagger\mathbf w_j')\mathbf u_2\) (\(j\ge3\)), now orthogonal to \(\mathbf u_1\) and \(\mathbf u_2\).
+3. Continue until \(\mathbf u_r\).
+
+Equivalently \(\mathbf u_k\propto\mathbf w_k-\sum_{i<k}(\mathbf u_i^\dagger\mathbf w_k)\mathbf u_i\), normalised. At each stage the set is linearly independent with the same span (so no \(\mathbf w'\) is ever \(\mathbf 0\)), and the \(\mathbf u_i\) are orthonormal and orthogonal to the remaining \(\mathbf w\)'s. Applied to each eigenspace of a Hermitian matrix, the union of the resulting orthonormal bases is an orthonormal set of eigenvectors (eigenspaces for distinct eigenvalues are already orthogonal, Theorem 4.16).
+!fig vm-gram-schmidt
+
+# Section 4.3.6 (Unitary and Orthogonal Diagonalisation)
+For Hermitian \(A\) (Theorem 4.17), the eigenvectors can be chosen orthonormal, \(\mathbf u_i^\dagger\mathbf u_j=\delta_{ij}\), so \(P\) can be chosen unitary (\(P^\dagger=P^{-1}\)):
+$$P^\dagger AP=D.$$
+For real symmetric \(A\), the eigenvectors can be taken real with \(\mathbf u_i^T\mathbf u_j=\delta_{ij}\), so \(P\) is orthogonal and \(P^TAP=D\).
+
 # Theorem 4.17
 Let \(A\) be a Hermitian matrix of size \(n\times n\). Then \(A\) is diagonalisable. More specifically, equivalently:
 1. there exists a basis of eigenvectors \(\mathbf u_1,\dots,\mathbf u_n\in\C^n\) with \(A\mathbf u_i=\lambda_i\mathbf u_i\) for eigenvalues \(\lambda_i\);
@@ -557,6 +808,9 @@ and also
 $$\begin{aligned}T(\mathbf e_i')&=\sum_j\mathbf f_j'B_{ji}=\sum_{j,l}\mathbf f_lQ_{lj}B_{ji}\\&=\sum_{k,j}\mathbf f_jQ_{jk}B_{ki} && \text{(relabelling indices).}\end{aligned}$$
 Comparing coefficients of \(\mathbf f_j\), we have, in summation notation, \(A_{jk}P_{ki}=Q_{jk}B_{ki}\). Therefore
 $$AP=QB\iff B=Q^{-1}AP.$$
+
+# Section 4.4.1 (Change of Components)
+If \(\mathbf e_j'=\sum_iP_{ij}\mathbf e_i\) and \(\mathbf x=x_i\mathbf e_i=x_j'\mathbf e_j'\), then \(x_i=P_{ij}x_j'\), i.e. \(\mathbf x=P\mathbf x'\). Similarly \(\mathbf y=Q\mathbf y'\) in \(W\). So \(\mathbf y=A\mathbf x\) becomes \(\mathbf y'=Q^{-1}AP\mathbf x'\), recovering \(B=Q^{-1}AP\) (Proposition 4.18); for \(V=W\) with the same basis change, \(B=P^{-1}AP\).
 
 # Theorem 4.20 (Cayley-Hamilton Theorem)
 Let \(A\) be an \(n\times n\) matrix with
@@ -582,18 +836,50 @@ $$c_0I=B_0A,\quad c_1A=B_1A^2-B_0A,\quad\dots,\quad c_{n-1}A^{n-1}=B_{n-1}A^n-B_
 Adding these equations, the right-hand side telescopes to zero, giving
 $$\sum_{r=0}^nc_rA^r=0.$$
 
+# Section 4.6 (Principal Axes of a Quadratic Form)
+For \(\mathcal F(\mathbf x)=\mathbf x^TA\mathbf x\) with \(A\) real symmetric, take \(P\) orthogonal with columns orthonormal eigenvectors \(\mathbf u_i\), so \(P^TAP=D\). With \(\mathbf x'=P^T\mathbf x\),
+$$\mathcal F(\mathbf x)=\mathbf x'^TD\mathbf x'=\sum_{i=1}^n\lambda_i(x_i')^2,\qquad x_i'=\mathbf u_i\cdot\mathbf x.$$
+The \(\mathbf u_i\) are the principal axes, and \(|\mathbf x|^2=x_ix_i=x_i'x_i'\). (Only the symmetric part of a matrix matters, as \(\mathbf x^TA\mathbf x=0\) for antisymmetric \(A\).)
+
+*Example 4.22.* \(A=\begin{pmatrix}\alpha&\beta\\\beta&\alpha\end{pmatrix}\) has \(\lambda=\alpha\pm\beta\) with \(\mathbf u=\frac1{\sqrt2}(1,\pm1)\), so \(\alpha x_1^2+2\beta x_1x_2+\alpha x_2^2=(\alpha+\beta)x_1'^2+(\alpha-\beta)x_2'^2\). With \(\alpha=\frac32,\beta=-\frac12\), \(\mathcal F=1\) is the ellipse \(x_1'^2+2x_2'^2=1\); with \(\alpha=-\frac12,\beta=\frac32\), the hyperbola \(x_1'^2-2x_2'^2=1\).
+
+*Example 4.23.* \(2x_1x_2+2x_2x_3+2x_3x_1\) has eigenvalues \(-1,-1,2\), so equals \(2x_3'^2-x_1'^2-x_2'^2\): \(\mathcal F=1\) is a two-sheeted hyperboloid and \(\mathcal F=-1\) a one-sheeted one. If all \(\lambda_i>0\), \(\mathcal F=1\) is an ellipsoid.
+!fig vm-principal-axes
+
 # Definition 4.21
 A quadratic form is a function \(\mathcal F : \R^n\to\R\) defined by
 $$\mathcal F(\mathbf x)=\mathbf x^TA\mathbf x=x_iA_{ij}x_j,$$
 where \(A\) is a real symmetric \(n\times n\) matrix.
+
+# Section 4.7.1 (Classifying Quadrics)
+For \(Q(\mathbf x)=\mathbf x^TA\mathbf x+2\mathbf b^T\mathbf x+c=0\) with \(A\) invertible, complete the square with \(\mathbf y=\mathbf x+A^{-1}\mathbf b\):
+$$\mathbf y^TA\mathbf y=Q(\mathbf x)+k,\qquad k=\mathbf b^TA^{-1}\mathbf b-c,$$
+so \(Q=0\iff\mathbf y^TA\mathbf y=k\). Diagonalising (principal axes), the eigenvalues and \(k\) give the shape, up to isometry (translation and orthogonal maps): all \(\lambda_i>0\), \(k>0\) is an ellipsoid; mixed signs with \(k\ne0\) a hyperboloid. Zero eigenvalues need the linear terms.
 
 # Definition 4.24 (Quadric)
 A quadric in \(\R^n\) is a hypersurface defined by
 $$Q(\mathbf x)=\mathbf x^TA\mathbf x+2\mathbf b^T\mathbf x+c=0$$
 for some \(n\times n\) real symmetric matrix \(A\), \(\mathbf b\in\R^n\) and \(c\in\R\).
 
+# Section 4.7.2 (Classifying Conics)
+In \(\R^2\), with \(\det A\ne0\), \(\lambda_1x_1'^2+\lambda_2x_2'^2=k\) is:
+- \(\lambda_1,\lambda_2>0\): an ellipse (\(k>0\)), a point (\(k=0\)), or empty (\(k<0\));
+- \(\lambda_1\lambda_2<0\): a hyperbola (\(k\ne0\)) or a pair of lines (\(k=0\)).
+
+If \(\lambda_1>0=\lambda_2\), completing the square gives \(\lambda_1x_1''^2+b_2'x_2'+c'=0\): a parabola if \(b_2'\ne0\); otherwise a pair of lines (\(c'<0\)), one line (\(c'=0\)) or nothing (\(c'>0\)).
+
 # Definition 4.25 (Conic)
 Quadrics in \(\R^2\) are curves called conics.
+
+# Section 4.7.4 (Focus-Directrix Property and Polar Form)
+A conic with eccentricity \(e\ge0\) and scale \(a\) is the set of points whose distance from a focus is \(e\) times the distance from the corresponding directrix; the foci are \((\pm ae,0)\) and the directrices \(x=\pm\frac ae\).
+- \(e<1\), ellipse: \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\), \(b^2=a^2(1-e^2)\) (\(e=0\): circle of radius \(a\)).
+- \(e>1\), hyperbola: \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\), \(b^2=a^2(e^2-1)\).
+- \(e=1\), parabola: focus \((a,0)\), directrix \(x=-a\), \(y^2=4ax\).
+
+With \(l=a|1-e^2|\) (\(l=2a\) for the parabola), so that the focus-directrix distance is \(\frac le\), polar coordinates centred on a focus give
+$$r=e\Big(\frac le-r\cos\theta\Big)\iff r=\frac l{1+e\cos\theta}.$$
+!fig vm-focus-directrix
 
 # Definition 4.27 (Eccentricity)
 The eccentricity \(e\) is a non-negative parameter. The eccentricity and scale \(a\) of a conic section satisfy
@@ -625,11 +911,22 @@ with \(n_1+n_2+\dots+n_r=n\), and \(\lambda_1,\lambda_2,\dots,\lambda_r\) are th
 
 The same eigenvalue may appear in several Jordan blocks. \(A\) is diagonalisable if and only if all its Jordan blocks are of size \(1\times1\).
 
+# Section 4.9.1 (Orthogonal Transformations and Rotations)
+\(R\) is orthogonal iff \(R^TR=RR^T=I\), iff \((R\mathbf x)\cdot(R\mathbf y)=\mathbf x\cdot\mathbf y\) for all \(\mathbf x,\mathbf y\), iff its columns (or rows) are orthonormal; then \(\det R=\pm1\). \(O(n)\) preserves lengths and absolute volumes; \(SO(n)\), the rotations, also preserves orientation. Every element of \(O(n)\) is \(R\) or \(RH\) with \(R\in SO(n)\) and \(H\) a fixed reflection. \(x_i'=R_{ij}x_j\) can be read actively (a new vector, same basis) or passively (the same vector in the basis \(\mathbf u_i=\sum_jR_{ij}\mathbf e_j\), i.e. \(P=R^{-1}\)).
+
 # Definition 4.31 (Orthogonal Group)
 The set of orthogonal \(n\times n\) matrices \(R\) is a group, denoted \(O(n)\) and called the orthogonal group.
 
 # Definition 4.32 (Special Orthogonal Group)
 The subgroup of \(O(n)\) formed by orthogonal matrices with determinant \(1\) is called the special orthogonal group, denoted \(SO(n)\).
+
+# Section 4.9.2 (Lorentz Transformations)
+\(M\) preserves the Minkowski metric iff \(M^TJM=J\), forcing \(\det M=\pm1\). Imposing \(\langle M\mathbf e_0,M\mathbf e_0\rangle=1\), \(\langle M\mathbf e_1,M\mathbf e_1\rangle=-1\), \(\langle M\mathbf e_0,M\mathbf e_1\rangle=0\), \(\det M=1\) and \(M_{00}>0\) gives
+$$M(\theta)=\begin{pmatrix}\cosh\theta&\sinh\theta\\\sinh\theta&\cosh\theta\end{pmatrix},\qquad M(\theta_1)M(\theta_2)=M(\theta_1+\theta_2).$$
+These map each branch of \(x_0^2-x_1^2=k\) to itself. With \(v=\tanh\theta\in(-1,1)\) (\(c=1\)),
+$$t'=\frac{t+vx}{\sqrt{1-v^2}},\qquad x'=\frac{x+vt}{\sqrt{1-v^2}},$$
+and composing boosts gives relativistic velocity addition \(v_3=\tanh(\theta_1+\theta_2)=\frac{v_1+v_2}{1+v_1v_2}\).
+!fig vm-lorentz
 
 # Definition 4.33 (Minkowski Metric and Minkowski Space)
 The inner product defined for all \(\mathbf x,\mathbf y\in\R^2\) by

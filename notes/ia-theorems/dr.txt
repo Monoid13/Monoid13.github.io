@@ -1,0 +1,394 @@
+# Law 1.1 (Law of Inertia)
+There exist inertial frames, in which a free particle has constant velocity. In an inertial frame, a free particle obeys
+$$\dot{\mathbf v}=\ddot{\mathbf x}=\mathbf 0.$$
+This is an improved version of Newton's first law.
+
+# Law 1.2 (Galilean Relativity Principle)
+A frame related to an inertial frame by a Galilean transformation is also an inertial frame, and all laws of physics are the same in both frames.
+
+# Definition 1.3 (Galilean Transformation)
+A Galilean transformation between two frames \(S\) and \(S'\) is
+$$\mathbf x'=\mathbf R\mathbf x+\mathbf k+\mathbf wt,$$
+where \(\mathbf R\in O(3)\) is a rotation and/or reflection, \(\mathbf k\in\R^3\) is a constant translation and \(\mathbf w\in\R^3\) is a constant velocity, called a boost. Often time translations \(t'=t+t_0\) are included too; together these form the Galilean group.
+
+Clearly \(\ddot{\mathbf x}=\mathbf 0\iff\ddot{\mathbf x}'=\mathbf 0\). Positions, directions, times and velocities are only defined relatively, but acceleration is not: it has the same magnitude in every inertial frame.
+
+# Law 2.1 (Newton's 2nd Law)
+In an inertial frame,
+$$\dot{\mathbf p}=\mathbf F,$$
+where \(\mathbf p=m\dot{\mathbf x}\) is the momentum (\(m\) is the inertial mass) and \(\mathbf F\) is the net force on the particle. \(\mathbf F\) may depend only on \(\mathbf x\) and \(\dot{\mathbf x}\) at the current time, so this is a second-order ODE, and \(\mathbf x\), \(\dot{\mathbf x}\) at \(t=0\) determine \(\mathbf x(t)\) for all later times.
+
+# Definition 2.2 (Conservative Force)
+A conservative force is one that can be written as
+$$\mathbf F=-\nabla V(\mathbf x)$$
+for some potential (potential energy) \(V\).
+
+*Example (gravity).* A mass \(M\) at \(\mathbf x_0\) gives \(V=-\dfrac{GMm}{|\mathbf x-\mathbf x_0|}\). Since \(\nabla|\mathbf x-\mathbf x_0|=\dfrac{\mathbf x-\mathbf x_0}{|\mathbf x-\mathbf x_0|}\), with \(\mathbf r=\mathbf x-\mathbf x_0\),
+$$\mathbf F=-\nabla V=-\frac{GMm}{r^2}\hat{\mathbf r}.$$
+Near the Earth's surface, at height \(z\ll R\), \(\Phi=V/m\approx\text{const}+gz\) with \(g=GM/R^2\approx9.8\,\text{m s}^{-2}\), so \(\mathbf F=-mg\hat{\mathbf z}\) and \(z=z_0+v_0t-\tfrac12gt^2\).
+
+# Proposition 2.4 (Conserved Energy of Conservative Forces)
+Conservative forces have a conserved energy
+$$E=\tfrac12m|\dot{\mathbf x}|^2+V(\mathbf x)=T+V.$$
+---
+$$\frac{dE}{dt}=m\dot x_i\ddot x_i+\dot x_i\frac{\partial V}{\partial x_i}=\dot x_i\Big(m\ddot x_i+\frac{\partial V}{\partial x_i}\Big)=0$$
+by Newton's law \(m\ddot{\mathbf x}=-\nabla V\). \(\blacksquare\)
+
+*Example (escape velocity).* To reach \(r\to\infty\) from the Earth's surface, \(\tfrac12mv^2-\tfrac{GMm}R=E_\infty=\tfrac12mv_\infty^2\ge0\), so \(v_{\text{escape}}=\sqrt{2GM/R}\approx11.2\,\text{km s}^{-1}\). The mass cancels, because gravitational and inertial mass are equal.
+
+# Proposition 2.6
+For a conservative force, the work done along a trajectory \(C\),
+$$W=\int_C\mathbf F\cdot d\mathbf x,$$
+depends only on the endpoints of \(C\), not on the path.
+---
+Let \(C\) go from \(\mathbf x_1\) at \(t_1\) to \(\mathbf x_2\) at \(t_2\). Then
+$$\begin{aligned}W&=\int_{t_1}^{t_2}\mathbf F\cdot\frac{d\mathbf x}{dt}\,dt=m\int_{t_1}^{t_2}\ddot{\mathbf x}\cdot\dot{\mathbf x}\,dt && \text{(Newton's 2nd law)}\\&=\tfrac12m\int_{t_1}^{t_2}\frac d{dt}|\dot{\mathbf x}|^2\,dt=T(t_2)-T(t_1)\\&=V(t_1)-V(t_2)=V(\mathbf x_1)-V(\mathbf x_2) && \text{(conservation of energy).}\end{aligned}$$
+*Direct proof.* \(W=-\int_C\nabla V\cdot d\mathbf x=-\int_{\mathbf x_1}^{\mathbf x_2}dV=V(\mathbf x_1)-V(\mathbf x_2)\). \(\blacksquare\)
+
+# Section 2.4 (Lorentz Force)
+A charge \(q\) in fields \(\mathbf E\), \(\mathbf B\) feels
+$$\mathbf F=q\big[\mathbf E(\mathbf x)+\dot{\mathbf x}\times\mathbf B(\mathbf x)\big].$$
+For static fields, \(\mathbf E=-\nabla\Phi\) and
+$$E=\tfrac12m|\dot{\mathbf x}|^2+q\Phi(\mathbf x)$$
+is conserved, although the force depends on velocity.
+
+In a constant field \(\mathbf B=B\hat{\mathbf z}\), the particle moves in circles (cyclotron motion):
+$$x=x_0+A\cos(\omega t+\varphi),\quad y=y_0-A\sin(\omega t+\varphi),\quad z=z_0+v_zt,\qquad\omega=\frac{qB}m,\quad T=\frac{2\pi}\omega.$$
+!fig dr-cyclotron
+---
+**Energy.**
+$$\frac{dE}{dt}=m\ddot{\mathbf x}\cdot\dot{\mathbf x}+q\nabla\Phi\cdot\dot{\mathbf x}=(\mathbf F+q\nabla\Phi)\cdot\dot{\mathbf x}=q(\dot{\mathbf x}\times\mathbf B)\cdot\dot{\mathbf x}=0.$$
+The magnetic force is orthogonal to the trajectory, so it does no work.
+
+**Cyclotron motion.** The components of \(m\ddot{\mathbf x}=q\dot{\mathbf x}\times\mathbf B\) are \(m\ddot x=qB\dot y\), \(m\ddot y=-qB\dot x\), \(m\ddot z=0\). Let \(\xi=x+iy\). Then \(m\ddot\xi=-iqB\dot\xi\), so
+$$\xi=C_1e^{-i\omega t}+C_2.$$
+Setting \(C_1=Ae^{-i\varphi}\) and \(C_2=x_0+iy_0\) and taking real and imaginary parts gives the result.
+
+# Section 2.5 (Motion in One Dimension)
+For \(m\ddot x=F(x)\), set \(V(x)=-\int_{x_0}^xF(x')\,dx'\). Then \(E=\tfrac12m\dot x^2+V(x)\) is conserved and
+$$t-t_0=\pm\int_{x_0}^x\frac{dx'}{\sqrt{\frac2m\big(E-V(x')\big)}}.$$
+- Motion is confined to \(E\ge V(x)\); the points with \(E=V(x)\) (so \(\dot x=0\)) are **turning points**. Between two turning points the motion is bounded; past the last one it is unbounded.
+- **Equilibria** are points with \(V'(x_0)=0\), where the particle can stay at rest. Near one, \(V(x)\approx V(x_0)+\tfrac12(x-x_0)^2V''(x_0)\).
+- If \(V''(x_0)>0\), the equilibrium is **stable**: \(x=x_0+A\cos(\omega t+\varphi)\), with \(\omega=\sqrt{V''(x_0)/m}\).
+- If \(V''(x_0)<0\), it is **unstable**: \(x=x_0+\tilde Ae^{\gamma t}+\tilde Be^{-\gamma t}\), with \(\gamma=\sqrt{-V''(x_0)/m}\). The case \(\tilde A=0\) is a particle rolled up the hill with just enough energy to reach the top as \(t\to\infty\).
+- If \(V''(x_0)=0\), higher-order terms are needed.
+!fig dr-potential
+
+# Section 2.6 (Dimensional Analysis)
+Assign dimensions of length \(L\), time \(T\) and mass \(M\): \([\dot x]=LT^{-1}\), \([F]=MLT^{-2}\), \([E]=ML^2T^{-2}\). Then
+- \([\text{LHS}]=[\text{RHS}]\);
+- the arguments of nontrivial functions (e.g. \(\sin\), \(\exp\)) are dimensionless.
+
+*Example (pendulum).* \(\ddot\theta=-\frac gl\sin\theta\), released from rest at \(\theta_0\). Write \(T=f(\theta_0)g^Al^Bm^C\). Then \(T=L^{A+B}T^{-2A}M^C\), so \(C=0\), \(A=-\tfrac12\), \(B=\tfrac12\), and
+$$T=f(\theta_0)\sqrt{l/g}.$$
+Equivalently, rescaling \(t=\sqrt{l/g}\,\tau\) gives \(F''(\tau)=-\sin F\), which has no \(g\) or \(l\).
+
+# Definition 2.9 (Friction)
+Friction is a macroscopic force that accounts for the momentum lost to a medium through complicated microscopic effects.
+1. Friction does not conserve energy: energy is lost to the medium as heat.
+2. Friction is irreversible: the energy lost by the object is not regained.
+
+Friction must change sign under \(\mathbf v\to-\mathbf v\), so it depends on velocity. Two common cases:
+- **Linear drag** \(\mathbf F=-k_1\mathbf v\) (viscous, e.g. a spoon in honey). Stokes' law for a sphere of radius \(L\): \(k_1=6\pi\eta L\).
+- **Quadratic drag** \(\mathbf F=-k_2|\mathbf v|\mathbf v\), with \(k_2\propto\rho A\). Which dominates depends on the Reynolds number \(R=\rho vL/\eta\approx F_{\text{quad}}/F_{\text{lin}}\).
+
+**Terminal velocity.** For \(m\dot v=-mg+kv^2\) falling from rest, \(v\to v_{\text{term}}=-\sqrt{mg/k}\), on a timescale \(t\sim\sqrt{m/(kg)}\).
+
+**Damping.** Near an equilibrium, \(\ddot x=-\omega_0^2x-2\alpha\dot x\), so \(x=e^{-\alpha t}\big[A_+e^{i\Omega t}+A_-e^{-i\Omega t}\big]\), with \(\Omega=\sqrt{\omega_0^2-\alpha^2}\):
+- \(\omega_0^2>\alpha^2\): underdamped, decaying oscillations;
+- \(\omega_0^2<\alpha^2\): overdamped, exponential decay;
+- \(\omega_0^2=\alpha^2\): critically damped, \(x=(A+Bt)e^{-\alpha t}\).
+!fig dr-damping
+
+# Section 3.1 (Angular Momentum and Central Forces)
+The angular momentum about the origin is \(\mathbf L=m\mathbf x\times\dot{\mathbf x}=\mathbf x\times\mathbf p\), and
+$$\dot{\mathbf L}=\mathbf x\times\mathbf F\equiv\mathbf G\quad(\text{the torque}).$$
+For a central force \(\mathbf F=-V'(r)\hat{\mathbf x}\), \(\mathbf G=\mathbf 0\), so \(\mathbf L\) is conserved. Since \(\mathbf L\cdot\mathbf x=\mathbf L\cdot\dot{\mathbf x}=0\), the motion stays in the plane perpendicular to \(\mathbf L\).
+---
+\(\dot{\mathbf L}=m(\dot{\mathbf x}\times\dot{\mathbf x}+\mathbf x\times\ddot{\mathbf x})=\mathbf x\times\mathbf F\), and \(\mathbf x\times\mathbf F=\mathbf 0\) when \(\mathbf F\parallel\hat{\mathbf x}\). \(\blacksquare\)
+
+# Section 3.2 (Polar Coordinates and the Effective Potential)
+With \(\hat{\mathbf r}=(\cos\theta,\sin\theta)\), \(\hat{\boldsymbol\theta}=(-\sin\theta,\cos\theta)\), \(\frac{d\hat{\mathbf r}}{d\theta}=\hat{\boldsymbol\theta}\), \(\frac{d\hat{\boldsymbol\theta}}{d\theta}=-\hat{\mathbf r}\):
+$$\dot{\mathbf x}=\dot r\hat{\mathbf r}+r\dot\theta\hat{\boldsymbol\theta},\qquad\ddot{\mathbf x}=(\ddot r-r\dot\theta^2)\hat{\mathbf r}+(r\ddot\theta+2\dot r\dot\theta)\hat{\boldsymbol\theta}.$$
+For a central force, \(l=r^2\dot\theta\) is constant (\(|\mathbf L|=ml\)), and the radial motion is one-dimensional:
+$$m\ddot r=-\frac{dV_{\text{eff}}}{dr},\qquad V_{\text{eff}}(r)=V(r)+\frac{ml^2}{2r^2},\qquad E=\tfrac12m\dot r^2+V_{\text{eff}}(r).$$
+The term \(\frac{ml^2}{2r^2}\) is the **centrifugal barrier**. For \(V=-k/r\), the energy sets the orbit: \(E=\min V_{\text{eff}}\) gives a circle, \(E<0\) a bounded orbit between two turning points, \(E\ge0\) an unbounded one. For \(V=-k/r^n\) with \(n>2\) there are no stable bound orbits.
+!fig dr-veff
+---
+The \(\hat{\boldsymbol\theta}\) component of \(m\ddot{\mathbf x}=-V'(r)\hat{\mathbf r}\) is \(r\ddot\theta+2\dot r\dot\theta=\frac1r\frac d{dt}(r^2\dot\theta)=0\). The \(\hat{\mathbf r}\) component is \(m(\ddot r-r\dot\theta^2)=-V'(r)\), and \(r\dot\theta^2=l^2/r^3=-\frac d{dr}\frac{l^2}{2r^2}\). Finally
+$$E=\tfrac12m(\dot r^2+r^2\dot\theta^2)+V(r)=\tfrac12m\dot r^2+\frac{ml^2}{2r^2}+V(r).\ \blacksquare$$
+
+# Section 3.4 (The Orbit Equation)
+With \(u=1/r\) as a function of \(\theta\), a central force \(F(r)\) gives
+$$\frac{d^2u}{d\theta^2}+u=-\frac1{ml^2u^2}F\Big(\frac1u\Big).$$
+For the Kepler problem \(V=-\frac{km}r\), \(u''+u=k/l^2\), so (choosing \(\theta_0=0\))
+$$r=\frac{r_0}{1+e\cos\theta},\qquad r_0=\frac{l^2}k,$$
+a conic with eccentricity \(e\), and
+$$E=\frac{mk^2}{2l^2}(e^2-1).$$
+- \(e=0\): circle, \(E=-\frac{mk^2}{2l^2}=\min V_{\text{eff}}\);
+- \(0<e<1\): ellipse, \(E<0\);
+- \(e=1\): parabola, \(E=0\);
+- \(e>1\): hyperbola, \(E>0\).
+!fig dr-conics
+---
+Since \(\dot r=-\frac1{u^2}u'\dot\theta=-lu'\) and \(\ddot r=-lu''\dot\theta=-l^2u^2u''\), the radial equation \(m\ddot r-\frac{ml^2}{r^3}=F(r)\) becomes \(-ml^2u^2u''-ml^2u^3=F(1/u)\), which rearranges to the orbit equation.
+
+For Kepler, \(u=A\cos(\theta-\theta_0)+k/l^2\); set \(e=Al^2/k\). With \(x=r\cos\theta\), the orbit is \(r=r_0-ex\), so \((r_0-ex)^2=x^2+y^2\).
+- For \(0<e<1\): this is \(\frac{(x-x_c)^2}{a^2}+\frac{y^2}{b^2}=1\), an ellipse with \(a=\frac{r_0}{1-e^2}\) and centre \(x_c=-ea\).
+- For \(e=1\): \(r_0^2-2r_0x=y^2\), a parabola.
+- For \(e>1\): \(r\to\infty\) as \(\cos\theta\to-\frac1e\), so there are two asymptotes, a hyperbola.
+
+Evaluating \(E=\tfrac12m\dot r^2+\frac{ml^2}{2r^2}-\frac{km}r\) on the solution gives \(\frac{mk^2}{2l^2}(e^2-1)\). \(\blacksquare\)
+
+# Proposition 3.2 (Kepler's Laws)
+- **K1.** Planets move in ellipses with the Sun at one focus.
+- **K2.** The line from the Sun to the planet sweeps out equal areas in equal times: \(\dot A=\frac l2\).
+- **K3.** The period satisfies \(T\propto a^{3/2}\); precisely, \(T=\dfrac{2\pi}{\sqrt{GM}}a^{3/2}\), where \(a=\frac{r_0}{1-e^2}\) is the semi-major axis.
+!fig dr-kepler
+---
+**K1** is the bound case of the orbit equation (Section 3.4).
+
+**K2.** \(\delta A=\tfrac12r^2\delta\theta\), so \(\dot A=\tfrac12r^2\dot\theta=\frac l2\), constant. This holds for any central force.
+
+**K3.** By dimensional analysis, the only parameter is \(k=GM\) with \([k]=L^3T^{-2}\). Writing \(T=cR^Ak^B\) gives \(A+3B=0\), \(-2B=1\), so \(T=cR^{3/2}k^{-1/2}\). Precisely, since \(\dot A=l/2\),
+$$T=\frac{2A}l=\frac{2\pi ab}l=\frac{2\pi}l\frac{r_0^2}{(1-e^2)^{3/2}}=\frac{2\pi}{\sqrt{GM}}\Big(\frac{r_0}{1-e^2}\Big)^{3/2}=\frac{2\pi}{\sqrt{GM}}a^{3/2},$$
+using \(b=a\sqrt{1-e^2}\) and \(l^2=kr_0\). \(\blacksquare\)
+
+# Definition 3.3 (Impact Parameter)
+The impact parameter \(b\) is the distance of closest approach if there were no forces.
+
+# Proposition 3.4
+The impact parameter is related to the angular momentum per unit mass \(l=|\mathbf L|/m\) by
+$$l=bv,$$
+where \(v\) is the speed at infinity.
+!fig dr-scatter
+---
+A non-interacting particle moves in a straight line at constant speed, and at its closest point \(l=|\mathbf x\times\dot{\mathbf x}|=bv\). Far away, the interacting and non-interacting particles have the same \(l\), and \(l\) is conserved in both cases. \(\blacksquare\)
+
+# Section 3.6 (Rutherford Scattering)
+For a repulsive potential \(V=\kappa/r\) with \(\kappa=\frac{qQ}{4\pi\varepsilon_0}\), a particle with impact parameter \(b\) and speed \(v\) at infinity is scattered through
+$$\varphi=2\arctan\frac\kappa{mbv^2}.$$
+A small \(b\) gives large-angle scattering, so scattering probes small distances.
+---
+Replacing \(-km\) by \(\kappa\) in the Kepler problem, the orbits are \(r=\frac{r_0}{\tilde e\cos\theta-1}\), with \(r_0=\frac{l^2m}\kappa\). The particle reaches infinity at \(\theta=\pm\alpha\), where \(\tilde e\cos\alpha=1\), and \(\pi=\varphi+2\alpha\). Then
+$$\tfrac12mv^2=E=\frac{\kappa^2}{2l^2m}(\tilde e^2-1)=\frac{\kappa^2}{2mb^2v^2}\tan^2\alpha,$$
+using \(l=bv\) and \(\tilde e^2-1=\sec^2\alpha-1\). Since \(\tan\alpha=\tan\frac{\pi-\varphi}2=\frac1{\tan(\varphi/2)}\), this gives \(\tan\frac\varphi2=\frac\kappa{mbv^2}\). \(\blacksquare\)
+
+# Law 4.1 (Newton's Third Law)
+Every action has an equal and opposite reaction: the force on particle \(i\) due to particle \(j\) satisfies
+$$\mathbf F_{ij}=-\mathbf F_{ji}.$$
+
+# Definition 4.2 (Centre of Mass)
+For \(N\) particles, the total mass is \(M=\sum_{i=1}^Nm_i\) and the centre of mass is
+$$\mathbf R=\frac1M\sum_{i=1}^Nm_i\mathbf x_i.$$
+The total momentum is \(\mathbf P=\sum_i\mathbf p_i=M\dot{\mathbf R}\).
+!fig dr-com
+
+# Section 4.1 (Conservation Laws for Systems of Particles)
+Write \(\mathbf F_i=\mathbf F_i^{\text{ext}}+\sum_{j\ne i}\mathbf F_{ij}\).
+1. **Momentum.** \(M\ddot{\mathbf R}=\dot{\mathbf P}=\sum_i\mathbf F_i^{\text{ext}}\): the centre of mass moves like a single particle under the total external force, and \(\mathbf P\) is conserved if that vanishes.
+2. **Angular momentum.** About a fixed point \(\mathbf a\), \(\mathbf L=\sum_i(\mathbf x_i-\mathbf a)\times\mathbf p_i\) satisfies \(\dot{\mathbf L}=\mathbf G\), the total external torque, when internal forces are central (\(V_{ij}\) depends only on \(|\mathbf x_i-\mathbf x_j|\)).
+3. **Energy.** With \(\mathbf x_i=\mathbf R+\mathbf y_i\),
+$$T=\tfrac12M\dot{\mathbf R}^2+\tfrac12\sum_im_i\dot{\mathbf y}_i^2$$
+(centre-of-mass plus internal kinetic energy). If \(\mathbf F_i^{\text{ext}}=-\nabla_iV_i(\mathbf x_i)\) and \(\mathbf F_{ij}=-\nabla_iV_{ij}(|\mathbf x_i-\mathbf x_j|)\) with \(V_{ij}=V_{ji}\), then \(E=T+\sum_iV_i+\sum_{i<j}V_{ij}\) is conserved.
+---
+**(1)** \(\dot{\mathbf P}=\sum_i\mathbf F_i^{\text{ext}}+\sum_{i<j}(\mathbf F_{ij}+\mathbf F_{ji})=\sum_i\mathbf F_i^{\text{ext}}\) by Newton's third law.
+
+**(2)**
+$$\dot{\mathbf L}=\sum_i(\mathbf x_i-\mathbf a)\times\mathbf F_i^{\text{ext}}+\sum_{i<j}\big[(\mathbf x_i-\mathbf a)\times\mathbf F_{ij}+(\mathbf x_j-\mathbf a)\times\mathbf F_{ji}\big]=\mathbf G+\sum_{i<j}(\mathbf x_i-\mathbf x_j)\times\mathbf F_{ij},$$
+and \(\mathbf F_{ij}=-V'(|\mathbf x_i-\mathbf x_j|)\frac{\mathbf x_i-\mathbf x_j}{|\mathbf x_i-\mathbf x_j|}\) is parallel to \(\mathbf x_i-\mathbf x_j\), so the last sum vanishes.
+
+**(3)** \(\sum_im_i\mathbf y_i=\mathbf 0\) for all time, so \(\sum_im_i\dot{\mathbf y}_i=\mathbf 0\) and the cross term \(\dot{\mathbf R}\cdot\sum_im_i\dot{\mathbf y}_i\) in \(T\) vanishes. Then
+$$\dot E=\sum_im_i\dot{\mathbf x}_i\cdot\ddot{\mathbf x}_i-\sum_i\mathbf F_i^{\text{ext}}\cdot\dot{\mathbf x}_i-\sum_{i<j}\big[\mathbf F_{ij}\cdot\dot{\mathbf x}_i+\mathbf F_{ji}\cdot\dot{\mathbf x}_j\big]=\sum_i\dot{\mathbf x}_i\cdot\Big(m_i\ddot{\mathbf x}_i-\mathbf F_i^{\text{ext}}-\sum_{j\ne i}\mathbf F_{ij}\Big)=0.\ \blacksquare$$
+
+# Section 4.2 (The Two-Body Problem)
+For two particles with no external forces, let \(\mathbf r=\mathbf x_1-\mathbf x_2\). Then \(\mathbf x_1=\mathbf R+\frac{m_2}M\mathbf r\), \(\mathbf x_2=\mathbf R-\frac{m_1}M\mathbf r\),
+$$T=\tfrac12M\dot{\mathbf R}^2+\tfrac12\mu\dot{\mathbf r}^2,\qquad\mu\ddot{\mathbf r}=\mathbf F_{12},\qquad\mu=\frac{m_1m_2}{m_1+m_2}\ (\text{the reduced mass}).$$
+So the separation behaves like a single particle of mass \(\mu\). If \(m_1\gg m_2\), \(\mu\approx m_2\): the heavy body is essentially still.
+---
+$$\mu\ddot{\mathbf r}=\mu\Big(\frac{\mathbf F_{12}}{m_1}-\frac{\mathbf F_{21}}{m_2}\Big)=\mu\Big(\frac1{m_1}+\frac1{m_2}\Big)\mathbf F_{12}=\mathbf F_{12}.\ \blacksquare$$
+
+# Section 4.3 (Rocket Equation)
+A rocket of mass \(m(t)\) and speed \(v(t)\) ejecting fuel at speed \(u\) relative to itself obeys the Tsiolkovsky rocket equation
+$$m\dot v+u\dot m=F^{\text{ext}},$$
+so \(m\dot v=F^{\text{ext}}-u\dot m\), where \(-u\dot m\) is the thrust.
+---
+$$\begin{aligned}P(t+\delta t)&=\underbrace{m(t+\delta t)v(t+\delta t)}_{\text{rocket}}+\underbrace{\big(m(t)-m(t+\delta t)\big)\big(v(t)-u\big)}_{\text{fuel}}\\&=mv+(\dot mv+m\dot v)\delta t-\dot m(v-u)\delta t,\end{aligned}$$
+so \(\dot P=m\dot v+u\dot m=F^{\text{ext}}\). \(\blacksquare\)
+
+# Definition 5.1 (Rigid Body)
+A rigid body is a collection of particles such that the distance between any two particles is fixed. Its only motions are translations of the centre of mass and rotations.
+
+A rotation is described by an angular velocity \(\boldsymbol\omega=\omega\hat{\mathbf n}\) (right-hand rule) about an axis through a chosen point: \(\dot{\mathbf x}=\boldsymbol\omega\times\mathbf x\), with \(\mathbf x\) measured from a point on the axis, and \(|\dot{\mathbf x}|=\omega d\), where \(d=|\hat{\mathbf n}\times\mathbf x|\) is the distance from the axis. This keeps distances fixed, since \(\frac d{dt}|\mathbf x_i-\mathbf x_j|^2=2\big(\boldsymbol\omega\times(\mathbf x_i-\mathbf x_j)\big)\cdot(\mathbf x_i-\mathbf x_j)=0\).
+
+# Section 5.2 (Moment of Inertia)
+For a rigid body rotating with \(\boldsymbol\omega=\omega\hat{\mathbf n}\),
+$$T=\tfrac12I\omega^2,\qquad L=\mathbf L\cdot\hat{\mathbf n}=I\omega,\qquad G=I\dot\omega,\qquad I=\sum_im_id_i^2=\int\rho(\mathbf x)\,x_\perp^2\,d^3\mathbf x,$$
+where \(d_i\) is the distance of particle \(i\) from the axis and \(G\) is the torque along the axis. \(I\) acts as a rotational mass and depends on the axis. For uniform bodies of mass \(M\):
+- hoop of radius \(a\), about its axis: \(I=Ma^2\);
+- rod of length \(\ell\), about an end: \(I=\tfrac13M\ell^2\);
+- disc of radius \(a\), about its axis: \(I=\tfrac12Ma^2\);
+- solid sphere of radius \(a\), about a diameter: \(I=\tfrac25Ma^2\).
+!fig dr-inertia
+---
+\(T=\tfrac12\sum_im_i|\boldsymbol\omega\times\mathbf x_i|^2=\tfrac12\omega^2\sum_im_id_i^2\), and
+$$L=\omega\sum_im_i\big[\mathbf x_i\times(\hat{\mathbf n}\times\mathbf x_i)\big]\cdot\hat{\mathbf n}=\omega\sum_im_i|\hat{\mathbf n}\times\mathbf x_i|^2=I\omega.$$
+Dotting \(\dot{\mathbf L}=\mathbf G\) with \(\hat{\mathbf n}\) gives \(G=I\dot\omega\). For the sphere, \(I=\rho\int_0^a2\pi r^4\,dr\int_0^\pi\sin^3\theta\,d\theta=\frac{8\pi}{15}\rho a^5=\frac25Ma^2\). \(\blacksquare\)
+
+# Theorem 5.3 (Perpendicular Axis Theorem)
+For a planar body, the moment of inertia about an axis perpendicular to the plane is the sum of the moments of inertia about any two orthogonal axes in the plane that meet it:
+$$I_z=I_x+I_y.$$
+!fig dr-perp-axis
+---
+Take the body in the \(xy\)-plane. Then
+$$I_z=\int\rho(x^2+y^2)\,d^2x,\qquad I_x=\int\rho y^2\,d^2x,\qquad I_y=\int\rho x^2\,d^2x,$$
+so \(I_z=I_x+I_y\). \(\blacksquare\)
+
+# Theorem 5.4 (Parallel Axis Theorem)
+Let \(I\) be the moment of inertia about an axis, and \(I_{\text{CoM}}\) that about the parallel axis through the centre of mass. Then
+$$I=I_{\text{CoM}}+Mh^2,$$
+where \(M\) is the total mass and \(h\) the distance between the axes. In particular \(I_{\text{CoM}}\) is the smallest among parallel axes. (E.g. a disc about a point of its edge: \(I=\tfrac12Ma^2+Ma^2=\tfrac32Ma^2\).)
+!fig dr-par-axis
+---
+Take an origin on the axis and write \(\mathbf x_i=\mathbf R+\mathbf y_i\), where \(\sum_im_i\mathbf y_i=\mathbf 0\). Then
+$$I=\sum_im_i(\hat{\mathbf n}\times\mathbf x_i)^2=\sum_im_i\big[(\hat{\mathbf n}\times\mathbf R)^2+2(\hat{\mathbf n}\times\mathbf R)\cdot(\hat{\mathbf n}\times\mathbf y_i)+(\hat{\mathbf n}\times\mathbf y_i)^2\big].$$
+The middle term vanishes, and \(h=|\hat{\mathbf n}\times\mathbf R|\), \(I_{\text{CoM}}=\sum_im_i(\hat{\mathbf n}\times\mathbf y_i)^2\). \(\blacksquare\)
+
+# Section 5.5 (Motion of Rigid Bodies)
+With \(\mathbf x_i=\mathbf R(t)+\mathbf y_i\) and \(\dot{\mathbf y}_i=\boldsymbol\omega\times\mathbf y_i\),
+$$T=\underbrace{\tfrac12M\dot{\mathbf R}^2}_{\text{translational}}+\underbrace{\tfrac12I_{\text{CoM}}\omega^2}_{\text{rotational}}.$$
+The internal potential is constant, and in uniform gravity \(V=\sum_im_igz_i=MgR_z\), so the body acts like a point mass \(M\) at its centre of mass.
+- **Rod pendulum** (length \(L\), pivot at one end): \(E=\tfrac12I\dot\theta^2-Mg\frac L2\cos\theta\) with \(I=\tfrac13ML^2\), so \(I\ddot\theta=-Mg\frac L2\sin\theta\).
+- **Rolling without slipping** (radius \(a\)): the contact point is at rest, \(\dot x=a\dot\theta\), so friction does no work and \(T=\tfrac12\big(M+\frac I{a^2}\big)\dot x^2\). Down a slope at angle \(\alpha\), \(\big(M+\frac I{a^2}\big)\ddot x=Mg\sin\alpha\).
+!fig dr-rolling
+
+# Definition 5.8 (Elastic Collision)
+An elastic collision is a collision in which energy is conserved.
+
+For a ball of mass \(m\) bouncing off a wall of mass \(M\gg m\), the normal component of momentum is reversed, \(q_y\approx-p_y\), so the angle of reflection equals the angle of incidence. The change of momentum \(\Delta\mathbf p\) over a short time is the impulse \(\mathbf J\). Sliding is resisted by dry friction \(f_F=\mu F_N\), independent of speed.
+---
+Momentum: \(p_y=q_y+Q_y\). Energy: \(\frac{p_y^2}{2m}=\frac{q_y^2}{2m}+\frac{Q_y^2}{2M}\). Substituting, \(\frac1{2m}(2q_yQ_y+Q_y^2)=\frac{Q_y^2}{2M}\approx0\) for \(M\gg m\), so \(Q_y\approx-2q_y\) and \(p_y\approx-q_y\). The tangential component is unchanged. \(\blacksquare\)
+
+# Section 6.1 (Newton's Equations in a Rotating Frame)
+Let \(S'\) rotate with angular velocity \(\boldsymbol\omega\) relative to an inertial frame \(S\). Then
+$$\Big(\frac{d\mathbf x}{dt}\Big)_S=\Big(\frac{d\mathbf x}{dt}\Big)_{S'}+\boldsymbol\omega\times\mathbf x,$$
+$$m\Big(\frac{d^2\mathbf x}{dt^2}\Big)_{S'}=\mathbf F-\underbrace{m\dot{\boldsymbol\omega}\times\mathbf x}_{\text{Euler}}-\underbrace{2m\boldsymbol\omega\times\Big(\frac{d\mathbf x}{dt}\Big)_{S'}}_{\text{Coriolis}}-\underbrace{m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf x)}_{\text{centrifugal}}.$$
+The last three are fictitious forces; a free particle does not move in a straight line in \(S'\).
+!fig dr-rotating
+---
+The axes of \(S'\) obey \(\dot{\mathbf e}_i'=\boldsymbol\omega\times\mathbf e_i'\). With \(\mathbf x=x_i'\mathbf e_i'\),
+$$\dot{\mathbf x}=\dot x_i'\mathbf e_i'+x_i'\,\boldsymbol\omega\times\mathbf e_i'=\Big(\frac{d\mathbf x}{dt}\Big)_{S'}+\boldsymbol\omega\times\mathbf x.$$
+Differentiating again,
+$$\ddot{\mathbf x}=\ddot x_i'\mathbf e_i'+\dot x_i'\,\boldsymbol\omega\times\mathbf e_i'+\dot{\boldsymbol\omega}\times\mathbf x+\boldsymbol\omega\times\dot{\mathbf x}=\Big(\frac{d^2\mathbf x}{dt^2}\Big)_{S'}+2\boldsymbol\omega\times\Big(\frac{d\mathbf x}{dt}\Big)_{S'}+\dot{\boldsymbol\omega}\times\mathbf x+\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf x),$$
+and \(m\ddot{\mathbf x}=\mathbf F\) in \(S\). \(\blacksquare\)
+
+# Section 6.2 (Centrifugal Force)
+\(\mathbf F_{\text{cent}}=-m\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf x)\) points away from the axis, with size \(m\omega^2r\cos\theta\) at latitude \(\theta\). It is conservative:
+$$\mathbf F_{\text{cent}}=-\nabla V_{\text{cent}},\qquad V_{\text{cent}}=-\tfrac m2|\boldsymbol\omega\times\mathbf x|^2=-\tfrac m2\omega^2r^2\cos^2\theta.$$
+For the Earth, \(\omega=2\pi/\text{day}\approx7\times10^{-5}\,\text{s}^{-1}\). A hanging string at latitude \(\theta\) makes an angle \(\varphi\) with the radial direction, where
+$$\tan\varphi=\frac{\omega^2R\cos\theta\sin\theta}{g-\omega^2R\cos^2\theta},$$
+so \(\varphi=0\) at the equator and \(\varphi\approx1.7\times10^{-3}\) at \(45^\circ\).
+
+# Section 6.3 (Coriolis Force)
+$$\mathbf F_{\text{cor}}=-2m\boldsymbol\omega\times\mathbf v,$$
+where \(\mathbf v\) is the velocity in the rotating frame; like a magnetic field, it turns moving particles. Air flowing into a low-pressure region is bent clockwise in the northern hemisphere, giving anticlockwise hurricanes (clockwise in the south); the effect is weak near the equator.
+
+*Example.* A ball dropped from a tower of height \(h\) on the equator. Neglecting \(O(\omega^2)\) terms, \(\ddot{\mathbf x}=\mathbf g-2\boldsymbol\omega\times\dot{\mathbf x}\) integrates to
+$$\mathbf x=\mathbf x_0+\tfrac12\mathbf gt^2-\tfrac13\boldsymbol\omega\times\mathbf gt^3,$$
+so the ball lands a distance \(\tfrac13\omega gt^3\) east of the foot of the tower.
+!fig dr-coriolis
+
+**Foucault's pendulum** at latitude \(\theta\) swings in an ellipse that precesses: \(x+iy=e^{-i\omega t\sin\theta}\big[\alpha\cos\sqrt{g/\ell}\,t+\beta\sin\sqrt{g/\ell}\,t\big]\), with period \(\frac{24\text{ h}}{\sin\theta}\approx32\) hours in Paris.
+
+# Section 7.2 (Lorentz Transformations)
+Einstein's postulates: (1) the laws of physics are the same in all inertial frames; (2) the speed of light \(c\) is the same in all inertial frames. If \(S'\) moves at speed \(v\) along \(x\) relative to \(S\), with common origin,
+$$x'=\gamma(x-vt),\qquad t'=\gamma\Big(t-\frac v{c^2}x\Big),\qquad\gamma=\frac1{\sqrt{1-v^2/c^2}},$$
+with inverse given by \(v\to-v\). This needs \(v<c\), and reduces to a Galilean boost when \(v\ll c\).
+---
+By (1), straight worldlines map to straight worldlines, so the map is linear: \(x'=ax+bt\), \(t'=cx+dt\). The origin of \(S'\), \(x=vt\), maps to \(x'=0\), so \(x'=\gamma_v(x-vt)\).
+
+**Step 1.** Reversing the \(x\)-axis in both frames (\(\tilde x=-x\), \(\tilde x'=-x'\)), \(\tilde S'\) moves at \(-v\) relative to \(\tilde S\), so \(x'=-\tilde x'=\gamma_{-v}(x-vt)\). Hence \(\gamma_v=\gamma_{-v}\).
+
+**Step 2.** Boosting by \(v\) then \(-v\) is the identity: \(x=\gamma(x'+vt')=\gamma^2(x-vt)+\gamma vt'\), so
+$$t'=\gamma t+\frac{1-\gamma^2}{\gamma v}x.$$
+**Step 3.** By (2), \(x=ct\) maps to \(x'=ct'\): \(\gamma(c-v)t=c\big(\gamma+\frac{1-\gamma^2}\gamma\frac cv\big)t\), which solves to \(\gamma^2=\frac1{1-v^2/c^2}\), and then \(t'=\gamma(t-vx/c^2)\). \(\blacksquare\)
+
+# Section 7.3 (Addition of Velocities)
+A particle moving at speed \(u'\) in \(S'\), which moves at \(v\) relative to \(S\), has speed
+$$u=\frac{u'+v}{1+u'v/c^2}$$
+in \(S\). If \(|u'|,|v|<c\) then \(|u|<c\); if \(u'=c\) then \(u=c\). (E.g. \(u'=v=\frac c2\) gives \(u=\frac45c\).)
+---
+$$u=\frac xt=\frac{x'+vt'}{t'+vx'/c^2}=\frac{x'/t'+v}{1+\frac v{c^2}\frac{x'}{t'}}.\ \blacksquare$$
+
+# Section 7.4 (Spacetime Diagrams and Simultaneity)
+On the \((x,ct)\) diagram of \(S\), the axes of \(S'\) are
+- the \(ct'\)-axis \(x'=0\): \(ct=\frac cvx\);
+- the \(x'\)-axis \(t'=0\): \(ct=\frac vcx\);
+
+symmetric about the light ray \(x=ct\). Events simultaneous in \(S\) need not be simultaneous in \(S'\) (relativity of simultaneity). The future light cone of \(P\) is everything \(P\) can influence, and the past light cone everything that can influence \(P\). Lines of simultaneity are never steeper than \(45^\circ\), so no frame can make an event inside the light cone simultaneous with \(P\): all frames agree on causality.
+!fig dr-spacetime
+
+# Section 7.5 (Time Dilation and Length Contraction)
+- **Time dilation.** A clock at rest in \(S'\) ticking at intervals \(T'\) ticks at intervals \(T=\gamma T'\) in \(S\): moving clocks run slow.
+- **Length contraction.** A rod of rest length \(L'\) in \(S'\) has length \(L=L'/\gamma\) in \(S\).
+- **Twin paradox.** The travelling twin is younger on return: the situation is not symmetric, because at the turnaround the traveller's lines of simultaneity jump, and the stay-at-home twin's clock jumps forward.
+!fig dr-dilation
+---
+**Time dilation.** The ticks are at \(x'=0\), \(t'=0,T',2T',\dots\), and \(t=\gamma(t'+vx'/c^2)=\gamma t'\).
+
+**Length contraction.** In \(S'\) the ends are at \(x'=0\) and \(x'=L'\). The end \(x'=L'\) at \(t'=0\) is the event \(P_2\) with \(x=\gamma L'\), \(t=\gamma vL'/c^2\). That end moves at \(v\), so at \(t=0\) it was at
+$$x=\gamma L'-v\frac{\gamma vL'}{c^2}=\gamma L'\Big(1-\frac{v^2}{c^2}\Big)=\frac{L'}\gamma.\ \blacksquare$$
+
+# Section 7.8 (The Invariant Interval)
+For events separated by \(\Delta t\), \(\Delta x\),
+$$(\Delta s)^2=c^2(\Delta t)^2-(\Delta x)^2=\begin{pmatrix}c\Delta t&\Delta x\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}c\Delta t\\\Delta x\end{pmatrix}$$
+is the same in all inertial frames: Lorentz transformations preserve the Minkowski metric, \(\Lambda^{\mathsf T}\eta\Lambda=\eta\). Separations are **timelike** if \((\Delta s)^2>0\), **spacelike** if \((\Delta s)^2<0\) and **lightlike** if \((\Delta s)^2=0\).
+
+**Rapidity.** Setting \(\gamma=\cosh\varphi\), so \(\gamma v/c=\sinh\varphi\),
+$$\Lambda[\varphi]=\begin{pmatrix}\cosh\varphi&-\sinh\varphi\\-\sinh\varphi&\cosh\varphi\end{pmatrix},\qquad\Lambda[\varphi_1]\Lambda[\varphi_2]=\Lambda[\varphi_1+\varphi_2]:$$
+rapidities add like angles of rotation.
+
+**In 4D**, \(\eta=\operatorname{diag}(1,-1,-1,-1)\) and \(\mathbf X=(ct,x,y,z)\), with \(\mathbf X\cdot\mathbf X=\mathbf X^{\mathsf T}\eta\mathbf X=c^2t^2-x^2-y^2-z^2\). The matrices with \(\Lambda^{\mathsf T}\eta\Lambda=\eta\) (rotations and boosts: 16 entries, 10 constraints, 6 families) form the Lorentz group \(O(1,3)\); those with \(\det\Lambda=1\) form \(SO(1,3)\), and those also preserving the direction of time form \(SO^+(1,3)\).
+---
+$$c^2(\Delta t')^2-(\Delta x')^2=c^2\gamma^2\Big(\Delta t-\frac v{c^2}\Delta x\Big)^2-\gamma^2(\Delta x-v\Delta t)^2=\gamma^2(c^2-v^2)(\Delta t)^2+\gamma^2\Big(\frac{v^2}{c^2}-1\Big)(\Delta x)^2=c^2(\Delta t)^2-(\Delta x)^2.\ \blacksquare$$
+
+# Section 7.11 (Proper Time, 4-Velocity and 4-Momentum)
+- **Proper time** along a worldline: \(d\tau=\frac{ds}c=dt\sqrt{1-u^2/c^2}=\frac{dt}\gamma\), the time measured by a clock following it.
+- **4-velocity**: \(\mathbf U=\dfrac{d\mathbf X}{d\tau}=\gamma\begin{pmatrix}c\\\mathbf u\end{pmatrix}\), with \(\mathbf U'=\Lambda\mathbf U\) and \(\mathbf U\cdot\mathbf U=c^2\).
+- **4-momentum**: \(\mathbf P=m\mathbf U=\begin{pmatrix}E/c\\\mathbf p\end{pmatrix}\), with \(E=m\gamma c^2\), \(\mathbf p=m\gamma\mathbf u\), and
+$$E^2=\mathbf p^2c^2+m^2c^4.$$
+For \(u\ll c\), \(E\approx mc^2+\tfrac12mu^2\) (rest energy plus kinetic energy). Free particles have \(\frac{d\mathbf P}{d\tau}=\mathbf 0\), which combines conservation of energy and momentum. As \(u\to c\), \(\gamma m\to\infty\), so a massive particle has \(u<c\).
+- **Massless particles** have \(\mathbf P\cdot\mathbf P=0\), so \(\mathbf P=\frac Ec\begin{pmatrix}1\\\hat{\mathbf n}\end{pmatrix}\): they move at \(c\) and \(d\tau=0\). A photon has \(E=\hbar\omega=\frac{2\pi\hbar c}\lambda\).
+---
+\(\mathbf U\cdot\mathbf U=\gamma^2(c^2-\mathbf u^2)=c^2\), so \(\mathbf P\cdot\mathbf P=m^2c^2\), i.e. \(\frac{E^2}{c^2}-\mathbf p^2=m^2c^2\). For small \(u\), \(E=mc^2\big(1-\frac{u^2}{c^2}\big)^{-1/2}=mc^2\big(1+\frac12\frac{u^2}{c^2}+\dots\big)\). \(\blacksquare\)
+
+# Section 7.15 (Particle Decay and Collisions)
+4-momentum is conserved in decays and collisions. Work in the centre-of-mass frame (total \(\mathbf p=\mathbf 0\)) or use invariants such as \(\mathbf P\cdot\mathbf P\).
+- **Decay** \(h\to\gamma\gamma\): in the rest frame of \(h\), the photons have opposite momenta and \(E_\gamma=E_{\gamma'}=\tfrac12m_hc^2\). In any frame, \(2\mathbf P_h\cdot\mathbf P_\gamma=m_h^2c^2\).
+- **Elastic collision** of equal masses: in the CoM frame all four energies and momentum sizes are equal, and any scattering angle is allowed.
+- **Particle creation** \(m+m\to m+m+M\): in the CoM frame each incoming particle needs \(E_1-mc^2\ge\tfrac12Mc^2\).
+!fig dr-decay
+---
+**Decay.** \(\mathbf P_{\gamma'}=\mathbf P_h-\mathbf P_\gamma\) and \(\mathbf P_\gamma\cdot\mathbf P_\gamma=\mathbf P_{\gamma'}\cdot\mathbf P_{\gamma'}=0\), so \(0=m_h^2c^2-2\mathbf P_h\cdot\mathbf P_\gamma\). In the rest frame of \(h\), \(m_hc=\frac{E_\gamma+E_{\gamma'}}c\) and \(E_\gamma\hat{\mathbf n}+E_{\gamma'}\hat{\mathbf n}'=\mathbf 0\).
+
+**Creation.** \((\mathbf P_1+\mathbf P_2)^2=\frac{4E_1^2}{c^2}\), while by Lemma 7.3
+$$(\mathbf P_1'+\mathbf P_2'+\mathbf P_M)^2=2m^2c^2+M^2c^2+2\mathbf P_1'\cdot\mathbf P_2'+2\mathbf P_1'\cdot\mathbf P_M+2\mathbf P_2'\cdot\mathbf P_M\ge(2m+M)^2c^2,$$
+so \(E_1\ge\big(m+\frac M2\big)c^2\). \(\blacksquare\)
+
+# Lemma 7.3
+For particles of masses \(m_1\), \(m_2\) with 4-momenta \(\mathbf P_1\), \(\mathbf P_2\),
+$$\mathbf P_1\cdot\mathbf P_2\ge m_1m_2c^2.$$
+---
+\(\mathbf P_1\cdot\mathbf P_2\) is invariant, so work in the rest frame of particle 2, where \(\mathbf P_1=\begin{pmatrix}E_1/c\\\mathbf p_1\end{pmatrix}\) and \(\mathbf P_2=\begin{pmatrix}m_2c\\\mathbf 0\end{pmatrix}\). Then \(\mathbf P_1\cdot\mathbf P_2=m_2E_1\), and \(E_1=\sqrt{p_1^2c^2+m_1^2c^4}\ge m_1c^2\). (The positive root is the physical one, and proper orthochronous transformations preserve the sign of \(E_1\).) \(\blacksquare\)
+
+# Section 7.16 (Accelerated Motion)
+The 4-acceleration \(\mathbf A=\frac{d\mathbf U}{d\tau}\) satisfies \(\mathbf U\cdot\mathbf A=0\). Constant proper acceleration \(a'\) in one dimension, from rest at \(t=0\), gives
+$$u=\frac{a't}{\sqrt{1+(a't/c)^2}},\qquad x=\frac{c^2}{a'}\sqrt{1+(a't/c)^2}+\text{const},$$
+a hyperbola in spacetime (\(u\approx a't\) early, \(u\to c\) late). The 4-force \(\mathbf F=\frac{d\mathbf P}{d\tau}=m\mathbf A=\begin{pmatrix}F^0\\\gamma\mathbf f\end{pmatrix}\) gives \(\frac{d\mathbf p}{dt}=\mathbf f\) and
+$$\frac{dE}{dt}=\mathbf u\cdot\mathbf f,$$
+the rate of work done.
+!fig dr-hyperbola
+---
+\(\mathbf A=\gamma\begin{pmatrix}\dot\gamma c\\\dot\gamma\mathbf u+\gamma\mathbf a\end{pmatrix}\). In the instantaneous rest frame, \(\mathbf A'=(0,a')\). Boosting back by \(u\), \(\mathbf A=(\gamma ua'/c,\gamma a')\). Matching components gives \(a=\dot u=(1-u^2/c^2)^{3/2}a'\), and integrating \(\int\frac{du}{(1-u^2/c^2)^{3/2}}=a't\) gives \(u\), then \(x\).
+
+From \(\frac d{d\tau}(\mathbf P\cdot\mathbf P)=0\): \(0=2\big(\frac E{c^2}\frac{dE}{d\tau}-\mathbf p\cdot\frac{d\mathbf p}{d\tau}\big)=2\gamma^2m\big(\frac{dE}{dt}-\mathbf u\cdot\frac{d\mathbf p}{dt}\big)\). \(\blacksquare\)

@@ -2,7 +2,8 @@
 import html, json, re, sys
 
 SHEETS = [("Vectors and Matrices", "vm"), ("Differential Equations", "de"),
-          ("Numbers and Sets", "ns"), ("Groups", "gr")]
+          ("Numbers and Sets", "ns"), ("Groups", "gr"), ("Analysis I", "an"),
+          ("Probability", "prob"), ("Dynamics and Relativity", "dr")]
 TEX = "notes/ia-theorems"
 OUT = "notes/ia-theorems.json"
 
@@ -23,6 +24,12 @@ def inline(s):
     if "*" in s:
         print("stray *:", s[:120], file=sys.stderr)
     return re.sub(r"\x00(\d+)\x00", lambda m: html.escape(keep[int(m.group(1))], quote=False), s)
+
+
+def figure(name):
+    svg = open("%s/figs/%s.svg" % (TEX, name), encoding="utf-8").read().strip()
+    cap = re.search(r'aria-label="([^"]*)"', svg)
+    return '<figure class="xl-fig">' + svg + ("<figcaption>%s</figcaption>" % cap.group(1) if cap else "") + "</figure>"
 
 
 ITEM = re.compile(r"^( *)(- |\d+\. )(.*)$")
@@ -60,6 +67,8 @@ def blocks(text):
                     items.append([depth, kind, num, [m.group(3)]])
                     i += 1
                     continue
+                if ln.startswith("!fig "):
+                    break
                 if ln.strip() == "":
                     j = i
                     while j < len(lines) and not lines[j].strip():
@@ -71,6 +80,11 @@ def blocks(text):
                 items[-1][3].append(ln.strip())
                 i += 1
             out.append(render_list(items))
+            continue
+        if ln.startswith("!fig "):
+            flush()
+            out.append(figure(ln[5:].strip()))
+            i += 1
             continue
         if ln.startswith("$$"):
             flush()

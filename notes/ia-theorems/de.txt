@@ -1,3 +1,8 @@
+# Definition 1.1 (Derivative)
+The derivative of \(f(x)\) with respect to \(x\) is
+$$\frac{df}{dx}=\lim_{h\to0}\frac{f(x+h)-f(x)}h,$$
+where the left-hand (\(h\to0^-\)) and right-hand (\(h\to0^+\)) limits must exist and be equal. (E.g. \(|x|\) is not differentiable at \(0\).) Higher derivatives are written \(f''(x)=\frac{d^2f}{dx^2}\) and \(f^{(n)}(x)=\frac{d^nf}{dx^n}\).
+
 # Definition 1.2 (Big O)
 - If \(x_0\) is finite, then \(f(x)\) is \(O(g(x))\) as \(x\to x_0\) if \(\exists\,\delta>0\) and \(M>0\) such that for all \(x\) with \(0<|x-x_0|<\delta\), we have \(|f(x)|\le M|g(x)|\).
 - If \(x_0=\infty\), then \(f(x)\) is \(O(g(x))\) as \(x\to\infty\) if \(\exists\,x_1\in\R\) and \(M>0\) such that for all \(x>x_1\), \(|f(x)|\le M|g(x)|\).
@@ -12,6 +17,14 @@ $$|f(x)|\le\varepsilon|g(x)|.$$
 If \(g\neq0\) near \(x_0\) (regardless of its behaviour at \(x_0\)), this is equivalent to
 $$\lim_{x\to x_0}\frac{f(x)}{g(x)}=0.$$
 We often write \(f(x)=o(g(x))\).
+
+# Theorem 1.4 (Chain Rule)
+If \(f(x)=F(g(x))\), then
+$$\frac{df}{dx}=F'(g(x))\frac{dg}{dx}=\frac{dF}{dg}\frac{dg}{dx}.$$
+
+# Theorem 1.5 (Product Rule)
+If \(f(x)=u(x)v(x)\), then
+$$\frac{df}{dx}=v\frac{du}{dx}+u\frac{dv}{dx}.$$
 
 # Theorem 1.6 (Quotient Rule)
 [Special case of the product rule.] Given \(f(x)=\dfrac{u(x)}{v(x)}\),
@@ -79,6 +92,21 @@ Let \(F(x)=\int_a^xf(t)\,dt\) for some Riemann integrable function \(f(t)\). The
 $$\frac d{dx}\int_x^bf(t)\,dt=-f(x),$$
 $$\frac d{dx}\int_a^{g(x)}f(t)\,dt=\frac d{dx}F(g(x))=\frac{dF}{dg}\frac{dg}{dx}=f(g(x))\frac{dg}{dx}.$$
 
+# Section 2.3.1 (Integration by Substitution)
+If the integrand contains a function of a function, substitute for the inner function, e.g. \(\int\frac{1-2x}{\sqrt{x-x^2}}\,dx\) with \(u=x-x^2\) gives \(\int\frac{du}{\sqrt u}=2\sqrt{x-x^2}+C\). Trigonometric and hyperbolic substitutions use \(\cos^2\theta+\sin^2\theta=1\), \(1+\tan^2\theta=\sec^2\theta\), \(\cosh^2u-\sinh^2u=1\), \(1-\tanh^2u=\operatorname{sech}^2u\):
+- \(\sqrt{1-x^2}\): \(x=\sin\theta\);
+- \(1+x^2\): \(x=\tan\theta\);
+- \(\sqrt{x^2+1}\): \(x=\sinh u\);
+- \(\sqrt{x^2-1}\): \(x=\cosh u\);
+- \(1-x^2\): \(x=\tanh u\).
+
+E.g. \(\int\sqrt{2x-x^2}\,dx=\int\sqrt{1-(x-1)^2}\,dx\) with \(x-1=\sin\theta\) gives \(\frac12\sin^{-1}(x-1)+\frac12(x-1)\sqrt{1-(x-1)^2}+C\).
+
+# Section 2.3.2 (Integration by Parts)
+Integrating the product rule \((uv)'=u'v+uv'\):
+$$\int uv'\,dx=uv-\int u'v\,dx.$$
+E.g. \(\int_0^\infty xe^{-x}\,dx=[-xe^{-x}]_0^\infty+\int_0^\infty e^{-x}\,dx=1\), and with \(v'=1\), \(\int\ln x\,dx=x\ln x-x+C\) (the same trick works for inverse trigonometric and hyperbolic functions).
+
 # Definition 3.2 (Partial Derivative)
 Given a function of several variables, e.g. \(f(x,y)\), the partial derivative of \(f\) with respect to \(x\) at fixed \(y\) is
 $$\left.\frac{\partial f}{\partial x}\right|_y=\lim_{\delta x\to0}\frac{f(x+\delta x,y)-f(x,y)}{\delta x}.$$
@@ -100,6 +128,10 @@ Taking the limit \(\delta x,\delta y\to0\) gives the result.
 # Theorem 3.5 (Integral Form of Chain Rule for Partial Derivatives)
 For a function \(f(x,y)\), the change in \(f\) between two endpoints is
 $$\Delta f=\int df=\int\frac{\partial f}{\partial x}\,dx+\int\frac{\partial f}{\partial y}\,dy.$$
+
+# Section 3.4.1 (Change of Variables)
+For \(f(x,y)=f(x(r,\theta),y(r,\theta))\), e.g. polar coordinates \(x=r\cos\theta\), \(y=r\sin\theta\), the chain rule gives
+$$\frac{\partial f}{\partial r}\Big|_\theta=\frac{\partial f}{\partial x}\Big|_y\frac{\partial x}{\partial r}\Big|_\theta+\frac{\partial f}{\partial y}\Big|_x\frac{\partial y}{\partial r}\Big|_\theta,\qquad\frac{\partial f}{\partial\theta}\Big|_r=\frac{\partial f}{\partial x}\Big|_y\frac{\partial x}{\partial\theta}\Big|_r+\frac{\partial f}{\partial y}\Big|_x\frac{\partial y}{\partial\theta}\Big|_r.$$
 
 # Theorem 3.7 (Cyclical Rule)
 If \(f(x,y,z)=\text{constant}\), then
@@ -166,6 +198,36 @@ A linear differential equation has constant coefficients if the independent vari
 # Proposition 4.11
 Solutions of linear homogeneous ODEs with constant coefficients (of any order) are of the form \(e^{\lambda x}\).
 
+# Section 4.2.1 (Solving Homogeneous Constant-Coefficient ODEs)
+Try \(y=Ae^{\lambda x}\): e.g. \(5y'-3y=0\) gives the characteristic equation \(5\lambda-3=0\), so \(y=Ae^{3x/5}\). This is the general solution (one arbitrary constant); an \(n\)th order ODE needs \(n\) initial conditions to fix a unique solution, e.g. \(y(0)=y_0\) gives \(A=y_0\).
+
+# Section 4.2.2 (Discrete Equations)
+Approximating \(\frac{dy}{dx}\big|_{x_n}\approx\frac{y_{n+1}-y_n}h\) at \(x_n=nh\) (forward Euler) turns \(5y'-3y=0\) into the recurrence \(y_{n+1}=(1+\frac35h)y_n\), so \(y_n=(1+\frac35h)^ny_0\). Taking \(h=\frac xn\) and \(n\to\infty\),
+$$y_n=\Big(1+\frac{3x}{5n}\Big)^ny_0\to y_0e^{3x/5},$$
+agreeing with the continuous solution.
+
+# Section 4.2.3 (Series Solutions)
+Look for \(y=\sum_{n\ge0}a_nx^n\) and determine the \(a_n\) by substitution. For \(5y'-3y=0\), multiply by \(x\): \(\sum_{n\ge1}(5na_n-3a_{n-1})x^n=0\), so every coefficient vanishes and
+$$a_n=\frac3{5n}a_{n-1}=\frac{3^n}{5^nn!}a_0,\qquad y=a_0\sum_{n\ge0}\frac1{n!}\Big(\frac{3x}5\Big)^n=a_0e^{3x/5}.$$
+
+# Section 4.3 (Forced ODEs: Particular Integral and Complementary Function)
+For a forced linear ODE (with terms not involving \(y\)):
+1. find any particular integral \(y_p\) of the forced equation;
+2. find the complementary function \(y_c\), the general solution of the homogeneous equation;
+3. the general solution is \(y=y_p+y_c\).
+
+*Constant forcing:* \(5y'-3y=10\) has \(y_p=-\frac{10}3\), so \(y=Ae^{3x/5}-\frac{10}3\).
+
+*Eigenfunction forcing (radioactive decay \(A\to B\to C\)):* \(\dot a=-k_aa\) gives \(a=a_0e^{-k_at}\), and \(\dot b+k_bb=k_aa_0e^{-k_at}\). Trying \(b_p=\beta e^{-k_at}\) gives \(\beta=\frac{k_aa_0}{k_b-k_a}\) (\(k_a\ne k_b\)), so with \(b(0)=0\),
+$$b(t)=\frac{k_aa_0}{k_b-k_a}\big(e^{-k_at}-e^{-k_bt}\big).$$
+
+# Section 4.4 (Integrating Factor)
+Write \(a(x)y'+b(x)y=c(x)\) in standard form \(y'+P(x)y=f(x)\). Multiplying by \(\mu(x)\), we want \(\mu y'+\mu Py=(\mu y)'\), i.e. \(\mu'=\mu P\), so
+$$\mu(x)=\exp\Big(\int^xP(u)\,du\Big),\qquad\frac d{dx}(\mu y)=\mu f\implies\mu y=\int\mu f\,dx.$$
+E.g. \(xy'+(1-x)y=1\): \(\mu=e^{\ln x-x}=xe^{-x}\), so \((xe^{-x}y)'=e^{-x}\) and \(y=\frac{Ce^x-1}x\) (finite at \(0\) iff \(C=1\)).
+
+*Resonance:* for \(\dot b+k_bb=k_aa_0e^{-k_at}\), \(\mu=e^{k_bt}\) and \((e^{k_bt}b)'=k_aa_0e^{(k_b-k_a)t}\). If \(k_a=k_b\), then \(b=(k_aa_0t+C)e^{-k_at}\): the particular integral is now proportional to \(te^{-k_at}\).
+
 # Definition 5.1 (Separable Equations)
 A first-order ODE is called separable if it can be written in the form
 $$q(y)\,dy=p(x)\,dx.$$
@@ -184,8 +246,12 @@ A domain \(D\) is simply connected if it is path connected and any closed curve 
 # Definition 5.6 (Path Connectedness)
 A domain \(D\) is path connected if every pair of points in \(D\) can be connected by a path in \(D\).
 
+# Section 5.3.1 (Solution Curves)
+For \(\dot y=f(t,y)\), each initial condition gives a solution curve, and \(f\) gives its gradient at each point, so curves can be sketched without solving; if \(f\) is single-valued they cannot cross. E.g. \(\dot y=t(1-y^2)\) is separable, with \(y=\frac{A-e^{-t^2}}{A+e^{-t^2}}\); \(y=\pm1\) are constant solutions and every curve has a horizontal tangent at \(t=0\).
+
 # Definition 5.9 (Slope Field)
 The slope field represents the gradient field by short sticks, one centred on each point. It is tangent to the solution curves.
+!fig de-slope-field
 
 # Definition 5.11 (Isoclines)
 Isoclines are curves along which \(\dot y\) is constant. They are sometimes useful when sketching solution curves.
@@ -197,6 +263,16 @@ A fixed point (or equilibrium point) of an ODE \(\dfrac{dy}{dt}=f(t,y)\) is a co
 A fixed point \(y=c\) is
 - stable if whenever \(y\) deviates slightly from \(c\), \(y\) converges to \(c\) as \(t\to\infty\);
 - unstable if whenever \(y\) deviates slightly from \(c\), \(y\) diverges from \(c\) as \(t\to\infty\).
+!fig de-stability
+
+# Section 5.4.1 (Perturbation Analysis and Stability)
+Let \(y=c\) be a fixed point of \(\dot y=f(t,y)\) and set \(y=c+\varepsilon(t)\), \(|\varepsilon|\ll1\). Then
+$$\dot\varepsilon=f(t,c+\varepsilon)=f(t,c)+\varepsilon\frac{\partial f}{\partial y}(t,c)+O(\varepsilon^2)\approx\varepsilon\frac{\partial f}{\partial y}(t,c),$$
+a linear ODE for \(\varepsilon\). (If \(\frac{\partial f}{\partial y}(t,c)=0\), higher-order terms are needed.) E.g. for \(\dot y=t(1-y^2)\), \(\frac{\partial f}{\partial y}=-2ty\): near \(y=1\), \(\dot\varepsilon=-2t\varepsilon\) gives \(\varepsilon=\varepsilon_0e^{-t^2}\to0\) (stable); near \(y=-1\), \(\varepsilon=\varepsilon_0e^{t^2}\) (unstable).
+
+For an autonomous system \(\dot y=f(y)\): solutions can be shifted in time, and near a fixed point \(c\), \(\varepsilon=\varepsilon_0e^{kt}\) with \(k=f'(c)\), so \(c\) is stable if \(f'(c)<0\) and unstable if \(f'(c)>0\).
+- *Chemical kinetics* \(\dot c=\lambda(a_0-c)(b_0-c)\) with \(a_0<b_0\): \(c=a_0\) is stable, \(c=b_0\) unstable.
+- *Logistic equation* \(\dot y=\lambda y(1-\frac yY)\), \(\lambda>0\): \(f'(0)=\lambda\), \(f'(Y)=-\lambda\), so \(y=0\) is unstable and \(y=Y\) stable.
 
 # Definition 5.17 (Autonomous System)
 Autonomous systems are ODEs in which the independent variable (e.g. \(t\)) does not appear explicitly, e.g.
@@ -208,6 +284,21 @@ $$x_{n+1}=f(x_n),\qquad n=0,1,2,\dots$$
 
 # Definition 5.21 (Fixed Point of 1st Order Discrete Equation)
 A fixed point of a first-order discrete equation is a value of \(x_n\) such that \(x_{n+1}=x_n\), i.e. \(x_n=f(x_n)\).
+!fig de-cobweb
+
+# Section 5.5 (Stability of Fixed Points in Discrete Equations)
+For \(x_{n+1}=f(x_n)\) with fixed point \(x_f\), write \(x_n=x_f+\varepsilon_n\). Then \(\varepsilon_{n+1}\approx f'(x_f)\varepsilon_n\), so \(x_f\) is stable if \(|f'(x_f)|<1\) and unstable if \(|f'(x_f)|>1\).
+
+*Logistic map* \(x_{n+1}=rx_n(1-x_n)\) (\(0\le r\le4\) keeps \(x_n\in[0,1]\)): fixed points \(0\) and \(1-\frac1r\) (for \(r>1\)), with \(f'=r\) and \(2-r\) respectively. So \(0\) is stable for \(0<r<1\), and \(1-\frac1r\) is stable for \(1<r<3\) and unstable for \(r>3\).
+
+# Section 6.1 (Solving Second-Order Linear ODEs)
+For \(\mathcal D(y)=ay''+by'+cy=f(x)\) with \(\mathcal D\) linear:
+1. find complementary functions with \(\mathcal D(y_c)=0\);
+2. find a particular integral with \(\mathcal D(y_p)=f\);
+3. then \(\mathcal D(y_c+y_p)=0+f=f\).
+
+A second-order ODE has two linearly independent complementary functions, so the general solution is
+$$y=C_1y_{c1}+C_2y_{c2}+y_p.$$
 
 # Definition 6.1 (Linear Differential Operator)
 A differential operator \(D\) is linear if for any functions \(y_1(x),y_2(x)\) and constants \(\alpha,\beta\in\R\),
@@ -220,6 +311,22 @@ $$\sum_{i=1}^Nc_if_i(x)=0\quad\forall x.$$
 
 # Definition 6.3 (Linearly Independent Functions)
 A set of functions is linearly independent if it is not linearly dependent.
+
+# Section 6.2 (Complementary Functions)
+\(e^{\lambda x}\) is an eigenfunction of \(\mathcal D\): \(\mathcal D(e^{\lambda x})=(a\lambda^2+b\lambda+c)e^{\lambda x}\). So \(y_c=Ae^{\lambda x}\) where \(a\lambda^2+b\lambda+c=0\).
+- \(\lambda_1\ne\lambda_2\): \(y_c=C_1e^{\lambda_1x}+C_2e^{\lambda_2x}\). E.g. \(y''-5y'+6y=0\) gives \(Ae^{2x}+Be^{3x}\); \(y''+4y=0\) gives \(Ae^{2ix}+Be^{-2ix}=\alpha\cos2x+\beta\sin2x\).
+- \(\lambda_1=\lambda_2\) (degenerate): \(y_c=(\alpha+\beta x)e^{\lambda_1x}\).
+
+The degenerate case follows by detuning: \(y''-4y'+(4-\varepsilon^2)y=0\) has \(\lambda=2\pm\varepsilon\), and
+$$Ae^{(2+\varepsilon)x}+Be^{(2-\varepsilon)x}=e^{2x}\big[(A+B)+\varepsilon(A-B)x+O(\varepsilon^2x^2)\big];$$
+fixing \(y(0),y'(0)\) keeps \(\alpha=A+B\) and \(\beta=\varepsilon(A-B)\) of order \(1\), giving \(\alpha e^{2x}+\beta xe^{2x}\) as \(\varepsilon\to0\). In general, if \(y_{c1}\) is a degenerate complementary function, \(xy_{c1}\) is a second.
+
+# Section 6.3.1 (Reduction of Order)
+Given one solution \(y_1\) of \(y''+p(x)y'+q(x)y=0\), try \(y_2=v(x)y_1(x)\). Substituting, the \(v\) terms vanish (as \(y_1\) solves the ODE), leaving
+$$v''y_1+(2y_1'+py_1)v'=0.$$
+With \(u=v'\), this is separable: \(\frac{du}u=-\big(\frac{2y_1'}{y_1}+p\big)dx\), so
+$$u=v'=\frac A{y_1^2}\exp\Big(-\int^xp(t)\,dt\Big),$$
+and integrating gives \(v\) and \(y_2=vy_1\). E.g. \(y''-4y'+4y=0\), \(y_1=e^{2x}\): \(u'/u=-4+4=0\), so \(v=Ax+B\) and \(xe^{2x}\) is a second solution.
 
 # Definition 6.9 (Fundamental Matrix)
 Given \(n\) solution vectors \(\{\mathbf Y_i(x)\}\) of an \(n\)th order linear ODE, the fundamental matrix is the \(n\times n\) matrix whose columns are the solution vectors:
@@ -253,10 +360,55 @@ $$\frac{dy}{dx}=\frac{dg(\alpha x)}{d(\alpha x)}\frac{d(\alpha x)}{dx}=\alpha g'
 Therefore
 $$\begin{aligned}ax^2\frac{d^2y}{dx^2}+bx\frac{dy}{dx}+cy&=a(\alpha x)^2g''(\alpha x)+b(\alpha x)g'(\alpha x)+cg(\alpha x)\\&=au^2g''(u)+bug'(u)+cg(u)\\&=0 && \text{since } g \text{ solves the homogeneous equation.}\end{aligned}$$
 
+# Section 6.4.1 (Solving Equidimensional ODEs)
+For \(ax^2y''+bxy'+cy=0\): \(x^k\) is an eigenfunction of \(x\frac d{dx}\), so try \(y=x^k\), giving
+$$ak(k-1)+bk+c=0\iff ak^2+(b-a)k+c=0.$$
+- \(k_1\ne k_2\): \(y_c=C_1x^{k_1}+C_2x^{k_2}\).
+- \(k_1=k_2\): \(y_c=Ax^{k_1}+B(\ln x)x^{k_1}\).
+
+Equivalently, \(z=\ln x\) gives \(x\frac{dy}{dx}=\frac{dy}{dz}\) and \(x^2\frac{d^2y}{dx^2}=\frac{d^2y}{dz^2}-\frac{dy}{dz}\), so the equation becomes \(a\frac{d^2y}{dz^2}+(b-a)\frac{dy}{dz}+cy=f(e^z)\), with constant coefficients and the same characteristic equation.
+
+# Section 6.5.1 (Particular Integrals: Undetermined Coefficients and Resonance)
+For \(ay''+by'+cy=f(x)\), try:
+- \(f=e^{mx}\): \(y_p=Ae^{mx}\);
+- \(f=\cos mx\) or \(\sin mx\): \(y_p=A\cos mx+B\sin mx\);
+- \(f\) a polynomial of degree \(n\): \(y_p=a_nx^n+\dots+a_1x+a_0\).
+
+Superpose for sums. E.g. \(y''-5y'+6y=2x+e^{4x}\): \(y_p=Ax+B+Ce^{4x}\) gives \(6A=2\), \(6B-5A=0\), \(2C=1\), so \(y=\alpha e^{2x}+\beta e^{3x}+\frac13x+\frac5{18}+\frac12e^{4x}\).
+
+*Resonance:* if \(f\) is a complementary function, detune. For \(\ddot y+\omega_0^2y=\sin\omega_0t\), use \(\sin\omega t\) with \(\omega\ne\omega_0\), so \(y_p=\frac{\sin\omega t-\sin\omega_0t}{\omega_0^2-\omega^2}\) (a complementary function is added to regularise the limit). By L'Hôpital, as \(\omega\to\omega_0\),
+$$y_p=-\frac t{2\omega_0}\cos\omega_0t.$$
+In general, \(y_p=t\times\)(the non-resonant form), or \(t^2\times\) it if the homogeneous equation is also degenerate.
+
+# Section 6.5.2 (Forced Equidimensional ODEs)
+For \(ax^2y''+bxy'+cy=f(x)\) with \(f\propto x^m\), try \(y_p=Cx^m\) when \(m\ne k_1,k_2\). In the resonant case \(m=k_1\), try \(y_p=C(\ln x)x^{k_1}\); if also \(k_1=k_2\), try \(C(\ln x)^2x^{k_1}\).
+
+# Section 6.6 (Variation of Parameters)
+For \(y''+p(x)y'+q(x)y=f(x)\) with independent complementary functions \(y_1,y_2\), write \(\mathbf Y_p=u\mathbf Y_1+v\mathbf Y_2\), i.e. \(y_p=uy_1+vy_2\) and \(y_p'=uy_1'+vy_2'\). Consistency of the second component with the derivative of the first requires \(u'y_1+v'y_2=0\), and substituting into the ODE gives \(u'y_1'+v'y_2'=f\). So
+$$\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}\begin{pmatrix}u'\\v'\end{pmatrix}=\begin{pmatrix}0\\f\end{pmatrix}\implies u'=-\frac{y_2f}W,\quad v'=\frac{y_1f}W,$$
+$$y_p(x)=-y_1(x)\int^x\frac{y_2(t)f(t)}{W(t)}\,dt+y_2(x)\int^x\frac{y_1(t)f(t)}{W(t)}\,dt.$$
+Changing the lower limits only adds complementary functions. E.g. \(y''+4y=\sin2x\) with \(y_1=\sin2x\), \(y_2=\cos2x\), \(W=-2\) gives \(y_p=-\frac x4\cos2x+\frac18\sin2x\).
+
+# Section 6.7 (Damped Oscillators, Transients and Steady State)
+\(m\ddot y+b\dot y+ky=F(t)\). With \(\omega_0=\sqrt{k/m}\) and \(\tau=\omega_0t\), this becomes \(y''+2\kappa y'+y=f(\tau)\), with \(\kappa=\frac b{2m\omega_0}\) and \(f=\frac Fk\). Unforced, \(\lambda=-\kappa\pm\sqrt{\kappa^2-1}\):
+1. light damping, \(\kappa<1\): \(y=e^{-\kappa\tau}[A\sin(\sqrt{1-\kappa^2}\,\tau)+B\cos(\sqrt{1-\kappa^2}\,\tau)]\), oscillating at \(\omega_{\text{free}}=\omega_0\sqrt{1-\kappa^2}\) with decaying amplitude;
+2. critical damping, \(\kappa=1\): \(y=(A+B\tau)e^{-\tau}\);
+3. heavy damping, \(\kappa>1\): \(y=Ae^{-|\lambda_1|\tau}+Be^{-|\lambda_2|\tau}\), dominated by the slower decay \(|\lambda_1|<|\lambda_2|\).
+
+The unforced response always decays. With forcing, C.F. + P.I. is the transient response; once the C.F. has decayed, the P.I. alone is the steady-state response. E.g. \(\ddot y+\mu\dot y+\omega_0^2y=\frac{F_0}m\sin\omega t\) has
+$$y_p=\frac{F_0}m\,\frac{(\omega_0^2-\omega^2)\sin\omega t-\mu\omega\cos\omega t}{(\omega_0^2-\omega^2)^2+\mu^2\omega^2}.$$
+!fig dr-damping
+
+# Section 6.8 (Impulses)
+For \(m\ddot y+b\dot y+ky=F(t)\) with a force acting only for \(T-\varepsilon<t<T+\varepsilon\), integrate and let \(\varepsilon\to0\). If \(y\) is continuous and finite, only the impulse \(I=\lim\int_{T-\varepsilon}^{T+\varepsilon}F\,dt\) survives:
+$$\lim_{\varepsilon\to0^+}m\big[\dot y\big]_{T-\varepsilon}^{T+\varepsilon}=I,$$
+so the velocity jumps.
+
 # Definition 6.22 (Dirac Delta Function)
 The Dirac delta function is defined by
 $$\delta(t)=\lim_{\varepsilon\to0}D(t;\varepsilon),$$
 where \(D(t;\varepsilon)\) is a family of functions of unit area that concentrate at \(t=0\) as \(\varepsilon\to0\). It is technically not a function but a distribution: it only makes sense under an integral.
+!fig de-delta
 
 # Proposition 6.23 (Properties of the Dirac Delta Function)
 1. \(\delta(t)=0\) for all \(t\neq0\).
@@ -267,6 +419,12 @@ $$\int_{-\infty}^\infty g(t)\delta(t)\,dt=\lim_{\varepsilon\to0}\int_{-\infty}^\
 More generally, for a function \(g(t)\) that is continuous at \(t=t_0\),
 $$\int_a^bg(t)\delta(t-t_0)\,dt=\begin{cases}g(t_0) & \text{if } a<t_0<b\\0 & \text{if } t_0<a \text{ or } t_0>b\\\text{undefined} & \text{otherwise.}\end{cases}$$
 
+# Section 6.8.2 (Delta Function Forcing: Jump Conditions)
+For \(y''+p(x)y'+q(x)y=\delta(x)\) with \(p,q\) continuous: \(y\) solves the homogeneous equation on each side of \(0\), \(y\) is continuous, and integrating over \((-\varepsilon,\varepsilon)\) gives
+$$\lim_{\varepsilon\to0^+}\big[y'\big]_{-\varepsilon}^{\varepsilon}=1.$$
+(The highest derivative takes the delta.) E.g. \(y''-y=3\delta(x-\frac\pi2)\) with \(y(0)=y(\pi)=0\): \(y=A\sinh x\) on the left and \(C\sinh(\pi-x)\) on the right; continuity gives \(A=C\) and the jump gives \(-2A\cosh\frac\pi2=3\), so
+$$y=-\frac{3\sinh x}{2\cosh\frac\pi2}\ (x<\tfrac\pi2),\qquad y=-\frac{3\sinh(\pi-x)}{2\cosh\frac\pi2}\ (x>\tfrac\pi2).$$
+
 # Definition 6.25 (Heaviside Step Function)
 The Heaviside step function is defined as
 $$H(x)=\int_{-\infty}^x\delta(x')\,dx'\quad\Longrightarrow\quad H(x)=\begin{cases}0 & \text{if } x<0\\1 & \text{if } x>0\\\text{undefined} & \text{if } x=0.\end{cases}$$
@@ -274,6 +432,20 @@ $$H(x)=\int_{-\infty}^x\delta(x')\,dx'\quad\Longrightarrow\quad H(x)=\begin{case
 # Definition 6.26 (Ramp Function)
 The ramp function is defined as
 $$r(x)=\int_0^xH(x')\,dx'=\begin{cases}0 & \text{if } x<0\\x & \text{if } x\ge0.\end{cases}$$
+!fig de-step-ramp
+
+# Section 6.8.4 (Forcing with the Heaviside Function)
+For \(y''+py'+qy=H(x)\): integrating over \((-\varepsilon,\varepsilon)\) gives no jump in \(y'\), so \(y\) and \(y'\) are continuous at \(0\) and \(y''\) jumps by \(1\):
+$$[y]_{-\varepsilon}^{\varepsilon}\to0,\qquad[y']_{-\varepsilon}^{\varepsilon}\to0,\qquad[y'']_{-\varepsilon}^{\varepsilon}\to1.$$
+Typically \(y=0\) for \(x<0\), and the two continuity conditions fix the two constants for \(x>0\).
+
+# Section 7.1 (Second-Order Discrete Equations)
+For \(ay_{n+2}+by_{n+1}+cy_n=f_n\) (e.g. from \(y''\approx\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}\)), \(y_n=y_n^{(c)}+y_n^{(p)}\). Trying \(y_n^{(c)}\propto k^n\) gives \(ak^2+bk+c=0\), and
+$$y_n^{(c)}=\begin{cases}Ak_1^n+Bk_2^n&k_1\ne k_2,\\ (A+Bn)k_1^n&k_1=k_2.\end{cases}$$
+Particular integrals: for \(f_n=k^n\) try \(Ak^n\) (\(k\ne k_1,k_2\)); for \(f_n=k_1^n\) try \(Ank_1^n\) (or \(An^2k_1^n\) if \(k_1=k_2\)); for \(f_n=n^p\) try a polynomial of degree \(p\).
+
+*Fibonacci:* \(y_{n+2}=y_{n+1}+y_n\), \(y_0=y_1=1\): \(k^2-k-1=0\) gives \(\varphi_{1,2}=\frac{1\pm\sqrt5}2\), and
+$$y_n=\frac{\varphi_1^{n+1}-\varphi_2^{n+1}}{\sqrt5},\qquad\frac{y_{n+1}}{y_n}\to\varphi_1.$$
 
 # Definition 8.1 (Ordinary Point and Singular Point)
 The point \(x=x_0\) is an ordinary point of the ODE
@@ -294,6 +466,25 @@ which converge in some neighbourhood of \(x_0\), i.e. there is a Taylor series s
 $$y(x)=\sum_{n=0}^\infty a_n(x-x_0)^{n+\sigma}=(x-x_0)^\sigma\sum_{n=0}^\infty a_n(x-x_0)^n,$$
 where \(\sigma\) can be real or complex, and \(a_0\neq0\) [so that \(\sigma\) is unique]. The series converges in some neighbourhood of \(x_0\). This is called a Frobenius series. There is no guarantee of two linearly independent solutions of this form.
 
+# Section 8.2 (Method of Frobenius)
+*About an ordinary point*, substitute \(y=\sum a_nx^n\) and equate coefficients. E.g. \((1-x^2)y''-2xy'+2y=0\) gives \(a_n=\frac{n-3}{n-1}a_{n-2}\), so \(a_0,a_1\) are free: \(y=a_1x\), and the even solution \(a_0(1-x^2-\frac{x^4}3-\frac{x^6}5-\dots)=a_0\big[1-\frac x2\ln\frac{1+x}{1-x}\big]\), singular at the regular singular points \(\pm1\).
+
+*About a regular singular point*, multiply through so the equation looks equidimensional and substitute \(y=\sum a_nx^{n+\sigma}\) with \(a_0\ne0\).
+1. The lowest power gives the indicial equation for \(\sigma\).
+2. Higher powers give a recurrence for \(a_n\).
+
+E.g. \(4xy''+2(1-x^2)y'-xy=0\): the indicial equation is \(2\sigma(2\sigma-1)=0\), \(a_1=0\), and \(2(n+\sigma)(2n+2\sigma-1)a_n=(2n+2\sigma-3)a_{n-2}\). This gives the Taylor series \(y_1=a_0(1+\frac{x^2}{4\cdot3}+\frac{5x^4}{8\cdot7\cdot4\cdot3}+\dots)\) (\(\sigma=0\)) and the Frobenius series \(y_2=b_0x^{1/2}(1+\frac{x^2}{2\cdot5}+\frac{3x^4}{4\cdot9\cdot2\cdot5}+\dots)\) (\(\sigma=\frac12\)).
+
+# Section 8.3 (Second Solutions)
+With indicial roots \(\sigma_1,\sigma_2\) at a regular singular point \(x_0\):
+1. \(\sigma_1-\sigma_2\notin\Z\): two independent Frobenius series, \((x-x_0)^{\sigma_1}\sum a_n(x-x_0)^n\) and \((x-x_0)^{\sigma_2}\sum b_n(x-x_0)^n\).
+2. \(\sigma_2-\sigma_1\) a non-zero integer: one series \(y_1\) with the larger root \(\sigma_2\), and
+$$y_2=(x-x_0)^{\sigma_1}\sum_{n\ge0}b_n(x-x_0)^n+Cy_1\ln(x-x_0),$$
+where \(C\) may or may not be zero.
+3. \(\sigma_1=\sigma_2\): as in case 2, but the logarithm is always present.
+
+E.g. \(x^2y''-xy=0\) has \(\sigma(\sigma-1)=0\). \(\sigma=1\) gives \(a_n=\frac{a_{n-1}}{n(n+1)}\), so \(y_1=a_0x(1+\frac x2+\frac{x^2}{12}+\dots)\); \(\sigma=0\) forces \(a_0=0\), so \(y_2=\sum b_nx^n+Cy_1\ln x\) (found by substitution or reduction of order).
+
 # Definition 9.1 (Directional Derivative)
 The directional derivative of \(f\) in the direction of the unit vector \(\hat{\mathbf s}\) is
 $$\frac{df}{ds}=\hat{\mathbf s}\cdot\nabla f=|\nabla f|\cos\theta,$$
@@ -303,6 +494,7 @@ where \(\theta\) is the angle between \(\hat{\mathbf s}\) and \(\nabla f\). This
 1. The direction of \(\nabla f\) is the direction of maximum increase of \(f\).
 2. The magnitude of \(\nabla f\) is the maximum rate of change of \(f\), i.e. \(\displaystyle|\nabla f|=\max_\theta\frac{df}{ds}\).
 3. If \(\hat{\mathbf s}\) is parallel to the contours of \(f(x,y)\), then \(\dfrac{df}{ds}=0=\hat{\mathbf s}\cdot\nabla f\). Therefore \(\nabla f\) is perpendicular to the contours of \(f(x,y)\).
+!fig de-contours
 
 # Definition 9.3 (Hessian Matrix)
 The Hessian matrix of \(f(x,y)\) is
@@ -322,6 +514,26 @@ The signature of \(H\) is the pattern of signs of the determinants of the leadin
 # Proposition 9.8 (Sylvester's Criterion)
 Let \(H\) be a real symmetric \(N\times N\) matrix. Then
 $$\begin{aligned}H \text{ is positive definite}&\iff\text{the signature is } +,+,+,\dots,+,\\H \text{ is negative definite}&\iff\text{the signature is } -,+,-,\dots,(-1)^N.\end{aligned}$$
+!fig de-stationary
+
+# Section 9.3 (Classifying Stationary Points)
+Stationary points are where \(\frac{df}{ds}=0\) in every direction, i.e. \(\nabla f=\mathbf 0\); contours cross only at saddle points. Expanding along \(\mathbf x_0+s\hat{\mathbf s}\),
+$$f(\mathbf x_0+\delta\mathbf x)=f(\mathbf x_0)+\delta\mathbf x\cdot\nabla f\big|_{\mathbf x_0}+\frac12\delta\mathbf x^TH\big|_{\mathbf x_0}\delta\mathbf x+\dots$$
+so at a stationary point \(f\approx f(\mathbf x_0)+\frac12\delta\mathbf x^TH\delta\mathbf x\). In principal axes, \(\delta\mathbf x^TH\delta\mathbf x=\sum\lambda_i(\delta x_i)^2\):
+- all \(\lambda_i>0\): a minimum;
+- all \(\lambda_i<0\): a maximum;
+- non-zero \(\lambda_i\) of mixed sign: a saddle;
+- some \(\lambda_i=0\): higher-order terms are needed (e.g. \(x^2+y^4\) at \(\mathbf 0\)).
+
+Near the point, contours \(\lambda_1\xi^2+\lambda_2\eta^2=\text{const}\) are ellipses at a maximum or minimum and hyperbolae at a saddle.
+
+E.g. \(f=4x^3-12xy+y^2+10y+6\) has stationary points \((1,1)\) and \((5,25)\), with \(H=\begin{pmatrix}24x&-12\\-12&2\end{pmatrix}\). At \((1,1)\), \(|H_1|=24\) and \(|H|=-96\), a saddle; at \((5,25)\), \(|H_1|=120\) and \(|H|=96\), a minimum.
+
+# Section 9.4 (Systems of Linear ODEs)
+\(\dot{\mathbf Y}=M\mathbf Y+\mathbf F(t)\) with \(M\) constant can be reduced to one higher-order ODE, e.g. \(\ddot y_1-(a+d)\dot y_1+(ad-bc)y_1=\dot f_1-df_1+bf_2\); conversely \(\ddot y+a\dot y+by=f\) becomes \(\dot{\mathbf Y}=\begin{pmatrix}0&1\\-b&-a\end{pmatrix}\mathbf Y+\begin{pmatrix}0\\f\end{pmatrix}\) with \(\mathbf Y=(y,\dot y)\). By matrix methods:
+1. Write \(\mathbf Y=\mathbf Y_c+\mathbf Y_p\).
+2. Try \(\mathbf Y_c=\mathbf ve^{\lambda t}\): then \(M\mathbf v=\lambda\mathbf v\), and distinct eigenvalues give \(n\) independent complementary functions.
+3. Find \(\mathbf Y_p\) by trying a suitable form, e.g. \(\mathbf ue^{t}\) with \(\mathbf u=(I-M)^{-1}\mathbf F_0\) if \(1\) is not an eigenvalue; if \(\mathbf F\propto e^{\lambda t}\) with \(\lambda\) an eigenvalue, try \((\mathbf a+\mathbf bt)e^{\lambda t}\).
 
 # Definition 9.12 (Phase Space)
 For \(n\) first-order ODEs, the phase space is an \(n\)-dimensional space with coordinates
@@ -329,3 +541,32 @@ $$\mathbf Y=\begin{pmatrix}y_1\\y_2\\\vdots\\y_n\end{pmatrix}.$$
 
 # Definition 9.13 (Phase Portrait)
 Phase portraits are solution trajectories plotted in phase space.
+!fig de-phase-portraits
+
+# Section 9.4.2 (Classifying Linear Phase Portraits)
+For \(\dot{\mathbf Y}=M\mathbf Y\) in 2D with \(\lambda_1\ne\lambda_2\), both non-zero, \(\mathbf Y=A\mathbf v_1e^{\lambda_1t}+B\mathbf v_2e^{\lambda_2t}\), and the fixed point \(\mathbf 0\) is:
+- real eigenvalues of opposite signs: a saddle;
+- real eigenvalues of the same sign: a node, unstable if both are positive and stable if both are negative;
+- complex conjugate eigenvalues: an unstable spiral if \(\operatorname{Re}\lambda>0\), a stable spiral if \(\operatorname{Re}\lambda<0\), and a centre (closed ellipses) if \(\operatorname{Re}\lambda=0\).
+
+The sense of rotation follows from \(\dot{\mathbf Y}\) at one point, e.g. \(\dot y_2>0\) at \((1,0)\) means anticlockwise.
+
+# Section 9.5 (Non-Linear Dynamical Systems)
+For \(\dot x=f(x,y)\), \(\dot y=g(x,y)\), fixed points solve \(f=g=0\). Setting \((x,y)=(x_0+\xi,y_0+\eta)\) and linearising,
+$$\begin{pmatrix}\dot\xi\\\dot\eta\end{pmatrix}=\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}\Big|_{(x_0,y_0)}\begin{pmatrix}\xi\\\eta\end{pmatrix},$$
+and the eigenvalues of this Jacobian classify the fixed point. E.g. predator-prey \(\dot x=8x-2x^2-2xy\), \(\dot y=xy-y\) has fixed points:
+- \((0,0)\) (\(\lambda=8,-1\)): a saddle;
+- \((4,0)\) (\(\lambda=-8,3\)): a saddle;
+- \((1,3)\) (\(\lambda^2+2\lambda+6=0\), \(\lambda=-1\pm i\sqrt5\)): a stable spiral, anticlockwise.
+
+# Section 9.6.1 (First-Order Wave Equation)
+For \(\psi_t-c\psi_x=0\), along a path \(x(t)\), \(\frac{d\psi}{dt}=\psi_t+\psi_x\frac{dx}{dt}=\psi_x\big(c+\frac{dx}{dt}\big)\). On the characteristics \(x=x_0-ct\), \(\psi\) is constant, so
+$$\psi(x,t)=f(x+ct),$$
+a left-moving wave with \(f\) set by \(\psi(x,0)\). E.g. \(\psi(x,0)=x^2-3\) gives \((x+ct)^2-3\).
+
+With forcing, \(\psi_t+5\psi_x=e^{-t}\), \(\psi(x,0)=e^{-x}\): along \(x=x_0+5t\), \(\frac{d\psi}{dt}=e^{-t}\), so \(\psi=f(x_0)-e^{-t}\) and \(\psi=e^{-(x-5t)}+1-e^{-t}\).
+
+# Section 9.6.2 (Second-Order Wave Equation)
+\(\psi_{tt}-c^2\psi_{xx}=(\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi=0\). With \(\xi=x+ct\) and \(\eta=x-ct\), \(\partial_t-c\partial_x=-2c\partial_\eta\) and \(\partial_t+c\partial_x=2c\partial_\xi\), so the equation becomes \(-4c^2\psi_{\xi\eta}=0\), with general solution
+$$\psi(x,t)=f(x+ct)+g(x-ct).$$
+E.g. \(\psi(x,0)=\frac1{1+x^2}\), \(\psi_t(x,0)=0\) gives \(f-g=\)const, so \(\psi=\frac12\Big[\frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}\Big]\).

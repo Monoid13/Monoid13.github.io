@@ -90,7 +90,7 @@ window.SITE = {
     "show": true,
     "title": "Theorems and Definitions",
     "intro": "Every definition and result from the Part IA courses, with proofs. Choose a course from the tabs, and open any proof from its row.",
-    "file": "notes/ia-theorems.json?v=2"
+    "file": "notes/ia-theorems.json?v=3"
   },
   "tripos": {
     "show": true,
