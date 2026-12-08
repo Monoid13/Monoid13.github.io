@@ -195,6 +195,7 @@
         '<select class="xl-kind" aria-label="Show"><option value="">All rows</option></select>' +
         '<span class="xl-count" aria-live="polite"></span>' +
         '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
+        '<button type="button" class="xl-btn xl-view" aria-pressed="false">Vertical view</button>' +
         '<button type="button" class="xl-btn xl-full" aria-pressed="false">Full screen</button></div>' +
         '<div class="xl-fbar"><span class="xl-fx">fx</span><span class="xl-sel"></span><span class="xl-hx">' + ZHUN + "</span></div>" +
         '<div class="xl-grid" tabindex="0"><table class="xl-table"><colgroup><col class="xl-c0"><col class="xl-c1"><col class="xl-c2"><col class="xl-c3"></colgroup>' +
@@ -468,7 +469,17 @@
     var grid = box.querySelector(".xl-grid"), table = box.querySelector(".xl-table"), tabs = box.querySelector(".xl-tabs");
     var search = box.querySelector(".xl-search"), kindSel = box.querySelector(".xl-kind"), count = box.querySelector(".xl-count");
     var selView = box.querySelector(".xl-sel"), fullBtn = box.querySelector(".xl-full");
-    var allBtn = box.querySelector(".xl-open-all");
+    var allBtn = box.querySelector(".xl-open-all"), viewBtn = box.querySelector(".xl-view");
+    var narrow = window.matchMedia ? matchMedia("(max-width: 640px)") : null;   // phones always get the vertical view
+    function viewPref() { try { return localStorage.getItem("xl-view"); } catch (e) { return null; } }
+    function applyView() {
+      var v = !!(narrow && narrow.matches) || viewPref() === "vertical";
+      box.classList.toggle("vertical", v);
+      viewBtn.setAttribute("aria-pressed", String(v));
+      viewBtn.textContent = v ? "Table view" : "Vertical view";
+    }
+    applyView();
+    if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", applyView); else if (narrow.addListener) narrow.addListener(applyView); }
     var data = null, cur = 0, bodies = [], texts = [];
     function plain(h) { return unesc(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
     function label(r) {
@@ -575,6 +586,10 @@
         return syncAll();
       }
       if (t === fullBtn) return full(!box.classList.contains("full"));
+      if (t === viewBtn) {
+        try { localStorage.setItem("xl-view", box.classList.contains("vertical") ? "table" : "vertical"); } catch (e) {}
+        return applyView();
+      }
       var row = t.closest("tbody tr[data-k]");
       if (row && !t.closest("a")) select(row);
     });
