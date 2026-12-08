@@ -1,0 +1,810 @@
+# Definition 1.1 (Sequence)
+A sequence \((x_n)_{n\in\N}\) on a set \(X\) is an enumerated list of elements of \(X\). Here \(X\subseteq\R\) or \(X\subseteq\C\).
+
+# Definition 1.2 (Convergence)
+\((x_n)\) converges to a finite \(x\), written \(x_n\to x\) or \(\lim_{n\to\infty}x_n=x\), if
+$$\forall\varepsilon>0,\ \exists N\in\N,\ \forall n\ge N:\ |x_n-x|<\varepsilon.$$
+Only the tail of the sequence matters; \(<\) may be replaced by \(\le\), and \(\varepsilon\) by \(2\varepsilon\), without changing the meaning.
+!fig an-convergence
+
+# Definition 1.3 (Divergence to Infinity)
+A real sequence \((x_n)\) diverges to \(+\infty\), written \(x_n\to\infty\), if
+$$\forall L>0,\ \exists N\in\N,\ \forall n\ge N:\ x_n>L.$$
+*Examples.* \(\frac1n\to0\) and \(\frac1{2^n}\to0\); \((-1)^n\) neither converges nor diverges to \(\infty\).
+
+# Lemma 1.5
+The limit of a convergent sequence is unique.
+---
+Suppose \(x_n\to a\) and \(x_n\to b\). Given \(\varepsilon>0\), for \(n\ge\max\{N_1(\varepsilon),N_2(\varepsilon)\}\),
+$$|a-b|\le|a-x_n|+|x_n-b|<2\varepsilon.$$
+Since \(\varepsilon\) is arbitrary, \(|a-b|=0\). \(\blacksquare\)
+
+# Proposition 1.6 (Sandwich Theorems)
+For real sequences:
+- if \(x_n\le y\) for all \(n\) and \(x_n\to x\), then \(x\le y\) (even if \(x_n<y\) for all \(n\), only \(x\le y\) follows);
+- if \(x_n\to x\), \(z_n\to x\) and \(x_n\le y_n\le z_n\), then \(y_n\to x\).
+---
+(1) If \(x>y\), take \(\varepsilon=x-y\): then \(x_n>x-\varepsilon=y\) for large \(n\). Contradiction.
+
+(2) For \(n\ge\max\{N_1(\varepsilon),N_2(\varepsilon)\}\), \(x-\varepsilon<x_n\le y_n\le z_n<x+\varepsilon\). \(\blacksquare\)
+
+# Lemma 1.7
+A complex sequence satisfies \(x_n\to x\) iff \(\operatorname{Re}x_n\to\operatorname{Re}x\) and \(\operatorname{Im}x_n\to\operatorname{Im}x\).
+---
+(\(\Rightarrow\)) \(|\operatorname{Re}z|\le|z|\) and \(|\operatorname{Im}z|\le|z|\).
+
+(\(\Leftarrow\)) \(|z|\le|\operatorname{Re}z|+|\operatorname{Im}z|\), so for \(n\ge\max\{N_1(\varepsilon),N_2(\varepsilon)\}\), \(|x_n-x|<2\varepsilon\). \(\blacksquare\)
+
+# Lemma 1.8
+If \(x_n\to x\) and \(y_n\to y\), then \(x_n+y_n\to x+y\) and \(x_ny_n\to xy\). If moreover \(x_n\ne0\) for all \(n\) and \(x\ne0\), then \(\frac1{x_n}\to\frac1x\).
+---
+**Product.**
+$$|x_ny_n-xy|=|x_ny_n-xy_n+xy_n-xy|\le|y_n||x_n-x|+|x||y_n-y|.$$
+For \(n\ge\max\{N_1(\varepsilon),N_2(\varepsilon)\}\), this is \(\le\varepsilon(|x|+|y_n|)\le\varepsilon(|x|+M)\), where \(|y_n|\le M\) by Lemma 1.9.
+
+**Sum.** \(|(x_n+y_n)-(x+y)|\le|x_n-x|+|y_n-y|<2\varepsilon\).
+
+**Reciprocal.** For large \(n\), \(|x_n-x|<\frac{|x|}2\), so \(|x_n|>\frac{|x|}2\) and \(\big|\frac1{x_n}-\frac1x\big|=\frac{|x-x_n|}{|x_n||x|}<\frac{2|x-x_n|}{|x|^2}\to0\). \(\blacksquare\)
+
+# Lemma 1.9
+A convergent sequence is bounded: \(\exists M\ \forall n:|x_n|\le M\).
+---
+Take \(\varepsilon=1\): there is \(N\) with \(|x_n-x|<1\) for \(n\ge N\), so \(|x_n|<1+|x|\) there. Let \(M=\max\{|x_1|,\dots,|x_{N-1}|,1+|x|\}\). \(\blacksquare\)
+
+# Definition 1.10 (Bounded Sequence)
+\((x_n)\) is bounded if \(\exists M>0\) with \(|x_n|\le M\) for all \(n\); equivalently \(\sup_{n\ge1}|x_n|<\infty\).
+
+# Definition 1.11 (Monotonic Sequence)
+A real sequence is monotone if it is increasing (\(x_n\le x_{n+1}\) for all \(n\)) or decreasing (\(x_n\ge x_{n+1}\) for all \(n\)).
+
+# Proposition 1.12 (Monotone Convergence Theorem)
+Every bounded monotone real sequence converges.
+---
+WLOG \((x_n)\) is increasing and bounded above. By the supremum axiom, \(x=\sup_nx_n\) exists. Given \(\varepsilon>0\), \(x-\varepsilon\) is not an upper bound, so \(x_N>x-\varepsilon\) for some \(N\), and then \(x-\varepsilon<x_N\le x_n\le x\) for all \(n\ge N\). (See IA Numbers and Sets.) \(\blacksquare\)
+
+# Theorem 1.13 (Bolzano-Weierstrass Theorem)
+Every bounded real sequence has a convergent subsequence. (The same holds for complex sequences.)
+!fig an-bw
+---
+Let \(|x_n|\le M\) and \(I_1=[a_1,b_1]=[-M,M]\). Bisect at \(c=\frac{a_1+b_1}2\): at least one of \([a_1,c]\), \([c,b_1]\) contains infinitely many terms (if both contained finitely many, so would \(I_1\)). Let \(I_2\) be such a half. Continuing gives nested intervals \(I_n=[a_n,b_n]\) with \(b_n-a_n=\frac M{2^{n-2}}\to0\), each containing infinitely many terms.
+
+By the nested interval property (Proposition 1.16), \(\bigcap_nI_n=\{x\}\). Pick \(n_1\) with \(x_{n_1}\in I_1\); since \(I_2\) contains infinitely many terms, pick \(n_2>n_1\) with \(x_{n_2}\in I_2\); and so on. Then \(x_{n_k}\in I_k\), so \(|x_{n_k}-x|\le b_k-a_k\to0\). \(\blacksquare\)
+
+# Definition 1.14 (Subsequence)
+A subsequence of \((x_n)\) is a sequence \((x_{n_k})\), where \((n_k)\) is a strictly increasing sequence of natural numbers.
+
+# Lemma 1.15
+If \(x_n\to x\), then every subsequence \(x_{n_k}\to x\).
+---
+\(n_{k+1}\ge n_k+1\), so by induction \(n_k\ge k\). Given \(\varepsilon>0\), take \(N\) with \(|x_n-x|<\varepsilon\) for \(n\ge N\). Then for \(k\ge N\), \(n_k\ge k\ge N\), so \(|x_{n_k}-x|<\varepsilon\). \(\blacksquare\)
+
+# Proposition 1.16 (Nested Interval Property)
+If \(I_n=[a_n,b_n]\) with \(I_n\supseteq I_{n+1}\) for all \(n\) and \(b_n-a_n\to0\), then \(\bigcap_nI_n\) contains exactly one point.
+---
+\(a_1\le a_n\le a_{n+1}\le b_{n+1}\le b_n\le b_1\), so \((a_n)\) is increasing and bounded above by \(b_1\), and \((b_n)\) is decreasing and bounded below by \(a_1\). By the monotone convergence theorem, \(a_n\to a\) and \(b_n\to b\), with \(a\le b\).
+
+**Existence.** For \(k\ge n\), \(a_n\le a_k\le b_n\); letting \(k\to\infty\), \(a_n\le a\le b_n\) for all \(n\), so \(a\in\bigcap_nI_n\).
+
+**Uniqueness.** \(b_n-a_n\to b-a\) and \(b_n-a_n\to0\), so \(a=b\) by uniqueness of limits. If \(x\in\bigcap_nI_n\), then \(a_n\le x\le b_n\) for all \(n\), so \(a\le x\le b=a\). \(\blacksquare\)
+
+# Definition 1.17 (Cauchy Sequence)
+\((x_n)\) in \(\C\) is Cauchy if
+$$\forall\varepsilon>0,\ \exists N\in\N,\ \forall m,n\ge N:\ |x_n-x_m|<\varepsilon.$$
+*Examples.* \(\frac1n\) is Cauchy; \((-1)^n\) is not (\(\varepsilon=1\) fails). The decimal truncations \(1,1.4,1.41,\dots\) of \(\sqrt2\) are Cauchy in \(\mathbb Q\) but do not converge in \(\mathbb Q\).
+
+# Lemma 1.19
+A Cauchy sequence is bounded.
+---
+Take \(\varepsilon=1\): there is \(N\) with \(|x_n-x_N|<1\) for \(n\ge N\). So \(\sup_n|x_n|\le\max\{|x_1|,\dots,|x_{N-1}|,1+|x_N|\}\). \(\blacksquare\)
+
+# Lemma 1.20
+A complex sequence is Cauchy iff its real and imaginary parts are Cauchy in \(\R\).
+---
+As in Lemma 1.7, using \(|\operatorname{Re}z|,|\operatorname{Im}z|\le|z|\le|\operatorname{Re}z|+|\operatorname{Im}z|\). \(\blacksquare\)
+
+# Lemma 1.21
+A convergent sequence is Cauchy.
+---
+For \(m,n\ge N(\varepsilon)\), \(|x_n-x_m|\le|x_n-x|+|x-x_m|<2\varepsilon\). \(\blacksquare\)
+
+# Theorem 1.22 (Completeness of \(\R\) and \(\C\))
+Every Cauchy sequence in \(\R\) or \(\C\) converges. So convergence can be proved without knowing the limit.
+---
+By Lemmas 1.7 and 1.20, it suffices to treat real sequences. A Cauchy \((x_n)\) is bounded (Lemma 1.19), so by Bolzano-Weierstrass it has a subsequence \(x_{n_k}\to x\). Given \(\varepsilon>0\), take \(N_1\) with \(|x_n-x_m|<\varepsilon\) for \(m,n\ge N_1\), and \(N_2\) with \(|x_{n_k}-x|<\varepsilon\) for \(k\ge N_2\). Choose \(k\ge N_2\) with \(n_k\ge N_1\). Then for \(n\ge N_1\),
+$$|x_n-x|\le|x_n-x_{n_k}|+|x_{n_k}-x|<2\varepsilon.\ \blacksquare$$
+
+# Definition 1.23 (Series and Series Convergence)
+For a sequence \((a_n)\) in \(\R\) or \(\C\), the series \(\sum_{n=1}^\infty a_n\) converges if the partial sums \(s_k=\sum_{n=1}^ka_n\) converge to some finite \(s\), the sum of the series.
+
+*Examples.* \(\sum n\) diverges. The geometric series \(\sum_{n\ge0}r^n\) converges iff \(|r|<1\), with sum \(\frac1{1-r}\). \(\sum\frac1{n(n+1)}=\sum\big(\frac1n-\frac1{n+1}\big)=1\).
+
+# Lemma 1.25
+If \(\sum a_n\) and \(\sum b_n\) converge and \(\lambda\in\C\), then \(\sum(\lambda a_n+b_n)\) converges (to \(\lambda\sum a_n+\sum b_n\)). The product of two convergent series need not converge.
+---
+The partial sums are \(\lambda s_k+r_k\); apply Lemma 1.8. \(\blacksquare\)
+
+# Lemma 1.26
+If \(a_n=b_n\) for all \(n\ge N\), then \(\sum a_n\) converges iff \(\sum b_n\) converges: only the tail matters.
+---
+For \(k\ge N\), the partial sums satisfy \(r_k=s_k+\sum_{n=1}^N(b_n-a_n)\), and the last sum is a fixed finite number. \(\blacksquare\)
+
+# Proposition 1.27 (\(n\)th Term Test)
+If \(\sum a_n\) converges, then \(a_n\to0\). The converse is false: the harmonic series \(\sum\frac1n\) diverges, since \(s_{2k}\ge s_k+k\cdot\frac1{2k}=s_k+\frac12\), so \((s_k)\) is not Cauchy.
+---
+If \(s_k\to s\), then \((s_k)\) is Cauchy, so \(a_{k+1}=s_{k+1}-s_k\to0\). \(\blacksquare\)
+
+# Proposition 1.28 (Comparison Test)
+If \(0\le b_n\le a_n\) for all sufficiently large \(n\), then
+$$\sum a_n\text{ converges}\implies\sum b_n\text{ converges}.$$
+E.g. \(\sum\frac1{n^2}\le1+\sum\frac1{n(n+1)}\) converges.
+---
+By Lemma 1.26, assume \(0\le b_n\le a_n\) for all \(n\). The partial sums \(s_k\), \(r_k\) are increasing, and \(s_k\le s=\sum a_n\). So \(r_k\le s_k\le s\), and \((r_k)\) converges by the monotone convergence theorem. \(\blacksquare\)
+
+# Proposition 1.30 (Root Test)
+Let \(a_n\ge0\) and suppose \(a=\lim_{n\to\infty}a_n^{1/n}\) exists. Then \(a<1\) implies \(\sum a_n\) converges, \(a>1\) implies it diverges, and \(a=1\) is inconclusive.
+---
+If \(a>1\), then \(a_n^{1/n}>1\), so \(a_n>1\), for \(n\ge N\); \(\sum a_n\) diverges by the \(n\)th term test.
+
+If \(a<1\), choose \(a<r<1\). Then \(a_n^{1/n}<r\), so \(a_n<r^n\), for \(n\ge N\), and \(\sum a_n\) converges by comparison with \(\sum r^n\). \(\blacksquare\)
+
+# Proposition 1.32 (Ratio Test)
+Let \(a_n>0\) and suppose \(a=\lim_{n\to\infty}\frac{a_{n+1}}{a_n}\) exists. Then \(a<1\) implies \(\sum a_n\) converges, \(a>1\) implies it diverges, and \(a=1\) is inconclusive (e.g. \(\sum\frac1n\) and \(\sum\frac1{n^2}\)). E.g. \(\sum\frac n{2^n}\) converges, as \(\frac{a_{n+1}}{a_n}=\frac{n+1}{2n}\to\frac12\).
+---
+If \(a<1\), choose \(a<r<1\); then \(a_{n+1}<ra_n\) for \(n\ge N\), so \(a_n\le a_Nr^{n-N}\), and \(\sum a_n\) converges by comparison with a geometric series. If \(a>1\), then \(a_{n+1}>a_n\) for \(n\ge N\), so \(a_n\not\to0\) and \(\sum a_n\) diverges. \(\blacksquare\)
+
+# Proposition 1.34 (Integral Test)
+Let \(f:[1,\infty)\to[0,\infty)\) be continuous and decreasing, and \(a_n=f(n)\). Then
+$$\sum_{n\ge1}a_n\text{ converges}\iff\lim_{n\to\infty}\int_1^nf(t)\,dt\text{ exists}.$$
+Moreover \(\sum_{n=1}^ka_n-\int_1^kf(x)\,dx\to l\) for some \(l\in[0,f(1)]\).
+
+*Examples.* \(\sum\frac1{n^p}\) converges iff \(p>1\). \(\sum\frac1{n\log n}\) diverges (\(\int\frac{dt}{t\log t}=\log\log t\)), while \(\sum\frac1{n\log^2n}\) converges (\(\int\frac{dt}{t\log^2t}=-\frac1{\log t}\)).
+!fig an-integral-test
+---
+Since \(f\) is decreasing, \(a_{n+1}\le\int_n^{n+1}f\le a_n\), so
+$$s_k-a_1=\sum_{n=2}^ka_n\le\int_1^kf(t)\,dt\le\sum_{n=1}^{k-1}a_n=s_{k-1}.$$
+(\(\Rightarrow\)) \(\int_1^kf\le s_{k-1}\le s\), and \(\int_1^kf\) is increasing in \(k\) and bounded, so it converges.
+
+(\(\Leftarrow\)) If the integral converges, \(s_k\le a_1+\int_1^kf\) is bounded and increasing, so it converges.
+
+For the last part, let \(b_k=\sum_{n=1}^ka_n-\int_1^kf\). Then \(b_k-b_{k-1}=f(k)-\int_{k-1}^kf\le0\) and \(b_k\ge a_k\ge0\), so \(b_k\) decreases to some \(l\), with \(0\le f(k)\le b_k\le b_1=f(1)\). \(\blacksquare\)
+
+# Proposition 1.36 (Cauchy Condensation Test)
+[Non-examinable.] If \((a_n)\) is decreasing and \(a_n\ge0\), then
+$$\sum a_n\text{ converges}\iff\sum2^na_{2^n}\text{ converges}.$$
+---
+Take \(f\) decreasing with \(f(n)=a_n\) (e.g. piecewise linear). Substituting \(u=2^t\), \(\int_1^{2^x}f(u)\,du=\log2\int_0^xf(2^t)2^t\,dt\), so by the integral test, \(\sum a_n\) converges iff \(\lim_y\int_0^yg\) exists, where \(g(t)=2^tf(2^t)\). For \(t\in[k,k+1]\), \(f(2^{k+1})\le f(2^t)\le f(2^k)\), so \(2^kf(2^{k+1})\le g(t)\le2^{k+1}f(2^k)\), and summing,
+$$\frac12\sum_{n=1}^k2^{n+1}a_{2^{n+1}}\le\int_1^{k+1}g(t)\,dt\le2\sum_{n=1}^k2^na_{2^n}.$$
+So \(\int_0^\infty g\) exists iff \(\sum2^na_{2^n}\) converges. \(\blacksquare\)
+
+# Proposition 1.37 (Alternating Series Test)
+If \((a_n)\) is decreasing, \(a_n\ge0\) and \(a_n\to0\), then \(\sum_{n=1}^\infty(-1)^{n+1}a_n\) converges. E.g. \(\sum\frac{(-1)^{n+1}}n\) converges (to \(\log2\)) though \(\sum\frac1n\) diverges.
+!fig an-alternating
+---
+Let \(s_k\) be the partial sums. \(s_{2k}=(a_1-a_2)+\dots+(a_{2k-1}-a_{2k})\) is increasing, and \(s_{2k+1}=a_1+(-a_2+a_3)+\dots+(-a_{2k}+a_{2k+1})\) is decreasing. As \(s_{2k+1}-s_{2k}=a_{2k+1}\ge0\),
+$$a_1-a_2=s_2\le s_{2k}\le s_{2k+1}\le s_1=a_1.$$
+Both are monotone and bounded, so \(s_{2k}\to s\) and \(s_{2k+1}\to\tilde s\), and \(\tilde s-s=\lim a_{2k+1}=0\). By Lemma 1.39, \(s_k\to s\). \(\blacksquare\)
+
+# Lemma 1.39
+If the even and odd subsequences of \((s_n)\) both converge to \(s\), then \(s_n\to s\).
+---
+If \(|s_{2k}-s|<\varepsilon\) for \(k\ge N_1\) and \(|s_{2k+1}-s|<\varepsilon\) for \(k\ge N_2\), then \(|s_n-s|<\varepsilon\) for \(n\ge\max\{2N_1,2N_2+1\}\). \(\blacksquare\)
+
+# Proposition 1.40 (Dirichlet Test)
+If \((a_n)\) is decreasing with \(a_n\to0\), and the partial sums \(s_k=\sum_{n=1}^kb_n\) are bounded, then \(\sum a_nb_n\) converges. (The alternating series test is the case \(b_n=(-1)^{n+1}\).)
+---
+Let \(|s_k|\le M\). Summing by parts,
+$$\sum_{n=m+1}^ka_nb_n=\sum_{n=m+1}^ka_n(s_n-s_{n-1})=a_ks_k-a_{m+1}s_m+\sum_{n=m+1}^{k-1}(a_n-a_{n+1})s_n,$$
+so \(\big|\sum_{n=m+1}^ka_nb_n\big|\le Ma_k+Ma_{m+1}+M(a_{m+1}-a_k)=2Ma_{m+1}\to0\). The partial sums are Cauchy, so they converge. \(\blacksquare\)
+
+# Definition 1.41 (Absolute Convergence)
+\(\sum a_n\) converges absolutely if \(\sum|a_n|\) converges. Series that converge but not absolutely are conditionally convergent.
+
+# Lemma 1.42
+An absolutely convergent series converges. (The converse fails: \(\sum\frac{(-1)^{n+1}}n\).)
+---
+\(r_k=\sum_{n\le k}|a_n|\) converges, so it is Cauchy, and for \(k>l\ge N(\varepsilon)\)
+$$|s_k-s_l|=\Big|\sum_{n=l+1}^ka_n\Big|\le\sum_{n=l+1}^k|a_n|=|r_k-r_l|<\varepsilon.$$
+So \((s_k)\) is Cauchy, hence convergent. \(\blacksquare\)
+
+# Proposition 1.44 (Rearrangements of Absolutely Convergent Series)
+If \(\sum a_n\) converges absolutely and \(\sigma:\N\to\N\) is a bijection, then \(\sum a_{\sigma(n)}=\sum a_n\). (For conditionally convergent series this fails: rearranging \(1-\frac12+\frac13-\dots\) as \((1-\frac12)-\frac14+(\frac13-\frac16)-\frac18+\dots\) gives half the sum.)
+---
+Let \(s=\sum a_n\) and \(a_n'=a_{\sigma(n)}\). Given \(\varepsilon>0\), take \(N\) with \(|s_N-s|<\varepsilon\) and \(\sum_{k>N}|a_k|<\varepsilon\). Since \(\sigma\) is a bijection, there is \(M\ge N\) with \(\{a_1,\dots,a_N\}\subseteq\{a_1',\dots,a_M'\}\). For \(m\ge M\), \(\sum_{n=1}^ma_n'=s_N+(\text{terms }a_k\text{ with }k>N)\), so
+$$\Big|\sum_{n=1}^ma_n'-s\Big|\le|s_N-s|+\sum_{k>N}|a_k|<2\varepsilon.\ \blacksquare$$
+
+# Definition 2.1 (Accumulation Point)
+\(a\in\C\) is an accumulation point of \(X\subseteq\C\) if
+$$\forall\delta>0,\ \exists z\in X\setminus\{a\}:\ |z-a|<\delta.$$
+A point of \(X\) that is not an accumulation point is an isolated point. E.g. for \(X=\{0\}\cup[1,2]\), \(0\) is isolated and every point of \([1,2]\) is an accumulation point; every point of \(|z|\le1\) is an accumulation point of \(\{|z|<1\}\).
+
+# Lemma 2.3
+\(a\) is an accumulation point of \(X\) iff there is a sequence \((x_n)\) in \(X\setminus\{a\}\) with \(x_n\to a\).
+---
+(\(\Rightarrow\)) Take \(\delta=\frac1n\) to get \(x_n\in X\setminus\{a\}\) with \(|x_n-a|<\frac1n\). (\(\Leftarrow\)) Given \(\delta\), \(|x_n-a|<\delta\) for large \(n\). \(\blacksquare\)
+
+# Definition 2.4 (Limit of a Function)
+Let \(f:X\subseteq\C\to\C\) and \(a\) an accumulation point of \(X\). Then \(f(z)\to y\) as \(z\to a\), written \(\lim_{z\to a}f(z)=y\), if
+$$\forall\varepsilon>0,\ \exists\delta>0,\ \forall z\in X:\ 0<|z-a|<\delta\implies|f(z)-y|<\varepsilon.$$
+\(f\) diverges as \(z\to a\) if \(\forall L>0\ \exists\delta>0\ \forall z\in X:0<|z-a|<\delta\Rightarrow|f(z)|>L\).
+
+*Example.* \(\lim_{x\to0}\frac{\sin x}x=1\): from \(\cos x<\frac{\sin x}x<1\) on \((0,\frac\pi2)\), \(\big|\frac{\sin x}x-1\big|<1-\cos x=2\sin^2\frac x2<\frac{x^2}2\), so \(\delta=\sqrt{2\varepsilon}\) works.
+
+# Lemma 2.6 (Sequential Characterisation of Limits)
+Let \(a\) be an accumulation point of \(X\). Then \(f(z)\to y\) as \(z\to a\) iff \(f(z_n)\to y\) for every sequence \((z_n)\) in \(X\setminus\{a\}\) with \(z_n\to a\). Similarly \(f\) diverges as \(z\to a\) iff \(f(z_n)\) diverges for every such sequence.
+---
+As in Proposition 2.12: (\(\Rightarrow\)) eventually \(0<|z_n-a|<\delta\); (\(\Leftarrow\)) if the limit fails, choosing \(\delta=\frac1n\) produces \(z_n\to a\) with \(|f(z_n)-y|\ge\varepsilon\). \(\blacksquare\)
+
+# Lemma 2.7
+The limit of a function at a point, if it exists, is unique.
+---
+If \(f(z)\to y\) and \(f(z)\to x\), then \(|x-y|\le|x-f(z)|+|f(z)-y|\), and the right side tends to \(0\) as \(z\to a\). \(\blacksquare\)
+
+# Lemma 2.8
+If \(\lim_{z\to a}f(z)=y\) and \(\lim_{z\to a}g(z)=x\), then
+$$\lim_{z\to a}(f+g)=y+x,\qquad\lim_{z\to a}fg=yx,\qquad\lim_{z\to a}\frac fg=\frac yx\ \text{ if }g\ne0\text{ on }X\text{ and }x\ne0.$$
+---
+By Lemma 2.6 this follows from Lemma 1.8 for sequences. \(\blacksquare\)
+
+# Definition 2.9 (Continuity of a Function)
+\(f:X\subseteq\C\to\C\) is continuous at \(a\in X\) if
+$$\forall\varepsilon>0,\ \exists\delta>0,\ \forall z\in X:\ |z-a|<\delta\implies|f(z)-f(a)|<\varepsilon,$$
+and continuous if it is continuous at every point of \(X\). At an isolated point \(f\) is always continuous; at an accumulation point, continuity means \(\lim_{z\to a}f(z)=f(a)\).
+
+*Examples.* \(f(z)=z\) is continuous (\(\delta=\varepsilon\)). \(\sin\frac1x\) (with \(f(0)=0\)) is not continuous at \(0\). \(\mathbb 1_{\mathbb Q}\) is continuous nowhere. \(\sin\) is continuous, as \(|\sin x-\sin a|=2\big|\cos\frac{x+a}2\big|\big|\sin\frac{x-a}2\big|\le|x-a|\).
+!fig an-continuity
+
+# Definition 2.11 (Sequential Continuity)
+\(f\) is sequentially continuous at \(a\in X\) if \(f(z_n)\to f(a)\) for every sequence \((z_n)\) in \(X\) with \(z_n\to a\).
+
+# Proposition 2.12
+\(f\) is continuous at \(a\) iff it is sequentially continuous at \(a\).
+---
+(\(\Rightarrow\)) Given \(\varepsilon\), take \(\delta(\varepsilon)\). If \(z_n\to a\), then \(|z_n-a|<\delta\) for \(n\ge N\), so \(|f(z_n)-f(a)|<\varepsilon\).
+
+(\(\Leftarrow\)) Suppose \(f\) is not continuous at \(a\): some \(\varepsilon>0\) has, for every \(\delta>0\), a \(z\) with \(|z-a|<\delta\) but \(|f(z)-f(a)|\ge\varepsilon\). Taking \(\delta=1,\frac12,\dots,\frac1n,\dots\) gives \(z_n\to a\) with \(|f(z_n)-f(a)|\ge\varepsilon\) for all \(n\), contradicting sequential continuity. \(\blacksquare\)
+
+# Lemma 2.14
+If \(f,g\) are continuous at \(a\), so are \(\lambda f+g\) and \(fg\), and \(\frac1f\) if \(f\ne0\) on \(X\).
+---
+By Proposition 2.12 and Lemma 1.8. \(\blacksquare\)
+
+# Lemma 2.15
+If \(f:U\to V\) is continuous at \(a\) and \(g:V\to\C\) is continuous at \(f(a)\), then \(g\circ f\) is continuous at \(a\).
+---
+Given \(\varepsilon>0\), continuity of \(g\) gives \(\sigma>0\) with \(|y-f(a)|<\sigma\Rightarrow|g(y)-g(f(a))|<\varepsilon\), and continuity of \(f\) gives \(\delta>0\) with \(|z-a|<\delta\Rightarrow|f(z)-f(a)|<\sigma\). So \(|z-a|<\delta\Rightarrow|g(f(z))-g(f(a))|<\varepsilon\). \(\blacksquare\)
+
+# Definition 2.16 (Closed Set)
+\(X\subseteq\C\) is closed if every sequence in \(X\) that converges in \(\C\) has its limit in \(X\). E.g. \([0,1]\) and \([0,\infty)\) are closed; \((0,1)\), \((0,1]\) and \((0,\infty)\) are not.
+
+# Definition 2.18 (Bounded Set)
+\(X\subseteq\C\) is bounded if \(\exists M>0\) with \(X\subseteq\{|z|\le M\}\), i.e. \(\sup_{z\in X}|z|\le M\).
+
+# Proposition 2.20 (Continuity Preserves Closedness and Boundedness)
+If \(X\subseteq\C\) is closed and bounded and \(f:X\to\C\) is continuous, then \(f(X)\) is closed and bounded.
+---
+**Bounded.** If not, pick \(x_n\in X\) with \(|f(x_n)|>n\). \((x_n)\) is bounded, so by Bolzano-Weierstrass some \(x_{n_k}\to x\), and \(x\in X\) as \(X\) is closed. But \(|f(x_{n_k})|>n_k\ge k\), so \(f(x_{n_k})\) does not converge, contradicting continuity at \(x\).
+
+**Closed.** Let \(y_n=f(x_n)\to y\) with \(x_n\in X\). As above, some \(x_{n_k}\to x\in X\), and by continuity
+$$y=\lim_ky_{n_k}=\lim_kf(x_{n_k})=f(x)\in f(X).\ \blacksquare$$
+
+# Theorem 2.21 (Extreme Value Theorem)
+If \(X\subseteq\R\) is closed and bounded and \(f:X\to\R\) is continuous, then there are \(a,b\in X\) with
+$$f(a)=\sup f(X),\qquad f(b)=\inf f(X).$$
+(The supremum and infimum exist by the supremum axiom; the point is that they are attained.)
+---
+Let \(M=\sup f(X)\). \(M-\frac1n\) is not an upper bound, so there are \(x_n\in X\) with \(M-\frac1n<f(x_n)\le M\), and \(f(x_n)\to M\). By Proposition 2.20, \(f(X)\) is closed, so \(M\in f(X)\): \(M=f(a)\) for some \(a\in X\). The infimum is similar. \(\blacksquare\)
+
+# Theorem 2.22 (Intermediate Value Theorem)
+If \(f:[a,b]\to\R\) is continuous, then \(f([a,b])\) is an interval: if \(y\) lies between \(f(a)\) and \(f(b)\), there is \(c\in[a,b]\) with \(f(c)=y\). (Existence only, not uniqueness.)
+
+*Example 2.23.* \(N\)-th roots exist: for \(t>0\), \(x\mapsto x^N\) on \([0,1+t]\) has \(0<t<(1+t)^N\), so some \(c\) has \(c^N=t\).
+!fig an-ivt
+---
+Trivial if \(y=f(a)\) or \(y=f(b)\). WLOG \(f(a)<y<f(b)\). Let \(S=\{x\in[a,b]:f(x)\le y\}\), which contains \(a\) and is bounded by \(b\); let \(d=\sup S\in[a,b]\).
+- If \(f(d)>y\), take \(\varepsilon=f(d)-y\). Continuity gives \(\delta\) with \(f(x)>f(d)-\varepsilon=y\) for \(|x-d|<\delta\), so \((d-\delta,d]\cap S=\emptyset\), contradicting \(d=\sup S\).
+- If \(f(d)<y\), take \(\varepsilon=y-f(d)\). Continuity gives \(\delta\) with \(f(x)<y\) for \(|x-d|<\delta\). As \(f(b)>y\), \(d\ne b\); shrinking \(\delta\), \(d+\frac\delta2\in[a,b]\) and \(f(d+\frac\delta2)<y\), so \(d+\frac\delta2\in S\), again a contradiction.
+
+So \(f(d)=y\). \(\blacksquare\)
+
+# Definition 2.24 (Monotone Function)
+\(f:[a,b]\to\R\) is increasing if \(x_1<x_2\Rightarrow f(x_1)\le f(x_2)\), and decreasing if \(x_1<x_2\Rightarrow f(x_1)\ge f(x_2)\); strictly so with strict inequalities. \(f\) is (strictly) monotone if it is either.
+
+# Proposition 2.25 (Inverse Function Theorem, Version 1)
+Let \(f:[a,b]\to\R\) be continuous and strictly monotone, and \(c=\min\{f(a),f(b)\}\), \(d=\max\{f(a),f(b)\}\). Then \(f:[a,b]\to[c,d]\) is a bijection, and \(f^{-1}:[c,d]\to[a,b]\) is continuous and strictly monotone.
+---
+**Bijective.** By monotonicity \(f\) maps into \([c,d]\); strict monotonicity gives injectivity, and the IVT gives surjectivity.
+
+**Monotone.** WLOG \(f\) is strictly increasing. If \(y_1<y_2\) but \(f^{-1}(y_1)\ge f^{-1}(y_2)\), applying \(f\) gives \(y_1\ge y_2\), a contradiction.
+
+**Continuous.** Fix \(y_0=f(x_0)\) and \(\varepsilon>0\).
+- If \(x_0\in(a,b)\), choose \(\eta\in(0,\varepsilon]\) with \([x_0-\eta,x_0+\eta]\subseteq[a,b]\), so \(f(x_0-\eta)<y_0<f(x_0+\eta)\). Let \(\delta=\min\{f(x_0+\eta)-y_0,\ y_0-f(x_0-\eta)\}\). Then
+$$|y-y_0|<\delta\implies f(x_0-\eta)<y<f(x_0+\eta)\implies|f^{-1}(y)-x_0|<\eta\le\varepsilon.$$
+- If \(x_0=a\), take \(\eta=\min\{\varepsilon,b-a\}\) and \(\delta=f(a+\eta)-f(a)\); then \(|y-y_0|<\delta\Rightarrow a\le f^{-1}(y)\le a+\eta\). The case \(x_0=b\) is similar. \(\blacksquare\)
+
+# Definition 3.1 (Differentiability and Derivative)
+\(f:X\subseteq\C\to\C\) is differentiable at \(a\in X\) if
+$$f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}=\lim_{h\to0}\frac{f(a+h)-f(a)}h$$
+exists (with \(a+h\in X\)). At an interior point the limit must be the same from every direction.
+
+*Examples.* \(z\mapsto z\) has derivative \(1\). \(z\mapsto\bar z\) is differentiable nowhere: \(\frac{\bar h}h\) is \(1\) along the real axis and \(-1\) along the imaginary axis. \(\sin'=\cos\), using \(\frac{\cos h-1}h\to0\) and \(\frac{\sin h}h\to1\).
+
+# Lemma 3.3
+If \(f,g\) are differentiable at \(a\), so are \(f+g\), \(fg\) and \(\frac1f\) (if \(f\ne0\) on \(X\)), with
+$$(f+g)'=f'+g',\qquad(fg)'=f'g+fg',\qquad\Big(\frac1f\Big)'=-\frac{f'}{f^2}.$$
+Hence polynomials, and rational functions on their domains, are differentiable, with \((z^n)'=nz^{n-1}\) for \(n\in\Z\).
+---
+For the product,
+$$\frac{f(a+h)g(a+h)-f(a)g(a)}h=\frac{f(a+h)-f(a)}h\,g(a+h)+f(a)\,\frac{g(a+h)-g(a)}h\to f'(a)g(a)+f(a)g'(a),$$
+using \(g(a+h)\to g(a)\) (Lemma 3.8). The sum and reciprocal rules are similar. \(\blacksquare\)
+
+# Lemma 3.6
+\(f\) is differentiable at \(a\) iff there are \(A\in\C\) and \(\varepsilon(h)\to0\) as \(h\to0\) with
+$$f(a+h)=f(a)+Ah+\varepsilon(h)|h|,$$
+i.e. \(f(a+h)=f(a)+Ah+o(|h|)\). Then \(A=f'(a)\).
+---
+(\(\Leftarrow\)) \(\frac{f(a+h)-f(a)}h=A+\varepsilon(h)\frac{|h|}h\to A\), as \(\big|\frac{|h|}h\big|=1\).
+
+(\(\Rightarrow\)) Take \(A=f'(a)\), \(\varepsilon(h)=\frac{f(a+h)-f(a)-Ah}{|h|}\) for \(h\ne0\) and \(\varepsilon(0)=0\). \(\blacksquare\)
+
+# Proposition 3.5 (Chain Rule)
+If \(f:U\to V\) is differentiable at \(a\) and \(g:V\to\C\) is differentiable at \(f(a)\), then \(g\circ f\) is differentiable at \(a\), with
+$$(g\circ f)'(a)=g'(f(a))\,f'(a).$$
+---
+By Lemma 3.6, \(f(a+h)=f(a)+f'(a)h+\varepsilon_f(h)|h|\) and \(g(f(a)+k)=g(f(a))+g'(f(a))k+\varepsilon_g(k)|k|\). Put \(k=f'(a)h+\varepsilon_f(h)|h|\):
+$$g(f(a+h))-g(f(a))=g'(f(a))f'(a)h+\underbrace{g'(f(a))\varepsilon_f(h)|h|+\varepsilon_g(k)|k|}_{\varepsilon(h)|h|},$$
+with \(\varepsilon(h)=g'(f(a))\varepsilon_f(h)+\varepsilon_g(k)\big|f'(a)\tfrac h{|h|}+\varepsilon_f(h)\big|\). As \(h\to0\), \(k\to0\), so both terms tend to \(0\). \(\blacksquare\)
+
+# Example 3.7
+\(f(x)=x\sin\frac1x\) (\(f(0)=0\)) is continuous, and differentiable on \(\R\setminus\{0\}\) with \(f'(x)=\sin\frac1x-\frac1x\cos\frac1x\), but not at \(0\): \(\frac{f(h)-f(0)}h=\sin\frac1h\) has no limit.
+
+# Lemma 3.8
+If \(f\) is differentiable at \(a\), then \(f\) is continuous at \(a\).
+---
+\(\lim_{h\to0}f(a+h)=\lim_{h\to0}\big(f(a)+f'(a)h+\varepsilon(h)|h|\big)=f(a)\). \(\blacksquare\)
+
+# Proposition 3.10 (Rolle's Theorem)
+If \(f:[a,b]\to\R\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(f(a)=f(b)\), then \(f'(c)=0\) for some \(c\in(a,b)\).
+---
+By the EVT, \(f\) attains its max at \(x_M\) and min at \(x_m\). If \(f\) is constant we are done; otherwise one of \(\sup f>f(a)\) or \(\inf f<f(a)\) holds, and as \(f(a)=f(b)\), \(x_M\) or \(x_m\) lies in \((a,b)\). At an interior minimum \(x_m\), \(\frac{f(x_m+h)-f(x_m)}h\) has the sign of \(h\), so letting \(h\to0^\pm\) gives \(f'(x_m)\ge0\) and \(\le0\), i.e. \(f'(x_m)=0\). Similarly at an interior maximum. \(\blacksquare\)
+
+# Theorem 3.9 (Mean Value Theorem)
+If \(f:[a,b]\to\R\) is continuous on \([a,b]\) and differentiable on \((a,b)\), then there is \(c\in(a,b)\) with
+$$f'(c)=\frac{f(b)-f(a)}{b-a}.$$
+Equivalently, \(f(a+h)=f(a)+hf'(a+\theta h)\) for some \(\theta\in(0,1)\), with no error term.
+!fig an-mvt
+---
+Let \(\ell(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\), the chord, and \(\varphi=f-\ell\). Then \(\varphi(a)=\varphi(b)=0\), and \(\varphi'(x)=f'(x)-\frac{f(b)-f(a)}{b-a}\). By Rolle, \(\varphi'(c)=0\) for some \(c\in(a,b)\). \(\blacksquare\)
+
+# Corollary 3.11
+If \(f:[a,b]\to\R\) is continuous on \([a,b]\) and differentiable on \((a,b)\), then:
+1. \(f'\ge0\) on \((a,b)\) implies \(f\) is increasing on \([a,b]\);
+2. \(f'\le0\) implies \(f\) is decreasing;
+3. \(f'=0\) implies \(f\) is constant.
+
+Strict inequalities give strict monotonicity. (On sets other than intervals this fails: on \(\Q\), \(f=\mathbb 1_{\{x^2<2\}}\) has \(f'=0\) but is not constant.)
+---
+For \(a\le x_1<x_2\le b\), the MVT gives \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)\) for some \(c\in(x_1,x_2)\), which has the sign of \(f'(c)\). \(\blacksquare\)
+
+# Lemma 3.12
+If \(f:\C\to\C\) is differentiable with \(f'=0\) everywhere, then \(f\) is constant.
+---
+Fix \(z\) and let \(g(t)=f(tz)\) on \([0,1]\). Then \(g'(t)=zf'(tz)=0\), so applying Corollary 3.11 to \(\operatorname{Re}g\) and \(\operatorname{Im}g\), \(g\) is constant, and \(f(z)=g(1)=g(0)=f(0)\). \(\blacksquare\)
+
+# Theorem 3.13 (Inverse Function Theorem, Version 2)
+Let \(f:[a,b]\to\R\) be continuous on \([a,b]\) and differentiable on \((a,b)\) with \(f'>0\). Then \(f:[a,b]\to[f(a),f(b)]\) is a bijection, and \(f^{-1}\) is continuous, and differentiable on \((f(a),f(b))\) with
+$$(f^{-1})'(y)=\frac1{f'(f^{-1}(y))}.$$
+*Examples.* \((y^{1/N})'=\frac1Ny^{\frac1N-1}\); \((e^x)^{-1}\) has derivative \(\frac1y\).
+---
+By Corollary 3.11 \(f\) is strictly increasing, so Version 1 applies. For \(y=f(x)\) and \(y+h=f(x+k)\), i.e. \(k=f^{-1}(y+h)-x\),
+$$\frac{f^{-1}(y+h)-f^{-1}(y)}h=\frac k{f(x+k)-f(x)}=\Big(\frac{f(x+k)-f(x)}k\Big)^{-1}.$$
+By continuity of \(f^{-1}\), \(k\to0\) as \(h\to0\), so this tends to \(\frac1{f'(x)}\). \(\blacksquare\)
+
+# Proposition 3.15 (Cauchy Mean Value Theorem)
+If \(f,g:[a,b]\to\R\) are continuous on \([a,b]\) and differentiable on \((a,b)\), then for some \(c\in(a,b)\),
+$$[f(b)-f(a)]\,g'(c)=[g(b)-g(a)]\,f'(c).$$
+---
+Let \(\varphi(x)=[g(x)-g(a)][f(b)-f(a)]-[g(b)-g(a)][f(x)-f(a)]\). Then \(\varphi(a)=\varphi(b)=0\), and Rolle gives \(c\) with \(0=\varphi'(c)=g'(c)[f(b)-f(a)]-f'(c)[g(b)-g(a)]\). \(\blacksquare\)
+
+# Proposition 3.16 (L'Hôpital's Rule)
+Let \(f,g:[a,b]\to\R\) be continuous on \([a,b]\) and differentiable on \((a,b)\), with \(g'\ne0\) on \((a,b)\) and \(f(x),g(x)\to0\) as \(x\to a\). If \(\lim_{x\to a}\frac{f'(x)}{g'(x)}\) exists, then so does \(\lim_{x\to a}\frac{f(x)}{g(x)}\), and they are equal.
+
+*Example.* \(\lim_{x\to0}\frac{\sin x}x=\lim_{x\to0}\frac{\cos x}1=1\): by Cauchy MVT, \(\frac{\sin x-\sin0}{x-0}=\cos\theta x\to1\).
+---
+With \(f(a)=g(a)=0\), Cauchy MVT on \([a,x]\) gives \(\frac{f(x)}{g(x)}=\frac{f'(c_x)}{g'(c_x)}\) with \(c_x\in(a,x)\) (and \(g(x)\ne0\) by Rolle, as \(g'\ne0\)). As \(x\to a\), \(c_x\to a\). \(\blacksquare\)
+
+# Corollary 3.18
+Let \(f:[a,b]\to\R\) be continuous on \([a,b]\) and differentiable on \((a,b)\). If \(f'(x_0)\ne0\) for some \(x_0\in(a,b)\), then locally around \(x_0\), \(f\) has a differentiable inverse.
+
+# Definition 3.19 (Higher Derivatives)
+\(f\) is twice differentiable if \(f'\) is differentiable, and \(n\) times differentiable inductively. \(f\in C^k(X)\) (\(k\)-times continuously differentiable) if \(f\) is \(k\) times differentiable and \(f^{(k)}\) is continuous. (Then \(f^{(i)}\) is continuous for every \(i\le k\).)
+
+# Definition 3.20 (Smoothness)
+\(f\) is smooth, \(f\in C^\infty(X)\), if it is \(k\) times differentiable for every \(k\in\N\).
+
+# Definition 3.21 (Taylor Polynomial)
+If \(f\) is \(n\) times differentiable at \(x_0\), its Taylor polynomial of degree \(n\) at \(x_0\) is
+$$T_{n,f,x_0}(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k,$$
+and if \(f\) is smooth, \(\sum_{k=0}^\infty\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k\) is its Taylor series at \(x_0\).
+!fig an-taylor
+
+# Theorem 3.22 (Taylor's Theorem: Lagrange Remainder)
+Let \(f,f',\dots,f^{(n-1)}\) be continuous on \([a,a+h]\) and \(f\) be \(n\) times differentiable on \((a,a+h)\) (e.g. \(f\in C^n((c,d))\) with \([a,a+h]\subseteq(c,d)\)). Let
+$$R_{n,f,a}(h)=f(a+h)-\sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}h^k.$$
+Then for some \(\theta\in(0,1)\),
+$$R_{n,f,a}(h)=\frac{h^n}{n!}f^{(n)}(a+\theta h).$$
+For \(n=1\) this is the MVT; \(h<0\) works too. If \(|f^{(n)}|\le M_n\) on \([a,a+h]\), then \(|R_n|\le M_n\frac{|h|^n}{n!}\), so \(R_n=O(h^n)\) as \(h\to0\) (but this says nothing as \(n\to\infty\)).
+---
+**Proof 1.** WLOG \(a=0\). Let \(\varphi(t)=f(t)-T_{n-1,f,0}(t)-B\frac{t^n}{n!}\) on \([0,h]\), with \(B\) chosen so \(\varphi(h)=0\). Then \(\varphi^{(k)}(0)=0\) for \(k<n\). Rolle repeatedly:
+$$\varphi(0)=\varphi(h)=0\Rightarrow\varphi'(\theta_1h)=0,\quad\varphi'(0)=\varphi'(\theta_1h)=0\Rightarrow\varphi''(\theta_2\theta_1h)=0,\quad\dots$$
+ending with \(\varphi^{(n)}(\theta h)=0\), \(\theta=\theta_n\cdots\theta_1\in(0,1)\). As \(\varphi^{(n)}=f^{(n)}-B\), \(B=f^{(n)}(\theta h)\), giving the result.
+
+**Proof 2.** WLOG \(a=0\). Let \(g(t)=f(h)-\sum_{k=0}^{n-1}\frac{f^{(k)}(t)}{k!}(h-t)^k\) on \([0,h]\), so \(g(0)=R_n(h)\), \(g(h)=0\), and the sum telescopes to
+$$g'(t)=-\frac{f^{(n)}(t)}{(n-1)!}(h-t)^{n-1}.$$
+For \(p\in\{1,\dots,n\}\), let \(\varphi_p(t)=g(t)-\frac{(h-t)^p}{h^p}g(0)\). Then \(\varphi_p(0)=\varphi_p(h)=0\), so Rolle gives \(\theta\) with \(0=\varphi_p'(\theta h)=g'(\theta h)+\frac{p(1-\theta)^{p-1}}hg(0)\), i.e.
+$$R_n(h)=\frac{h^n(1-\theta)^{n-p}}{p\,(n-1)!}f^{(n)}(\theta h).$$
+\(p=n\) gives the Lagrange form. \(\blacksquare\)
+
+# Theorem 3.23 (Taylor's Theorem: Cauchy Remainder)
+Under the same hypotheses, for some \(\theta\in(0,1)\),
+$$R_{n,f,a}(h)=\frac{h^n}{(n-1)!}(1-\theta)^{n-1}f^{(n)}(a+\theta h).$$
+---
+Take \(p=1\) in Proof 2 of Theorem 3.22. \(\blacksquare\)
+
+# Example 3.24
+For \(f(x)=(1+x)^q\), \(q\in\Q\), the Taylor polynomial at \(0\) is \(\sum_{k<n}\binom qkx^k\).
+- **Lagrange:** \(R_n(x)=\binom qn(1+\theta x)^{q-n}x^n\). For \(n\ge q\) and \(x\in(0,1)\), \(|R_n|\le|\binom qn||x|^n\to0\). This fails for \(x\in(-1,0)\).
+- **Cauchy:** \(R_n(x)=q\binom{q-1}{n-1}\big(\frac{1-\theta}{1+\theta x}\big)^{n-1}(1+\theta x)^{q-1}x^n\). Since \(1+\theta x\ge1-\theta\), \(|R_n|\le C\big|\binom{q-1}{n-1}x^{n-1}\big|\to0\) for every \(x\in(-1,1)\).
+
+So the Cauchy form proves \((1+x)^q=\sum_k\binom qkx^k\) on all of \((-1,1)\).
+
+# Definition 3.25 (Analytic Functions)
+\(f\in C^\omega((c,d))\) if for every \(a\in(c,d)\) there is \(r>0\) with
+$$f(a+h)=\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}h^k\quad\text{for }|h|<r,$$
+i.e. \(R_{n,f,a}(h)\to0\) as \(n\to\infty\). E.g. \((1+x)^q\) is analytic on \((-1,1)\). (If \(R_n\not\to0\), the Taylor series may still converge, but not to \(f\).)
+
+# Definition 4.1 (Upper and Lower Riemann Sums)
+For bounded \(f:[a,b]\to\R\) and a partition \(\mathcal P=\{a=x_0<x_1<\dots<x_n=b\}\),
+$$L(f,\mathcal P)=\sum_{j=1}^n(x_j-x_{j-1})\inf_{[x_{j-1},x_j]}f,\qquad U(f,\mathcal P)=\sum_{j=1}^n(x_j-x_{j-1})\sup_{[x_{j-1},x_j]}f.$$
+If \(|f|\le k\), then \(-k(b-a)\le L\le U\le k(b-a)\).
+!fig an-riemann
+
+# Definition 4.3 (Upper and Lower Integrals)
+For bounded \(f\), \(I_*(f)=\sup_{\mathcal P}L(f,\mathcal P)\) and \(I^*(f)=\inf_{\mathcal P}U(f,\mathcal P)\). \(f\) is Riemann integrable if \(I_*(f)=I^*(f)\), and then \(\int_a^bf=I_*(f)=I^*(f)\).
+
+*Example 4.4.* The Dirichlet function \(\mathbb 1_{\Q}\) on \([0,1]\) has \(U=1\), \(L=0\) for every partition, so it is not integrable.
+
+# Lemma 4.5
+If \(\mathcal P'\supseteq\mathcal P\) (a refinement), then \(L(f,\mathcal P)\le L(f,\mathcal P')\le U(f,\mathcal P')\le U(f,\mathcal P)\).
+---
+Add one point \(y\in(x_{k-1},x_k)\). The sups over \([x_{k-1},y]\) and \([y,x_k]\) are at most the sup over \([x_{k-1},x_k]\), so
+$$(y-x_{k-1})\sup_{[x_{k-1},y]}f+(x_k-y)\sup_{[y,x_k]}f\le(x_k-x_{k-1})\sup_{[x_{k-1},x_k]}f,$$
+giving \(U(f,\mathcal P')\le U(f,\mathcal P)\); similarly with \(\inf\). Induct on the number of added points. \(\blacksquare\)
+
+# Lemma 4.6
+For any partitions \(\mathcal P,\mathcal P'\), \(L(f,\mathcal P)\le U(f,\mathcal P')\).
+---
+By Lemma 4.5, \(L(f,\mathcal P)\le L(f,\mathcal P\cup\mathcal P')\le U(f,\mathcal P\cup\mathcal P')\le U(f,\mathcal P')\). \(\blacksquare\)
+
+# Lemma 4.7
+\(I_*(f)\le I^*(f)\). So \(f\) is integrable iff \(I_*(f)\ge I^*(f)\).
+---
+Take the inf over \(\mathcal P'\), then the sup over \(\mathcal P\), in Lemma 4.6. \(\blacksquare\)
+
+# Proposition 4.8 (Riemann Integrability Criterion)
+A bounded \(f:[a,b]\to\R\) is integrable iff
+$$\forall\varepsilon>0,\ \exists\mathcal P:\ U(f,\mathcal P)-L(f,\mathcal P)<\varepsilon.$$
+---
+(\(\Leftarrow\)) \(0\le I^*-I_*\le U(f,\mathcal P)-L(f,\mathcal P)<\varepsilon\) for every \(\varepsilon\).
+
+(\(\Rightarrow\)) Choose \(\mathcal P,\mathcal P'\) with \(U(f,\mathcal P)\le I^*+\frac\varepsilon3\) and \(L(f,\mathcal P')\ge I_*-\frac\varepsilon3\). With \(\mathcal P''=\mathcal P\cup\mathcal P'\) and \(I^*=I_*\), Lemma 4.5 gives \(U(f,\mathcal P'')-L(f,\mathcal P'')\le U(f,\mathcal P)-L(f,\mathcal P')\le\frac{2\varepsilon}3<\varepsilon\). \(\blacksquare\)
+
+# Proposition 4.9
+A bounded \(f\) is integrable iff there are partitions \(\mathcal P_n\) with \(U(f,\mathcal P_n)-L(f,\mathcal P_n)\to0\).
+
+*Examples 4.10.* \(f(x)=x\) on \([0,1]\) with \(\mathcal P_n=\{\frac jn\}\): \(U=\frac12(1+\frac1n)\), \(L=\frac12(1-\frac1n)\), so \(\int_0^1x\,dx=\frac12\). The step \(\mathbb 1_{x\le1/2}\) has \(U-L=\frac1n\to0\).
+---
+(\(\Rightarrow\)) Apply Proposition 4.8 with \(\varepsilon=\frac1n\). (\(\Leftarrow\)) Given \(\varepsilon\), some \(\mathcal P_n\) has \(U-L<\varepsilon\). \(\blacksquare\)
+
+# Proposition 4.11
+Monotone functions \(f:[a,b]\to\R\) are integrable.
+---
+\(f\) is bounded by \(\max\{|f(a)|,|f(b)|\}\). WLOG \(f\) is increasing, so on \(I_j=[x_{j-1},x_j]\), \(\sup f=f(x_j)\) and \(\inf f=f(x_{j-1})\). For the uniform partition with \(|I_j|=\frac{b-a}n\),
+$$U-L=\frac{b-a}n\sum_{j=1}^n\big(f(x_j)-f(x_{j-1})\big)=\frac{b-a}n\big(f(b)-f(a)\big)\to0.\ \blacksquare$$
+
+# Proposition 4.12 (Continuity Implies Integrability)
+Continuous \(f:[a,b]\to\R\) is integrable.
+---
+\(f\) is bounded by the EVT. Suppose \(f\) is not integrable: some \(\varepsilon>0\) has \(U(f,\mathcal P)-L(f,\mathcal P)>\varepsilon\) for every \(\mathcal P\). Since \(U-L=\sum|I_j|(\sup_{I_j}f-\inf_{I_j}f)\le(b-a)\max_j(\sup_{I_j}f-\inf_{I_j}f)\), some \(I_j\) has \(\sup-\inf>\frac\varepsilon{b-a}\), and by the EVT there are \(y,z\in I_j\) with \(f(y)-f(z)>\frac\varepsilon{b-a}\).
+
+Using the uniform partitions \(\mathcal P_n\), get \(y_n,z_n\) with \(|y_n-z_n|\le\frac{b-a}n\) and \(|f(y_n)-f(z_n)|>\frac\varepsilon{b-a}\). By Bolzano-Weierstrass, pass to subsequences \(y_{n_k}\to y\), \(z_{n_k}\to z\); then \(y=z\), but \(f(y_{n_k})\) and \(f(z_{n_k})\) cannot have the same limit, so \(f\) is not continuous at \(y\). \(\blacksquare\)
+
+# Proposition 4.13 (Piecewise Continuity Implies Integrability)
+If there is a partition \(\{x_j\}\) of \([a,b]\) such that \(f\) is continuous on each \((x_{j-1},x_j)\) with finite one-sided limits at the ends, then \(f\) is integrable and \(\int_a^bf=\sum_j\int_{x_{j-1}}^{x_j}f_j\), where \(f_j\) is \(f\) on \((x_{j-1},x_j)\), extended by its one-sided limits.
+---
+Each \(f_j\) is continuous on \([x_{j-1},x_j]\), hence integrable, and differs from \(f\) at most at the two endpoints, so by Lemma 4.14 \(f|_{[x_{j-1},x_j]}\) is integrable with the same integral. Proposition 4.15 then adds up the pieces. \(\blacksquare\)
+
+# Lemma 4.14
+If \(f,g:[a,b]\to\R\) are bounded, \(g\) is integrable, and \(f\ne g\) only at finitely many points \(z_1,\dots,z_N\), then \(f\) is integrable and \(\int_a^bf=\int_a^bg\).
+---
+Let \(M=\sup|f|\) (WLOG also \(\ge\sup|g|\)). Take \(\mathcal P\) with \(U(g,\mathcal P)-L(g,\mathcal P)<\varepsilon\), and intervals \(J_n=[z_n-r_n,z_n+r_n]\) with \(\sum|J_n|<\varepsilon\). Let \(\mathcal P'=\mathcal P\cup\{z_n\pm r_n\}\) and \(J=\bigcup J_n\). Intervals \(I_j\not\subseteq J\) contain no \(z_n\), so there \(f=g\); on intervals \(I_j\subseteq J\), \(\sup f-\inf f\le2M\). So
+$$U(f,\mathcal P')-L(f,\mathcal P')\le\big(U(g,\mathcal P')-L(g,\mathcal P')\big)+2M\sum|J_n|<(2M+1)\varepsilon.$$
+For the value, \(\int f-\int g\le U(f,\mathcal P')-U(g,\mathcal P')+U(g,\mathcal P')-L(g,\mathcal P')<2M\varepsilon+\varepsilon\), and symmetrically. \(\blacksquare\)
+
+# Proposition 4.15
+For \(c\in(a,b)\), \(f\) is integrable on \([a,b]\) iff it is integrable on \([a,c]\) and \([c,b]\), and then
+$$\int_a^bf=\int_a^cf+\int_c^bf.$$
+---
+(\(\Rightarrow\)) Take \(\mathcal P\) with \(U-L<\varepsilon\); adding \(c\) only decreases \(U-L\). Then \(\mathcal P=\mathcal P_L\cup\mathcal P_R\) and \(U(f,\mathcal P)=U(f_L,\mathcal P_L)+U(f_R,\mathcal P_R)\), and likewise for \(L\). So both \(U(f_L)-L(f_L)\) and \(U(f_R)-L(f_R)\) are \(<\varepsilon\).
+
+(\(\Leftarrow\)) Take \(\mathcal P_L,\mathcal P_R\) each with \(U-L<\varepsilon\); then \(\mathcal P=\mathcal P_L\cup\mathcal P_R\) has \(U-L<2\varepsilon\). Also \(\int_a^bf\ge L(f_L,\mathcal P_L)+L(f_R,\mathcal P_R)\ge\int_a^cf+\int_c^bf-2\varepsilon\), and similarly \(\le\dots+2\varepsilon\). \(\blacksquare\)
+
+# Example 4.16 (Thomae Function)
+\(f(x)=\frac1q\) if \(x=\frac pq\) in lowest terms, \(f(x)=0\) for irrational \(x\), on \([0,1]\). It is discontinuous at every rational, yet integrable with \(\int_0^1f=0\).
+---
+\(L(f,\mathcal P)=0\) always. Given \(\varepsilon\), pick \(N>\frac1\varepsilon\). The set \(X_N=\{x:f(x)\ge\frac1N\}\subseteq\{\frac pq:q\le N\}\) is finite, say \(\{y_1,\dots,y_M\}\). Choose \(\mathcal P\) so each \(y_k\) lies in intervals of total length \(<\frac\varepsilon M\) each. Intervals meeting \(X_N\) have \(\sup f\le1\); the others have \(\sup f<\frac1N\). So
+$$U(f,\mathcal P)\le M\cdot\frac\varepsilon M+\frac1N\cdot1<2\varepsilon.\ \blacksquare$$
+
+# Proposition 4.17 (Countably Many Discontinuities)
+Let \(D\) be the set of discontinuities of a bounded \(f:[a,b]\to\R\). If \(D\) is finite, or even countable, then \(f\) is integrable. (Non-examinable for countable \(D\). One-sided limits need not exist, e.g. \(\sin\frac1x\). The converse fails: \(\mathbb 1_{\text{Cantor set}}\) has uncountably many discontinuities but is integrable.)
+
+# Lemma 4.19
+For bounded \(f,g\) on a closed bounded interval \(I\):
+1. \(f\le g\) implies \(\sup_If\le\sup_Ig\) and \(\inf_If\le\inf_Ig\);
+2. \(\sup_I(-f)=-\inf_If\), and \(\sup_I(\lambda f)=\lambda\sup_If\) for \(\lambda>0\);
+3. \(\sup_I(f+g)\le\sup_If+\sup_Ig\) and \(\inf_I(f+g)\ge\inf_If+\inf_Ig\);
+4. \(\sup_I|f|-\inf_I|f|\le\sup_If-\inf_If\);
+5. \(\sup_If^2-\inf_If^2\le2\sup_I|f|\,(\sup_If-\inf_If)\).
+---
+(1)-(3) are exercises.
+
+(4) If \(f\) does not change sign, this is immediate. If \(\inf f<0<\sup f\), then \(\sup|f|-\inf|f|\le\sup|f|=\max(\sup f,\sup(-f))\le\sup f-\inf f\).
+
+(5) \(f^2(x)-f^2(y)=(f(x)-f(y))(f(x)+f(y))\le2\sup|f|\cdot(\sup f-\inf f)\). \(\blacksquare\)
+
+# Lemma 4.18 (Properties of the Integral)
+For integrable \(f,g:[a,b]\to\R\):
+1. \(f\le g\) implies \(\int_a^bf\le\int_a^bg\);
+2. \(\int_a^b\lambda f=\lambda\int_a^bf\);
+3. \(f+g\) is integrable and \(\int(f+g)=\int f+\int g\);
+4. \(|f|\) is integrable and \(\big|\int_a^bf\big|\le\int_a^b|f|\);
+5. \(fg\) is integrable (but \(\int fg\ne\int f\int g\) in general).
+---
+(1)-(3) are exercises using Lemma 4.19.
+
+(4) By Lemma 4.19(4), \(U(|f|,\mathcal P)-L(|f|,\mathcal P)\le U(f,\mathcal P)-L(f,\mathcal P)\), so \(|f|\) is integrable; and \(-|f|\le f\le|f|\) with (1) gives the inequality.
+
+(5) \(fg=\frac14[(f+g)^2-(f-g)^2]\), so it suffices that \(f^2\) is integrable, which follows from \(U(f^2,\mathcal P)-L(f^2,\mathcal P)\le2\sup|f|\,[U(f,\mathcal P)-L(f,\mathcal P)]\) (Lemma 4.19(5)). \(\blacksquare\)
+
+# Proposition 4.20 (The Integral Is Continuous)
+If \(f\) is integrable on \([a,b]\), then \(F(x)=\int_a^xf(t)\,dt\) is continuous on \([a,b]\).
+---
+$$|F(x+h)-F(x)|=\Big|\int_x^{x+h}f\Big|\le\sup_{[a,b]}|f|\cdot|h|\to0.\ \blacksquare$$
+
+# Theorem 4.21 (Fundamental Theorem of Calculus, Part 1)
+If \(f\) is integrable on \([a,b]\) and continuous at \(x_0\), then \(F(x)=\int_a^xf(t)\,dt\) is differentiable at \(x_0\) with \(F'(x_0)=f(x_0)\). (Continuity at \(x_0\) is needed: \(f=\operatorname{sgn}\)-type step \(\pm1\) on \([-1,1]\) gives \(F(x)=-|x|\), not differentiable at \(0\).)
+!fig an-ftc
+---
+With \(\varepsilon(h)=\frac{F(x_0+h)-F(x_0)-hf(x_0)}{|h|}\),
+$$|F(x_0+h)-F(x_0)-hf(x_0)|=\Big|\int_{x_0}^{x_0+h}\big(f(t)-f(x_0)\big)\,dt\Big|\le|h|\sup_{|t|\le|h|}|f(x_0+t)-f(x_0)|,$$
+so \(|\varepsilon(h)|\le\sup_{|t|\le|h|}|f(x_0+t)-f(x_0)|\to0\) by continuity at \(x_0\). \(\blacksquare\)
+
+# Corollary 4.23
+If \(f=g'\) is continuous on \([a,b]\), then \(\int_a^xf(t)\,dt=g(x)-g(a)\) for all \(x\in[a,b]\).
+---
+\((F-g)'=f-f=0\) by FTC 1, so \(F-g\) is constant by the MVT, equal to \(F(a)-g(a)=-g(a)\). \(\blacksquare\)
+
+# Theorem 4.24 (Fundamental Theorem of Calculus, Part 2)
+If \(f\) is integrable on \([a,b]\) and \(F\) is differentiable with \(F'=f\), then
+$$\int_a^bf(x)\,dx=F(b)-F(a).$$
+(\(f\) need not be continuous.)
+---
+Given \(\varepsilon\), take \(\mathcal P\) with \(U-L<\varepsilon\). By the MVT on each \([x_{j-1},x_j]\), \(F(x_j)-F(x_{j-1})=f(t_j)(x_j-x_{j-1})\), so
+$$F(b)-F(a)=\sum_jf(t_j)(x_j-x_{j-1})\in[L(f,\mathcal P),U(f,\mathcal P)].$$
+Hence \(I_*(f)\le F(b)-F(a)\le I^*(f)\), and these are equal to \(\int_a^bf\). \(\blacksquare\)
+
+# Proposition 4.25 (Integration by Parts)
+For \(f,g\in C^1([a,b])\),
+$$\int_a^bf'g=f(b)g(b)-f(a)g(a)-\int_a^bfg'.$$
+---
+\(f'g=(fg)'-fg'\); integrate and apply FTC 2 to \((fg)'\). \(\blacksquare\)
+
+# Proposition 4.26 (Integration by Substitution)
+If \(f:[a,b]\to\R\) is continuous and \(g\in C^1([\alpha,\beta])\) maps into \([a,b]\) with \(g(\alpha)=a\), \(g(\beta)=b\), then
+$$\int_a^bf(x)\,dx=\int_\alpha^\beta f(g(t))\,g'(t)\,dt.$$
+---
+Let \(F(x)=\int_a^xf\), differentiable by FTC 1, and \(h=F\circ g\). By the chain rule \(h'(t)=f(g(t))g'(t)\), so
+$$\int_a^bf=F(g(\beta))-F(g(\alpha))=h(\beta)-h(\alpha)=\int_\alpha^\beta f(g(t))g'(t)\,dt.\ \blacksquare$$
+
+# Theorem 4.27 (Taylor's Theorem: Integral Remainder)
+If \(f\in C^n([a,a+h])\), then
+$$R_{n,f,a}(h)=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(a+th)\,dt=\frac1{(n-1)!}\int_0^h(h-u)^{n-1}f^{(n)}(a+u)\,du.$$
+So \(|R_n|\le M_n\frac{|h|^n}{n!}\) with \(M_n=\sup|f^{(n)}|\) on the segment.
+---
+Integrate by parts repeatedly:
+$$\frac1{(n-1)!}\int_0^h(h-u)^{n-1}f^{(n)}(a+u)\,du=-\frac{f^{(n-1)}(a)}{(n-1)!}h^{n-1}+\frac1{(n-2)!}\int_0^h(h-u)^{n-2}f^{(n-1)}(a+u)\,du=\dots$$
+$$=-\sum_{k=1}^{n-1}\frac{f^{(k)}(a)}{k!}h^k+\int_0^hf'(a+u)\,du=f(a+h)-\sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}h^k.\ \blacksquare$$
+
+# Proposition 4.28 (Mean Value Theorem for Integrals)
+If \(f,g:[a,b]\to\R\) are continuous and \(g\ne0\) on \((a,b)\), then for some \(c\in(a,b)\),
+$$\int_a^bf(x)g(x)\,dx=f(c)\int_a^bg(x)\,dx.$$
+This gives the Lagrange remainder from Theorem 4.27 (with \(g(t)=(1-t)^{n-1}\)) and the Cauchy remainder (with \(g=1\)).
+---
+Apply Cauchy MVT to \(F(x)=\int_a^xfg\) and \(G(x)=\int_a^xg\): \((F(b)-F(a))G'(c)=(G(b)-G(a))F'(c)\), i.e. \(g(c)\int_a^bfg=f(c)g(c)\int_a^bg\), and divide by \(g(c)\ne0\). \(\blacksquare\)
+
+# Definition 4.29 (Improper Integrals: Unbounded Domain)
+If \(f\) is integrable on \([a,R]\) for every \(R>a\), then \(\int_a^\infty f\) converges, with value \(L\), if \(\lim_{R\to\infty}\int_a^Rf=L\in\R\). \(\int_{-\infty}^\infty f\) converges if both \(\int_a^\infty f\) and \(\int_{-\infty}^af\) do; this is not the same as \(\lim_R\int_{-R}^Rf\) existing.
+
+*Examples 4.30.* \(\int_1^\infty\frac{dx}{x^p}\) converges iff \(p>1\); \(\int_2^\infty\frac{dx}{x\log^2x}=\frac1{\log2}\).
+
+# Proposition 4.31 (Comparison Test for Integrals)
+If \(0\le f\le g\) on \([a,\infty)\), then:
+1. \(\int_a^\infty g\) converges implies \(\int_a^\infty f\) converges, and \(\int_a^\infty f\le\int_a^\infty g\);
+2. \(\int_a^\infty f\) diverges implies \(\int_a^\infty g\) diverges to \(+\infty\).
+
+*Example 4.32.* \(e^{-x^2}\le e^{-x}\) for \(x\ge1\), so \(\int_{-\infty}^\infty e^{-x^2}dx=2\int_0^1e^{-x^2}+2\int_1^\infty e^{-x^2}\) converges.
+---
+(1) \(F(R)=\int_a^Rf\) is increasing (\(f\ge0\)) and bounded by \(\int_a^\infty g\). Let \(L=\sup_RF(R)\); given \(\varepsilon\), some \(R_0\) has \(F(R_0)\ge L-\varepsilon\), and then \(L-\varepsilon\le F(R)\le L\) for all \(R\ge R_0\). So \(F(R)\to L\).
+
+(2) As \(f\ge0\), \(F(R)\to+\infty\), and \(\int_a^Rg\ge F(R)\). \(\blacksquare\)
+
+# Proposition 4.33 (Limit Comparison Test for Integrals)
+If \(f,g\ge0\) on \([a,\infty)\) and \(\frac{f(x)}{g(x)}\to L\in(0,\infty)\), then \(\int_a^\infty f\) converges iff \(\int_a^\infty g\) converges. (If the limit is \(0\), convergence of \(\int g\) implies that of \(\int f\); if it is \(\infty\), divergence of \(\int g\) implies that of \(\int f\).)
+
+*Example 4.34.* \(\int_1^\infty\frac x{x^4+1}dx\) converges, as \(\frac{x/(x^4+1)}{1/x^3}\to1\) and \(\int_1^\infty\frac{dx}{x^3}<\infty\).
+---
+For \(x\ge X\), \(\frac L2g\le f\le2Lg\); apply the comparison test on \([X,\infty)\). \(\blacksquare\)
+
+# Definition 4.35 (Improper Integrals: Isolated Singularity)
+If \(f:(a,b]\to\R\) is integrable on \([a+\delta,b]\) for all \(0<\delta\le b-a\), then \(\int_a^bf=\lim_{\delta\to0^+}\int_{a+\delta}^bf\) when this limit exists. For a singularity at an interior point \(c\), both one-sided integrals must converge separately (\(\lim_\delta\big(\int_B^{c-\delta}+\int_{c+\delta}^b\big)\) is different: try \(\frac1x\)).
+
+*Examples 4.36.* \(\int_0^1\frac{dx}{x^p}\) converges iff \(p<1\). \(\int_0^{1/2}\frac{dx}{x|\log x|^p}=\int_{\log2}^\infty\frac{du}{u^p}\) (\(x=e^{-u}\)) converges iff \(p>1\).
+
+# Lemma 4.37
+Let \(f\) be integrable on \([a+\delta,b]\) for all \(\delta\in(0,b-a)\), and \(\varphi:[c,\infty)\to(a,b]\) a strictly decreasing \(C^1\) bijection with \(\varphi(c)=b\) and \(\varphi(t)\to a\) as \(t\to\infty\). Then
+$$\int_a^bf(x)\,dx\text{ exists}\iff\int_c^\infty f(\varphi(t))\,(-\varphi'(t))\,dt\text{ exists}.$$
+So isolated singularities reduce to unbounded domains.
+
+# Definition 5.1 (Sequence of Functions)
+A sequence of functions \(f_n:X\to\C\) converges pointwise on \(Y\subseteq X\) if \((f_n(x))\) converges for each \(x\in Y\), defining \(f(x)=\lim_nf_n(x)\). Limits need not commute: \(s_{n,m}=\frac m{m+n}\) has \(\lim_n\lim_ms_{n,m}=1\) but \(\lim_m\lim_ns_{n,m}=0\).
+
+# Definition 5.2 (Series of Functions)
+For functions \(f_n:X\to\C\), \(\sum_{n\ge1}f_n=f_1+f_2+\dots\) is a series of functions on \(X\). If \(\sum f_n(x)\) converges for each \(x\in Y\subseteq X\), it defines \(f:Y\to\C\), \(f(x)=\sum_{n=1}^\infty f_n(x)\).
+
+# Definition 5.4 (Power Series)
+For \(a\in\C\) and coefficients \((c_n)_{n\ge0}\), \(\sum_{n=0}^\infty c_n(x-a)^n\) is a power series with centre \(a\). E.g. a Taylor series, with \(c_n=\frac{f^{(n)}(a)}{n!}\).
+
+# Lemma 5.6
+If \(\sum c_n(x-a)^n\) converges and \(|y-a|<|x-a|\), then \(\sum c_n(y-a)^n\) converges absolutely.
+---
+\(c_n(x-a)^n\to0\), so \(|c_n(x-a)^n|\le M\). Then \(|c_n(y-a)^n|\le Mr^n\) with \(r=\big|\frac{y-a}{x-a}\big|<1\); compare with \(\sum Mr^n\). \(\blacksquare\)
+
+# Definition 5.7 (Radius of Convergence)
+\(R\in[0,\infty]\) is the radius of convergence of \(\sum c_n(x-a)^n\) if it converges absolutely for \(|x-a|<R\) and diverges for \(|x-a|>R\). Nothing is claimed on \(|x-a|=R\).
+!fig an-radius
+
+# Proposition 5.8
+Every power series has a radius of convergence.
+---
+Let \(A=\{r\ge0:\sum c_n(x-a)^n\text{ converges for some }|x-a|=r\}\ni0\). If \(A\) is unbounded, set \(R=\infty\); by Lemma 5.6 the series converges absolutely everywhere. Otherwise let \(R=\sup A\). The series diverges for \(|x-a|>R\) by definition of \(A\). If \(|y-a|<R\), some \(r\in A\) has \(|y-a|<r\), so the series converges at some \(x\) with \(|x-a|=r\), and absolutely at \(y\) by Lemma 5.6. \(\blacksquare\)
+
+# Proposition 5.9 (Root Test for Power Series)
+If \(L=\lim_n|c_n|^{1/n}\) exists, then \(R=\frac1L\) (with \(R=0\) if \(L=\infty\), \(R=\infty\) if \(L=0\)).
+
+# Proposition 5.10 (Ratio Test for Power Series)
+If \(L=\lim_n\big|\frac{c_{n+1}}{c_n}\big|\) exists, then \(R=\frac1L\) (same conventions).
+
+*Examples 5.11.*
+- \(\sum\frac{x^n}{n!}\): \(R=\infty\). \(\sum n!x^n\): \(R=0\).
+- \(\sum\frac{x^n}{n^2}\): \(R=1\), absolutely convergent on \(|x|=1\).
+- \(\sum\frac{x^n}n\): \(R=1\); diverges at \(x=1\) but converges at every other \(|x|=1\), since
+$$\sum_{n=1}^N\frac{x^n}n=\frac x{1-x}-\frac x{1-x}\sum_{n=1}^N\frac{x^n}{n(n+1)}-\frac{x^{N+1}}{(N+1)(1-x)}.$$
+
+# Proposition 5.13 (Continuity of Power Series)
+If \(\sum c_n(x-a)^n\) has radius \(R>0\), its sum \(f\) is continuous on \(D_r(a)=\{|x-a|\le r\}\) for every \(r<R\), hence on \(B_R(a)\).
+---
+[Non-examinable.] Split \(f=S_N+T_N\) with \(S_N=\sum_{n\le N}\) a polynomial and \(T_N=\sum_{n>N}\). On \(D_r(a)\), \(|T_N(x)|\le\sum_{n>N}|c_n|r^n<\varepsilon\) for \(N\) large. Then
+$$|f(x)-f(x_0)|\le|S_N(x)-S_N(x_0)|+|T_N(x)|+|T_N(x_0)|<|S_N(x)-S_N(x_0)|+2\varepsilon,$$
+and \(|S_N(x)-S_N(x_0)|<\varepsilon\) for \(x\) near \(x_0\), as \(S_N\) is a polynomial. \(\blacksquare\)
+
+# Proposition 5.14 (Integration of Power Series)
+If \(\sum c_n(x-a)^n\) has radius \(R>0\), its sum \(f\) is integrable on \([a-r,a+r]\) for every \(r<R\), and
+$$\int_a^xf(t)\,dt=\sum_{n=0}^\infty\frac{c_n}{n+1}(x-a)^{n+1}.$$
+---
+[Non-examinable.] \(\big|\int_a^xf-\sum_{n\le N}\frac{c_n(x-a)^{n+1}}{n+1}\big|=\big|\int_a^xT_N\big|\le r\sup_{|t-a|\le r}|T_N(t)|<r\varepsilon\) for \(N\) large. \(\blacksquare\)
+
+# Proposition 5.15 (Differentiation of Power Series)
+With \(f\) as above, \(f\) is differentiable on \((a-R,a+R)\), with
+$$f'(x)=\sum_{n=1}^\infty nc_n(x-a)^{n-1}.$$
+(Term-by-term operations hold inside the radius, not necessarily on the boundary: \(\sum\frac{x^n}{n^2}\) converges on \(|x|\le1\), but its derivative \(\sum\frac{x^{n-1}}n\) does not at \(x=1\).)
+---
+[Non-examinable.] First, \(g(x)=\sum nc_n(x-a)^{n-1}\) has radius \(\ge R\): for \(|x-a|<r<s<R\), \(|c_n|s^n\le M\) and
+$$|nc_n(x-a)^{n-1}|\le\frac Ms\,n\Big(\frac rs\Big)^{n-1},$$
+which is summable. So \(g\) is continuous (Proposition 5.13) and by Proposition 5.14 \(\int_a^xg=\sum c_n(x-a)^n=f(x)-c_0\). By FTC 1, \(f'=g\). \(\blacksquare\)
+
+# Lemma 5.17 (Exponential)
+Define \(e(z)=\sum_{n=0}^\infty\frac{z^n}{n!}\) (\(R=\infty\)). Then \(e\) is smooth with \(e'=e\), \(e(0)=1\), and \(e(a+b)=e(a)e(b)\).
+---
+The first two follow from Proposition 5.15. For the third, \(f(z)=e(a+b-z)e(z)\) has \(f'(z)=-e(a+b-z)e(z)+e(a+b-z)e(z)=0\), so \(f\) is constant by Lemma 3.12, and \(e(a)e(b)=f(a)=f(0)=e(a+b)\). \(\blacksquare\)
+
+# Lemma 5.18
+On \(\R\): \(e'=e\), \(e(x+y)=e(x)e(y)\), \(e(x)>0\), \(e\) is strictly increasing, \(e(x)\to\infty\) as \(x\to\infty\) and \(e(x)\to0\) as \(x\to-\infty\), and \(e:\R\to(0,\infty)\) is a bijection.
+!fig an-exp-log
+---
+For \(x>0\), \(e(x)>1+x\), so \(e(x)>0\) and \(e(x)\to\infty\). As \(e(x)e(-x)=e(0)=1\), \(e(-x)=\frac1{e(x)}\), giving \(e>0\) everywhere and \(e(x)\to0^+\) as \(x\to-\infty\). Then \(e'=e>0\) gives strictly increasing, so injective; and for \(y>0\), choose \(e(a)<y<e(b)\) and use the IVT for surjectivity. \(\blacksquare\)
+
+# Lemma 5.19 (Logarithm)
+Let \(\ell=e^{-1}:(0,\infty)\to\R\). Then \(\ell\) is a smooth, increasing bijection with
+$$\ell'(y)=\frac1y,\qquad\ell(1)=0,\qquad\ell(y)=\int_1^y\frac{dt}t,\qquad\ell(yz)=\ell(y)+\ell(z),$$
+and \(\ell(y)\to\infty\) as \(y\to\infty\), \(\ell(y)\to-\infty\) as \(y\to0^+\). Also \(\ell(1+y)=\sum_{n\ge0}\frac{(-1)^n}{n+1}y^{n+1}\) for \(|y|<1\), by integrating \(\frac1{1+t}=\sum(-t)^n\).
+---
+With \(y=e(u)\), \(z=e(v)\): \(\ell(yz)=\ell(e(u+v))=u+v=\ell(y)+\ell(z)\). By the inverse function theorem (Version 2), \(\ell'(y)=\frac1{e'(\ell(y))}=\frac1y>0\). As \(\ell(1)=0\), FTC gives \(\ell(y)=\int_1^y\frac{dt}t\). \(\blacksquare\)
+
+# Lemma 5.20 (Real Powers)
+Define \(\Gamma_\alpha(x)=e(\alpha\ell(x))\) for \(x>0\), \(\alpha\in\R\). Then
+$$\Gamma_\alpha(xy)=\Gamma_\alpha(x)\Gamma_\alpha(y),\quad\Gamma_{\alpha+\beta}=\Gamma_\alpha\Gamma_\beta,\quad\Gamma_\alpha\circ\Gamma_\beta=\Gamma_{\alpha\beta},\quad\Gamma_1(x)=x,\ \Gamma_0(x)=1.$$
+Hence \(\Gamma_{p/q}(x)=x^{p/q}\) for rationals, and \(e(x)=\Gamma_x(e(1))=\mathrm e^x\); write \(\ell=\log\).
+---
+(1), (2), (4) follow from \(e\) and \(\ell\) turning \(+\) into \(\times\) and back. For (3), \(\Gamma_\alpha(\Gamma_\beta(x))=e(\alpha\ell(e(\beta\ell(x))))=e(\alpha\beta\ell(x))\). \(\blacksquare\)
+
+# Corollary 5.21 (Rational Powers)
+For \(p,q\in\Z\), \(q\ge1\), and \(x>0\): \(\Gamma_p(x)=x^p\), and \(\Gamma_{1/q}(x)=x^{1/q}\) (the positive \(q\)th root), so \(\Gamma_{p/q}(x)=x^{p/q}\).
+---
+\(\Gamma_p=\Gamma_1\cdots\Gamma_1=x^p\) for \(p\ge0\) by (2) and (4), and \(\Gamma_{-p}(x)\Gamma_p(x)=\Gamma_0(x)=1\) gives \(\Gamma_{-p}(x)=x^{-p}\). Next, \((\Gamma_{1/q}(x))^q=\Gamma_{1/q}(x)\cdots\Gamma_{1/q}(x)=\Gamma_1(x)=x\) with \(\Gamma_{1/q}(x)>0\), so \(\Gamma_{1/q}(x)=x^{1/q}\). Finally, by (3), \(\Gamma_{p/q}(x)=\Gamma_p(\Gamma_{1/q}(x))=(x^{1/q})^p\). \(\blacksquare\)
+
+# Proposition 5.22 (Exponentials, Powers and Logarithms)
+For \(r>0\):
+1. \(x^r\mathrm e^{-x}\to0\) as \(x\to\infty\);
+2. \(x^{-r}\log x\to0\) as \(x\to\infty\);
+3. \(x^r\log x\to0\) as \(x\to0^+\) (from below).
+---
+(1) For \(x>0\), \(\mathrm e^x>\frac{x^n}{n!}\); choosing \(n\ge r+1\), \(0\le x^r\mathrm e^{-x}\le\frac{n!}{x^{n-r}}\to0\).
+
+(2) For \(t\ge1\) and \(\varepsilon\in(0,r)\), \(t^{-1}\le t^{\varepsilon-1}\), so \(0\le x^{-r}\log x\le x^{-r}\int_1^xt^{\varepsilon-1}dt\le\frac{x^{\varepsilon-r}}\varepsilon\to0\).
+
+(3) With \(x=\mathrm e^{-t}\), \(x^r\log x=-t\mathrm e^{-rt}\to0\) by (1). \(\blacksquare\)
+
+# Lemma 5.23 (Cosine and Sine)
+Define \(c(z)=\frac12[e(iz)+e(-iz)]=\sum_k(-1)^k\frac{z^{2k}}{(2k)!}\) and \(s(z)=\frac1{2i}[e(iz)-e(-iz)]=\sum_k(-1)^k\frac{z^{2k+1}}{(2k+1)!}\), both with \(R=\infty\). Then
+1. \(c(0)=1\), \(s(0)=0\);
+2. \(c'=-s\), \(s'=c\);
+3. \(s(z+w)=s(z)c(w)+c(z)s(w)\);
+4. \(c(z+w)=c(z)c(w)-s(z)s(w)\);
+5. \(c^2+s^2=1\). (So \(|c|,|s|\le1\) on \(\R\), though not on \(\C\).)
+---
+All follow from properties of \(e\). For (4),
+$$c(z)c(w)-s(z)s(w)=\tfrac14(e^{iz}+e^{-iz})(e^{iw}+e^{-iw})+\tfrac14(e^{iz}-e^{-iz})(e^{iw}-e^{-iw})=\tfrac12(e^{i(z+w)}+e^{-i(z+w)}).$$
+Taking \(w=-z\) in (4) gives (5). \(\blacksquare\)
+
+# Proposition 5.24 (Periodicity of Trigonometric Functions)
+There is a smallest \(\omega>0\) with \(c(\frac\omega2)=0\), and then \(s(\frac\omega2)=1\) and, for all \(x\in\R\),
+1. \(s(x+2\omega)=s(x)\), \(c(x+2\omega)=c(x)\);
+2. \(s(x+\omega)=-s(x)\), \(c(x+\omega)=-c(x)\);
+3. \(s(x+\frac\omega2)=c(x)\), \(c(x+\frac\omega2)=-s(x)\).
+
+Hence \(\mathrm e^{ix}\) has period \(2\omega\), \(\mathrm e^{i\omega}=-1\) and \(\mathrm e^{i\omega/2}=i\).
+---
+Given \(\omega\), (1)-(3) follow from Lemma 5.23. On \((0,2)\), \(s(x)=(x-\frac{x^3}{3!})+(\frac{x^5}{5!}-\frac{x^7}{7!})+\dots>0\), so \(c'=-s<0\) and \(c\) has at most one root there. Pairing terms, \(c(\sqrt2)=(1-\frac22)+(\frac4{4!}-\frac8{6!})+\dots>0\) and \(c(\sqrt3)=(1-\frac32+\frac9{24})-(\frac{27}{6!}-\frac{81}{8!})-\dots=-\frac18-\dots<0\), so by the IVT the root \(\frac\omega2\) lies in \((\sqrt2,\sqrt3)\). Then \(s^2(\frac\omega2)=1\) and \(s(\frac\omega2)>0\), so \(s(\frac\omega2)=1\). \(\blacksquare\)
+
+# Corollary 5.25
+1. \(\mathrm e^{ix}\) (\(x\in\R\)) is periodic with period \(2\omega\).
+2. \(\mathrm e^{i\omega}=-1\).
+3. \(\mathrm e^{i\omega/2}=i\).
+---
+\(\mathrm e^{ix}=c(x)+is(x)\); apply Proposition 5.24 (1), (2) and (3) at \(x=0\), using \(c(0)=1\), \(s(0)=0\). \(\blacksquare\)
+
+# Lemma 5.26
+\(2\omega\) is the perimeter of the unit circle \(\mathbb S^1\), so \(\omega=\pi\), \(c=\cos\) and \(s=\sin\) on all of \(\C\).
+---
+It suffices that \(\gamma(t)=\mathrm e^{it}\) is a bijection \([0,2\omega)\to\mathbb S^1\): then the perimeter is \(\int_0^{2\omega}|\gamma'(t)|\,dt=\int_0^{2\omega}|i\mathrm e^{it}|\,dt=2\omega\).
+
+**Surjective.** For \(a+ib\in\mathbb S^1\), \(c:[0,\omega]\to[-1,1]\) is continuous and strictly decreasing, so \(c(t)=a\) for some \(t\in[0,\omega]\), where \(s(t)=\sqrt{1-a^2}\ge0\). If \(b\ge0\), \(\gamma(t)=a+ib\); otherwise \(\gamma(2\omega-t)=a-is(t)=a+ib\).
+
+**Injective.** \(2\omega\) is the least positive period of \(\mathrm e^{it}\). \(\blacksquare\)
+
+# Proposition 5.27 (Hyperbolic Functions)
+For \(z\in\C\), with \(\cosh z=\frac12(\mathrm e^z+\mathrm e^{-z})=\cos(iz)\) and \(\sinh z=\frac12(\mathrm e^z-\mathrm e^{-z})=-i\sin(iz)\):
+1. \(\cosh'z=\sinh z\);
+2. \(\sinh'z=\cosh z\);
+3. \(\cosh^2z-\sinh^2z=1\).
+---
+(1), (2) Differentiate termwise using \((\mathrm e^{\pm z})'=\pm\mathrm e^{\pm z}\). (3) \(\cosh^2z-\sinh^2z=(\cosh z-\sinh z)(\cosh z+\sinh z)=\mathrm e^{-z}\mathrm e^z=1\). \(\blacksquare\)
