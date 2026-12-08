@@ -561,7 +561,12 @@
     box.addEventListener("click", function (e) {
       var t = e.target;
       var tab = t.closest(".xl-tab");
-      if (tab) return show(Number(tab.getAttribute("data-i")));
+      if (tab) {
+        show(Number(tab.getAttribute("data-i")));
+        var top = grid.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom;   // on phones the page scrolls: go back to the first row
+        if (top < 0) window.scrollBy(0, top);
+        return;
+      }
       if (!data) return;
       var pf = t.closest(".xl-pf");
       if (pf) { var tr = pf.closest("tr"); proof(tr, pf.getAttribute("aria-expanded") !== "true"); select(tr); return syncAll(); }
