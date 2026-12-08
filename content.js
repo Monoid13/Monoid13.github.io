@@ -3,7 +3,7 @@
 // You can also edit by hand — keep everything after "window.SITE =" valid JSON.
 window.SITE = {
   "settings": {
-    "siteTitle": "Joe Wu",
+    "siteTitle": "141319",
     "description": "Joe (Junhan) Wu — Mathematics student at King's College, Cambridge, interested in probability, game theory and quantitative trading.",
     "accentColor": "#c9a227",
     "theme": "dark",
