@@ -907,7 +907,7 @@
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function termsAround(lunar) {                             // the solar term in force and the next one, as instants
-    var p = lunar.getPrevJieQi(true), n = lunar.getNextJieQi(true);
+    var p = lunar.getPrevJieQi(false), n = lunar.getNextJieQi(false);
     return { prev: p.getName(), prevMs: bjMs(p.getSolar()), next: n.getName(), nextMs: bjMs(n.getSolar()) };
   }
 
