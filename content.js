@@ -11,7 +11,7 @@ window.SITE = {
   },
   "profile": {
     "name": "Joe Wu",
-    "headline": "Mathematics student at King's College, University of Cambridge",
+    "headline": "Mathematics student",
     "tagline": "Interested in probability, game theory and quantitative trading.",
     "location": "Cambridge, UK",
     "avatar": "",
@@ -35,7 +35,7 @@ window.SITE = {
     {
       "title": "About",
       "intro": "",
-      "sections": "about, news"
+      "sections": "about"
     },
     {
       "title": "IA",
@@ -160,7 +160,7 @@ window.SITE = {
     ]
   },
   "news": {
-    "show": true,
+    "show": false,
     "title": "News",
     "collapse": "Click to see the news",
     "items": [
