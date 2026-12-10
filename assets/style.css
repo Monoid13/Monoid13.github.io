@@ -678,7 +678,6 @@ html.home-tighter .social svg, html.home-tighter .cv-glyph { transform: scale(.8
 .zw-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14.5px; }
 .zw-dl dt { font-weight: 600; color: var(--accent); white-space: nowrap; }
 .zw-dl dd { margin: 0; }
-.zw-en { color: var(--muted); font-family: Roboto, Arial, sans-serif; }
 .zw-defs .def-body p { margin: 0; }
 @media (max-width: 640px) {
   .zw-chart { grid-auto-rows: minmax(118px, auto); gap: 2px; }

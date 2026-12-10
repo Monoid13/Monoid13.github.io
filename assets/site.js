@@ -225,11 +225,11 @@
     },
     bazi: function (sec) {                                  // the Four Pillars calculator (lunar-javascript, loaded on demand)
       return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
-        '<div class="bz" data-bz lang="zh-Hans">' + baziForm() + '<div class="bz-out"><p class="muted">Loading the calendar…</p></div></div>';
+        '<div class="bz" data-bz lang="zh-Hans">' + baziForm() + '<div class="bz-out"><p class="muted">加载中…</p></div></div>';
     },
     ziwei: function (sec) {                                 // the Purple Star (紫微斗数) chart
       return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
-        '<div class="bz zw" data-zw lang="zh-Hans">' + baziForm() + '<div class="zw-out"><p class="muted">Loading the calendar…</p></div></div>';
+        '<div class="bz zw" data-zw lang="zh-Hans">' + baziForm() + '<div class="zw-out"><p class="muted">加载中…</p></div></div>';
     },
     xingjie: function (sec) { return xingjie(sec); },      // what the stars and palaces mean
     ganzhi: function (sec) { return ganzhiRef(sec); },     // stems, branches and the sixty-day cycle
@@ -822,7 +822,7 @@
   }
 
   var GAN = "甲乙丙丁戊己庚辛壬癸", ZHI = "子丑寅卯辰巳午未申酉戌亥", ANIMAL = "鼠牛虎兔龙蛇马羊猴鸡狗猪";
-  var WX = "木火土金水", WX_CSS = ["wood", "fire", "earth", "metal", "water"], WX_EN = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  var WX = "木火土金水", WX_CSS = ["wood", "fire", "earth", "metal", "water"];
   var ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
   var HIDE = ["癸", "己癸辛", "甲丙戊", "乙", "戊乙癸", "丙庚戊", "丁己", "己丁乙", "庚壬戊", "辛", "戊辛丁", "壬甲"];
   var NAYIN = "海中金炉中火大林木路旁土剑锋金山头火涧下水城头土白蜡金杨柳木泉中水屋上土霹雳火松柏木长流水沙中金山下火平地木壁上土金箔金覆灯火天河水大驿土钗钏金桑柘木大溪水沙中土天上火石榴木大海水";
@@ -959,7 +959,7 @@
   var ZHI_MONTH = ["十一", "十二", "正", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
   function ganzhiRef(sec) {
     var g = GAN.split("").map(function (c, i) {
-      return "<tr><td class=\"gz-c\">" + wxSpan(c) + "</td><td>" + GAN_PY[i] + "</td><td>" + (i % 2 ? "阴" : "阳") + "</td><td>" + wxSpan(WX.charAt(i >> 1)) + " " + WX_EN[i >> 1] +
+      return "<tr><td class=\"gz-c\">" + wxSpan(c) + "</td><td>" + GAN_PY[i] + "</td><td>" + (i % 2 ? "阴" : "阳") + "</td><td>" + wxSpan(WX.charAt(i >> 1)) + 
         "</td><td>" + GAN_DIR[i] + "</td><td>" + c + GAN.charAt((i + 5) % 10) + "合" + "土金水木火".charAt(i % 5) + "</td></tr>";
     }).join("");
     var z = ZHI.split("").map(function (c, i) {
@@ -994,7 +994,7 @@
         var c = box.querySelector('.gz-cell[data-gz="' + P[k] + '"]');
         if (c) { c.classList.add("on"); c.insertAdjacentHTML("beforeend", '<i class="gz-mark">' + lab[k] + "</i>"); }
       });
-      box.querySelector(".gz-now").innerHTML = "Now: " + gzSpan(P.y) + "年 " + gzSpan(P.m) + "月 " + gzSpan(P.d) + "日 " + gzSpan(P.t) + "时 (marked below).";
+      box.querySelector(".gz-now").innerHTML = "当前：" + gzSpan(P.y) + "年 " + gzSpan(P.m) + "月 " + gzSpan(P.d) + "日 " + gzSpan(P.t) + "时（已在下表标出）";
     });
   }
 
@@ -1005,14 +1005,14 @@
     offs.push(345, 525, 765, -570); offs.sort(function (a, b) { return a - b; });
     function lab(m) { var a = Math.abs(m); return "UTC" + (m < 0 ? "−" : "+") + Math.floor(a / 60) + (a % 60 ? ":" + two(a % 60) : ""); }
     return '<form class="bz-form" autocomplete="off">' +
-      '<label>Date<input type="date" name="date" min="1900-01-01" max="2100-12-31" required></label>' +
-      '<label>Time<input type="time" name="time" required></label>' +
-      '<label class="bz-chk"><input type="checkbox" name="nohour"> Hour unknown</label>' +
-      '<label>Time zone<select name="tz"><option value="auto">This device</option>' + offs.map(function (m) { return '<option value="' + m + '">' + lab(m) + (m === 480 ? " (China)" : m === 0 ? " (UK winter)" : m === 60 ? " (UK summer)" : "") + "</option>"; }).join("") + "</select></label>" +
-      '<label>Sex<select name="sex"><option value="1">Male 男</option><option value="0">Female 女</option></select></label>' +
-      '<label>23:00–24:00<select name="sect"><option value="1">Next day (子时换日)</option><option value="2">Same day (早晚子时)</option></select></label>' +
-      '<label>Longitude °E<input type="number" name="lon" step="0.01" min="-180" max="180" placeholder="Optional, for true solar time"></label>' +
-      '<div class="bz-btns"><button type="submit" class="bz-go">排盘 · Calculate</button><button type="button" class="bz-now">Now</button></div></form>';
+      '<label>日期<input type="date" name="date" min="1900-01-01" max="2100-12-31" required></label>' +
+      '<label>时间<input type="time" name="time" required></label>' +
+      '<label class="bz-chk"><input type="checkbox" name="nohour"> 时辰不详</label>' +
+      '<label>时区<select name="tz"><option value="auto">本机时区</option>' + offs.map(function (m) { return '<option value="' + m + '">' + lab(m) + (m === 480 ? "（北京时间）" : m === 0 ? "（英国冬令时）" : m === 60 ? "（英国夏令时）" : "") + "</option>"; }).join("") + "</select></label>" +
+      '<label>性别<select name="sex"><option value="1">男</option><option value="0">女</option></select></label>' +
+      '<label>子时（23–24点）<select name="sect"><option value="1">子时换日</option><option value="2">早晚子时</option></select></label>' +
+      '<label>经度（东经为正）<input type="number" name="lon" step="0.01" min="-180" max="180" placeholder="可选，用于真太阳时"></label>' +
+      '<div class="bz-btns"><button type="submit" class="bz-go">排盘</button><button type="button" class="bz-now">此刻</button></div></form>';
   }
   function setNowForm(form) {
     var d = new Date();
@@ -1022,7 +1022,7 @@
   }
   function readMoment(form) {                               // the form's moment: instant, local (or true solar) clock time and options
     var dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(form.date.value), tm = /^(\d\d):(\d\d)/.exec(form.time.value || "12:00") || [0, "12", "00"];
-    if (!dm || +dm[1] < 1900 || +dm[1] > 2100) return { err: "Enter a date between 1900 and 2100." };
+    if (!dm || +dm[1] < 1900 || +dm[1] > 2100) return { err: "请输入1900至2100年之间的日期。" };
     var y = +dm[1], mo = +dm[2], da = +dm[3], noHour = form.nohour.checked, h = noHour ? 12 : +tm[1], mi = noHour ? 0 : +tm[2];
     var off = form.tz.value === "auto" ? -new Date(y, mo - 1, da, h, mi).getTimezoneOffset() : Number(form.tz.value);
     var ms = Date.UTC(y, mo - 1, da, h, mi) - off * 6e4, lon = parseFloat(form.lon.value);
@@ -1063,7 +1063,7 @@
       var lack = count.map(function (n, i) { return n ? "" : WX.charAt(i); }).join("");
       var ty = taiYuan(P.m), tx = taiXi(P.d);
       var info = '<dl class="bz-info">' +
-        "<dt>日主</dt><dd>" + wxSpan(dg) + " " + (GAN.indexOf(dg) % 2 ? "阴" : "阳") + WX.charAt(wxOf(dg)) + " · " + WX_EN[wxOf(dg)] + "</dd>" +
+        "<dt>日主</dt><dd>" + wxSpan(dg) + " " + (GAN.indexOf(dg) % 2 ? "阴" : "阳") + WX.charAt(wxOf(dg)) + "</dd>" +
         "<dt>生肖</dt><dd>" + ANIMAL.charAt(ZHI.indexOf(P.y.charAt(1))) + "（以立春为界）</dd>" +
         "<dt>农历</dt><dd>" + esc(lunarDate(l)) + (noHour ? "" : " " + esc(P.t.charAt(1)) + "时") + "</dd>" +
         "<dt>五行</dt><dd>" + (lack ? "缺" + lack.split("").map(wxSpan).join("") : "五行俱全") + "</dd>" +
@@ -1165,78 +1165,78 @@
   }
 
   var ZW_INFO = {
-    "紫微": ["帝星，北斗主星，属土。主尊贵、领导力与自尊，喜百官朝拱（左右、昌曲、魁钺同会）。", "The emperor, chief of the Northern Dipper (earth): dignity, leadership and pride; strongest when attended by the helper stars."],
-    "天机": ["智慧星，南斗，属木。主聪明机变、善于谋划，好动多思。", "Intelligence (wood): quick wit, planning and change; restless and thoughtful."],
-    "太阳": ["中天主星，属火。主贵、光明、博爱与付出；日生、庙旺尤佳。", "The sun (fire): honour, warmth and giving; best in a bright palace and for a daytime birth."],
-    "武曲": ["财星，北斗，属金。主刚毅果决、理财与执行力。", "Wealth (metal): firmness, decisiveness, money and getting things done."],
-    "天同": ["福星，南斗，属水。主温和、知足、享受与人缘，先难后易。", "Blessings (water): gentleness, contentment and enjoyment; ease after early effort."],
-    "廉贞": ["囚星、次桃花，北斗，属火。主个性强烈、是非分明，长于公关与政治。", "The prisoner (fire): strong character, a sharp sense of right and wrong, a gift for politics and relations."],
-    "天府": ["南斗主星、财库，属土。主稳重保守、包容、善于守成。", "Chief of the Southern Dipper, the treasury (earth): steadiness, caution, tolerance and keeping what is gained."],
-    "太阴": ["中天，属水。主富、田宅、母亲与女性，温柔细腻；夜生、庙旺尤佳。", "The moon (water): wealth, property, mother and women; gentle and sensitive; best in a bright palace and for a night birth."],
-    "贪狼": ["桃花星，北斗，属木（水）。主欲望、多才多艺、交际，亦好神秘之学。", "Desire (wood and water): many talents, sociability and romance; drawn to the occult."],
-    "巨门": ["暗星，北斗，属水。主口才、是非、疑虑与钻研。", "The dark star (water): speech and debate, disputes, doubt and deep study."],
-    "天相": ["印星，南斗，属水。主辅佐、公正、服务与衣食。", "The seal (water): assisting others, fairness, service and good provision."],
-    "天梁": ["荫星、寿星，南斗，属土。主庇荫、长者风范、逢凶化吉。", "Shelter and longevity (earth): protection, an elder's manner, turning danger aside."],
-    "七杀": ["将星，南斗，属金（火）。主威猛独立、开创冲劲，起伏较大。", "The general (metal and fire): boldness, independence and pioneering drive, with ups and downs."],
-    "破军": ["耗星，北斗，属水。主破旧立新、变动冒险，先破后成。", "The vanguard (water): breaking the old to build the new; change and risk."],
-    "左辅": ["助星，属土。主助力与宽厚，平辈、上司相助。", "Helper (earth): support from peers and superiors; generosity."],
-    "右弼": ["助星，属水。主助力与机谋，多暗中贵人。", "Helper (water): support and tact; help behind the scenes."],
-    "文昌": ["科甲星，属金。主正途功名、学业考试与文书。", "Letters (metal): examinations, formal learning and documents."],
-    "文曲": ["才艺星，属水。主口才、才艺与异途功名。", "Eloquence (water): speech, the arts and unconventional success."],
-    "天魁": ["阳贵人，属火。主明处的贵人与机遇，多为男性、长辈。", "Daytime noble (fire): open help and opportunities, often from men and elders."],
-    "天钺": ["阴贵人，属火。主暗中的贵人，多为女性。", "Night-time noble (fire): quiet help, often from women."],
-    "禄存": ["财禄之星，属土。主稳定之财、积蓄与保守。", "Income (earth): steady wealth, saving and caution."],
-    "天马": ["驿马星，属火。主奔波迁动、远行；与禄同宫为禄马交驰。", "The post-horse (fire): travel and movement; with 禄存, wealth through movement."],
-    "擎羊": ["刑星（羊刃），属金。主刚强冲动、竞争与外伤。", "The blade (metal): force, competition, impulsiveness and injury."],
-    "陀罗": ["忌星，属金。主拖延纠缠、暗中阻碍与固执。", "The spinning top (metal): delay, entanglement, hidden obstacles and stubbornness."],
-    "火星": ["杀星，属火。主急躁、爆发力与突发之事。", "Fire (fire): haste, outbursts and sudden events."],
-    "铃星": ["杀星，属火。主阴沉隐忍、持久的困扰。", "The bell (fire): brooding, endurance and lingering trouble."],
-    "地空": ["空亡之星，属火。主空想、理想化、破财与出世之思。", "Earthly void (fire): idealism, abstract thought, losses and detachment."],
-    "地劫": ["劫煞之星，属火。主波折、破耗，行事不循常规。", "Earthly robbery (fire): setbacks and losses; unconventional paths."],
-    "红鸾": ["喜庆之星，主恋爱、婚姻与人缘。", "Romance and marriage; charm."],
-    "天喜": ["喜庆之星，主喜事、添丁与开朗。", "Celebrations, births and good cheer."],
-    "天刑": ["刑法之星，主自律、法律、医药与孤克。", "Discipline, law and medicine; solitude."],
-    "天姚": ["桃花之星，主风流、艺术与人缘。", "Charm, romance and the arts."],
-    "天哭": ["主忧伤悲观。", "Sorrow and pessimism."],
-    "天虚": ["主空虚虚耗、名不副实。", "Emptiness and waste."],
-    "孤辰": ["主孤独、不合群（旧说男命忌）。", "Solitude (traditionally weighing on men)."],
-    "寡宿": ["主孤寡清冷（旧说女命忌）。", "Loneliness (traditionally weighing on women)."],
-    "华盖": ["主孤高，近宗教、艺术与玄学。", "The canopy: aloofness; religion, art and metaphysics."],
-    "咸池": ["桃花煞，主情欲与酒色。", "The pool of desire: romance and indulgence."],
-    "龙池": ["主才艺、科名与工艺。", "The dragon pool: talent, honours and craftsmanship."],
-    "凤阁": ["主文采、仪表与名声。", "The phoenix pavilion: elegance, appearance and renown."],
-    "三台": ["主地位排场、步步高升。", "Three terraces: rank and steady advancement."],
-    "八座": ["主地位威仪、受人尊重。", "Eight seats: status and respect."],
-    "恩光": ["主受恩宠、荣誉与提拔。", "Grace: favour, honours and promotion."],
-    "天贵": ["主尊贵，得贵人相助。", "Nobility: dignity and helpful people."],
-    "化禄": ["四化之一。主财禄、顺利、缘分与享受。", "Prosperity: wealth, ease and good relations."],
-    "化权": ["四化之一。主权力、掌控、能力与主动。", "Power: authority, control and drive."],
-    "化科": ["四化之一。主名声、贵人、学问与斯文。", "Fame: reputation, learning and helpful people."],
-    "化忌": ["四化之一。主执着、阻碍、亏欠与是非。", "Obstruction: attachment, setbacks and debts."],
-    "命宫": ["本人的性格、才能与一生的格局。", "Self: character, talents and the shape of a life."],
-    "兄弟": ["兄弟姊妹、平辈与合伙人。", "Siblings, peers and partners."],
-    "夫妻": ["配偶、婚姻与感情。", "Spouse, marriage and love."],
-    "子女": ["子女、晚辈与学生。", "Children, juniors and students."],
-    "财帛": ["财运，赚钱与理财的方式。", "Wealth: income and how money is made and kept."],
-    "疾厄": ["身体与健康。", "Health and illness."],
-    "迁移": ["外出、在外的际遇与社会形象。", "Travel: life away from home and public image."],
-    "交友": ["朋友、下属与人际关系（又称仆役）。", "Friends, subordinates and social ties."],
-    "官禄": ["事业、学业与工作表现。", "Career, studies and work."],
-    "田宅": ["家庭、居所与不动产。", "Home, family and property."],
-    "福德": ["精神生活、心态与福气。", "Fortune and virtue: inner life, contentment and blessings."],
-    "父母": ["父母、长辈、上司与文书。", "Parents, elders, superiors and documents."],
-    "身宫": ["后天努力的方向，中年以后的重心；必与命、夫妻、财帛、迁移、官禄、福德之一同宫。", "The body palace: where effort goes and the focus of later life; it always shares a palace with 命, 夫妻, 财帛, 迁移, 官禄 or 福德."]
+    "紫微": "帝星，北斗主星，属土。主尊贵、领导力与自尊，喜百官朝拱（左右、昌曲、魁钺同会）。",
+    "天机": "智慧星，南斗，属木。主聪明机变、善于谋划，好动多思。",
+    "太阳": "中天主星，属火。主贵、光明、博爱与付出；日生、庙旺尤佳。",
+    "武曲": "财星，北斗，属金。主刚毅果决、理财与执行力。",
+    "天同": "福星，南斗，属水。主温和、知足、享受与人缘，先难后易。",
+    "廉贞": "囚星、次桃花，北斗，属火。主个性强烈、是非分明，长于公关与政治。",
+    "天府": "南斗主星、财库，属土。主稳重保守、包容、善于守成。",
+    "太阴": "中天，属水。主富、田宅、母亲与女性，温柔细腻；夜生、庙旺尤佳。",
+    "贪狼": "桃花星，北斗，属木（水）。主欲望、多才多艺、交际，亦好神秘之学。",
+    "巨门": "暗星，北斗，属水。主口才、是非、疑虑与钻研。",
+    "天相": "印星，南斗，属水。主辅佐、公正、服务与衣食。",
+    "天梁": "荫星、寿星，南斗，属土。主庇荫、长者风范、逢凶化吉。",
+    "七杀": "将星，南斗，属金（火）。主威猛独立、开创冲劲，起伏较大。",
+    "破军": "耗星，北斗，属水。主破旧立新、变动冒险，先破后成。",
+    "左辅": "助星，属土。主助力与宽厚，平辈、上司相助。",
+    "右弼": "助星，属水。主助力与机谋，多暗中贵人。",
+    "文昌": "科甲星，属金。主正途功名、学业考试与文书。",
+    "文曲": "才艺星，属水。主口才、才艺与异途功名。",
+    "天魁": "阳贵人，属火。主明处的贵人与机遇，多为男性、长辈。",
+    "天钺": "阴贵人，属火。主暗中的贵人，多为女性。",
+    "禄存": "财禄之星，属土。主稳定之财、积蓄与保守。",
+    "天马": "驿马星，属火。主奔波迁动、远行；与禄同宫为禄马交驰。",
+    "擎羊": "刑星（羊刃），属金。主刚强冲动、竞争与外伤。",
+    "陀罗": "忌星，属金。主拖延纠缠、暗中阻碍与固执。",
+    "火星": "杀星，属火。主急躁、爆发力与突发之事。",
+    "铃星": "杀星，属火。主阴沉隐忍、持久的困扰。",
+    "地空": "空亡之星，属火。主空想、理想化、破财与出世之思。",
+    "地劫": "劫煞之星，属火。主波折、破耗，行事不循常规。",
+    "红鸾": "喜庆之星，主恋爱、婚姻与人缘。",
+    "天喜": "喜庆之星，主喜事、添丁与开朗。",
+    "天刑": "刑法之星，主自律、法律、医药与孤克。",
+    "天姚": "桃花之星，主风流、艺术与人缘。",
+    "天哭": "主忧伤悲观。",
+    "天虚": "主空虚虚耗、名不副实。",
+    "孤辰": "主孤独、不合群（旧说男命忌）。",
+    "寡宿": "主孤寡清冷（旧说女命忌）。",
+    "华盖": "主孤高，近宗教、艺术与玄学。",
+    "咸池": "桃花煞，主情欲与酒色。",
+    "龙池": "主才艺、科名与工艺。",
+    "凤阁": "主文采、仪表与名声。",
+    "三台": "主地位排场、步步高升。",
+    "八座": "主地位威仪、受人尊重。",
+    "恩光": "主受恩宠、荣誉与提拔。",
+    "天贵": "主尊贵，得贵人相助。",
+    "化禄": "四化之一。主财禄、顺利、缘分与享受。",
+    "化权": "四化之一。主权力、掌控、能力与主动。",
+    "化科": "四化之一。主名声、贵人、学问与斯文。",
+    "化忌": "四化之一。主执着、阻碍、亏欠与是非。",
+    "命宫": "本人的性格、才能与一生的格局。",
+    "兄弟": "兄弟姊妹、平辈与合伙人。",
+    "夫妻": "配偶、婚姻与感情。",
+    "子女": "子女、晚辈与学生。",
+    "财帛": "财运，赚钱与理财的方式。",
+    "疾厄": "身体与健康。",
+    "迁移": "外出、在外的际遇与社会形象。",
+    "交友": "朋友、下属与人际关系（又称仆役）。",
+    "官禄": "事业、学业与工作表现。",
+    "田宅": "家庭、居所与不动产。",
+    "福德": "精神生活、心态与福气。",
+    "父母": "父母、长辈、上司与文书。",
+    "身宫": "后天努力的方向，中年以后的重心；必与命、夫妻、财帛、迁移、官禄、福德之一同宫。"
   };
   var ZW_GROUPS = [
-    ["十四主星 · The fourteen major stars", ZW_MAIN],
-    ["六吉星 · The six auspicious stars", ["左辅", "右弼", "文昌", "文曲", "天魁", "天钺"]],
-    ["禄存与天马 · Income and the post-horse", ["禄存", "天马"]],
-    ["六煞星 · The six malefic stars", ["擎羊", "陀罗", "火星", "铃星", "地空", "地劫"]],
-    ["杂曜 · Minor stars", ["红鸾", "天喜", "天刑", "天姚", "天哭", "天虚", "孤辰", "寡宿", "华盖", "咸池", "龙池", "凤阁", "三台", "八座", "恩光", "天贵"]],
-    ["四化 · The four transformations", ["化禄", "化权", "化科", "化忌"]],
-    ["十二宫 · The twelve palaces", ZW_PAL.concat(["身宫"])]
+    ["十四主星", ZW_MAIN],
+    ["六吉星", ["左辅", "右弼", "文昌", "文曲", "天魁", "天钺"]],
+    ["禄存与天马", ["禄存", "天马"]],
+    ["六煞星", ["擎羊", "陀罗", "火星", "铃星", "地空", "地劫"]],
+    ["杂曜", ["红鸾", "天喜", "天刑", "天姚", "天哭", "天虚", "孤辰", "寡宿", "华盖", "咸池", "龙池", "凤阁", "三台", "八座", "恩光", "天贵"]],
+    ["四化", ["化禄", "化权", "化科", "化忌"]],
+    ["十二宫", ZW_PAL.concat(["身宫"])]
   ];
-  function zwInfo(n) { var i = ZW_INFO[n]; return i ? '<span lang="zh-Hans">' + esc(i[0]) + '</span> <span class="zw-en" lang="en">' + esc(i[1]) + "</span>" : ""; }
+  function zwInfo(n) { return esc(ZW_INFO[n] || ""); }
   function xingjie(sec) {                                   // the glossary of stars and palaces
     return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
       ZW_GROUPS.map(function (g) {
@@ -1244,7 +1244,7 @@
           return '<details class="def"><summary lang="zh-Hans">' + esc(n) + "</summary><div class=\"def-body\"><p>" + zwInfo(n) + "</p></div></details>";
         }).join("") + "</div>";
       }).join("") +
-      '<h4 class="hl-h" lang="zh-Hans">亮度 · Brightness</h4><p class="desc" lang="zh-Hans">庙 · 旺 · 得 · 利 · 平 · 不 · 陷 <span class="zw-en" lang="en">— from strongest to weakest: how well a star shows its nature in the palace it sits in.</span></p>';
+      '<h4 class="hl-h" lang="zh-Hans">亮度</h4><p class="desc" lang="zh-Hans">庙 · 旺 · 得 · 利 · 平 · 不 · 陷（由强到弱）：星曜在所坐宫位发挥本性的程度。</p>';
   }
 
   var ZW_CELL = { 5: [1, 1], 6: [1, 2], 7: [1, 3], 8: [1, 4], 9: [2, 4], 10: [3, 4], 11: [4, 4], 0: [4, 3], 1: [4, 2], 2: [4, 1], 3: [3, 1], 4: [2, 1] };
@@ -1253,7 +1253,7 @@
     function calc() {
       var M = readMoment(form);
       if (M.err) { out.innerHTML = '<p class="muted">' + M.err + "</p>"; return; }
-      if (M.noHour) { out.innerHTML = '<p class="muted">紫微斗数 needs the hour of birth.</p>'; return; }
+      if (M.noHour) { out.innerHTML = '<p class="muted">紫微斗数需要出生时辰。</p>'; return; }
       var L = M.local, sol = Solar.fromYmd(L.y, L.m, L.d), lateZi = L.h >= 23 && M.sect === 1;
       if (lateZi) sol = sol.next(1);
       var l = sol.getLunar(), yg = GAN.indexOf(l.getYearGan()), yz = ZHI.indexOf(l.getYearZhi());
@@ -1289,7 +1289,7 @@
         Array.prototype.forEach.call(out.querySelectorAll(".zw-p"), function (x) { x.classList.toggle("on", Number(x.getAttribute("data-b")) === b); });
         out.querySelector(".zw-detail").innerHTML = '<h4 class="hl-h">' + p.name + "（" + p.stem + ZHI.charAt(p.b) + "宫）· 大限 " + p.from + "–" + p.to + " 岁" + (b === C.shen ? " · 身宫" : "") + "</h4>" +
           '<dl class="zw-dl"><dt>' + p.name + "</dt><dd>" + zwInfo(p.name) + "</dd>" + (b === C.shen ? "<dt>身宫</dt><dd>" + zwInfo("身宫") + "</dd>" : "") +
-          (p.stars.filter(function (s) { return s.kind === "main"; }).length ? "" : "<dt>空宫</dt><dd><span lang=\"zh-Hans\">无主星，借对宫（" + C.pal[(b + 6) % 12].name + "）主星来看。</span> <span class=\"zw-en\" lang=\"en\">No major star: read the major stars of the opposite palace.</span></dd>") +
+          (p.stars.filter(function (s) { return s.kind === "main"; }).length ? "" : "<dt>空宫</dt><dd>无主星，借对宫（" + C.pal[(b + 6) % 12].name + "）主星来看。</dd>") +
           p.stars.map(function (s) {
             return "<dt>" + esc(s.name) + (s.bright ? "（" + s.bright + "）" : "") + "</dt><dd>" + zwInfo(s.name) + (s.hua ? "<br><b>化" + s.hua + "</b> " + zwInfo("化" + s.hua) : "") + "</dd>";
           }).join("") + "</dl>";
