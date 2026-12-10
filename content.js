@@ -11,7 +11,6 @@ window.SITE = {
   },
   "profile": {
     "name": "Joe Wu",
-    "nameMotto": "正中以心",
     "headline": "",
     "tagline": "Interested in probability, game theory and quantitative trading.",
     "location": "Cambridge, UK",
