@@ -17,7 +17,12 @@ window.SITE = {
     "avatar": "",
     "banner": "",
     "email": "jw2585@cam.ac.uk",
-    "cvUrl": "assets/Joe_Wu_CV.pdf?v=12"
+    "cvUrl": "assets/Joe_Wu_CV.pdf?v=12",
+    "motto": {
+      "quote": "The Qian Hexagram represents a person's life of striving and shouldering a mission, taking on the destiny of heaven, and fulfilling their own life values.",
+      "source": "Professor Zeng Shiqiang",
+      "text": "I think everyone has a mission. I am not willing to be mediocre. I will make great wishes and go through the 81 trials. I hope to achieve something and realize my own value."
+    }
   },
   "links": [
     {

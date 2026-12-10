@@ -125,6 +125,20 @@
     return '<svg class="hexagram" viewBox="0 0 272 270" role="img" aria-label="屯 (Zhun), hexagram 3">' + h + "</svg>";
   })();
 
+  /* 乾 (Qian), hexagram 1: six solid lines */
+  var QIAN = (function () {
+    var h = "";
+    for (var i = 0; i < 6; i++) h += '<rect x="0" y="' + i * 48 + '" width="272" height="24" rx="4"/>';
+    return '<svg class="hexagram hx-qian" viewBox="0 0 272 270" role="img" aria-label="乾 (Qian), hexagram 1">' + h + "</svg>";
+  })();
+  function motto(m) {
+    if (!m || !(m.quote || m.text)) return "";
+    return '<section class="motto">' +
+      (m.quote ? '<figure class="motto-quote">' + QIAN + "<div><blockquote>“" + inline(m.quote) + "”</blockquote>" +
+        (m.source ? "<figcaption>— " + esc(m.source) + "</figcaption>" : "") + "</div></figure>" : "") +
+      (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") + "</section>";
+  }
+
   var RENDER = {
     highlights: function (sec) {
       var l = items(sec.items).filter(function (h) { return h.value || h.label; });
@@ -338,6 +352,7 @@
     return '<h1 class="page-title">' + esc(p.name) + "</h1>" +
       (p.headline ? '<p class="desc">' + inline(p.headline) + "</p>" : "") +
       '<div class="banner">' + (banner ? '<img src="' + esc(banner) + '" alt="">' : '<canvas aria-hidden="true"></canvas>') + "</div>" +
+      motto(p.motto) +
       '<div class="intro clearfix" id="about">' +
         (av ? '<img class="profile-pic" src="' + esc(av) + '" alt="' + esc(p.name) + '">' : "") +
         (showAbout && ab.text ? '<div class="prose">' + md(ab.text) + "</div>" : "") +
