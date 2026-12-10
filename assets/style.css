@@ -490,11 +490,20 @@ html.home-tight .motto-verse { margin-top: 8px; font-size: 1em; letter-spacing: 
 .hx-name { color: var(--accent); font-weight: 600; font-size: 1.05em; }
 .hx-sep { color: var(--muted); }
 .hx-text { letter-spacing: .03em; }
+@media (min-width: 641px) { .hx-text { min-width: 11.5em; } }
+.hx-en { margin-left: 14px; color: var(--muted); font-family: Roboto, Arial, sans-serif; font-style: italic; font-size: .92em; min-width: 0; }
+.hx-list { grid-template-columns: 1fr; }
 .hx-tag { margin-left: auto; padding-left: 8px; color: var(--muted); font-family: Roboto, Arial, sans-serif; font-size: .9em; white-space: nowrap; }
-@media (max-width: 640px) { .hx-list { grid-template-columns: 1fr; gap: 6px; } }
+@media (max-width: 640px) { .hx-list { gap: 6px; } .hx-list li { flex-wrap: wrap; row-gap: 0; } .hx-en { order: 2; flex-basis: 100%; margin-left: 32px; } }
 html.home-tight .hx-list { margin-top: 10px; gap: 5px 18px; font-size: .95em; }
 html.home-tighter .hx-list { margin-top: 8px; gap: 3px 14px; font-size: .86em; }
 html.home-tighter .hx-list .hx-mini { width: 16px; }
+html.home-tighter .hx-list { gap: 2px; line-height: 1.35; }
+html.home-tighter .hx-en { margin-left: 26px; font-size: .88em; }
+html.home-tighter .motto-quote blockquote { font-size: .86em; line-height: 1.35; }
+html.home-tighter .motto-text { line-height: 1.38; }
+html.home-tighter .social-row { margin-top: 6px; }
+html.home-tighter main.wrap { padding-bottom: 8px; }
 html.home-no-banner .banner { display: none; }
 /* home: tighter spacing so the page fits the window (fitHome in site.js shrinks the banner as needed) */
 html.home .page-title { margin: 32px 0 6px; }
@@ -516,7 +525,7 @@ html.home-tight .footer { margin-top: 10px; padding: 8px 0; }
 html.home-tighter .page-title { margin: 10px 0 2px; font-size: 30px; }
 html.home-tighter .banner { margin: 6px 0 8px; }
 html.home-tighter .motto-quote { gap: 10px; padding: 8px 10px; margin-bottom: 8px; }
-html.home-tighter .motto-quote .hx-qian { width: 22px; }
+html.home-tighter .motto-quote .hx-qian { display: none; }
 html.home-tighter .motto-quote blockquote { font-size: .9em; line-height: 1.4; }
 html.home-tighter .motto-quote figcaption { font-size: .82em; }
 html.home-tighter .motto-text, html.home-tighter .motto-zh { font-size: .86em; line-height: 1.45; }

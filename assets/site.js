@@ -148,7 +148,7 @@
         (m.source ? "<figcaption>— " + esc(m.source) + "</figcaption>" : "") + "</div></figure>" : "") +
       (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") +
       (items(m.hexagrams).length ? '<ul class="hx-list" lang="zh-Hans">' + items(m.hexagrams).map(function (x) {
-        return "<li>" + hexSvg(x.lines, x.symbol + " " + x.name) + '<span class="hx-name">' + esc(x.name) + '</span><span class="hx-sep">·</span><span class="hx-text">' + esc(x.text) + "</span>" + (x.tag ? '<span class="hx-tag">(' + esc(x.tag) + ")</span>" : "") + "</li>";
+        return "<li>" + hexSvg(x.lines, x.symbol + " " + x.name) + '<span class="hx-name">' + esc(x.name) + '</span><span class="hx-sep">·</span><span class="hx-text">' + esc(x.text) + "</span>" + (x.en ? '<span class="hx-en" lang="en">' + esc(x.en) + "</span>" : "") + (x.tag ? '<span class="hx-tag">(' + esc(x.tag) + ")</span>" : "") + "</li>";
       }).join("") + "</ul>" : "") +
       (m.zh ? '<div class="prose motto-zh" lang="zh-Hans">' + md(m.zh) + "</div>" : "") +
       (m.verse ? '<p class="motto-verse" lang="zh-Hans">' + inline(m.verse) +
@@ -398,16 +398,20 @@
   function fitHome() {
     var banner = document.querySelector(".banner");
     if (!banner || !root.classList.contains("home")) return;
-    var de = document.documentElement;
     banner.style.height = "";
     root.classList.remove("home-tight", "home-tighter", "home-no-banner");
     var base = banner.offsetHeight, min = Math.min(base, 72);
-    function over() { return de.scrollHeight - window.innerHeight; }
+    var main = document.querySelector("main");
+    main.style.flex = "none";                              // measure the content, not the panel stretched to the window
+    var foot = document.querySelector(".footer");
+    function over() { return Math.ceil(foot.getBoundingClientRect().bottom + window.scrollY - window.innerHeight); }
     var o = over();
     if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
     if (o > 0 && base - o < min) { root.classList.add("home-tighter"); o = over(); min = Math.min(base, 24); }
     if (o > 0) { banner.style.height = Math.max(min, base - o) + "px"; o = over(); }
     if (o > 0) root.classList.add("home-no-banner");       // the smallest phones drop the banner
+    else if ((o = over()) < 0) banner.style.height = Math.min(base * 1.5, banner.offsetHeight - o) + "px";   // a compact layout can leave room: give it to the banner
+    main.style.flex = "";
     if (!fitBound) {
       fitBound = true;
       window.addEventListener("resize", fitHome);
