@@ -223,6 +223,17 @@
         '<div class="ic" data-ic data-src="' + esc(f) + '"><div class="ic-grid" lang="zh-Hans"><p class="muted">Loading…</p></div>' +
         '<dialog class="ic-dlg" lang="zh-Hans" aria-label="Hexagram" tabindex="-1"></dialog></div>';
     },
+    bazi: function (sec) {                                  // the Four Pillars calculator (lunar-javascript, loaded on demand)
+      return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+        '<div class="bz" data-bz lang="zh-Hans">' + baziForm() + '<div class="bz-out"><p class="muted">Loading the calendar…</p></div></div>';
+    },
+    almanac: function (sec) {                               // the almanac (黄历) for a day
+      return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+        '<div class="hl" data-hl lang="zh-Hans"><div class="hl-tools"><button type="button" data-day="-1" aria-label="Previous day">‹</button>' +
+        '<input type="date" class="hl-date" min="1900-01-01" max="2100-12-31" aria-label="Date"><button type="button" data-day="1" aria-label="Next day">›</button>' +
+        '<button type="button" data-day="0">Today</button></div><div class="hl-body"><p class="muted">Loading the calendar…</p></div></div>';
+    },
+    ganzhi: function (sec) { return ganzhiRef(sec); },     // stems, branches and the sixty-day cycle
     theorems: function (sec) {                              // a spreadsheet of results, loaded from a JSON file
       var f = safeUrl(sec.file);
       if (!f) return "";
@@ -334,7 +345,7 @@
       var s = i === 0 ? "" : slug(p.title);
       while (seen[s]) s += "-2";
       seen[s] = true;
-      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "", clock: !!p.clock };
+      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "" };
     });
   }
   function currentSlug() { var m = location.hash.match(/^#\/([\w-]*)/); return m ? m[1] : ""; }
@@ -432,7 +443,7 @@
     var banner = document.querySelector(".banner");
     if (!banner || !root.classList.contains("home")) return;
     banner.style.height = "";
-    root.classList.remove("home-tight", "home-tighter", "home-no-banner");
+    root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min");
     var base = banner.offsetHeight, min = Math.min(base, 72);
     var main = document.querySelector("main");
     main.style.flex = "none";                              // measure the content, not the panel stretched to the window
@@ -442,7 +453,8 @@
     if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
     if (o > 0 && base - o < min) { root.classList.add("home-tighter"); o = over(); min = Math.min(base, 24); }
     if (o > 0) { banner.style.height = Math.max(min, base - o) + "px"; o = over(); }
-    if (o > 0) root.classList.add("home-no-banner");       // the smallest phones drop the banner
+    if (o > 0) { root.classList.add("home-no-banner"); o = over(); }   // the smallest phones drop the banner
+    if (o > 0) root.classList.add("home-clock-min");      // and fold the clock into one line in place of the footer text
     else if ((o = over()) < 0) banner.style.height = Math.min(base * 1.5, banner.offsetHeight - o) + "px";   // a compact layout can leave room: give it to the banner
     main.style.flex = "";
     if (!fitBound) {
@@ -792,29 +804,392 @@
     });
   }
 
-  /* ---------- clock: Gregorian and Chinese lunisolar date and time, bottom right ---------- */
-  var clockTimer = null;
-  var BRANCH = "子丑寅卯辰巳午未申酉戌亥", ANIMAL = "鼠牛虎兔龙蛇马羊猴鸡狗猪";
+  /* ---------- Chinese calendar: lunar-javascript (MIT, loaded on demand) and the 干支 tables ---------- */
+  var LUNAR_SRC = "assets/vendor/lunar.min.js?v=1", lunarWait = null;
+  function lunarReady(cb) {
+    if (window.Solar && window.Lunar) { cb(); return; }
+    if (!lunarWait) {
+      lunarWait = [];
+      var sc = document.createElement("script");
+      sc.src = LUNAR_SRC; sc.async = true;
+      sc.onload = function () {
+        var q = lunarWait || []; lunarWait = null;
+        q.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
+      };
+      sc.onerror = function () { lunarWait = null; };
+      document.head.appendChild(sc);
+    }
+    lunarWait.push(cb);
+  }
+
+  var GAN = "甲乙丙丁戊己庚辛壬癸", ZHI = "子丑寅卯辰巳午未申酉戌亥", ANIMAL = "鼠牛虎兔龙蛇马羊猴鸡狗猪";
+  var WX = "木火土金水", WX_CSS = ["wood", "fire", "earth", "metal", "water"], WX_EN = ["Wood", "Fire", "Earth", "Metal", "Water"];
+  var ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  var HIDE = ["癸", "己癸辛", "甲丙戊", "乙", "戊乙癸", "丙庚戊", "丁己", "己丁乙", "庚壬戊", "辛", "戊辛丁", "壬甲"];
+  var NAYIN = "海中金炉中火大林木路旁土剑锋金山头火涧下水城头土白蜡金杨柳木泉中水屋上土霹雳火松柏木长流水沙中金山下火平地木壁上土金箔金覆灯火天河水大驿土钗钏金桑柘木大溪水沙中土天上火石榴木大海水";
+  var STAGES = ["长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"];
+  var STAGE0 = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];          // the branch where each stem is 长生
+  var MZ = "寅卯辰巳午未申酉戌亥子丑";                    // branches in month order
+  function wxOf(c) { var i = GAN.indexOf(c); return i >= 0 ? i >> 1 : (i = ZHI.indexOf(c)) >= 0 ? ZHI_WX[i] : c ? WX.indexOf(c) : -1; }
+  function wxSpan(c) { var w = wxOf(c); return w < 0 ? esc(c) : '<span class="wx-' + WX_CSS[w] + '">' + c + "</span>"; }
+  function gzSpan(gz) { return gz ? wxSpan(gz.charAt(0)) + wxSpan(gz.charAt(1)) : "—"; }
+  function tenGod(day, g) {
+    var a = GAN.indexOf(day), b = GAN.indexOf(g), d = ((b >> 1) - (a >> 1) + 5) % 5;
+    return [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]][d][a % 2 === b % 2 ? 0 : 1];
+  }
+  function jiazi(gz) {
+    var g = GAN.indexOf(gz.charAt(0)), z = ZHI.indexOf(gz.charAt(1));
+    for (var k = 0; k < 6; k++) if ((g + 10 * k) % 12 === z) return g + 10 * k;
+    return -1;
+  }
+  function gzAt(n) { return GAN.charAt(n % 10) + ZHI.charAt(n % 12); }
+  function nayin(gz) { var n = jiazi(gz); return n < 0 ? "" : NAYIN.substr((n >> 1) * 3, 3); }
+  function stage(g, z) {
+    var a = GAN.indexOf(g), i = ZHI.indexOf(z), s = a % 2 ? STAGE0[a] - i : i - STAGE0[a];
+    return STAGES[(s % 12 + 12) % 12];
+  }
+  function kongWang(gz) { var n = jiazi(gz), s = (n - n % 10) % 12; return ZHI.charAt((s + 10) % 12) + ZHI.charAt((s + 11) % 12); }
+  function gongGan(yGan, o) { var g = (GAN.indexOf(yGan) + 1) * 2 + o; while (g > 10) g -= 10; return GAN.charAt(g - 1); }
+  function mingGong(y, m, t) { var o = MZ.indexOf(m.charAt(1)) + MZ.indexOf(t.charAt(1)) + 2; o = (o >= 14 ? 26 : 14) - o; return gongGan(y.charAt(0), o) + MZ.charAt(o - 1); }
+  function shenGong(y, m, t) { var o = MZ.indexOf(m.charAt(1)) + 1 + ZHI.indexOf(t.charAt(1)) + 1; if (o > 12) o -= 12; return gongGan(y.charAt(0), o) + MZ.charAt(o - 1); }
+  function taiYuan(m) { return GAN.charAt((GAN.indexOf(m.charAt(0)) + 1) % 10) + ZHI.charAt((ZHI.indexOf(m.charAt(1)) + 3) % 12); }
+  function taiXi(d) { return "己庚辛壬癸甲乙丙丁戊".charAt(GAN.indexOf(d.charAt(0))) + "丑子亥戌酉申未午巳辰卯寅".charAt(ZHI.indexOf(d.charAt(1))); }
+
+  /* Branch and stem relations among the pillars: 合, 冲, 刑, 害, 破, 三合, 三会 */
+  var HE6_WX = { "子丑": "土", "寅亥": "木", "卯戌": "火", "辰酉": "金", "巳申": "水", "午未": "土" };
+  var PO = ["子酉", "卯午", "丑辰", "未戌", "寅亥", "巳申"];
+  function relations(ps) {                                  // ps: [{name, gz}]
+    var out = [], i, j;
+    function pair(a, b) { var x = ZHI.indexOf(a), y = ZHI.indexOf(b); return x < y ? a + b : b + a; }
+    for (i = 0; i < ps.length; i++) for (j = i + 1; j < ps.length; j++) {
+      var who = ps[i].name + ps[j].name, g1 = ps[i].gz.charAt(0), g2 = ps[j].gz.charAt(0), z1 = ps[i].gz.charAt(1), z2 = ps[j].gz.charAt(1);
+      var a = GAN.indexOf(g1), b = GAN.indexOf(g2);
+      if (Math.abs(a - b) === 5) out.push(who + " " + g1 + g2 + "合" + "土金水木火".charAt(Math.min(a, b)));
+      if (Math.abs(a - b) === 6 && (a >> 1) !== 2 && (b >> 1) !== 2) out.push(who + " " + g1 + g2 + "冲");
+      var x = ZHI.indexOf(z1), y = ZHI.indexOf(z2), p = pair(z1, z2);
+      if ((x + y) % 12 === 1) out.push(who + " " + p + "六合" + (HE6_WX[p] || ""));
+      if (Math.abs(x - y) === 6) out.push(who + " " + p + "冲");
+      if ((x + y) % 12 === 7) out.push(who + " " + p + "害");
+      if (PO.indexOf(p) >= 0) out.push(who + " " + p + "破");
+      if (p === "子卯") out.push(who + " " + p + "相刑");
+      if (x === y && "辰午酉亥".indexOf(z1) >= 0) out.push(who + " " + z1 + z2 + "自刑");
+      if (x !== y && "寅巳申".indexOf(z1) >= 0 && "寅巳申".indexOf(z2) >= 0) out.push(who + " " + p + "相刑");
+      if (x !== y && "丑戌未".indexOf(z1) >= 0 && "丑戌未".indexOf(z2) >= 0) out.push(who + " " + p + "相刑");
+    }
+    var zs = ps.map(function (q) { return q.gz.charAt(1); }).join("");
+    [["申子辰", "水"], ["亥卯未", "木"], ["寅午戌", "火"], ["巳酉丑", "金"]].forEach(function (t) {
+      var n = t[0].split("").filter(function (c) { return zs.indexOf(c) >= 0; }).length;
+      if (n === 3) out.push(t[0] + "三合" + t[1] + "局");
+      else if (n === 2 && zs.indexOf(t[0].charAt(1)) >= 0) out.push(t[0].split("").filter(function (c) { return zs.indexOf(c) >= 0; }).join("") + "半合" + t[1]);
+    });
+    [["亥子丑", "水"], ["寅卯辰", "木"], ["巳午未", "火"], ["申酉戌", "金"]].forEach(function (t) {
+      if (t[0].split("").every(function (c) { return zs.indexOf(c) >= 0; })) out.push(t[0] + "三会" + t[1] + "方");
+    });
+    return out;
+  }
+
+  /* Instants and wall-clock times. The library reads its input as Beijing time, so the year and month
+     pillars (fixed by the solar terms, which are instants) come from the Beijing time of the instant,
+     and the day and hour pillars from the local (or true solar) clock time. */
+  function wall(ms) { var d = new Date(ms); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() }; }
+  function solarOf(w) { return Solar.fromYmdHms(w.y, w.m, w.d, w.h, w.mi, w.s || 0); }
+  function bjMs(sol) { return Date.UTC(sol.getYear(), sol.getMonth() - 1, sol.getDay(), sol.getHour(), sol.getMinute(), sol.getSecond()) - 8 * 36e5; }
+  function eqTime(ms) {                                     // equation of time, minutes (true solar minus mean solar)
+    var d = new Date(ms), n = (ms - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1, b = 2 * Math.PI * (n - 81) / 364;
+    return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  }
+  function pillarsAt(ms, local, sect) {
+    var eb = solarOf(wall(ms + 8 * 36e5)).getLunar().getEightChar();
+    var ll = solarOf(local).getLunar(), el = ll.getEightChar();
+    el.setSect(sect || 1);
+    return { y: eb.getYear(), m: eb.getMonth(), d: el.getDay(), t: el.getTime(), eb: eb, lunar: ll, bjLunar: eb.getLunar() };
+  }
+  function lunarDate(l) { return l.getYearInGanZhi() + "年" + l.getMonthInChinese() + "月" + l.getDayInChinese(); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function termsAround(lunar) {                             // the solar term in force and the next one, as instants
+    var p = lunar.getPrevJieQi(true), n = lunar.getNextJieQi(true);
+    return { prev: p.getName(), prevMs: bjMs(p.getSolar()), next: n.getName(), nextMs: bjMs(n.getSolar()) };
+  }
+
+  /* ---------- clock: every page, bottom right (in the footer on narrow screens); click for the Four Pillars ---------- */
+  var clockTimer = null, clockOpen = false, clkMinute = "", clkCn = null;
+  try { clockOpen = localStorage.getItem("clk-open") === "1"; } catch (e) {}
   var lunarFmt = null;
   try { lunarFmt = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { dateStyle: "full" }); if (!lunarFmt.formatToParts) lunarFmt = null; } catch (e) { lunarFmt = null; }
+  function intlLunar(d) {                                   // used until the calendar library has loaded
+    if (!lunarFmt) return "";
+    var p = {};
+    lunarFmt.formatToParts(d).forEach(function (x) { p[x.type] = (p[x.type] || "") + x.value; });
+    var yn = p.yearName || "";
+    if (!yn || !p.month || !p.day) return "";
+    return esc(yn) + "年（" + ANIMAL.charAt(ZHI.indexOf(yn.charAt(1))) + "） " + esc(p.month) + esc(p.day) + " · " + ZHI.charAt(Math.floor(((d.getHours() + 1) % 24) / 2)) + "时";
+  }
+  function clockCn(d) {                                     // recomputed once a minute
+    var key = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + " " + d.getHours() + ":" + d.getMinutes();
+    if (key === clkMinute && clkCn) return clkCn;
+    var ms = Math.floor(d.getTime() / 6e4) * 6e4, P = pillarsAt(ms, wall(ms - d.getTimezoneOffset() * 6e4), 1), l = P.lunar, t = termsAround(P.bjLunar);
+    var nx = new Date(t.nextMs);
+    clkMinute = key;
+    clkCn = {
+      lunar: esc(l.getYearInGanZhi()) + "年（" + esc(l.getYearShengXiao()) + "） " + esc(l.getMonthInChinese()) + "月" + esc(l.getDayInChinese()) + " · " + esc(l.getTimeZhi()) + "时",
+      bz: gzSpan(P.y) + " " + gzSpan(P.m) + " " + gzSpan(P.d) + " " + gzSpan(P.t),
+      jq: esc(t.prev) + " → " + esc(t.next) + " " + nx.getDate() + " " + MON[nx.getMonth()] + " " + two(nx.getHours()) + ":" + two(nx.getMinutes())
+    };
+    return clkCn;
+  }
   function clockHtml(d) {
-    function two(n) { return (n < 10 ? "0" : "") + n; }
-    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    var h = '<div class="clk-time">' + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()) + "</div>" +
-      '<div class="clk-date">' + days[d.getDay()] + " " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "</div>";
-    if (lunarFmt) {
-      var p = {};
-      lunarFmt.formatToParts(d).forEach(function (x) { p[x.type] = (p[x.type] || "") + x.value; });
-      var yn = p.yearName || "", animal = yn ? ANIMAL.charAt(BRANCH.indexOf(yn.charAt(1))) : "";
-      var shi = BRANCH.charAt(Math.floor(((d.getHours() + 1) % 24) / 2)) + "时";
-      if (yn && p.month && p.day) h += '<div class="clk-lunar" lang="zh-Hans">' + esc(yn) + "年" + (animal ? "（" + animal + "）" : "") + " " + esc(p.month) + esc(p.day) + " · " + shi + "</div>";
-    }
+    var h = '<span class="clk-time">' + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()) + "</span>" +
+      '<span class="clk-date">' + WDAY[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear() + "</span>";
+    var cn = null;
+    if (window.Solar) { try { cn = clockCn(d); } catch (e) { cn = null; } }
+    var lun = cn ? cn.lunar : intlLunar(d);
+    if (lun) h += '<span class="clk-lunar" lang="zh-Hans">' + lun + "</span>";
+    if (cn && clockOpen) h += '<span class="clk-more" lang="zh-Hans"><span class="clk-bz"><span class="clk-k">八字</span> ' + cn.bz + "</span>" +
+      '<span class="clk-jq"><span class="clk-k">节气</span> ' + cn.jq + "</span></span>";
     return h;
   }
   function startClock(el) {
-    function tick() { el.innerHTML = clockHtml(new Date()); }
+    function tick() { if (document.body.contains(el)) el.innerHTML = clockHtml(new Date()); }
+    el.setAttribute("aria-expanded", String(clockOpen));
+    el.addEventListener("click", function () {
+      clockOpen = !clockOpen;
+      el.setAttribute("aria-expanded", String(clockOpen));
+      try { localStorage.setItem("clk-open", clockOpen ? "1" : "0"); } catch (e) {}
+      tick();
+      if (root.classList.contains("home")) fitHome();
+    });
     tick();
+    if (root.classList.contains("home")) fitHome();
     clockTimer = setInterval(tick, 1000);
+    lunarReady(function () { tick(); if (root.classList.contains("home")) fitHome(); });
+  }
+
+  /* ---------- 今日黄历: the almanac for a day ---------- */
+  function almanac(box) {
+    var body = box.querySelector(".hl-body"), input = box.querySelector(".hl-date"), cur = new Date();
+    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate());
+    function iso(d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }
+    function row(k, v) { return v ? "<tr><th>" + k + "</th><td>" + v + "</td></tr>" : ""; }
+    function chips(a, cls) { return (a || []).map(function (x) { return '<span class="hl-chip ' + cls + '">' + esc(x) + "</span>"; }).join(""); }
+    function draw() {
+      input.value = iso(cur);
+      var sol = Solar.fromYmd(cur.getFullYear(), cur.getMonth() + 1, cur.getDate()), l = sol.getLunar();
+      var t = termsAround(Solar.fromYmdHms(cur.getFullYear(), cur.getMonth() + 1, cur.getDate(), 12, 0, 0).getLunar());
+      var fest = [].concat(l.getFestivals(), sol.getFestivals(), l.getOtherFestivals());
+      var jq = l.getJieQi(), now = new Date(), today = iso(now) === iso(cur);
+      var nine = l.getDayNineStar(), shu = l.getShuJiu(), fu = l.getFu();
+      function when(ms) { var x = new Date(ms); return x.getDate() + " " + MON[x.getMonth()] + " " + two(x.getHours()) + ":" + two(x.getMinutes()); }
+      var times = l.getTimes().map(function (x) {
+        var hh = Number(x.getMinHm().slice(0, 2)), on = today && now.getHours() >= hh && now.getHours() <= Number(x.getMaxHm().slice(0, 2));
+        var good = x.getTianShenLuck() === "吉";
+        return '<div class="hl-hour' + (good ? " good" : " bad") + (on ? " now" : "") + '"><b>' + gzSpan(x.getGanZhi()) + "</b>" +
+          '<span class="hl-hm">' + esc(x.getMinHm()) + "–" + esc(x.getMaxHm()) + "</span>" +
+          '<span class="hl-ts">' + esc(x.getTianShen()) + " " + esc(x.getTianShenLuck()) + "</span></div>";
+      }).join("");
+      body.innerHTML =
+        '<div class="hl-head"><div class="hl-big">' + esc(l.getMonthInChinese()) + "月" + esc(l.getDayInChinese()) + "</div>" +
+        '<div class="hl-sub">' + gzSpan(l.getYearInGanZhiExact()) + "年 " + gzSpan(l.getMonthInGanZhiExact()) + "月 " + gzSpan(l.getDayInGanZhiExact()) + "日 · 属" + esc(l.getYearShengXiaoExact()) +
+        '<br><span class="hl-en">' + WDAY[cur.getDay()] + " " + cur.getDate() + " " + MON[cur.getMonth()] + " " + cur.getFullYear() + "</span>" +
+        (jq ? ' <span class="hl-tag">' + esc(jq) + "</span>" : "") +
+        fest.map(function (f) { return ' <span class="hl-tag">' + esc(f) + "</span>"; }).join("") + "</div></div>" +
+        '<div class="hl-yiji"><div><h4 class="hl-yi">宜</h4>' + chips(l.getDayYi(), "yi") + "</div><div><h4 class=\"hl-ji\">忌</h4>" + chips(l.getDayJi(), "ji") + "</div></div>" +
+        '<table class="hl-tab"><tbody>' +
+          row("冲煞", "冲" + esc(l.getDayChongShengXiao()) + "（" + esc(l.getDayChongGan() + l.getDayChong()) + "）煞" + esc(l.getDaySha())) +
+          row("值神", esc(l.getDayTianShen()) + "（" + esc(l.getDayTianShenType()) + " · " + esc(l.getDayTianShenLuck()) + "）") +
+          row("建除", esc(l.getZhiXing()) + "日") +
+          row("星宿", esc(l.getXiu() + l.getZheng() + l.getAnimal()) + "（" + esc(l.getGong()) + "方" + esc(l.getShou()) + " · " + esc(l.getXiuLuck()) + "）") +
+          row("纳音", esc(l.getDayNaYin())) +
+          row("九星", esc(nine.toString())) +
+          row("六曜", esc(l.getLiuYao())) +
+          row("月相", esc(l.getYueXiang())) +
+          row("物候", esc(l.getHou()) + " · " + esc(l.getWuHou())) +
+          row("节气", esc(t.prev) + " → " + esc(t.next) + "（" + when(t.nextMs) + "）") +
+          (shu ? row("数九", esc(shu.toFullString())) : "") + (fu ? row("三伏", esc(fu.toFullString())) : "") +
+          row("彭祖百忌", esc(l.getPengZuGan()) + "<br>" + esc(l.getPengZuZhi())) +
+          row("吉神方位", "喜神" + esc(l.getDayPositionXiDesc()) + " · 福神" + esc(l.getDayPositionFuDesc()) + " · 财神" + esc(l.getDayPositionCaiDesc()) +
+            " · 阳贵" + esc(l.getDayPositionYangGuiDesc()) + " · 阴贵" + esc(l.getDayPositionYinGuiDesc())) +
+          row("胎神", esc(l.getDayPositionTai())) +
+          row("吉神宜趋", esc(l.getDayJiShen().join(" "))) +
+          row("凶煞宜忌", esc(l.getDayXiongSha().join(" "))) +
+          row("道历", esc(l.getTao().toString())) +
+          row("佛历", esc(l.getFoto().toString())) +
+        "</tbody></table>" +
+        '<h4 class="hl-h">时辰吉凶</h4><div class="hl-hours">' + times + "</div>";
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-day]");
+      if (!b || !window.Solar) return;
+      var s = b.getAttribute("data-day");
+      if (s === "0") { var n = new Date(); cur = new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+      else cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + Number(s));
+      draw();
+    });
+    input.addEventListener("change", function () {
+      var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(input.value);
+      if (!m || !window.Solar) return;
+      cur = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (cur.getFullYear() < 1900 || cur.getFullYear() > 2100) { cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()); }
+      draw();
+    });
+    lunarReady(function () { if (document.body.contains(box)) draw(); });
+  }
+
+  /* ---------- 天干地支: reference tables and the sixty-day cycle ---------- */
+  var GAN_PY = ["jiǎ", "yǐ", "bǐng", "dīng", "wù", "jǐ", "gēng", "xīn", "rén", "guǐ"];
+  var ZHI_PY = ["zǐ", "chǒu", "yín", "mǎo", "chén", "sì", "wǔ", "wèi", "shēn", "yǒu", "xū", "hài"];
+  var GAN_DIR = ["东", "东", "南", "南", "中", "中", "西", "西", "北", "北"];
+  var ZHI_JIE = ["大雪", "小寒", "立春", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬"];
+  var ZHI_MONTH = ["十一", "十二", "正", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+  function ganzhiRef(sec) {
+    var g = GAN.split("").map(function (c, i) {
+      return "<tr><td class=\"gz-c\">" + wxSpan(c) + "</td><td>" + GAN_PY[i] + "</td><td>" + (i % 2 ? "阴" : "阳") + "</td><td>" + wxSpan(WX.charAt(i >> 1)) + " " + WX_EN[i >> 1] +
+        "</td><td>" + GAN_DIR[i] + "</td><td>" + c + GAN.charAt((i + 5) % 10) + "合" + "土金水木火".charAt(i % 5) + "</td></tr>";
+    }).join("");
+    var z = ZHI.split("").map(function (c, i) {
+      var h0 = (i * 2 + 23) % 24;
+      return "<tr><td class=\"gz-c\">" + wxSpan(c) + "</td><td>" + ZHI_PY[i] + "</td><td>" + ANIMAL.charAt(i) + "</td><td>" + wxSpan(WX.charAt(ZHI_WX[i])) +
+        "</td><td>" + two(h0) + "–" + two((h0 + 2) % 24) + "</td><td>" + ZHI_MONTH[i] + "月 · " + ZHI_JIE[i] + "</td><td>" + HIDE[i].split("").map(wxSpan).join(" ") +
+        "</td><td>" + c + ZHI.charAt((13 - i) % 12) + "</td><td>" + c + ZHI.charAt((i + 6) % 12) + "</td></tr>";
+    }).join("");
+    var cyc = "";
+    for (var r = 0; r < 6; r++) {
+      var start = r * 10;
+      cyc += '<div class="gz-xun"><span class="gz-xl">' + gzAt(start) + "旬<small>空" + kongWang(gzAt(start)) + "</small></span>";
+      for (var k = start; k < start + 10; k++) {
+        var gz = gzAt(k);
+        cyc += '<span class="gz-cell" data-gz="' + gz + '" title="' + (k + 1) + " · " + nayin(gz) + '"><b>' + gzSpan(gz) + "</b><small>" + nayin(gz) + "</small></span>";
+      }
+      cyc += "</div>";
+    }
+    return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+      '<div class="gz" data-gz lang="zh-Hans">' +
+      '<p class="gz-wx"><span>相生 ' + "木火土金水木".split("").map(wxSpan).join(" → ") + "</span><span>相克 " + "木土水火金木".split("").map(wxSpan).join(" → ") + "</span></p>" +
+      '<h4 class="hl-h">十天干</h4><div class="gz-scroll"><table class="gz-tab"><thead><tr><th>干</th><th>拼音</th><th>阴阳</th><th>五行</th><th>方位</th><th>五合</th></tr></thead><tbody>' + g + "</tbody></table></div>" +
+      '<h4 class="hl-h">十二地支</h4><div class="gz-scroll"><table class="gz-tab"><thead><tr><th>支</th><th>拼音</th><th>生肖</th><th>五行</th><th>时辰</th><th>月 · 节</th><th>藏干</th><th>六合</th><th>六冲</th></tr></thead><tbody>' + z + "</tbody></table></div>" +
+      '<h4 class="hl-h">六十甲子 · 纳音</h4><p class="muted gz-now"></p><div class="gz-cycle">' + cyc + "</div></div>";
+  }
+  function ganzhiNow(box) {                                 // mark the current year, month, day and hour pillars
+    lunarReady(function () {
+      if (!document.body.contains(box)) return;
+      var d = new Date(), ms = d.getTime(), P = pillarsAt(ms, wall(ms - d.getTimezoneOffset() * 6e4), 1);
+      var lab = { y: "年", m: "月", d: "日", t: "时" };
+      Object.keys(lab).forEach(function (k) {
+        var c = box.querySelector('.gz-cell[data-gz="' + P[k] + '"]');
+        if (c) { c.classList.add("on"); c.insertAdjacentHTML("beforeend", '<i class="gz-mark">' + lab[k] + "</i>"); }
+      });
+      box.querySelector(".gz-now").innerHTML = "Now: " + gzSpan(P.y) + "年 " + gzSpan(P.m) + "月 " + gzSpan(P.d) + "日 " + gzSpan(P.t) + "时 (marked below).";
+    });
+  }
+
+  /* ---------- 八字排盘: the Four Pillars of a moment, with 大运 ---------- */
+  function baziForm() {
+    var offs = [], o;
+    for (o = -12 * 60; o <= 14 * 60; o += 30) offs.push(o);
+    offs.push(345, 525, 765, -570); offs.sort(function (a, b) { return a - b; });
+    function lab(m) { var a = Math.abs(m); return "UTC" + (m < 0 ? "−" : "+") + Math.floor(a / 60) + (a % 60 ? ":" + two(a % 60) : ""); }
+    return '<form class="bz-form" autocomplete="off">' +
+      '<label>Date<input type="date" name="date" min="1900-01-01" max="2100-12-31" required></label>' +
+      '<label>Time<input type="time" name="time" required></label>' +
+      '<label class="bz-chk"><input type="checkbox" name="nohour"> Hour unknown</label>' +
+      '<label>Time zone<select name="tz"><option value="auto">This device</option>' + offs.map(function (m) { return '<option value="' + m + '">' + lab(m) + (m === 480 ? " (China)" : m === 0 ? " (UK winter)" : m === 60 ? " (UK summer)" : "") + "</option>"; }).join("") + "</select></label>" +
+      '<label>Sex<select name="sex"><option value="1">Male 男</option><option value="0">Female 女</option></select></label>' +
+      '<label>23:00–24:00<select name="sect"><option value="1">Next day (子时换日)</option><option value="2">Same day (早晚子时)</option></select></label>' +
+      '<label>Longitude °E<input type="number" name="lon" step="0.01" min="-180" max="180" placeholder="Optional, for true solar time"></label>' +
+      '<div class="bz-btns"><button type="submit" class="bz-go">排盘 · Calculate</button><button type="button" class="bz-now">Now</button></div></form>';
+  }
+  function bazi(box) {
+    var form = box.querySelector(".bz-form"), out = box.querySelector(".bz-out");
+    function setNow() {
+      var d = new Date();
+      form.date.value = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+      form.time.value = two(d.getHours()) + ":" + two(d.getMinutes());
+      form.tz.value = "auto"; form.nohour.checked = false;
+    }
+    function calc() {
+      var dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(form.date.value), tm = /^(\d\d):(\d\d)/.exec(form.time.value || "12:00");
+      if (!dm) { out.innerHTML = '<p class="muted">Enter a date between 1900 and 2100.</p>'; return; }
+      var y = +dm[1], mo = +dm[2], da = +dm[3], noHour = form.nohour.checked, h = noHour ? 12 : +tm[1], mi = noHour ? 0 : +tm[2];
+      if (y < 1900 || y > 2100) { out.innerHTML = '<p class="muted">Enter a date between 1900 and 2100.</p>'; return; }
+      var off = form.tz.value === "auto" ? -new Date(y, mo - 1, da, h, mi).getTimezoneOffset() : Number(form.tz.value);
+      var ms = Date.UTC(y, mo - 1, da, h, mi) - off * 6e4, lon = parseFloat(form.lon.value), sect = Number(form.sect.value), sex = Number(form.sex.value);
+      var useSun = !noHour && isFinite(lon) && Math.abs(lon) <= 180, corr = useSun ? lon * 4 - off + eqTime(ms) : 0;
+      var local = useSun ? wall(ms + off * 6e4 + corr * 6e4) : { y: y, m: mo, d: da, h: h, mi: mi };
+      var P = pillarsAt(ms, local, sect), l = P.lunar, dg = P.d.charAt(0);
+      var cols = [{ k: "年柱", gz: P.y }, { k: "月柱", gz: P.m }, { k: "日柱", gz: P.d }].concat(noHour ? [] : [{ k: "时柱", gz: P.t }]);
+      function cells(f) { return cols.map(function (c, i) { return "<td>" + f(c, i) + "</td>"; }).join(""); }
+      var head = "<tr><th></th>" + cols.map(function (c) { return "<th>" + c.k + "</th>"; }).join("") + "</tr>";
+      var table = '<table class="bz-tab">' + "<thead>" + head + "</thead><tbody>" +
+        "<tr><th>十神</th>" + cells(function (c, i) { return i === 2 ? (sex ? "元男" : "元女") : tenGod(dg, c.gz.charAt(0)); }) + "</tr>" +
+        '<tr class="bz-big"><th>天干</th>' + cells(function (c) { return wxSpan(c.gz.charAt(0)); }) + "</tr>" +
+        '<tr class="bz-big"><th>地支</th>' + cells(function (c) { return wxSpan(c.gz.charAt(1)); }) + "</tr>" +
+        "<tr><th>藏干</th>" + cells(function (c) {
+          return HIDE[ZHI.indexOf(c.gz.charAt(1))].split("").map(function (x) { return '<span class="bz-hide">' + wxSpan(x) + "<small>" + tenGod(dg, x) + "</small></span>"; }).join("");
+        }) + "</tr>" +
+        "<tr><th>纳音</th>" + cells(function (c) { return nayin(c.gz); }) + "</tr>" +
+        "<tr><th>星运</th>" + cells(function (c) { return stage(dg, c.gz.charAt(1)); }) + "</tr>" +
+        "<tr><th>自坐</th>" + cells(function (c) { return stage(c.gz.charAt(0), c.gz.charAt(1)); }) + "</tr>" +
+        "<tr><th>空亡</th>" + cells(function (c) { return kongWang(c.gz); }) + "</tr>" +
+        "</tbody></table>";
+      var count = [0, 0, 0, 0, 0];
+      cols.forEach(function (c) { count[wxOf(c.gz.charAt(0))]++; count[wxOf(c.gz.charAt(1))]++; });
+      var total = cols.length * 2;
+      var bars = count.map(function (n, i) {
+        return '<div class="bz-bar"><span class="wx-' + WX_CSS[i] + '">' + WX.charAt(i) + '</span><span class="bz-track"><span class="bz-fill bg-' + WX_CSS[i] + '" style="width:' + Math.round(100 * n / total) + '%"></span></span><span>' + n + "</span></div>";
+      }).join("");
+      var lack = count.map(function (n, i) { return n ? "" : WX.charAt(i); }).join("");
+      var ty = taiYuan(P.m), tx = taiXi(P.d);
+      var info = '<dl class="bz-info">' +
+        "<dt>日主</dt><dd>" + wxSpan(dg) + " " + (GAN.indexOf(dg) % 2 ? "阴" : "阳") + WX.charAt(wxOf(dg)) + " · " + WX_EN[wxOf(dg)] + "</dd>" +
+        "<dt>生肖</dt><dd>" + ANIMAL.charAt(ZHI.indexOf(P.y.charAt(1))) + "（以立春为界）</dd>" +
+        "<dt>农历</dt><dd>" + esc(lunarDate(l)) + (noHour ? "" : " " + esc(P.t.charAt(1)) + "时") + "</dd>" +
+        "<dt>五行</dt><dd>" + (lack ? "缺" + lack.split("").map(wxSpan).join("") : "五行俱全") + "</dd>" +
+        "<dt>胎元</dt><dd>" + gzSpan(ty) + " " + nayin(ty) + "</dd>" +
+        "<dt>胎息</dt><dd>" + gzSpan(tx) + " " + nayin(tx) + "</dd>" +
+        (noHour ? "" : "<dt>命宫</dt><dd>" + gzSpan(mingGong(P.y, P.m, P.t)) + " " + nayin(mingGong(P.y, P.m, P.t)) + "</dd>" +
+          "<dt>身宫</dt><dd>" + gzSpan(shenGong(P.y, P.m, P.t)) + " " + nayin(shenGong(P.y, P.m, P.t)) + "</dd>") +
+        "</dl>";
+      var t = termsAround(P.bjLunar), days = function (a) { return Math.round(Math.abs(a) / 864e5 * 10) / 10; };
+      var rel = relations(cols.map(function (c) { return { name: c.k.charAt(0), gz: c.gz }; }));
+      var yun = P.eb.getYun(sex), dy = yun.getDaYun(10), thisYear = new Date().getFullYear(), pick = 0;
+      dy.forEach(function (x, i) { if (x.getStartYear() <= thisYear && thisYear <= x.getEndYear()) pick = i; });
+      var forward = (GAN.indexOf(P.y.charAt(0)) % 2 === 0) === (sex === 1);
+      var ss = yun.getStartSolar();
+      var yunHtml = '<p class="bz-note">' + (forward ? "顺排" : "逆排") + " · 出生后" + yun.getStartYear() + "年" + yun.getStartMonth() + "个月" + yun.getStartDay() + "天起运（约" + ss.getYear() + "年" + ss.getMonth() + "月" + ss.getDay() + "日）</p>" +
+        '<div class="bz-yun" role="tablist">' + dy.map(function (x, i) {
+          var gz = x.getGanZhi();
+          return '<button type="button" role="tab" class="bz-dy' + (i === pick ? " on" : "") + '" data-dy="' + i + '" aria-selected="' + (i === pick) + '">' +
+            "<small>" + x.getStartAge() + "岁</small><b>" + (gz ? gzSpan(gz) : "童限") + "</b><small>" + (gz ? tenGod(dg, gz.charAt(0)) : "&nbsp;") + "</small><small>" + x.getStartYear() + "</small></button>";
+        }).join("") + '</div><div class="bz-ln"></div>';
+      out.innerHTML =
+        '<p class="bz-note">' + y + "-" + two(mo) + "-" + two(da) + (noHour ? "" : " " + two(h) + ":" + two(mi)) + " (UTC" + (off < 0 ? "−" : "+") + Math.floor(Math.abs(off) / 60) + (Math.abs(off) % 60 ? ":" + two(Math.abs(off) % 60) : "") + ")" +
+          (useSun ? " · 真太阳时 " + local.y + "-" + two(local.m) + "-" + two(local.d) + " " + two(local.h) + ":" + two(local.mi) + "（" + (corr < 0 ? "−" : "+") + Math.round(Math.abs(corr)) + " min）" : "") +
+          " · " + esc(t.prev) + "后" + days(ms - t.prevMs) + "天，" + esc(t.next) + "前" + days(t.nextMs - ms) + "天</p>" +
+        '<div class="bz-pillars">' + cols.map(function (c) { return '<span class="bz-p">' + gzSpan(c.gz) + "</span>"; }).join("") + "</div>" +
+        '<div class="gz-scroll">' + table + "</div>" +
+        '<div class="bz-grid"><div><h4 class="hl-h">五行</h4>' + bars + "</div><div>" + info + "</div></div>" +
+        (rel.length ? '<h4 class="hl-h">合冲刑害</h4><p class="bz-rel">' + rel.map(function (r) { return '<span class="hl-chip">' + esc(r) + "</span>"; }).join("") + "</p>" : "") +
+        '<h4 class="hl-h">大运 · 流年</h4>' + yunHtml;
+      function liunian(i) {
+        var ln = dy[i].getLiuNian();
+        out.querySelector(".bz-ln").innerHTML = ln.map(function (x) {
+          var gz = x.getGanZhi();
+          return '<span class="bz-year' + (x.getYear() === thisYear ? " on" : "") + '"><small>' + x.getYear() + "</small><b>" + gzSpan(gz) + "</b><small>" + tenGod(dg, gz.charAt(0)) + " · " + x.getAge() + "岁</small></span>";
+        }).join("");
+      }
+      out.querySelector(".bz-yun").addEventListener("click", function (e) {
+        var b = e.target.closest(".bz-dy");
+        if (!b) return;
+        Array.prototype.forEach.call(out.querySelectorAll(".bz-dy"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
+        liunian(Number(b.getAttribute("data-dy")));
+      });
+      liunian(pick);
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (window.Solar) calc(); });
+    box.querySelector(".bz-now").addEventListener("click", function () { setNow(); if (window.Solar) calc(); });
+    form.nohour.addEventListener("change", function () { form.time.disabled = form.nohour.checked; });
+    setNow();
+    lunarReady(function () { if (document.body.contains(box)) calc(); });
   }
 
   /* ---------- flashcards: one card at a time, click to flip ---------- */
@@ -900,12 +1275,13 @@
         (isHome ? home(page, site)
                 : '<h1 class="page-title">' + esc(page.title) + "</h1>" + (page.intro ? '<p class="desc">' + inline(page.intro) + "</p>" : "") + sectionsFor(page, site, false)) +
       "</main>" +
-      '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>" +
-      (page.clock ? '<aside class="clk" aria-label="Date and time"></aside>' : "");
-    root.classList.toggle("has-clock", !!page.clock);
+      '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div>" +
+        (s.clock !== false ? '<button type="button" class="clk" aria-label="Date and time; click for the Four Pillars and the solar term"></button>' : "") +
+      "</footer>";
+    root.classList.toggle("has-clock", s.clock !== false);
 
     root.classList.toggle("home", !!isHome);
-    if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner");
+    if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min");
     if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);
@@ -943,6 +1319,9 @@
     Array.prototype.forEach.call(app.querySelectorAll("[data-ic]"), iching);
     var clk = app.querySelector(".clk");
     if (clk) startClock(clk);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-bz]"), bazi);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-hl]"), almanac);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-gz]"), function (b) { if (b.classList.contains("gz")) ganzhiNow(b); });
     Array.prototype.forEach.call(app.querySelectorAll(".reveal-btn"), function (b) {
       b.addEventListener("click", function () {
         var ans = b.nextElementSibling, open = ans.hidden;
