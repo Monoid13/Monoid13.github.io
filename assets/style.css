@@ -478,6 +478,23 @@ html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Publications */
 .pub { margin-bottom: 18px; }
 
+/* home: tighter spacing so the page fits the window (fitHome in site.js shrinks the banner as needed) */
+html.home .page-title { margin: 32px 0 6px; }
+html.home .banner { margin: 12px 0 18px; }
+html.home .motto { margin-bottom: 0; }
+html.home .motto-text p { margin-bottom: 0; }
+html.home .social-row { margin: 24px 0 2px; }
+html.home .footer { margin-top: 18px; }
+html.home-tight .page-title { margin-top: 16px; font-size: 34px; }
+html.home-tight .banner { margin: 8px 0 12px; }
+html.home-tight .motto-quote { padding: 10px 12px; margin-bottom: 10px; }
+html.home-tight .motto-quote blockquote { font-size: .98em; line-height: 1.45; }
+html.home-tight .motto-quote figcaption { margin-top: 4px; }
+html.home-tight .motto-text { font-size: .95em; line-height: 1.5; }
+html.home-tight .social-row { margin: 14px 0 0; }
+html.home-tight main.wrap { padding-bottom: 14px; }
+html.home-tight .footer { margin-top: 10px; padding: 8px 0; }
+
 /* Footer */
 .footer { border-top: 2px solid var(--accent); background: var(--footer-bg); color: var(--footer-text); text-align: center; font-size: 13px; padding: 12px 0; margin-top: 56px; }
 .footer a { color: #fff; }

@@ -377,6 +377,26 @@
 
   /* ---------- banner: gold random-walk price paths over moving water ---------- */
   var stopBanner = null;
+  /* home page fits the window without scrolling: shrink the banner, then tighten the text */
+  var fitBound = false;
+  function fitHome() {
+    var banner = document.querySelector(".banner");
+    if (!banner || !root.classList.contains("home")) return;
+    var de = document.documentElement;
+    banner.style.height = "";
+    root.classList.remove("home-tight");
+    var base = banner.offsetHeight, min = Math.min(base, 72);
+    function over() { return de.scrollHeight - window.innerHeight; }
+    var o = over();
+    if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
+    if (o > 0) banner.style.height = Math.max(min, base - o) + "px";
+    if (!fitBound) {
+      fitBound = true;
+      window.addEventListener("resize", fitHome);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitHome(); window.dispatchEvent(new Event("resize")); });
+    }
+  }
+
   function startBanner(canvas) {
     var ctx = canvas.getContext && canvas.getContext("2d");
     if (!ctx) return;
@@ -717,6 +737,8 @@
       "</main>" +
       '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>";
 
+    root.classList.toggle("home", !!isHome);
+    if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);
     var btn = app.querySelector(".theme-btn");
