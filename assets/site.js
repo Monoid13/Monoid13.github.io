@@ -352,7 +352,8 @@
       return a(icon(ic), l.url, "social").replace("<a ", '<a title="' + esc(l.label || "") + '" aria-label="' + esc(l.label || l.url) + '" ');
     });
     if (safeUrl(p.cvUrl)) social.unshift(a('<span class="cv-glyph" aria-hidden="true">CV</span>', p.cvUrl, "social").replace("<a ", '<a title="CV" aria-label="CV" '));
-    return '<h1 class="page-title">' + esc(p.name) + "</h1>" +
+    return '<h1 class="page-title">' + esc(p.name) +
+      (p.nameMotto ? '<span class="name-motto" lang="zh-Hans">' + esc(p.nameMotto) + "</span>" : "") + "</h1>" +
       (p.headline ? '<p class="desc">' + inline(p.headline) + "</p>" : "") +
       '<div class="banner">' + (banner ? '<img src="' + esc(banner) + '" alt="">' : '<canvas aria-hidden="true"></canvas>') + "</div>" +
       motto(p.motto) +
