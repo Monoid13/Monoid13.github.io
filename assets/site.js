@@ -341,8 +341,8 @@
       '<div class="intro clearfix" id="about">' +
         (av ? '<img class="profile-pic" src="' + esc(av) + '" alt="' + esc(p.name) + '">' : "") +
         (showAbout && ab.text ? '<div class="prose">' + md(ab.text) + "</div>" : "") +
-        (safeUrl(p.cvUrl) ? "<p>My " + a("CV", p.cvUrl) + ".</p>" : "") +
-        (p.email ? '<p>Email: <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a></p>" : "") +
+        (showAbout && safeUrl(p.cvUrl) ? "<p>My " + a("CV", p.cvUrl) + ".</p>" : "") +
+        (showAbout && p.email ? '<p>Email: <a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a></p>" : "") +
         (showAbout && ab.more ? '<div class="prose">' + md(ab.more) + "</div>" : "") +
       "</div>" +
       sectionsFor(page, site, true) +

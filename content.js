@@ -11,7 +11,7 @@ window.SITE = {
   },
   "profile": {
     "name": "Joe Wu",
-    "headline": "Mathematics student",
+    "headline": "",
     "tagline": "Interested in probability, game theory and quantitative trading.",
     "location": "Cambridge, UK",
     "avatar": "",
@@ -81,7 +81,7 @@ window.SITE = {
     ]
   },
   "about": {
-    "show": true,
+    "show": false,
     "title": "About",
     "text": "Hi! I'm Joe (Junhan) Wu, a first-year Mathematics student at King's College, University of Cambridge. I'm interested in probability, game theory and quantitative trading.\n\nThis term I took part in Optiver's Cambridge vs Oxford Trading Academy, where my team finished 7th of 62, and I won a Blotto tournament at a Wintermute industry workshop.",
     "more": "Away from maths, I play poker with the Cambridge Poker Society, and I enjoy cycling and running. I also play the violin, and have ABRSM Grade 8."
