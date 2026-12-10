@@ -21,7 +21,10 @@ window.SITE = {
     "motto": {
       "quote": "The Qian Hexagram represents a person's life of striving and shouldering a mission, taking on the destiny of heaven, and fulfilling their own life values.",
       "source": "Professor Zeng Shiqiang",
-      "text": "I think everyone has a mission. I am not willing to be mediocre. I will make great wishes and go through the 81 trials. I hope to achieve something and realize my own value."
+      "text": "I think everyone has a mission. I am not willing to be mediocre. I will make great wishes and go through the 81 trials. I hope to achieve something and realize my own value.",
+      "zh": "曾仕强教授说：“乾卦是代表一个人此生打拼肩负使命，承接天命，完成自身人生价值。”我想我们来到这个世界是有使命的吧。我不甘于平庸，经历81难，希望有所成就，实现自己的价值。",
+      "verse": "一切有为法，如梦幻泡影，如露亦如电，应作如是观。",
+      "verseSource": "《金刚经》"
     }
   },
   "links": [
