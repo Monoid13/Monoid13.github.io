@@ -742,6 +742,7 @@
       '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>";
 
     root.classList.toggle("home", !!isHome);
+    if (!isHome) root.classList.remove("home-tight", "home-tighter");
     if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);
