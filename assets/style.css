@@ -560,6 +560,64 @@ html.home-tighter .motto-verse { margin-top: 6px; font-size: .9em; letter-spacin
 html.home-tighter .social-row { margin-top: 10px; }
 html.home-tighter .social svg, html.home-tighter .cv-glyph { transform: scale(.85); }
 
+/* I Ching: the 64 hexagrams and a dialog with the six lines */
+.ic-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.ic-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; cursor: pointer; color: var(--text);
+  background: color-mix(in srgb, var(--accent) 5%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 8px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; transition: border-color .15s, background .15s, transform .15s; }
+.ic-card:hover, .ic-card:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); transform: translateY(-1px); outline: none; }
+.ic-card .hexagram { width: 30px; fill: var(--accent); }
+.ic-cn { font: 400 11px Roboto, Arial, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ic-cname { font-size: 15px; line-height: 1.2; }
+.ic-dlg { width: min(620px, calc(100vw - 24px)); max-height: min(88vh, 860px); padding: 22px 24px 18px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 14px;
+  background: var(--card); color: var(--text); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); overflow: auto;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; }
+.ic-dlg::backdrop { background: rgba(4, 14, 22, .62); }
+.ic-dhead { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.ic-big .hexagram { width: 64px; fill: var(--accent); }
+.ic-no { font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+.ic-name { margin: 2px 0 4px; font-size: 30px; font-weight: 600; color: var(--accent); letter-spacing: .1em; }
+.ic-tris { font-size: 14px; color: var(--muted); }
+.ic-tri { color: var(--accent); margin: 0 2px 0 4px; }
+.ic-trigram { white-space: nowrap; margin-right: .8em; }
+.ic-trigram .ic-trigram { margin-right: 0; }
+.ic-x { margin-left: auto; align-self: flex-start; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+.ic-x:hover { border-color: var(--accent); color: var(--link); }
+.ic-lab { display: inline-block; min-width: 3.2em; margin-right: 10px; color: var(--accent); font-weight: 600; }
+.ic-judg, .ic-extra { margin: 14px 0; line-height: 1.75; font-size: 16px; }
+.ic-h { margin: 18px 0 8px; font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: .2em; }
+.ic-yaos { list-style: none; margin: 0; padding: 0; }
+.ic-yao { display: grid; grid-template-columns: 56px auto minmax(0, 1fr); align-items: baseline; gap: 0 4px; padding: 9px 0; border-top: 1px dashed color-mix(in srgb, var(--text) 14%, transparent); line-height: 1.7; font-size: 15.5px; }
+.ic-yao:first-child { border-top: 0; }
+.ic-line { width: 44px; height: auto; fill: var(--accent); align-self: center; }
+.ic-yao.yin .ic-line { fill: color-mix(in srgb, var(--accent) 75%, var(--text)); }
+.ic-nav { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.ic-nav .xl-btn { font-family: inherit; }
+@media (max-width: 640px) {
+  .ic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .ic-dlg { padding: 16px 14px 14px; }
+  .ic-dhead { gap: 12px; }
+  .ic-big .hexagram { width: 48px; }
+  .ic-name { font-size: 24px; }
+  .ic-yao { grid-template-columns: 40px auto minmax(0, 1fr); font-size: 15px; }
+  .ic-line { width: 32px; }
+  .ic-lab { min-width: 2.8em; margin-right: 6px; }
+}
+
+/* clock on the Daoism and Buddhism pages: Gregorian and lunisolar date and time, fixed bottom right */
+.clk { position: fixed; right: 16px; bottom: 16px; z-index: 40; padding: 8px 14px; border-radius: 10px; text-align: right; pointer-events: none;
+  background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.clk-time { font: 500 20px/1.15 Roboto, Arial, sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.clk-date { font: 400 12.5px/1.5 Roboto, Arial, sans-serif; color: var(--text); }
+.clk-lunar { font-size: 12.5px; line-height: 1.5; color: var(--muted); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; }
+html.has-clock .footer { padding-bottom: 92px; }
+@media (max-width: 640px) {
+  .clk { right: 10px; bottom: 10px; padding: 6px 10px; }
+  .clk-time { font-size: 16px; }
+  .clk-date, .clk-lunar { font-size: 11.5px; }
+}
+
 /* Footer */
 .footer { border-top: 2px solid var(--accent); background: var(--footer-bg); color: var(--footer-text); text-align: center; font-size: 13px; padding: 12px 0; margin-top: 56px; }
 .footer a { color: #fff; }

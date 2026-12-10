@@ -216,6 +216,13 @@
         }).join("") + "</div>";
       }).join("");
     },
+    iching: function (sec) {                                // the 64 hexagrams, loaded from a JSON file; click one for its six lines
+      var f = safeUrl(sec.file);
+      if (!f) return "";
+      return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+        '<div class="ic" data-ic data-src="' + esc(f) + '"><div class="ic-grid" lang="zh-Hans"><p class="muted">Loading…</p></div>' +
+        '<dialog class="ic-dlg" lang="zh-Hans" aria-label="Hexagram" tabindex="-1"></dialog></div>';
+    },
     theorems: function (sec) {                              // a spreadsheet of results, loaded from a JSON file
       var f = safeUrl(sec.file);
       if (!f) return "";
@@ -327,7 +334,7 @@
       var s = i === 0 ? "" : slug(p.title);
       while (seen[s]) s += "-2";
       seen[s] = true;
-      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "" };
+      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "", clock: !!p.clock };
     });
   }
   function currentSlug() { var m = location.hash.match(/^#\/([\w-]*)/); return m ? m[1] : ""; }
@@ -729,6 +736,87 @@
     });
   }
 
+  /* ---------- I Ching: 64 hexagrams in King Wen order; a dialog shows the judgement and six lines ---------- */
+  var TRIGRAM = { "乾": ["☰", "天"], "兑": ["☱", "泽"], "离": ["☲", "火"], "震": ["☳", "雷"], "巽": ["☴", "风"], "坎": ["☵", "水"], "艮": ["☶", "山"], "坤": ["☷", "地"] };
+  function iching(box) {
+    var grid = box.querySelector(".ic-grid"), dlg = box.querySelector(".ic-dlg"), data = null, cur = 0;
+    function tri(n) { var t = TRIGRAM[n] || ["", ""]; return '<span class="ic-trigram"><span class="ic-tri">' + t[0] + "</span>" + esc(n) + "（" + esc(t[1]) + "）</span>"; }
+    function line(bit) {                                   // one line of a hexagram
+      return '<svg class="ic-line" viewBox="0 0 272 24" aria-hidden="true">' + (bit === "1" ? '<rect width="272" height="24" rx="4"/>'
+        : '<rect width="118" height="24" rx="4"/><rect x="154" width="118" height="24" rx="4"/>') + "</svg>";
+    }
+    function open(i) {
+      cur = (i + data.length) % data.length;
+      var h = data[cur];
+      var rows = h.yao.map(function (y, k) {
+        return '<li class="ic-yao' + (h.lines[k] === "1" ? " yang" : " yin") + '">' + line(h.lines[k]) +
+          '<span class="ic-lab">' + esc(y.label) + '</span><span class="ic-txt">' + esc(y.text) + "</span></li>";
+      }).reverse().join("");                               // the top line is read last but drawn first
+      dlg.innerHTML = '<div class="ic-dhead"><div class="ic-big">' + hexSvg(h.lines, h.name) + "</div>" +
+        '<div><div class="ic-no">第 ' + h.n + ' 卦</div><h3 class="ic-name">' + esc(h.name) + "</h3>" +
+        '<div class="ic-tris"><span class="ic-trigram">上卦 ' + tri(h.upper) + '</span> <span class="ic-trigram">下卦 ' + tri(h.lower) + "</span></div></div>" +
+        '<button type="button" class="ic-x" aria-label="Close">×</button></div>' +
+        '<p class="ic-judg"><span class="ic-lab">卦辞</span>' + esc(h.judgement) + "</p>" +
+        '<h4 class="ic-h">六爻</h4><ol class="ic-yaos">' + rows + "</ol>" +
+        (h.extra ? '<p class="ic-extra"><span class="ic-lab">' + esc(h.extra.label) + "</span>" + esc(h.extra.text) + "</p>" : "") +
+        '<div class="ic-nav"><button type="button" class="xl-btn ic-prev">‹ ' + esc(data[(cur + 63) % 64].name) + "</button>" +
+        '<button type="button" class="xl-btn ic-next">' + esc(data[(cur + 1) % 64].name) + " ›</button></div>";
+      if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+      dlg.scrollTop = 0;
+      dlg.focus({ preventScroll: true });
+    }
+    function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    grid.addEventListener("click", function (e) {
+      var c = e.target.closest(".ic-card");
+      if (c) open(Number(c.getAttribute("data-i")));
+    });
+    dlg.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === dlg || t.closest(".ic-x")) return close();   // a click on the backdrop lands on the dialog itself
+      if (t.closest(".ic-prev")) return open(cur - 1);
+      if (t.closest(".ic-next")) return open(cur + 1);
+    });
+    document.addEventListener("keydown", function (e) {     // the buttons are redrawn, so focus can leave the dialog
+      if (!dlg.open || !document.body.contains(dlg)) return;
+      if (e.key === "ArrowLeft") open(cur - 1);
+      else if (e.key === "ArrowRight") open(cur + 1);
+    });
+    fetch(box.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      data = d;
+      grid.innerHTML = d.map(function (h, i) {
+        return '<button type="button" class="ic-card" data-i="' + i + '" aria-label="第' + h.n + "卦 " + esc(h.name) + '">' +
+          hexSvg(h.lines, h.name) + '<span class="ic-cn">' + h.n + '</span><span class="ic-cname">' + esc(h.name) + "</span></button>";
+      }).join("");
+    }).catch(function () {
+      grid.innerHTML = '<p class="muted">Could not load the hexagrams. <a href="' + esc(box.getAttribute("data-src")) + '">Open the data directly</a>.</p>';
+    });
+  }
+
+  /* ---------- clock: Gregorian and Chinese lunisolar date and time, bottom right ---------- */
+  var clockTimer = null;
+  var BRANCH = "子丑寅卯辰巳午未申酉戌亥", ANIMAL = "鼠牛虎兔龙蛇马羊猴鸡狗猪";
+  var lunarFmt = null;
+  try { lunarFmt = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { dateStyle: "full" }); if (!lunarFmt.formatToParts) lunarFmt = null; } catch (e) { lunarFmt = null; }
+  function clockHtml(d) {
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var h = '<div class="clk-time">' + two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds()) + "</div>" +
+      '<div class="clk-date">' + days[d.getDay()] + " " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "</div>";
+    if (lunarFmt) {
+      var p = {};
+      lunarFmt.formatToParts(d).forEach(function (x) { p[x.type] = (p[x.type] || "") + x.value; });
+      var yn = p.yearName || "", animal = yn ? ANIMAL.charAt(BRANCH.indexOf(yn.charAt(1))) : "";
+      var shi = BRANCH.charAt(Math.floor(((d.getHours() + 1) % 24) / 2)) + "时";
+      if (yn && p.month && p.day) h += '<div class="clk-lunar" lang="zh-Hans">' + esc(yn) + "年" + (animal ? "（" + animal + "）" : "") + " " + esc(p.month) + esc(p.day) + " · " + shi + "</div>";
+    }
+    return h;
+  }
+  function startClock(el) {
+    function tick() { el.innerHTML = clockHtml(new Date()); }
+    tick();
+    clockTimer = setInterval(tick, 1000);
+  }
+
   /* ---------- flashcards: one card at a time, click to flip ---------- */
   function flashcards(box) {
     var all = Array.prototype.slice.call(box.querySelectorAll(".fc-card"));
@@ -786,6 +874,7 @@
 
   function render(site) {
     if (stopBanner) { stopBanner(); stopBanner = null; }
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
     lastSite = site;
     if (!site || typeof site !== "object") {
       app.innerHTML = '<div class="wrap empty">Could not load <code>content.js</code>. Check it for typos (it must be valid JSON after <code>window.SITE =</code>).</div>';
@@ -811,7 +900,9 @@
         (isHome ? home(page, site)
                 : '<h1 class="page-title">' + esc(page.title) + "</h1>" + (page.intro ? '<p class="desc">' + inline(page.intro) + "</p>" : "") + sectionsFor(page, site, false)) +
       "</main>" +
-      '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>";
+      '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>" +
+      (page.clock ? '<aside class="clk" aria-label="Date and time"></aside>' : "");
+    root.classList.toggle("has-clock", !!page.clock);
 
     root.classList.toggle("home", !!isHome);
     if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner");
@@ -849,6 +940,9 @@
     Array.prototype.forEach.call(app.querySelectorAll("[data-fc]"), flashcards);
     document.documentElement.classList.remove("xl-lock");
     Array.prototype.forEach.call(app.querySelectorAll("[data-xl]"), sheet);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ic]"), iching);
+    var clk = app.querySelector(".clk");
+    if (clk) startClock(clk);
     Array.prototype.forEach.call(app.querySelectorAll(".reveal-btn"), function (b) {
       b.addEventListener("click", function () {
         var ans = b.nextElementSibling, open = ans.hidden;

@@ -54,10 +54,18 @@ window.SITE = {
       "sections": "theorems, tripos"
     },
     {
-      "title": "Spirituality",
+      "title": "Daoism",
+      "intro": "",
+      "sections": "iching",
+      "group": "Subpages",
+      "clock": true
+    },
+    {
+      "title": "Buddhism",
       "intro": "Coming soon.",
       "sections": "",
-      "group": "Subpages"
+      "group": "Subpages",
+      "clock": true
     }
   ],
   "sectionOrder": [
@@ -102,6 +110,12 @@ window.SITE = {
     "title": "About",
     "text": "Hi! I'm Joe (Junhan) Wu, a first-year Mathematics student at King's College, University of Cambridge. I'm interested in probability, game theory and quantitative trading.\n\nThis term I took part in Optiver's Cambridge vs Oxford Trading Academy, where my team finished 7th of 62, and I won a Blotto tournament at a Wintermute industry workshop.",
     "more": "Away from maths, I play poker with the Cambridge Poker Society, and I enjoy cycling and running. I also play the violin, and have ABRSM Grade 8."
+  },
+  "iching": {
+    "show": true,
+    "title": "易经 · The 64 hexagrams",
+    "intro": "The 64 hexagrams of the I Ching (Book of Changes), in the King Wen order. Click a hexagram to read its judgement (卦辞) and its six lines (六爻). Text from the received edition of the 周易 on Wikisource.",
+    "file": "assets/iching.json?v=1"
   },
   "theorems": {
     "show": true,
