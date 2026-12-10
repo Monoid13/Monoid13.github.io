@@ -223,6 +223,7 @@
         '<div class="xl" data-xl data-src="' + esc(f) + '">' +
         '<div class="xl-tools"><input class="xl-search" type="search" placeholder="Search this sheet" aria-label="Search this sheet">' +
         '<select class="xl-kind" aria-label="Show"><option value="">All rows</option></select>' +
+        '<select class="xl-readf" aria-label="Read status"><option value="">Read and not read</option><option value="1">Read</option><option value="0">Not read</option></select>' +
         '<span class="xl-count" aria-live="polite"></span>' +
         '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
         '<button type="button" class="xl-btn xl-view" aria-pressed="false">Vertical view</button>' +
@@ -538,6 +539,18 @@
     applyView();
     if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", applyView); else if (narrow.addListener) narrow.addListener(applyView); }
     var data = null, cur = 0, bodies = [], texts = [];
+    var readSel = box.querySelector(".xl-readf"), READ_KEY = "xl-read", read = {};   // rows marked as read, kept in this browser
+    try { read = JSON.parse(localStorage.getItem(READ_KEY) || "{}") || {}; } catch (e) { read = {}; }
+    function rkey(i, r) { return data.sheets[i].name + "|" + r.kind + " " + r.num + "|" + r.name; }
+    function isRead(i, k) { return !!read[rkey(i, data.sheets[i].rows[k])]; }
+    function readBtn(on) { return '<button type="button" class="xl-rd' + (on ? " on" : "") + '" aria-pressed="' + on + '">' + (on ? "Read" : "Not read") + "</button>"; }
+    function setRead(tr, on) {
+      var k = Number(tr.getAttribute("data-k")), key = rkey(cur, data.sheets[cur].rows[k]);
+      if (on) read[key] = 1; else delete read[key];
+      try { localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) {}
+      tr.classList.toggle("is-read", on);
+      tr.querySelector(".xl-rd").outerHTML = readBtn(on);
+    }
     function plain(h) { return unesc(String(h || "").replace(/<figure[\s\S]*?<\/figure>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\\[a-zA-Z]+/g, " ").replace(/[\\{}$^_]/g, " ").toLowerCase(); }
     function label(r) {
       return '<span class="xl-k xl-k-' + esc(r.kind.toLowerCase()) + '">' + esc(r.kind + " " + r.num) + "</span>" +
@@ -547,8 +560,9 @@
       if (bodies[i]) return bodies[i];
       var tb = document.createElement("tbody");
       tb.innerHTML = data.sheets[i].rows.map(function (r, k) {
-        return '<tr data-k="' + k + '"><th class="xl-rn" scope="row">' + (k + 1) + "</th>" +
-          '<td class="xl-a">' + label(r) + "</td>" +
+        var on = isRead(i, k);
+        return '<tr data-k="' + k + '"' + (on ? ' class="is-read"' : "") + '><th class="xl-rn" scope="row">' + (k + 1) + "</th>" +
+          '<td class="xl-a">' + label(r) + readBtn(on) + "</td>" +
           '<td class="xl-b">' + r.s + "</td>" +
           '<td class="xl-c">' + (r.p ? '<button type="button" class="xl-pf" aria-expanded="false">Show proof</button><div class="xl-proof" hidden></div>'
             : '<span class="xl-none">—</span>') + "</td></tr>";
@@ -560,9 +574,10 @@
     }
     function q() { return search.value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
     function hits(i) {
-      var words = q(), kind = kindSel.value, rows = data.sheets[i].rows;
+      var words = q(), kind = kindSel.value, rs = readSel.value, rows = data.sheets[i].rows;
       return rows.map(function (r, k) {
         if (kind && r.kind !== kind) return false;
+        if (rs && String(+isRead(i, k)) !== rs) return false;
         if (!texts[i]) texts[i] = rows.map(function (r) { return plain(r.kind + " " + r.num + " " + r.name + " " + r.s + " " + r.p); });
         return words.every(function (w) { return texts[i][k].indexOf(w) > -1; });
       });
@@ -574,9 +589,10 @@
         tr.hidden = !ok; if (ok) n++;
       });
       tb.querySelector(".xl-nomatch").hidden = n > 0;
-      var total = data.sheets[cur].rows.length;
-      count.textContent = n === total ? total + " rows" : n + " of " + total + " rows";
-      var filtering = q().length || kindSel.value;
+      var total = data.sheets[cur].rows.length, nr = 0;
+      for (var k = 0; k < total; k++) if (isRead(cur, k)) nr++;
+      count.textContent = (n === total ? total + " rows" : n + " of " + total + " rows") + " · " + nr + " read";
+      var filtering = q().length || kindSel.value || readSel.value;
       Array.prototype.forEach.call(tabs.children, function (t, i) {
         var m = filtering ? hits(i).filter(Boolean).length : data.sheets[i].rows.length;
         t.querySelector(".xl-tn").textContent = m;
@@ -635,6 +651,8 @@
         return;
       }
       if (!data) return;
+      var rd = t.closest(".xl-rd");
+      if (rd) { var rtr = rd.closest("tr"); setRead(rtr, rd.getAttribute("aria-pressed") !== "true"); return filter(); }
       var pf = t.closest(".xl-pf");
       if (pf) { var tr = pf.closest("tr"); proof(tr, pf.getAttribute("aria-expanded") !== "true"); select(tr); return syncAll(); }
       if (t === allBtn) {
@@ -655,6 +673,7 @@
     });
     search.addEventListener("input", function () { if (data) filter(); });
     kindSel.addEventListener("change", function () { if (data) filter(); });
+    readSel.addEventListener("change", function () { if (data) filter(); });
     fetch(box.getAttribute("data-src")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       data = d;
       var kinds = [];
