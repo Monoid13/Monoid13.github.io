@@ -56,7 +56,8 @@ window.SITE = {
     {
       "title": "Spirituality",
       "intro": "Coming soon.",
-      "sections": ""
+      "sections": "",
+      "group": "Subpages"
     }
   ],
   "sectionOrder": [

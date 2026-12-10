@@ -103,6 +103,20 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .nav a { position: relative; }
 .nav a.active { color: var(--link); font-weight: 400; }
 .nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--gold-hi)); }
+.nav-group { position: relative; }
+.nav-group > summary { list-style: none; cursor: pointer; color: var(--text); font-size: 15.5px; position: relative; display: flex; align-items: center; gap: 5px; user-select: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary:hover { color: var(--link); }
+.nav-group > summary.active { color: var(--link); }
+.nav-group > summary.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--gold-hi)); }
+.nav-caret { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.nav-group[open] .nav-caret { transform: translateY(1px) rotate(-135deg); }
+.nav-menu { position: absolute; right: -10px; top: calc(100% + 14px); z-index: 50; min-width: 170px; padding: 6px; border-radius: 10px;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .45); display: flex; flex-direction: column; }
+.nav-menu a { padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+.nav-menu a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.nav-menu a.active::after { display: none; }
+.nav-menu a.active { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .theme-btn { width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0; }
 .theme-btn:hover { color: var(--link); }
 
