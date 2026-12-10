@@ -912,9 +912,8 @@
     return { prev: p.getName(), prevMs: bjMs(p.getSolar()), next: n.getName(), nextMs: bjMs(n.getSolar()) };
   }
 
-  /* ---------- clock: every page, bottom right (in the footer on narrow screens); click for the Four Pillars ---------- */
-  var clockTimer = null, clockOpen = false, clkMinute = "", clkCn = null;
-  try { clockOpen = localStorage.getItem("clk-open") === "1"; } catch (e) {}
+  /* ---------- clock: every page, bottom right (in the footer on narrow screens), with the solar term in force ---------- */
+  var clockTimer = null, clkMinute = "", clkCn = null;
   var lunarFmt = null;
   try { lunarFmt = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { dateStyle: "full" }); if (!lunarFmt.formatToParts) lunarFmt = null; } catch (e) { lunarFmt = null; }
   function intlLunar(d) {                                   // used until the calendar library has loaded
@@ -929,12 +928,10 @@
     var key = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate() + " " + d.getHours() + ":" + d.getMinutes();
     if (key === clkMinute && clkCn) return clkCn;
     var ms = Math.floor(d.getTime() / 6e4) * 6e4, P = pillarsAt(ms, wall(ms - d.getTimezoneOffset() * 6e4), 1), l = P.lunar, t = termsAround(P.bjLunar);
-    var nx = new Date(t.nextMs);
     clkMinute = key;
     clkCn = {
-      lunar: esc(l.getYearInGanZhi()) + "年（" + esc(l.getYearShengXiao()) + "） " + esc(l.getMonthInChinese()) + "月" + esc(l.getDayInChinese()) + " · " + esc(l.getTimeZhi()) + "时",
-      bz: gzSpan(P.y) + " " + gzSpan(P.m) + " " + gzSpan(P.d) + " " + gzSpan(P.t),
-      jq: esc(t.prev) + " → " + esc(t.next) + " " + nx.getDate() + " " + MON[nx.getMonth()] + " " + two(nx.getHours()) + ":" + two(nx.getMinutes())
+      lunar: esc(l.getYearInGanZhi()) + "年（" + esc(l.getYearShengXiao()) + "） " + esc(l.getMonthInChinese()) + "月" + esc(l.getDayInChinese()) + " · " + esc(l.getTimeZhi()) + "时" +
+        ' · <span class="clk-jq">' + esc(t.prev) + "</span>"
     };
     return clkCn;
   }
@@ -945,20 +942,10 @@
     if (window.Solar) { try { cn = clockCn(d); } catch (e) { cn = null; } }
     var lun = cn ? cn.lunar : intlLunar(d);
     if (lun) h += '<span class="clk-lunar" lang="zh-Hans">' + lun + "</span>";
-    if (cn && clockOpen) h += '<span class="clk-more" lang="zh-Hans"><span class="clk-bz"><span class="clk-k">八字</span> ' + cn.bz + "</span>" +
-      '<span class="clk-jq"><span class="clk-k">节气</span> ' + cn.jq + "</span></span>";
     return h;
   }
   function startClock(el) {
     function tick() { if (document.body.contains(el)) el.innerHTML = clockHtml(new Date()); }
-    el.setAttribute("aria-expanded", String(clockOpen));
-    el.addEventListener("click", function () {
-      clockOpen = !clockOpen;
-      el.setAttribute("aria-expanded", String(clockOpen));
-      try { localStorage.setItem("clk-open", clockOpen ? "1" : "0"); } catch (e) {}
-      tick();
-      if (root.classList.contains("home")) fitHome();
-    });
     tick();
     if (root.classList.contains("home")) fitHome();
     clockTimer = setInterval(tick, 1000);
@@ -1276,7 +1263,7 @@
                 : '<h1 class="page-title">' + esc(page.title) + "</h1>" + (page.intro ? '<p class="desc">' + inline(page.intro) + "</p>" : "") + sectionsFor(page, site, false)) +
       "</main>" +
       '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div>" +
-        (s.clock !== false ? '<button type="button" class="clk" aria-label="Date and time; click for the Four Pillars and the solar term"></button>' : "") +
+        (s.clock !== false ? '<div class="clk" role="timer" aria-label="Date and time, with the solar term"></div>' : "") +
       "</footer>";
     root.classList.toggle("has-clock", s.clock !== false);
 
