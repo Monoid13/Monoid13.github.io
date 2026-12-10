@@ -478,6 +478,11 @@ html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Publications */
 .pub { margin-bottom: 18px; }
 
+.motto-zh { margin-top: 12px; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; font-weight: 400; letter-spacing: .02em; }
+.motto-verse { margin: 14px 0 0; text-align: center; color: var(--accent); font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-size: 1.12em; letter-spacing: .12em; }
+.motto-verse-src { display: inline-block; margin-left: .6em; color: var(--muted); font-size: .8em; letter-spacing: .04em; }
+html.home-tight .motto-zh { margin-top: 8px; font-size: .95em; line-height: 1.55; }
+html.home-tight .motto-verse { margin-top: 8px; font-size: 1em; letter-spacing: .06em; }
 /* home: tighter spacing so the page fits the window (fitHome in site.js shrinks the banner as needed) */
 html.home .page-title { margin: 32px 0 6px; }
 html.home .banner { margin: 12px 0 18px; }
@@ -494,6 +499,18 @@ html.home-tight .motto-text { font-size: .95em; line-height: 1.5; }
 html.home-tight .social-row { margin: 14px 0 0; }
 html.home-tight main.wrap { padding-bottom: 14px; }
 html.home-tight .footer { margin-top: 10px; padding: 8px 0; }
+
+html.home-tighter .page-title { margin: 10px 0 2px; font-size: 30px; }
+html.home-tighter .banner { margin: 6px 0 8px; }
+html.home-tighter .motto-quote { gap: 10px; padding: 8px 10px; margin-bottom: 8px; }
+html.home-tighter .motto-quote .hx-qian { width: 22px; }
+html.home-tighter .motto-quote blockquote { font-size: .9em; line-height: 1.4; }
+html.home-tighter .motto-quote figcaption { font-size: .82em; }
+html.home-tighter .motto-text, html.home-tighter .motto-zh { font-size: .86em; line-height: 1.45; }
+html.home-tighter .motto-zh { margin-top: 6px; }
+html.home-tighter .motto-verse { margin-top: 6px; font-size: .9em; letter-spacing: .02em; }
+html.home-tighter .social-row { margin-top: 10px; }
+html.home-tighter .social svg, html.home-tighter .cv-glyph { transform: scale(.85); }
 
 /* Footer */
 .footer { border-top: 2px solid var(--accent); background: var(--footer-bg); color: var(--footer-text); text-align: center; font-size: 13px; padding: 12px 0; margin-top: 56px; }

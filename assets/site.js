@@ -136,7 +136,10 @@
     return '<section class="motto">' +
       (m.quote ? '<figure class="motto-quote">' + QIAN + "<div><blockquote>“" + inline(m.quote) + "”</blockquote>" +
         (m.source ? "<figcaption>— " + esc(m.source) + "</figcaption>" : "") + "</div></figure>" : "") +
-      (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") + "</section>";
+      (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") +
+      (m.zh ? '<div class="prose motto-zh" lang="zh-Hans">' + md(m.zh) + "</div>" : "") +
+      (m.verse ? '<p class="motto-verse" lang="zh-Hans">' + inline(m.verse) +
+        (m.verseSource ? '<span class="motto-verse-src">——' + esc(m.verseSource) + "</span>" : "") + "</p>" : "") + "</section>";
   }
 
   var RENDER = {
@@ -384,11 +387,12 @@
     if (!banner || !root.classList.contains("home")) return;
     var de = document.documentElement;
     banner.style.height = "";
-    root.classList.remove("home-tight");
+    root.classList.remove("home-tight", "home-tighter");
     var base = banner.offsetHeight, min = Math.min(base, 72);
     function over() { return de.scrollHeight - window.innerHeight; }
     var o = over();
     if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
+    if (o > 0 && base - o < min) { root.classList.add("home-tighter"); o = over(); min = Math.min(base, 24); }
     if (o > 0) banner.style.height = Math.max(min, base - o) + "px";
     if (!fitBound) {
       fitBound = true;
