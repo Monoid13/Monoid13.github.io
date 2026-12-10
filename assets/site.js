@@ -131,12 +131,25 @@
     for (var i = 0; i < 6; i++) h += '<rect x="0" y="' + i * 48 + '" width="272" height="24" rx="4"/>';
     return '<svg class="hexagram hx-qian" viewBox="0 0 272 270" role="img" aria-label="乾 (Qian), hexagram 1">' + h + "</svg>";
   })();
+  /* a hexagram from its lines, bottom line first ("1" solid, "0" broken) */
+  function hexSvg(lines, label) {
+    var h = "", l = String(lines || "").split("").reverse();
+    l.forEach(function (c, i) {
+      var y = i * 48;
+      h += c === "1" ? '<rect x="0" y="' + y + '" width="272" height="24" rx="4"/>'
+        : '<rect x="0" y="' + y + '" width="118" height="24" rx="4"/><rect x="154" y="' + y + '" width="118" height="24" rx="4"/>';
+    });
+    return '<svg class="hexagram hx-mini" viewBox="0 0 272 264" role="img" aria-label="' + esc(label) + '">' + h + "</svg>";
+  }
   function motto(m) {
     if (!m || !(m.quote || m.text)) return "";
     return '<section class="motto">' +
       (m.quote ? '<figure class="motto-quote">' + QIAN + "<div><blockquote>“" + inline(m.quote) + "”</blockquote>" +
         (m.source ? "<figcaption>— " + esc(m.source) + "</figcaption>" : "") + "</div></figure>" : "") +
       (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") +
+      (items(m.hexagrams).length ? '<ul class="hx-list" lang="zh-Hans">' + items(m.hexagrams).map(function (x) {
+        return "<li>" + hexSvg(x.lines, x.symbol + " " + x.name) + '<span class="hx-name">' + esc(x.name) + '</span><span class="hx-sep">·</span><span class="hx-text">' + esc(x.text) + "</span></li>";
+      }).join("") + "</ul>" : "") +
       (m.zh ? '<div class="prose motto-zh" lang="zh-Hans">' + md(m.zh) + "</div>" : "") +
       (m.verse ? '<p class="motto-verse" lang="zh-Hans">' + inline(m.verse) +
         (m.verseSource ? '<span class="motto-verse-src">——' + esc(m.verseSource) + "</span>" : "") + "</p>" : "") + "</section>";
@@ -387,13 +400,14 @@
     if (!banner || !root.classList.contains("home")) return;
     var de = document.documentElement;
     banner.style.height = "";
-    root.classList.remove("home-tight", "home-tighter");
+    root.classList.remove("home-tight", "home-tighter", "home-no-banner");
     var base = banner.offsetHeight, min = Math.min(base, 72);
     function over() { return de.scrollHeight - window.innerHeight; }
     var o = over();
     if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
     if (o > 0 && base - o < min) { root.classList.add("home-tighter"); o = over(); min = Math.min(base, 24); }
-    if (o > 0) banner.style.height = Math.max(min, base - o) + "px";
+    if (o > 0) { banner.style.height = Math.max(min, base - o) + "px"; o = over(); }
+    if (o > 0) root.classList.add("home-no-banner");       // the smallest phones drop the banner
     if (!fitBound) {
       fitBound = true;
       window.addEventListener("resize", fitHome);
@@ -742,7 +756,7 @@
       '<footer class="footer"><div class="wrap">' + inline(s.footerText || "") + "</div></footer>";
 
     root.classList.toggle("home", !!isHome);
-    if (!isHome) root.classList.remove("home-tight", "home-tighter");
+    if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner");
     if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);

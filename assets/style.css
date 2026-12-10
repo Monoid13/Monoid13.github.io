@@ -483,6 +483,18 @@ html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .motto-verse-src { display: inline-block; margin-left: .6em; color: var(--muted); font-size: .8em; letter-spacing: .04em; }
 html.home-tight .motto-zh { margin-top: 8px; font-size: .95em; line-height: 1.55; }
 html.home-tight .motto-verse { margin-top: 8px; font-size: 1em; letter-spacing: .06em; }
+.hx-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; }
+.hx-list li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hx-list .hx-mini { flex: none; width: 22px; fill: var(--accent); }
+.hx-name { color: var(--accent); font-weight: 600; font-size: 1.05em; }
+.hx-sep { color: var(--muted); }
+.hx-text { letter-spacing: .03em; }
+@media (max-width: 640px) { .hx-list { grid-template-columns: 1fr; gap: 6px; } }
+html.home-tight .hx-list { margin-top: 10px; gap: 5px 18px; font-size: .95em; }
+html.home-tighter .hx-list { margin-top: 8px; gap: 3px 14px; font-size: .86em; }
+html.home-tighter .hx-list .hx-mini { width: 16px; }
+html.home-no-banner .banner { display: none; }
 /* home: tighter spacing so the page fits the window (fitHome in site.js shrinks the banner as needed) */
 html.home .page-title { margin: 32px 0 6px; }
 html.home .banner { margin: 12px 0 18px; }
