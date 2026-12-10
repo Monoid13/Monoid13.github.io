@@ -148,7 +148,7 @@
         (m.source ? "<figcaption>— " + esc(m.source) + "</figcaption>" : "") + "</div></figure>" : "") +
       (m.text ? '<div class="prose motto-text">' + md(m.text) + "</div>" : "") +
       (items(m.hexagrams).length ? '<ul class="hx-list" lang="zh-Hans">' + items(m.hexagrams).map(function (x) {
-        return "<li>" + hexSvg(x.lines, x.symbol + " " + x.name) + '<span class="hx-name">' + esc(x.name) + '</span><span class="hx-sep">·</span><span class="hx-text">' + esc(x.text) + "</span></li>";
+        return "<li>" + hexSvg(x.lines, x.symbol + " " + x.name) + '<span class="hx-name">' + esc(x.name) + '</span><span class="hx-sep">·</span><span class="hx-text">' + esc(x.text) + "</span>" + (x.tag ? '<span class="hx-tag">(' + esc(x.tag) + ")</span>" : "") + "</li>";
       }).join("") + "</ul>" : "") +
       (m.zh ? '<div class="prose motto-zh" lang="zh-Hans">' + md(m.zh) + "</div>" : "") +
       (m.verse ? '<p class="motto-verse" lang="zh-Hans">' + inline(m.verse) +
