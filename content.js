@@ -84,7 +84,7 @@ window.SITE = {
     {
       "title": "Daoism",
       "intro": "",
-      "sections": "iching, bazi, almanac, ganzhi",
+      "sections": "iching, bazi, ziwei, xingjie, ganzhi",
       "group": "Subpages"
     },
     {
@@ -110,7 +110,8 @@ window.SITE = {
     "contact",
     "iching",
     "bazi",
-    "almanac",
+    "ziwei",
+    "xingjie",
     "ganzhi"
   ],
   "highlights": {
@@ -152,10 +153,16 @@ window.SITE = {
     "title": "八字 · The Four Pillars",
     "intro": "The Four Pillars of Destiny (四柱八字): the stem and branch (天干地支) of the year, month, day and hour of a moment. The year and month change at the solar terms (节气), to the second; the day and hour follow the local clock, or true solar time if you give a longitude. Below the chart are the ten gods (十神), hidden stems (藏干), 纳音, the twelve stages (十二长生), the clashes and combinations, and the ten-year luck pillars (大运) with their years (流年). Everything is computed in your browser; nothing is sent anywhere."
   },
-  "almanac": {
+  "ziwei": {
     "show": true,
-    "title": "黄历 · The almanac",
-    "intro": "The traditional almanac for a day: what it suits (宜) and what to avoid (忌), the clashing animal, the lunar mansion, the auspicious directions and the lucky and unlucky hours."
+    "title": "紫微斗数 · Zi Wei Dou Shu",
+    "intro": "The Purple Star chart: the twelve palaces (十二宫) with the fourteen major stars and their brightness (庙旺), the auspicious and malefic stars, the minor stars, the four transformations of the birth year (四化) and the ten-year periods (大限). The palace of the current ten-year period is shaded, and 流年 marks this year's palace. Click a palace to read what it and its stars mean. Uses the lunar date of the moment, with leap-month days after the 15th counted as the next month."
+  },
+  "xingjie": {
+    "show": true,
+    "title": "星解释 · The stars",
+    "intro": "What each star, transformation and palace of the 紫微斗数 chart stands for. Click a name to open it.",
+    "collapse": "Open the list"
   },
   "ganzhi": {
     "show": true,

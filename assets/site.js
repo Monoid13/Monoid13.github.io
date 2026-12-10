@@ -227,12 +227,11 @@
       return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
         '<div class="bz" data-bz lang="zh-Hans">' + baziForm() + '<div class="bz-out"><p class="muted">Loading the calendar…</p></div></div>';
     },
-    almanac: function (sec) {                               // the almanac (黄历) for a day
+    ziwei: function (sec) {                                 // the Purple Star (紫微斗数) chart
       return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
-        '<div class="hl" data-hl lang="zh-Hans"><div class="hl-tools"><button type="button" data-day="-1" aria-label="Previous day">‹</button>' +
-        '<input type="date" class="hl-date" min="1900-01-01" max="2100-12-31" aria-label="Date"><button type="button" data-day="1" aria-label="Next day">›</button>' +
-        '<button type="button" data-day="0">Today</button></div><div class="hl-body"><p class="muted">Loading the calendar…</p></div></div>';
+        '<div class="bz zw" data-zw lang="zh-Hans">' + baziForm() + '<div class="zw-out"><p class="muted">Loading the calendar…</p></div></div>';
     },
+    xingjie: function (sec) { return xingjie(sec); },      // what the stars and palaces mean
     ganzhi: function (sec) { return ganzhiRef(sec); },     // stems, branches and the sixty-day cycle
     theorems: function (sec) {                              // a spreadsheet of results, loaded from a JSON file
       var f = safeUrl(sec.file);
@@ -952,76 +951,6 @@
     lunarReady(function () { tick(); if (root.classList.contains("home")) fitHome(); });
   }
 
-  /* ---------- 今日黄历: the almanac for a day ---------- */
-  function almanac(box) {
-    var body = box.querySelector(".hl-body"), input = box.querySelector(".hl-date"), cur = new Date();
-    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate());
-    function iso(d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }
-    function row(k, v) { return v ? "<tr><th>" + k + "</th><td>" + v + "</td></tr>" : ""; }
-    function chips(a, cls) { return (a || []).map(function (x) { return '<span class="hl-chip ' + cls + '">' + esc(x) + "</span>"; }).join(""); }
-    function draw() {
-      input.value = iso(cur);
-      var sol = Solar.fromYmd(cur.getFullYear(), cur.getMonth() + 1, cur.getDate()), l = sol.getLunar();
-      var t = termsAround(Solar.fromYmdHms(cur.getFullYear(), cur.getMonth() + 1, cur.getDate(), 12, 0, 0).getLunar());
-      var fest = [].concat(l.getFestivals(), sol.getFestivals(), l.getOtherFestivals());
-      var jq = l.getJieQi(), now = new Date(), today = iso(now) === iso(cur);
-      var nine = l.getDayNineStar(), shu = l.getShuJiu(), fu = l.getFu();
-      function when(ms) { var x = new Date(ms); return x.getDate() + " " + MON[x.getMonth()] + " " + two(x.getHours()) + ":" + two(x.getMinutes()); }
-      var times = l.getTimes().map(function (x) {
-        var hh = Number(x.getMinHm().slice(0, 2)), on = today && now.getHours() >= hh && now.getHours() <= Number(x.getMaxHm().slice(0, 2));
-        var good = x.getTianShenLuck() === "吉";
-        return '<div class="hl-hour' + (good ? " good" : " bad") + (on ? " now" : "") + '"><b>' + gzSpan(x.getGanZhi()) + "</b>" +
-          '<span class="hl-hm">' + esc(x.getMinHm()) + "–" + esc(x.getMaxHm()) + "</span>" +
-          '<span class="hl-ts">' + esc(x.getTianShen()) + " " + esc(x.getTianShenLuck()) + "</span></div>";
-      }).join("");
-      body.innerHTML =
-        '<div class="hl-head"><div class="hl-big">' + esc(l.getMonthInChinese()) + "月" + esc(l.getDayInChinese()) + "</div>" +
-        '<div class="hl-sub">' + gzSpan(l.getYearInGanZhiExact()) + "年 " + gzSpan(l.getMonthInGanZhiExact()) + "月 " + gzSpan(l.getDayInGanZhiExact()) + "日 · 属" + esc(l.getYearShengXiaoExact()) +
-        '<br><span class="hl-en">' + WDAY[cur.getDay()] + " " + cur.getDate() + " " + MON[cur.getMonth()] + " " + cur.getFullYear() + "</span>" +
-        (jq ? ' <span class="hl-tag">' + esc(jq) + "</span>" : "") +
-        fest.map(function (f) { return ' <span class="hl-tag">' + esc(f) + "</span>"; }).join("") + "</div></div>" +
-        '<div class="hl-yiji"><div><h4 class="hl-yi">宜</h4>' + chips(l.getDayYi(), "yi") + "</div><div><h4 class=\"hl-ji\">忌</h4>" + chips(l.getDayJi(), "ji") + "</div></div>" +
-        '<table class="hl-tab"><tbody>' +
-          row("冲煞", "冲" + esc(l.getDayChongShengXiao()) + "（" + esc(l.getDayChongGan() + l.getDayChong()) + "）煞" + esc(l.getDaySha())) +
-          row("值神", esc(l.getDayTianShen()) + "（" + esc(l.getDayTianShenType()) + " · " + esc(l.getDayTianShenLuck()) + "）") +
-          row("建除", esc(l.getZhiXing()) + "日") +
-          row("星宿", esc(l.getXiu() + l.getZheng() + l.getAnimal()) + "（" + esc(l.getGong()) + "方" + esc(l.getShou()) + " · " + esc(l.getXiuLuck()) + "）") +
-          row("纳音", esc(l.getDayNaYin())) +
-          row("九星", esc(nine.toString())) +
-          row("六曜", esc(l.getLiuYao())) +
-          row("月相", esc(l.getYueXiang())) +
-          row("物候", esc(l.getHou()) + " · " + esc(l.getWuHou())) +
-          row("节气", esc(t.prev) + " → " + esc(t.next) + "（" + when(t.nextMs) + "）") +
-          (shu ? row("数九", esc(shu.toFullString())) : "") + (fu ? row("三伏", esc(fu.toFullString())) : "") +
-          row("彭祖百忌", esc(l.getPengZuGan()) + "<br>" + esc(l.getPengZuZhi())) +
-          row("吉神方位", "喜神" + esc(l.getDayPositionXiDesc()) + " · 福神" + esc(l.getDayPositionFuDesc()) + " · 财神" + esc(l.getDayPositionCaiDesc()) +
-            " · 阳贵" + esc(l.getDayPositionYangGuiDesc()) + " · 阴贵" + esc(l.getDayPositionYinGuiDesc())) +
-          row("胎神", esc(l.getDayPositionTai())) +
-          row("吉神宜趋", esc(l.getDayJiShen().join(" "))) +
-          row("凶煞宜忌", esc(l.getDayXiongSha().join(" "))) +
-          row("道历", esc(l.getTao().toString())) +
-          row("佛历", esc(l.getFoto().toString())) +
-        "</tbody></table>" +
-        '<h4 class="hl-h">时辰吉凶</h4><div class="hl-hours">' + times + "</div>";
-    }
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-day]");
-      if (!b || !window.Solar) return;
-      var s = b.getAttribute("data-day");
-      if (s === "0") { var n = new Date(); cur = new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
-      else cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + Number(s));
-      draw();
-    });
-    input.addEventListener("change", function () {
-      var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(input.value);
-      if (!m || !window.Solar) return;
-      cur = new Date(+m[1], +m[2] - 1, +m[3]);
-      if (cur.getFullYear() < 1900 || cur.getFullYear() > 2100) { cur = new Date(); cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate()); }
-      draw();
-    });
-    lunarReady(function () { if (document.body.contains(box)) draw(); });
-  }
-
   /* ---------- 天干地支: reference tables and the sixty-day cycle ---------- */
   var GAN_PY = ["jiǎ", "yǐ", "bǐng", "dīng", "wù", "jǐ", "gēng", "xīn", "rén", "guǐ"];
   var ZHI_PY = ["zǐ", "chǒu", "yín", "mǎo", "chén", "sì", "wǔ", "wèi", "shēn", "yǒu", "xū", "hài"];
@@ -1085,23 +1014,30 @@
       '<label>Longitude °E<input type="number" name="lon" step="0.01" min="-180" max="180" placeholder="Optional, for true solar time"></label>' +
       '<div class="bz-btns"><button type="submit" class="bz-go">排盘 · Calculate</button><button type="button" class="bz-now">Now</button></div></form>';
   }
+  function setNowForm(form) {
+    var d = new Date();
+    form.date.value = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+    form.time.value = two(d.getHours()) + ":" + two(d.getMinutes());
+    form.tz.value = "auto"; form.nohour.checked = false; form.time.disabled = false;
+  }
+  function readMoment(form) {                               // the form's moment: instant, local (or true solar) clock time and options
+    var dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(form.date.value), tm = /^(\d\d):(\d\d)/.exec(form.time.value || "12:00") || [0, "12", "00"];
+    if (!dm || +dm[1] < 1900 || +dm[1] > 2100) return { err: "Enter a date between 1900 and 2100." };
+    var y = +dm[1], mo = +dm[2], da = +dm[3], noHour = form.nohour.checked, h = noHour ? 12 : +tm[1], mi = noHour ? 0 : +tm[2];
+    var off = form.tz.value === "auto" ? -new Date(y, mo - 1, da, h, mi).getTimezoneOffset() : Number(form.tz.value);
+    var ms = Date.UTC(y, mo - 1, da, h, mi) - off * 6e4, lon = parseFloat(form.lon.value);
+    var useSun = !noHour && isFinite(lon) && Math.abs(lon) <= 180, corr = useSun ? lon * 4 - off + eqTime(ms) : 0;
+    var local = useSun ? wall(ms + off * 6e4 + corr * 6e4) : { y: y, m: mo, d: da, h: h, mi: mi };
+    var a = Math.abs(off), label = y + "-" + two(mo) + "-" + two(da) + (noHour ? "" : " " + two(h) + ":" + two(mi)) + " (UTC" + (off < 0 ? "−" : "+") + Math.floor(a / 60) + (a % 60 ? ":" + two(a % 60) : "") + ")" +
+      (useSun ? " · 真太阳时 " + local.y + "-" + two(local.m) + "-" + two(local.d) + " " + two(local.h) + ":" + two(local.mi) + "（" + (corr < 0 ? "−" : "+") + Math.round(Math.abs(corr)) + " min）" : "");
+    return { y: y, mo: mo, da: da, h: h, mi: mi, noHour: noHour, off: off, ms: ms, local: local, useSun: useSun, corr: corr, sect: Number(form.sect.value), sex: Number(form.sex.value), label: label };
+  }
   function bazi(box) {
     var form = box.querySelector(".bz-form"), out = box.querySelector(".bz-out");
-    function setNow() {
-      var d = new Date();
-      form.date.value = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
-      form.time.value = two(d.getHours()) + ":" + two(d.getMinutes());
-      form.tz.value = "auto"; form.nohour.checked = false;
-    }
     function calc() {
-      var dm = /^(\d{4})-(\d\d)-(\d\d)$/.exec(form.date.value), tm = /^(\d\d):(\d\d)/.exec(form.time.value || "12:00");
-      if (!dm) { out.innerHTML = '<p class="muted">Enter a date between 1900 and 2100.</p>'; return; }
-      var y = +dm[1], mo = +dm[2], da = +dm[3], noHour = form.nohour.checked, h = noHour ? 12 : +tm[1], mi = noHour ? 0 : +tm[2];
-      if (y < 1900 || y > 2100) { out.innerHTML = '<p class="muted">Enter a date between 1900 and 2100.</p>'; return; }
-      var off = form.tz.value === "auto" ? -new Date(y, mo - 1, da, h, mi).getTimezoneOffset() : Number(form.tz.value);
-      var ms = Date.UTC(y, mo - 1, da, h, mi) - off * 6e4, lon = parseFloat(form.lon.value), sect = Number(form.sect.value), sex = Number(form.sex.value);
-      var useSun = !noHour && isFinite(lon) && Math.abs(lon) <= 180, corr = useSun ? lon * 4 - off + eqTime(ms) : 0;
-      var local = useSun ? wall(ms + off * 6e4 + corr * 6e4) : { y: y, m: mo, d: da, h: h, mi: mi };
+      var M = readMoment(form);
+      if (M.err) { out.innerHTML = '<p class="muted">' + M.err + "</p>"; return; }
+      var noHour = M.noHour, ms = M.ms, sect = M.sect, sex = M.sex, local = M.local;
       var P = pillarsAt(ms, local, sect), l = P.lunar, dg = P.d.charAt(0);
       var cols = [{ k: "年柱", gz: P.y }, { k: "月柱", gz: P.m }, { k: "日柱", gz: P.d }].concat(noHour ? [] : [{ k: "时柱", gz: P.t }]);
       function cells(f) { return cols.map(function (c, i) { return "<td>" + f(c, i) + "</td>"; }).join(""); }
@@ -1149,8 +1085,7 @@
             "<small>" + x.getStartAge() + "岁</small><b>" + (gz ? gzSpan(gz) : "童限") + "</b><small>" + (gz ? tenGod(dg, gz.charAt(0)) : "&nbsp;") + "</small><small>" + x.getStartYear() + "</small></button>";
         }).join("") + '</div><div class="bz-ln"></div>';
       out.innerHTML =
-        '<p class="bz-note">' + y + "-" + two(mo) + "-" + two(da) + (noHour ? "" : " " + two(h) + ":" + two(mi)) + " (UTC" + (off < 0 ? "−" : "+") + Math.floor(Math.abs(off) / 60) + (Math.abs(off) % 60 ? ":" + two(Math.abs(off) % 60) : "") + ")" +
-          (useSun ? " · 真太阳时 " + local.y + "-" + two(local.m) + "-" + two(local.d) + " " + two(local.h) + ":" + two(local.mi) + "（" + (corr < 0 ? "−" : "+") + Math.round(Math.abs(corr)) + " min）" : "") +
+        '<p class="bz-note">' + M.label +
           " · " + esc(t.prev) + "后" + days(ms - t.prevMs) + "天，" + esc(t.next) + "前" + days(t.nextMs - ms) + "天</p>" +
         '<div class="bz-pillars">' + cols.map(function (c) { return '<span class="bz-p">' + gzSpan(c.gz) + "</span>"; }).join("") + "</div>" +
         '<div class="gz-scroll">' + table + "</div>" +
@@ -1173,9 +1108,199 @@
       liunian(pick);
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); if (window.Solar) calc(); });
-    box.querySelector(".bz-now").addEventListener("click", function () { setNow(); if (window.Solar) calc(); });
+    box.querySelector(".bz-now").addEventListener("click", function () { setNowForm(form); if (window.Solar) calc(); });
     form.nohour.addEventListener("change", function () { form.time.disabled = form.nohour.checked; });
-    setNow();
+    setNowForm(form);
+    lunarReady(function () { if (document.body.contains(box)) calc(); });
+  }
+
+  /* ---------- 紫微斗数: the Purple Star chart ---------- */
+  var ZW_PAL = ["命宫", "兄弟", "夫妻", "子女", "财帛", "疾厄", "迁移", "交友", "官禄", "田宅", "福德", "父母"];
+  var ZW_MAIN = ["紫微", "天机", "太阳", "武曲", "天同", "廉贞", "天府", "太阴", "贪狼", "巨门", "天相", "天梁", "七杀", "破军"];
+  var ZW_BRIGHT = {                                         // 庙旺得利平不陷, by branch from 寅
+    "紫微": "旺旺得旺庙庙旺旺得旺平庙", "天机": "得旺利平庙陷得旺利平庙陷", "太阳": "旺庙旺旺旺得得平不陷陷不", "武曲": "得利庙平旺庙得利庙平旺庙",
+    "天同": "利平平庙陷不旺平平庙旺不", "廉贞": "庙平利陷平利庙平利陷平利", "天府": "庙得庙得旺庙得旺庙得庙庙", "太阴": "旺陷陷陷不不利旺旺庙庙庙",
+    "贪狼": "平利庙陷旺庙平利庙陷旺庙", "巨门": "庙庙陷旺旺不庙庙陷旺旺不", "天相": "庙陷得得庙得庙陷得得庙庙", "天梁": "庙庙庙陷庙旺陷得庙陷庙旺",
+    "七杀": "庙旺庙平旺庙庙旺庙平旺庙", "破军": "得陷旺平庙旺得陷旺平庙旺", "文昌": "陷利得庙陷利得庙陷利得庙", "文曲": "平旺得庙陷旺得庙陷旺得庙",
+    "火星": "庙利陷得庙利陷得庙利陷得", "铃星": "庙利陷得庙利陷得庙利陷得", "擎羊": "·陷庙·陷庙·陷庙·陷庙", "陀罗": "陷·庙陷·庙陷·庙陷·庙"
+  };
+  var ZW_HUA = ["廉贞破军武曲太阳", "天机天梁紫微太阴", "天同天机文昌廉贞", "太阴天同天机巨门", "贪狼太阴右弼天机",
+    "武曲贪狼天梁文曲", "太阳武曲太阴天同", "巨门太阳文曲文昌", "天梁紫微左辅武曲", "破军巨门太阴贪狼"];
+  var ZW_MING_ZHU = "贪狼巨门禄存文曲廉贞武曲破军武曲廉贞文曲禄存巨门", ZW_SHEN_ZHU = "火星天相天梁天同文昌天机火星天相天梁天同文昌天机";
+  var ZW_JU = { "水": 2, "木": 3, "金": 4, "土": 5, "火": 6 }, ZW_JU_NAME = ["", "", "水二局", "木三局", "金四局", "土五局", "火六局"];
+  function zwChart(yg, yz, m, d, h, male) {                // indices: stem 0–9, branch 0–11 (子 = 0), lunar month 1–12, day 1–30, hour branch
+    function at(x) { return ((x % 12) + 12) % 12; }
+    var ming = at(2 + m - 1 - h), shen = at(2 + m - 1 + h), s0 = [2, 4, 6, 8, 0][yg % 5];
+    var stem = function (b) { return (s0 + at(b - 2)) % 10; };
+    var mingGz = GAN.charAt(stem(ming)) + ZHI.charAt(ming), ju = ZW_JU[nayin(mingGz).charAt(2)];
+    var x = 0; while ((d + x) % ju) x++;
+    var z = at((d + x) / ju - 1 + (x % 2 ? -x : x) + 2), f = at(4 - z);
+    var pos = {};
+    function put(name, b, kind) { pos[name] = { b: at(b), kind: kind }; }
+    [["紫微", 0], ["天机", -1], ["太阳", -3], ["武曲", -4], ["天同", -5], ["廉贞", -8]].forEach(function (s) { put(s[0], z + s[1], "main"); });
+    [["天府", 0], ["太阴", 1], ["贪狼", 2], ["巨门", 3], ["天相", 4], ["天梁", 5], ["七杀", 6], ["破军", 10]].forEach(function (s) { put(s[0], f + s[1], "main"); });
+    var lu = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][yg], g4 = yz % 4, kui = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [3, 5], [3, 5]][yg];
+    var fire = [2, 3, 1, 9][g4], bell = [10, 10, 3, 10][g4];
+    put("左辅", 4 + m - 1, "good"); put("右弼", 10 - (m - 1), "good"); put("文昌", 10 - h, "good"); put("文曲", 4 + h, "good");
+    put("天魁", kui[0], "good"); put("天钺", kui[1], "good");
+    put("禄存", lu, "lu"); put("天马", [2, 11, 8, 5][g4], "lu");
+    put("擎羊", lu + 1, "bad"); put("陀罗", lu - 1, "bad"); put("火星", fire + h, "bad"); put("铃星", bell + h, "bad"); put("地空", 11 - h, "bad"); put("地劫", 11 + h, "bad");
+    var g3 = Math.floor(at(yz + 1) / 3);
+    put("红鸾", 3 - yz, "adj"); put("天喜", 9 - yz, "adj"); put("天刑", 9 + m - 1, "adj"); put("天姚", 1 + m - 1, "adj");
+    put("天哭", 6 - yz, "adj"); put("天虚", 6 + yz, "adj"); put("孤辰", 2 + 3 * g3, "adj"); put("寡宿", 10 + 3 * g3, "adj");
+    put("华盖", [4, 1, 10, 7][g4], "adj"); put("咸池", [9, 6, 3, 0][g4], "adj"); put("龙池", 4 + yz, "adj"); put("凤阁", 10 - yz, "adj");
+    put("三台", pos["左辅"].b + d - 1, "adj"); put("八座", pos["右弼"].b - (d - 1), "adj"); put("恩光", pos["文昌"].b + d - 2, "adj"); put("天贵", pos["文曲"].b + d - 2, "adj");
+    var hua = {}, hs = ZW_HUA[yg];
+    for (var k = 0; k < 4; k++) hua[hs.substr(k * 2, 2)] = "禄权科忌".charAt(k);
+    var dir = (yg % 2 === 0) === male ? 1 : -1, pal = [];
+    for (var b = 0; b < 12; b++) {
+      var sp = at((b - ming) * dir) * 10 + ju;
+      pal[b] = { b: b, name: ZW_PAL[at(ming - b)], stem: GAN.charAt(stem(b)), stars: [], from: sp, to: sp + 9 };
+    }
+    Object.keys(pos).forEach(function (n) {
+      var p = pos[n], br = ZW_BRIGHT[n];
+      pal[p.b].stars.push({ name: n, kind: p.kind, bright: br ? br.charAt(at(p.b - 2)).replace("·", "") : "", hua: hua[n] || "" });
+    });
+    return { ming: ming, shen: shen, ju: ju, juName: ZW_JU_NAME[ju], pal: pal, hua: hs, mingZhu: ZW_MING_ZHU.substr(ming * 2, 2), shenZhu: ZW_SHEN_ZHU.substr(yz * 2, 2), forward: dir > 0 };
+  }
+
+  var ZW_INFO = {
+    "紫微": ["帝星，北斗主星，属土。主尊贵、领导力与自尊，喜百官朝拱（左右、昌曲、魁钺同会）。", "The emperor, chief of the Northern Dipper (earth): dignity, leadership and pride; strongest when attended by the helper stars."],
+    "天机": ["智慧星，南斗，属木。主聪明机变、善于谋划，好动多思。", "Intelligence (wood): quick wit, planning and change; restless and thoughtful."],
+    "太阳": ["中天主星，属火。主贵、光明、博爱与付出；日生、庙旺尤佳。", "The sun (fire): honour, warmth and giving; best in a bright palace and for a daytime birth."],
+    "武曲": ["财星，北斗，属金。主刚毅果决、理财与执行力。", "Wealth (metal): firmness, decisiveness, money and getting things done."],
+    "天同": ["福星，南斗，属水。主温和、知足、享受与人缘，先难后易。", "Blessings (water): gentleness, contentment and enjoyment; ease after early effort."],
+    "廉贞": ["囚星、次桃花，北斗，属火。主个性强烈、是非分明，长于公关与政治。", "The prisoner (fire): strong character, a sharp sense of right and wrong, a gift for politics and relations."],
+    "天府": ["南斗主星、财库，属土。主稳重保守、包容、善于守成。", "Chief of the Southern Dipper, the treasury (earth): steadiness, caution, tolerance and keeping what is gained."],
+    "太阴": ["中天，属水。主富、田宅、母亲与女性，温柔细腻；夜生、庙旺尤佳。", "The moon (water): wealth, property, mother and women; gentle and sensitive; best in a bright palace and for a night birth."],
+    "贪狼": ["桃花星，北斗，属木（水）。主欲望、多才多艺、交际，亦好神秘之学。", "Desire (wood and water): many talents, sociability and romance; drawn to the occult."],
+    "巨门": ["暗星，北斗，属水。主口才、是非、疑虑与钻研。", "The dark star (water): speech and debate, disputes, doubt and deep study."],
+    "天相": ["印星，南斗，属水。主辅佐、公正、服务与衣食。", "The seal (water): assisting others, fairness, service and good provision."],
+    "天梁": ["荫星、寿星，南斗，属土。主庇荫、长者风范、逢凶化吉。", "Shelter and longevity (earth): protection, an elder's manner, turning danger aside."],
+    "七杀": ["将星，南斗，属金（火）。主威猛独立、开创冲劲，起伏较大。", "The general (metal and fire): boldness, independence and pioneering drive, with ups and downs."],
+    "破军": ["耗星，北斗，属水。主破旧立新、变动冒险，先破后成。", "The vanguard (water): breaking the old to build the new; change and risk."],
+    "左辅": ["助星，属土。主助力与宽厚，平辈、上司相助。", "Helper (earth): support from peers and superiors; generosity."],
+    "右弼": ["助星，属水。主助力与机谋，多暗中贵人。", "Helper (water): support and tact; help behind the scenes."],
+    "文昌": ["科甲星，属金。主正途功名、学业考试与文书。", "Letters (metal): examinations, formal learning and documents."],
+    "文曲": ["才艺星，属水。主口才、才艺与异途功名。", "Eloquence (water): speech, the arts and unconventional success."],
+    "天魁": ["阳贵人，属火。主明处的贵人与机遇，多为男性、长辈。", "Daytime noble (fire): open help and opportunities, often from men and elders."],
+    "天钺": ["阴贵人，属火。主暗中的贵人，多为女性。", "Night-time noble (fire): quiet help, often from women."],
+    "禄存": ["财禄之星，属土。主稳定之财、积蓄与保守。", "Income (earth): steady wealth, saving and caution."],
+    "天马": ["驿马星，属火。主奔波迁动、远行；与禄同宫为禄马交驰。", "The post-horse (fire): travel and movement; with 禄存, wealth through movement."],
+    "擎羊": ["刑星（羊刃），属金。主刚强冲动、竞争与外伤。", "The blade (metal): force, competition, impulsiveness and injury."],
+    "陀罗": ["忌星，属金。主拖延纠缠、暗中阻碍与固执。", "The spinning top (metal): delay, entanglement, hidden obstacles and stubbornness."],
+    "火星": ["杀星，属火。主急躁、爆发力与突发之事。", "Fire (fire): haste, outbursts and sudden events."],
+    "铃星": ["杀星，属火。主阴沉隐忍、持久的困扰。", "The bell (fire): brooding, endurance and lingering trouble."],
+    "地空": ["空亡之星，属火。主空想、理想化、破财与出世之思。", "Earthly void (fire): idealism, abstract thought, losses and detachment."],
+    "地劫": ["劫煞之星，属火。主波折、破耗，行事不循常规。", "Earthly robbery (fire): setbacks and losses; unconventional paths."],
+    "红鸾": ["喜庆之星，主恋爱、婚姻与人缘。", "Romance and marriage; charm."],
+    "天喜": ["喜庆之星，主喜事、添丁与开朗。", "Celebrations, births and good cheer."],
+    "天刑": ["刑法之星，主自律、法律、医药与孤克。", "Discipline, law and medicine; solitude."],
+    "天姚": ["桃花之星，主风流、艺术与人缘。", "Charm, romance and the arts."],
+    "天哭": ["主忧伤悲观。", "Sorrow and pessimism."],
+    "天虚": ["主空虚虚耗、名不副实。", "Emptiness and waste."],
+    "孤辰": ["主孤独、不合群（旧说男命忌）。", "Solitude (traditionally weighing on men)."],
+    "寡宿": ["主孤寡清冷（旧说女命忌）。", "Loneliness (traditionally weighing on women)."],
+    "华盖": ["主孤高，近宗教、艺术与玄学。", "The canopy: aloofness; religion, art and metaphysics."],
+    "咸池": ["桃花煞，主情欲与酒色。", "The pool of desire: romance and indulgence."],
+    "龙池": ["主才艺、科名与工艺。", "The dragon pool: talent, honours and craftsmanship."],
+    "凤阁": ["主文采、仪表与名声。", "The phoenix pavilion: elegance, appearance and renown."],
+    "三台": ["主地位排场、步步高升。", "Three terraces: rank and steady advancement."],
+    "八座": ["主地位威仪、受人尊重。", "Eight seats: status and respect."],
+    "恩光": ["主受恩宠、荣誉与提拔。", "Grace: favour, honours and promotion."],
+    "天贵": ["主尊贵，得贵人相助。", "Nobility: dignity and helpful people."],
+    "化禄": ["四化之一。主财禄、顺利、缘分与享受。", "Prosperity: wealth, ease and good relations."],
+    "化权": ["四化之一。主权力、掌控、能力与主动。", "Power: authority, control and drive."],
+    "化科": ["四化之一。主名声、贵人、学问与斯文。", "Fame: reputation, learning and helpful people."],
+    "化忌": ["四化之一。主执着、阻碍、亏欠与是非。", "Obstruction: attachment, setbacks and debts."],
+    "命宫": ["本人的性格、才能与一生的格局。", "Self: character, talents and the shape of a life."],
+    "兄弟": ["兄弟姊妹、平辈与合伙人。", "Siblings, peers and partners."],
+    "夫妻": ["配偶、婚姻与感情。", "Spouse, marriage and love."],
+    "子女": ["子女、晚辈与学生。", "Children, juniors and students."],
+    "财帛": ["财运，赚钱与理财的方式。", "Wealth: income and how money is made and kept."],
+    "疾厄": ["身体与健康。", "Health and illness."],
+    "迁移": ["外出、在外的际遇与社会形象。", "Travel: life away from home and public image."],
+    "交友": ["朋友、下属与人际关系（又称仆役）。", "Friends, subordinates and social ties."],
+    "官禄": ["事业、学业与工作表现。", "Career, studies and work."],
+    "田宅": ["家庭、居所与不动产。", "Home, family and property."],
+    "福德": ["精神生活、心态与福气。", "Fortune and virtue: inner life, contentment and blessings."],
+    "父母": ["父母、长辈、上司与文书。", "Parents, elders, superiors and documents."],
+    "身宫": ["后天努力的方向，中年以后的重心；必与命、夫妻、财帛、迁移、官禄、福德之一同宫。", "The body palace: where effort goes and the focus of later life; it always shares a palace with 命, 夫妻, 财帛, 迁移, 官禄 or 福德."]
+  };
+  var ZW_GROUPS = [
+    ["十四主星 · The fourteen major stars", ZW_MAIN],
+    ["六吉星 · The six auspicious stars", ["左辅", "右弼", "文昌", "文曲", "天魁", "天钺"]],
+    ["禄存与天马 · Income and the post-horse", ["禄存", "天马"]],
+    ["六煞星 · The six malefic stars", ["擎羊", "陀罗", "火星", "铃星", "地空", "地劫"]],
+    ["杂曜 · Minor stars", ["红鸾", "天喜", "天刑", "天姚", "天哭", "天虚", "孤辰", "寡宿", "华盖", "咸池", "龙池", "凤阁", "三台", "八座", "恩光", "天贵"]],
+    ["四化 · The four transformations", ["化禄", "化权", "化科", "化忌"]],
+    ["十二宫 · The twelve palaces", ZW_PAL.concat(["身宫"])]
+  ];
+  function zwInfo(n) { var i = ZW_INFO[n]; return i ? '<span lang="zh-Hans">' + esc(i[0]) + '</span> <span class="zw-en" lang="en">' + esc(i[1]) + "</span>" : ""; }
+  function xingjie(sec) {                                   // the glossary of stars and palaces
+    return (sec.intro ? '<p class="desc">' + inline(sec.intro) + "</p>" : "") +
+      ZW_GROUPS.map(function (g) {
+        return '<h4 class="hl-h" lang="zh-Hans">' + esc(g[0]) + '</h4><div class="defs zw-defs">' + g[1].map(function (n) {
+          return '<details class="def"><summary lang="zh-Hans">' + esc(n) + "</summary><div class=\"def-body\"><p>" + zwInfo(n) + "</p></div></details>";
+        }).join("") + "</div>";
+      }).join("") +
+      '<h4 class="hl-h" lang="zh-Hans">亮度 · Brightness</h4><p class="desc" lang="zh-Hans">庙 · 旺 · 得 · 利 · 平 · 不 · 陷 <span class="zw-en" lang="en">— from strongest to weakest: how well a star shows its nature in the palace it sits in.</span></p>';
+  }
+
+  var ZW_CELL = { 5: [1, 1], 6: [1, 2], 7: [1, 3], 8: [1, 4], 9: [2, 4], 10: [3, 4], 11: [4, 4], 0: [4, 3], 1: [4, 2], 2: [4, 1], 3: [3, 1], 4: [2, 1] };
+  function ziwei(box) {
+    var form = box.querySelector(".bz-form"), out = box.querySelector(".zw-out");
+    function calc() {
+      var M = readMoment(form);
+      if (M.err) { out.innerHTML = '<p class="muted">' + M.err + "</p>"; return; }
+      if (M.noHour) { out.innerHTML = '<p class="muted">紫微斗数 needs the hour of birth.</p>'; return; }
+      var L = M.local, sol = Solar.fromYmd(L.y, L.m, L.d), lateZi = L.h >= 23 && M.sect === 1;
+      if (lateZi) sol = sol.next(1);
+      var l = sol.getLunar(), yg = GAN.indexOf(l.getYearGan()), yz = ZHI.indexOf(l.getYearZhi());
+      var mo = l.getMonth(), day = l.getDay(), h = Math.floor(((L.h + 1) % 24) / 2), leap = mo < 0;
+      if (leap) { mo = -mo; if (day > 15) mo = mo % 12 + 1; }
+      var C = zwChart(yg, yz, mo, day, h, M.sex === 1), P = pillarsAt(M.ms, L, M.sect);
+      var now = new Date(), age = now.getFullYear() - l.getYear() + 1, curYz = ZHI.indexOf(Solar.fromDate(now).getLunar().getYearZhi());
+      var cells = C.pal.map(function (p) {
+        var rc = ZW_CELL[p.b], cur = age >= p.from && age <= p.to;
+        var mains = p.stars.filter(function (s) { return s.kind === "main"; }), others = p.stars.filter(function (s) { return s.kind !== "main" && s.kind !== "adj"; }), adj = p.stars.filter(function (s) { return s.kind === "adj"; });
+        function star(s) {
+          return '<span class="zw-s zw-' + s.kind + '">' + esc(s.name) + (s.bright ? "<sub>" + s.bright + "</sub>" : "") + (s.hua ? '<i class="zw-hua zw-h' + "禄权科忌".indexOf(s.hua) + '">' + s.hua + "</i>" : "") + "</span>";
+        }
+        return '<button type="button" class="zw-p' + (p.b === C.ming ? " zw-ming" : "") + (cur ? " zw-cur" : "") + '" data-b="' + p.b + '" style="grid-row:' + rc[0] + ";grid-column:" + rc[1] + '">' +
+          '<span class="zw-mains">' + mains.map(star).join("") + "</span>" +
+          '<span class="zw-others">' + others.map(star).join("") + "</span>" +
+          '<span class="zw-adjs">' + adj.map(function (s) { return esc(s.name); }).join(" ") + "</span>" +
+          '<span class="zw-foot"><span class="zw-name">' + p.name + (p.b === C.shen ? '<i class="zw-tag">身</i>' : "") + (p.b === curYz ? '<i class="zw-tag zw-ln">流年</i>' : "") + "</span>" +
+          '<span class="zw-gz">' + p.from + "–" + p.to + " " + wxSpan(p.stem) + wxSpan(ZHI.charAt(p.b)) + "</span></span></button>";
+      }).join("");
+      var hua = [0, 1, 2, 3].map(function (k) { return C.hua.substr(k * 2, 2) + "化" + "禄权科忌".charAt(k); }).join(" · ");
+      var centre = '<div class="zw-centre">' +
+        '<p class="zw-title">' + (yg % 2 ? "阴" : "阳") + (M.sex === 1 ? "男" : "女") + " · " + C.juName + "</p>" +
+        "<p>" + M.label + "</p>" +
+        "<p>农历 " + esc(l.getYearInGanZhi()) + "年" + (leap ? "闰" : "") + esc(l.getMonthInChinese().replace("闰", "")) + "月" + esc(l.getDayInChinese()) + " " + ZHI.charAt(h) + "时" + (lateZi ? "（晚子，作次日）" : "") + "</p>" +
+        '<p class="zw-bz">' + gzSpan(P.y) + " " + gzSpan(P.m) + " " + gzSpan(P.d) + " " + gzSpan(P.t) + "</p>" +
+        "<p>命主 " + C.mingZhu + " · 身主 " + C.shenZhu + "</p>" +
+        "<p>身宫在" + C.pal[C.shen].name + " · 大限" + (C.forward ? "顺行" : "逆行") + "</p>" +
+        '<p class="zw-hualine">' + hua + "</p></div>";
+      out.innerHTML = '<div class="gz-scroll"><div class="zw-chart">' + cells + centre + '</div></div><div class="zw-detail" aria-live="polite"></div>';
+      function detail(b) {
+        var p = C.pal[b];
+        Array.prototype.forEach.call(out.querySelectorAll(".zw-p"), function (x) { x.classList.toggle("on", Number(x.getAttribute("data-b")) === b); });
+        out.querySelector(".zw-detail").innerHTML = '<h4 class="hl-h">' + p.name + "（" + p.stem + ZHI.charAt(p.b) + "宫）· 大限 " + p.from + "–" + p.to + " 岁" + (b === C.shen ? " · 身宫" : "") + "</h4>" +
+          '<dl class="zw-dl"><dt>' + p.name + "</dt><dd>" + zwInfo(p.name) + "</dd>" + (b === C.shen ? "<dt>身宫</dt><dd>" + zwInfo("身宫") + "</dd>" : "") +
+          (p.stars.filter(function (s) { return s.kind === "main"; }).length ? "" : "<dt>空宫</dt><dd><span lang=\"zh-Hans\">无主星，借对宫（" + C.pal[(b + 6) % 12].name + "）主星来看。</span> <span class=\"zw-en\" lang=\"en\">No major star: read the major stars of the opposite palace.</span></dd>") +
+          p.stars.map(function (s) {
+            return "<dt>" + esc(s.name) + (s.bright ? "（" + s.bright + "）" : "") + "</dt><dd>" + zwInfo(s.name) + (s.hua ? "<br><b>化" + s.hua + "</b> " + zwInfo("化" + s.hua) : "") + "</dd>";
+          }).join("") + "</dl>";
+      }
+      out.querySelector(".zw-chart").addEventListener("click", function (e) { var b = e.target.closest(".zw-p"); if (b) detail(Number(b.getAttribute("data-b"))); });
+      detail(C.ming);
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (window.Solar) calc(); });
+    box.querySelector(".bz-now").addEventListener("click", function () { setNowForm(form); if (window.Solar) calc(); });
+    form.nohour.addEventListener("change", function () { form.time.disabled = form.nohour.checked; });
+    setNowForm(form);
     lunarReady(function () { if (document.body.contains(box)) calc(); });
   }
 
@@ -1307,7 +1432,7 @@
     var clk = app.querySelector(".clk");
     if (clk) startClock(clk);
     Array.prototype.forEach.call(app.querySelectorAll("[data-bz]"), bazi);
-    Array.prototype.forEach.call(app.querySelectorAll("[data-hl]"), almanac);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-zw]"), ziwei);
     Array.prototype.forEach.call(app.querySelectorAll("[data-gz]"), function (b) { if (b.classList.contains("gz")) ganzhiNow(b); });
     Array.prototype.forEach.call(app.querySelectorAll(".reveal-btn"), function (b) {
       b.addEventListener("click", function () {
