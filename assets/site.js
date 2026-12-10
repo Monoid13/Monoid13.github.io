@@ -327,7 +327,7 @@
       var s = i === 0 ? "" : slug(p.title);
       while (seen[s]) s += "-2";
       seen[s] = true;
-      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections) };
+      return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "" };
     });
   }
   function currentSlug() { var m = location.hash.match(/^#\/([\w-]*)/); return m ? m[1] : ""; }
@@ -356,6 +356,30 @@
       }
     });
     return out.join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll(".nav-group[open]"), function (g) { if (!g.contains(e.target)) g.open = false; });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") Array.prototype.forEach.call(document.querySelectorAll(".nav-group[open]"), function (g) { g.open = false; });
+  });
+
+  /* top menu: pages with a "group" sit in a drop-down named after it */
+  function navLinks(pages, page) {
+    function link(x) { return '<a href="#/' + x.slug + '"' + (x === page ? ' class="active" aria-current="page"' : "") + ">" + esc(x.title) + "</a>"; }
+    var out = [], groups = {};
+    pages.forEach(function (x) {
+      if (!x.group) return out.push(link(x));
+      if (!groups[x.group]) { groups[x.group] = []; out.push({ g: x.group }); }
+      groups[x.group].push(x);
+    });
+    return out.map(function (o) {
+      if (typeof o === "string") return o;
+      var l = groups[o.g], on = l.indexOf(page) > -1;
+      return '<details class="nav-group"><summary' + (on ? ' class="active"' : "") + ">" + esc(o.g) + '<span class="nav-caret" aria-hidden="true"></span></summary>' +
+        '<div class="nav-menu">' + l.map(link).join("") + "</div></details>";
+    }).join("");
   }
 
   function home(page, site) {
@@ -779,9 +803,7 @@
     app.innerHTML =
       '<header class="topbar"><div class="wrap">' +
         "<span></span>" +                                  // the name only appears on the home page itself
-        '<nav class="nav" aria-label="Pages">' + pages.map(function (x) {
-          return '<a href="#/' + x.slug + '"' + (x === page ? ' class="active" aria-current="page"' : "") + ">" + esc(x.title) + "</a>";
-        }).join("") +
+        '<nav class="nav" aria-label="Pages">' + navLinks(pages, page) +
         '<button class="theme-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">' + themeIcon() + "</button></nav>" +
       "</div></header>" +
       '<main class="wrap">' +
@@ -796,6 +818,9 @@
     if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);
+    Array.prototype.forEach.call(app.querySelectorAll(".nav-group"), function (g) {
+      g.addEventListener("click", function (e) { if (e.target.closest(".nav-menu a")) g.open = false; });
+    });
     var btn = app.querySelector(".theme-btn");
     btn.addEventListener("click", function () {
       var next = effectiveTheme() === "dark" ? "light" : "dark";
