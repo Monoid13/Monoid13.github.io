@@ -82,14 +82,16 @@ window.SITE = {
       "sections": "theorems, tripos"
     },
     {
-      "title": "Daoism",
+      "title": "道家",
+      "slug": "daoism",
       "intro": "",
       "sections": "iching, bazi, ziwei, xingjie, ganzhi",
       "group": "Subpages"
     },
     {
-      "title": "Buddhism",
-      "intro": "Coming soon.",
+      "title": "佛家",
+      "slug": "buddhism",
+      "intro": "敬请期待。",
       "sections": "",
       "group": "Subpages"
     }
