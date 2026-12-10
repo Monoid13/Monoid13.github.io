@@ -356,6 +356,16 @@ ol.numbered p { margin: 4px 0; }
 .xl-search { flex: 1 1 220px; min-width: 0; font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: var(--card);
   border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
 .xl-kind { font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.xl-readf { font: 400 14px Roboto, Arial, sans-serif; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.xl-readf:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+/* read status: click the pill to mark a row read (green) or not read (red) */
+.xl { --xl-read: #2e9e5b; --xl-unread: #d0453a; }
+.xl-rd { display: inline-block; margin-top: 6px; font: 500 12px Roboto, Arial, sans-serif; letter-spacing: .02em; padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  color: var(--xl-unread); background: color-mix(in srgb, var(--xl-unread) 12%, transparent); border: 1px solid color-mix(in srgb, var(--xl-unread) 55%, transparent); }
+.xl-rd.on { color: var(--xl-read); background: color-mix(in srgb, var(--xl-read) 14%, transparent); border-color: color-mix(in srgb, var(--xl-read) 60%, transparent); }
+.xl-rd:hover { border-color: currentColor; }
+.xl-table tbody tr[data-k] .xl-rn { box-shadow: inset 3px 0 0 var(--xl-unread); }
+.xl-table tbody tr.is-read .xl-rn { box-shadow: inset 3px 0 0 var(--xl-read); }
 .xl-search:focus, .xl-kind:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .xl-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: auto; }
 .xl-btn { font: 400 13.5px Roboto, Arial, sans-serif; color: var(--link); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
@@ -459,6 +469,8 @@ html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .xl.vertical .xl-table td.xl-a { padding-bottom: 6px; border-bottom: 1px dashed var(--xl-line); background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .xl.vertical .xl-k, .xl.vertical .xl-nm { display: inline; }
 .xl.vertical .xl-nm::before { content: " · "; }
+.xl.vertical .xl-rd { float: right; margin: 0 0 0 8px; }
+.xl.vertical .xl-readf { flex: 0 1 auto; font-size: 15px; padding: 7px 8px; }
 .xl.vertical .xl-table td.xl-c { border-bottom: 0; padding-top: 0; }
 .xl.vertical .xl-table td.xl-c:has(.xl-none) { display: none; }
 .xl.vertical .xl-table td.xl-b { border-bottom: 0; }
