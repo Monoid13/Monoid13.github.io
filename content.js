@@ -25,8 +25,8 @@ window.SITE = {
       "hexagrams": [
         {"symbol": "䷀", "name": "乾", "lines": "111111", "text": "自强不息"},
         {"symbol": "䷂", "name": "屯", "tag": "IA", "lines": "100010", "text": "从无到有，创造新世界"},
-        {"symbol": "䷚", "name": "颐", "tag": "II", "lines": "100001", "text": "深度思考、终身求知"},
-        {"symbol": "䷴", "name": "渐", "tag": "IB", "lines": "001011", "text": "长期主义、不断成长"}
+        {"symbol": "䷴", "name": "渐", "tag": "IB", "lines": "001011", "text": "长期主义、不断成长"},
+        {"symbol": "䷚", "name": "颐", "tag": "II", "lines": "100001", "text": "深度思考、终身求知"}
       ]
     }
   },
