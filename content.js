@@ -52,6 +52,11 @@ window.SITE = {
       "title": "IA",
       "intro": "",
       "sections": "theorems, tripos"
+    },
+    {
+      "title": "Spirituality",
+      "intro": "Coming soon.",
+      "sections": ""
     }
   ],
   "sectionOrder": [
