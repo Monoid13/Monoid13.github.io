@@ -7,7 +7,8 @@ window.SITE = {
     "description": "Joe (Junhan) Wu — Mathematics student at King's College, Cambridge, interested in probability, game theory and quantitative trading.",
     "accentColor": "#c9a227",
     "theme": "dark",
-    "footerText": "© 2026 Joe Wu. Hosted by GitHub Pages."
+    "footerText": "© 2026 Joe Wu. Hosted by GitHub Pages.",
+    "clock": true
   },
   "profile": {
     "name": "Joe Wu",
@@ -23,10 +24,37 @@ window.SITE = {
       "source": "Professor Zeng Shiqiang",
       "text": "I think everyone has a mission. I am not willing to be mediocre. I will make great wishes and go through the 81 trials. I hope to achieve something and realize my own value.",
       "hexagrams": [
-        {"symbol": "䷀", "name": "乾", "en": "Strive ceaselessly", "lines": "111111", "text": "自强不息"},
-        {"symbol": "䷂", "name": "屯", "en": "From nothing to something: create a new world", "tag": "IA", "lines": "100010", "text": "从无到有，创造新世界"},
-        {"symbol": "䷴", "name": "渐", "en": "Think long term, keep growing", "tag": "IB", "lines": "001011", "text": "长期主义、不断成长"},
-        {"symbol": "䷚", "name": "颐", "en": "Think deeply, learn for life", "tag": "II", "lines": "100001", "text": "深度思考、终身求知"}
+        {
+          "symbol": "䷀",
+          "name": "乾",
+          "en": "Strive ceaselessly",
+          "lines": "111111",
+          "text": "自强不息"
+        },
+        {
+          "symbol": "䷂",
+          "name": "屯",
+          "en": "From nothing to something: create a new world",
+          "tag": "IA",
+          "lines": "100010",
+          "text": "从无到有，创造新世界"
+        },
+        {
+          "symbol": "䷴",
+          "name": "渐",
+          "en": "Think long term, keep growing",
+          "tag": "IB",
+          "lines": "001011",
+          "text": "长期主义、不断成长"
+        },
+        {
+          "symbol": "䷚",
+          "name": "颐",
+          "en": "Think deeply, learn for life",
+          "tag": "II",
+          "lines": "100001",
+          "text": "深度思考、终身求知"
+        }
       ]
     }
   },
@@ -56,16 +84,14 @@ window.SITE = {
     {
       "title": "Daoism",
       "intro": "",
-      "sections": "iching",
-      "group": "Subpages",
-      "clock": true
+      "sections": "iching, bazi, almanac, ganzhi",
+      "group": "Subpages"
     },
     {
       "title": "Buddhism",
       "intro": "Coming soon.",
       "sections": "",
-      "group": "Subpages",
-      "clock": true
+      "group": "Subpages"
     }
   ],
   "sectionOrder": [
@@ -81,7 +107,11 @@ window.SITE = {
     "news",
     "puzzles",
     "publications",
-    "contact"
+    "contact",
+    "iching",
+    "bazi",
+    "almanac",
+    "ganzhi"
   ],
   "highlights": {
     "show": false,
@@ -116,6 +146,21 @@ window.SITE = {
     "title": "易经 · The 64 hexagrams",
     "intro": "The 64 hexagrams of the I Ching (Book of Changes), in the King Wen order. Click a hexagram to read its judgement (卦辞) and its six lines (六爻). Text from the received edition of the 周易 on Wikisource.",
     "file": "assets/iching.json?v=1"
+  },
+  "bazi": {
+    "show": true,
+    "title": "八字 · The Four Pillars",
+    "intro": "The Four Pillars of Destiny (四柱八字): the stem and branch (天干地支) of the year, month, day and hour of a moment. The year and month change at the solar terms (节气), to the second; the day and hour follow the local clock, or true solar time if you give a longitude. Below the chart are the ten gods (十神), hidden stems (藏干), 纳音, the twelve stages (十二长生), the clashes and combinations, and the ten-year luck pillars (大运) with their years (流年). Everything is computed in your browser; nothing is sent anywhere."
+  },
+  "almanac": {
+    "show": true,
+    "title": "黄历 · The almanac",
+    "intro": "The traditional almanac for a day: what it suits (宜) and what to avoid (忌), the clashing animal, the lunar mansion, the auspicious directions and the lucky and unlucky hours."
+  },
+  "ganzhi": {
+    "show": true,
+    "title": "天干地支 · Stems and branches",
+    "intro": "The ten heavenly stems and twelve earthly branches, coloured by their element (五行), and the sixty-pair cycle (六十甲子) with each pair's 纳音."
   },
   "theorems": {
     "show": true,
