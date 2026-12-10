@@ -478,9 +478,6 @@ html.xl-lock main.wrap { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Publications */
 .pub { margin-bottom: 18px; }
 
-html.home .page-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
-html.home .name-motto { margin-right: -.14em; }
-.name-motto { margin-left: .55em; color: var(--accent); font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-weight: 600; font-size: .62em; letter-spacing: .14em; vertical-align: .12em; white-space: nowrap; }
 .motto-zh { margin-top: 12px; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "WenQuanYi Zen Hei", sans-serif; font-weight: 400; letter-spacing: .02em; }
 .motto-verse { margin: 14px 0 0; text-align: center; color: var(--accent); font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif; font-size: 1.12em; letter-spacing: .12em; }
 .motto-verse-src { display: inline-block; margin-left: .6em; color: var(--muted); font-size: .8em; letter-spacing: .04em; }
@@ -539,3 +536,4 @@ html.home-tighter .social svg, html.home-tighter .cv-glyph { transform: scale(.8
   .note .katex-display { padding: 10px 8px; }
   .note .katex-display > .katex { font-size: .88em; }
 }
+
