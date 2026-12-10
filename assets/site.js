@@ -341,7 +341,7 @@
     if (!ps.length) ps = [{ title: "About", sections: (Array.isArray(site.sectionOrder) ? site.sectionOrder : DEFAULT_ORDER).join(",") }];
     var seen = {};
     return ps.map(function (p, i) {
-      var s = i === 0 ? "" : slug(p.title);
+      var s = i === 0 ? "" : slug(p.slug || p.title);   // an optional "slug" keeps links readable for non-Latin titles
       while (seen[s]) s += "-2";
       seen[s] = true;
       return { title: p.title, intro: p.intro, slug: s, keys: list(p.sections), group: p.group || "" };
