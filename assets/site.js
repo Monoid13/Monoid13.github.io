@@ -225,6 +225,7 @@
         '<select class="xl-kind" aria-label="Show"><option value="">All rows</option></select>' +
         '<select class="xl-readf" aria-label="Read status"><option value="">Read and not read</option><option value="1">Read</option><option value="0">Not read</option></select>' +
         '<span class="xl-count" aria-live="polite"></span>' +
+        '<button type="button" class="xl-btn xl-read-all">Mark all read</button>' +
         '<button type="button" class="xl-btn xl-open-all">Open all proofs</button>' +
         '<button type="button" class="xl-btn xl-view" aria-pressed="false">Vertical view</button>' +
         '<button type="button" class="xl-btn xl-full" aria-pressed="false">Full screen</button></div>' +
@@ -539,15 +540,17 @@
     applyView();
     if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", applyView); else if (narrow.addListener) narrow.addListener(applyView); }
     var data = null, cur = 0, bodies = [], texts = [];
+    var readAllBtn = box.querySelector(".xl-read-all");
     var readSel = box.querySelector(".xl-readf"), READ_KEY = "xl-read", read = {};   // rows marked as read, kept in this browser
     try { read = JSON.parse(localStorage.getItem(READ_KEY) || "{}") || {}; } catch (e) { read = {}; }
     function rkey(i, r) { return data.sheets[i].name + "|" + r.kind + " " + r.num + "|" + r.name; }
     function isRead(i, k) { return !!read[rkey(i, data.sheets[i].rows[k])]; }
     function readBtn(on) { return '<button type="button" class="xl-rd' + (on ? " on" : "") + '" aria-pressed="' + on + '">' + (on ? "Read" : "Not read") + "</button>"; }
-    function setRead(tr, on) {
+    function saveRead() { try { localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) {} }
+    function setRead(tr, on, batch) {
       var k = Number(tr.getAttribute("data-k")), key = rkey(cur, data.sheets[cur].rows[k]);
       if (on) read[key] = 1; else delete read[key];
-      try { localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) {}
+      if (!batch) saveRead();
       tr.classList.toggle("is-read", on);
       tr.querySelector(".xl-rd").outerHTML = readBtn(on);
     }
@@ -592,6 +595,10 @@
       var total = data.sheets[cur].rows.length, nr = 0;
       for (var k = 0; k < total; k++) if (isRead(cur, k)) nr++;
       count.textContent = (n === total ? total + " rows" : n + " of " + total + " rows") + " · " + nr + " read";
+      var vis = 0, visRead = 0;                              // the button acts on the rows on screen
+      Array.prototype.forEach.call(tb.querySelectorAll("tr[data-k]"), function (tr) { if (!tr.hidden) { vis++; if (tr.classList.contains("is-read")) visRead++; } });
+      readAllBtn.disabled = !vis;
+      readAllBtn.textContent = vis && visRead === vis ? "Mark all unread" : "Mark all read";
       var filtering = q().length || kindSel.value || readSel.value;
       Array.prototype.forEach.call(tabs.children, function (t, i) {
         var m = filtering ? hits(i).filter(Boolean).length : data.sheets[i].rows.length;
@@ -653,6 +660,12 @@
       if (!data) return;
       var rd = t.closest(".xl-rd");
       if (rd) { var rtr = rd.closest("tr"); setRead(rtr, rd.getAttribute("aria-pressed") !== "true"); return filter(); }
+      if (t === readAllBtn) {
+        var mark = readAllBtn.textContent === "Mark all read";
+        Array.prototype.forEach.call(bodies[cur].querySelectorAll("tr[data-k]"), function (tr) { if (!tr.hidden) setRead(tr, mark, true); });
+        saveRead();
+        return filter();
+      }
       var pf = t.closest(".xl-pf");
       if (pf) { var tr = pf.closest("tr"); proof(tr, pf.getAttribute("aria-expanded") !== "true"); select(tr); return syncAll(); }
       if (t === allBtn) {
