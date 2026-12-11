@@ -58,6 +58,27 @@ window.SITE = {
       ]
     }
   },
+  "homeProjects": {
+    "show": true,
+    "title": "Projects",
+    "items": [
+      {
+        "name": "Monte Carlo option pricer",
+        "url": "https://github.com/Monoid13/Monte-Carlo-option-pricer",
+        "text": "NumPy pricer for European, Asian, barrier, lookback and American options, with Greeks"
+      },
+      {
+        "name": "QuantPrep",
+        "url": "https://github.com/Monoid13/Quant2027Prep",
+        "text": "C++ / Qt mobile app for quant interviews: Zetamac drills, a question bank and a Hold'em trainer"
+      },
+      {
+        "name": "Last Signal · CamHack 2026",
+        "url": "https://github.com/tcinfinity/camhack2026",
+        "text": "Godot game on the theme Out of Sync: steer a Mars rover from Earth through the signal delay"
+      }
+    ]
+  },
   "links": [
     {
       "label": "GitHub",

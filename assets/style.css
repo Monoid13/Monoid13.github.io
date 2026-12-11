@@ -766,3 +766,23 @@ html.home-tighter .social svg, html.home-tighter .cv-glyph { transform: scale(.8
   .note .katex-display > .katex { font-size: .88em; }
 }
 
+
+/* projects under the links on the home page */
+.hp { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.hp-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.hp-title::after { display: none; }
+.hp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.hp-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 14.5px; line-height: 1.4; }
+.hp-name { font-weight: 600; white-space: nowrap; }
+.hp-name a { color: var(--link); text-decoration: none; }
+.hp-name a:hover { text-decoration: underline; }
+.hp-sub { color: var(--muted); font-size: 13.5px; min-width: 0; }
+html.home-tight .hp { margin-top: 10px; padding-top: 8px; }
+html.home-tight .hp-list { gap: 4px; }
+html.home-hp-compact .hp-sub { display: none; }
+html.home-hp-compact .hp-list { display: contents; }
+html.home-hp-compact .hp-title { margin: 0; }
+html.home-hp-compact .hp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+html.home-hx-compact .hp { margin-top: 8px; padding-top: 6px; }
+html.home-hx-compact .hx-en { display: none; }
+html.home-hx-compact .social-row { margin-top: 2px; }

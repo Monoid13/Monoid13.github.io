@@ -420,7 +420,17 @@
         (showAbout && ab.more ? '<div class="prose">' + md(ab.more) + "</div>" : "") +
       "</div>" +
       sectionsFor(page, site, true) +
-      (social.length ? '<div class="social-row">' + social.join("") + "</div>" : "");
+      (social.length ? '<div class="social-row">' + social.join("") + "</div>" : "") +
+      homeProjects(site.homeProjects);
+  }
+  function homeProjects(hp) {                               // a short list of projects under the links on the home page
+    var list = hp && hp.show !== false ? items(hp.items).filter(function (x) { return x.name; }) : [];
+    if (!list.length) return "";
+    return '<section class="hp" aria-label="' + esc(hp.title || "Projects") + '"><h2 class="hp-title">' + esc(hp.title || "Projects") + '</h2><ul class="hp-list">' +
+      list.map(function (x) {
+        var u = safeUrl(x.url);
+        return '<li><span class="hp-name">' + (u ? a(esc(x.name), u) : esc(x.name)) + "</span>" + (x.text ? '<span class="hp-sub">' + inline(x.text) + "</span>" : "") + "</li>";
+      }).join("") + "</ul></section>";
   }
 
   /* ---------- theme ---------- */
@@ -442,7 +452,7 @@
     var banner = document.querySelector(".banner");
     if (!banner || !root.classList.contains("home")) return;
     banner.style.height = "";
-    root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min");
+    root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min", "home-hp-compact", "home-hx-compact");
     var base = banner.offsetHeight, min = Math.min(base, 72);
     var main = document.querySelector("main");
     main.style.flex = "none";                              // measure the content, not the panel stretched to the window
@@ -452,8 +462,11 @@
     if (o > 0 && base - o < min) { root.classList.add("home-tight"); o = over(); }
     if (o > 0 && base - o < min) { root.classList.add("home-tighter"); o = over(); min = Math.min(base, 24); }
     if (o > 0) { banner.style.height = Math.max(min, base - o) + "px"; o = over(); }
+    if (o > 0) { root.classList.add("home-hp-compact"); o = over(); }  // projects by name only
+    if (o > 0) { banner.style.height = Math.max(min, banner.offsetHeight - o) + "px"; o = over(); }
     if (o > 0) { root.classList.add("home-no-banner"); o = over(); }   // the smallest phones drop the banner
-    if (o > 0) root.classList.add("home-clock-min");      // and fold the clock into one line in place of the footer text
+    if (o > 0) { root.classList.add("home-clock-min"); o = over(); }   // fold the clock into one line in place of the footer text
+    if (o > 0) root.classList.add("home-hx-compact");     // and drop the English lines under the hexagrams
     else if ((o = over()) < 0) banner.style.height = Math.min(base * 1.5, banner.offsetHeight - o) + "px";   // a compact layout can leave room: give it to the banner
     main.style.flex = "";
     if (!fitBound) {
@@ -1393,7 +1406,7 @@
     root.classList.toggle("has-clock", s.clock !== false);
 
     root.classList.toggle("home", !!isHome);
-    if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min");
+    if (!isHome) root.classList.remove("home-tight", "home-tighter", "home-no-banner", "home-clock-min", "home-hp-compact", "home-hx-compact");
     if (isHome) fitHome();
     var canvas = app.querySelector(".banner canvas");
     if (canvas) startBanner(canvas);
