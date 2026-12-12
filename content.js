@@ -68,7 +68,7 @@ window.SITE = {
         "text": "NumPy pricer for European, Asian, barrier, lookback and American options, with Greeks"
       },
       {
-        "name": "QuantPrep",
+        "name": "Toilet Quant",
         "url": "https://github.com/Monoid13/Quant2027Prep",
         "text": "C++ / Qt mobile app for quant interviews: Zetamac drills, a question bank and a Hold'em trainer"
       },
